@@ -21,6 +21,7 @@
 namespace MediaWiki\Specials;
 
 use ErrorPageError;
+use LogicException;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Html\Html;
 use MediaWiki\HTMLForm\HTMLForm;
@@ -193,7 +194,7 @@ class SpecialChangeEmail extends FormSpecialPage {
 			}
 		}
 
-		$userLatest = $user->getInstanceForUpdate();
+		$userLatest = $user->getInstanceFromPrimary() ?? throw new LogicException( 'No user' );
 		$status = $userLatest->setEmailWithConfirmation( $newAddr );
 		if ( !$status->isGood() ) {
 			return $status;
