@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # @author Philip
 import os
@@ -8,32 +8,15 @@ import shutil
 import sys
 import tarfile
 import zipfile
-
-pyversion = platform.python_version()
-islinux = platform.system().lower() == 'linux'
-
-if pyversion[:3] in ['2.6', '2.7']:
-    import urllib as urllib_request
-    import codecs
-    open = codecs.open
-    _unichr = unichr
-    if sys.maxunicode < 0x10000:
-        def unichr(i):
-            if i < 0x10000:
-                return _unichr(i)
-            else:
-                return _unichr(0xD7C0 + (i >> 10)) + _unichr(0xDC00 + (i & 0x3FF))
-elif pyversion[:2] == '3.':
-    import urllib.request as urllib_request
-    unichr = chr
+import urllib.request as urllib_request
 
 
 def unichr2(*args):
-    return [unichr(int(i.split('<')[0][2:], 16)) for i in args]
+    return [chr(int(i.split('<')[0][2:], 16)) for i in args]
 
 
 def unichr3(*args):
-    return [unichr(int(i[2:7], 16)) for i in args if i[2:7]]
+    return [chr(int(i[2:7], 16)) for i in args if i[2:7]]
 
 # DEFINE
 UNIHAN_VER = '12.1.0'
@@ -48,8 +31,8 @@ def download(url, dest):
     if os.path.isfile(dest):
         print('File %s is up to date.' % dest)
         return
-    global islinux
-    if islinux:
+
+    if platform.system().lower() == 'linux':
         # we use wget instead urlretrieve under Linux,
         # because wget could display details like download progress
         os.system('wget %s -O %s' % (url, dest))
@@ -67,11 +50,7 @@ def uncompress(fp, member, encoding='U8'):
     shutil.move(member, name)
     if '/' in member:
         shutil.rmtree(member.split('/', 1)[0])
-    if pyversion[:1] in ['2']:
-        fc = open(name, 'rb', encoding, 'ignore')
-    else:
-        fc = open(name, 'r', encoding=encoding, errors='ignore')
-    return fc
+    return open(name, 'r', encoding=encoding, errors='ignore')
 
 unzip = lambda path, member, encoding = 'U8': \
         uncompress(zipfile.ZipFile(path), member, encoding)
@@ -152,10 +131,7 @@ def unihanParser(path):
 
 def applyExcludes(mlist, path):
     """ Apply exclude rules from path to mlist. """
-    if pyversion[:1] in ['2']:
-        excludes = open(path, 'rb', 'U8').read().split()
-    else:
-        excludes = open(path, 'r', encoding='U8').read().split()
+    excludes = open(path, 'r', encoding='U8').read().split()
     excludes = [word.split('#')[0].strip() for word in excludes]
     excludes = '|'.join(excludes)
     excptn = re.compile('.*(?:%s).*' % excludes)
@@ -175,14 +151,9 @@ def charManualTable(path):
 
 def toManyRules(src_table):
     tomany = set()
-    if pyversion[:1] in ['2']:
-        for (f, t) in src_table.iteritems():
-            for i in range(1, len(t)):
-                tomany.add(t[i])
-    else:
-        for (f, t) in src_table.items():
-            for i in range(1, len(t)):
-                tomany.add(t[i])
+    for (f, t) in src_table.items():
+        for i in range(1, len(t)):
+            tomany.add(t[i])
     return tomany
 
 
@@ -204,14 +175,9 @@ def removeRules(path, table):
         if t:
             texc.append(t)
     texcptn = re.compile('^(?:%s)$' % '|'.join(texc))
-    if pyversion[:1] in ['2']:
-        for (tmp_f, tmp_t) in table.copy().iteritems():
-            if texcptn.match(tmp_t):
-                table.pop(tmp_f)
-    else:
-        for (tmp_f, tmp_t) in table.copy().items():
-            if texcptn.match(tmp_t):
-                table.pop(tmp_f)
+    for (tmp_f, tmp_t) in table.copy().items():
+        if texcptn.match(tmp_t):
+            table.pop(tmp_f)
     return table
 
 
@@ -330,12 +296,8 @@ def main():
     s2t_1tomany.update((t[0], [f]) for (f, t) in charManualTable('symme_supp.manual'))
     s2t_1tomany.update(charManualTable('simp2trad.manual'))
 
-    if pyversion[:1] in ['2']:
-        t2s_1to1 = dict([(f, t[0]) for (f, t) in t2s_1tomany.iteritems()])
-        s2t_1to1 = dict([(f, t[0]) for (f, t) in s2t_1tomany.iteritems()])
-    else:
-        t2s_1to1 = dict([(f, t[0]) for (f, t) in t2s_1tomany.items()])
-        s2t_1to1 = dict([(f, t[0]) for (f, t) in s2t_1tomany.items()])
+    t2s_1to1 = dict([(f, t[0]) for (f, t) in t2s_1tomany.items()])
+    s2t_1to1 = dict([(f, t[0]) for (f, t) in s2t_1tomany.items()])
 
     s_tomany = toManyRules(t2s_1tomany)
     t_tomany = toManyRules(s2t_1tomany)
@@ -386,16 +348,10 @@ def main():
 
     # Final tables
     # sorted list toHans
-    if pyversion[:1] in ['2']:
-        t2s_1to1 = dict([(f, t) for (f, t) in t2s_1to1.iteritems() if f != t])
-    else:
-        t2s_1to1 = dict([(f, t) for (f, t) in t2s_1to1.items() if f != t])
+    t2s_1to1 = dict([(f, t) for (f, t) in t2s_1to1.items() if f != t])
     toHans = dictToSortedList(t2s_1to1, 0) + dictToSortedList(t2s_word2word, 1)
     # sorted list toHant
-    if pyversion[:1] in ['2']:
-        s2t_1to1 = dict([(f, t) for (f, t) in s2t_1to1.iteritems() if f != t])
-    else:
-        s2t_1to1 = dict([(f, t) for (f, t) in s2t_1to1.items() if f != t])
+    s2t_1to1 = dict([(f, t) for (f, t) in s2t_1to1.items() if f != t])
     toHant = dictToSortedList(s2t_1to1, 0) + dictToSortedList(s2t_word2word, 1)
     # sorted list toCN
     toCN = dictToSortedList(customRules('toCN.manual'), 1)
@@ -405,7 +361,7 @@ def main():
     toTW = dictToSortedList(customRules('toTW.manual'), 1)
 
     # Get PHP Array
-    php = '''<?php
+    php = rf'''<?php
 /**
  * Simplified / Traditional Chinese conversion tables
  *
@@ -417,23 +373,30 @@ def main():
 
 namespace MediaWiki\Languages\Data;
 
-class ZhConversion {
-	public const ZH_TO_HANT = [\n'''
-    php += PHPArray(toHant) \
-        + '\n\t];\n\n\tpublic const ZH_TO_HANS = [\n' \
-        + PHPArray(toHans) \
-        + '\n\t];\n\n\tpublic const ZH_TO_TW = [\n' \
-        + PHPArray(toTW) \
-        + '\n\t];\n\n\tpublic const ZH_TO_HK = [\n' \
-        + PHPArray(toHK) \
-        + '\n\t];\n\n\tpublic const ZH_TO_CN = [\n' \
-        + PHPArray(toCN) \
-        + '\n\t];\n}\n'
+class ZhConversion {{
+	public const ZH_TO_HANT = [
+{PHPArray(toHant)}
+	];
 
-    if pyversion[:1] in ['2']:
-        f = open(os.path.join('..', '..', '..', 'includes', 'Languages', 'Data', 'ZhConversion.php'), 'wb', encoding='utf8')
-    else:
-        f = open(os.path.join('..', '..', '..', 'includes', 'Languages', 'Data', 'ZhConversion.php'), 'w', buffering=4096, encoding='utf8')
+	public const ZH_TO_HANS = [
+{PHPArray(toHans)}
+	];
+
+	public const ZH_TO_TW = [
+{PHPArray(toTW)}
+	];
+
+	public const ZH_TO_HK = [
+{PHPArray(toHK)}
+	];
+
+	public const ZH_TO_CN = [
+{PHPArray(toCN)}
+	];
+}}
+'''
+
+    f = open(os.path.join('..', '..', '..', 'includes', 'Languages', 'Data', 'ZhConversion.php'), 'w', buffering=4096, encoding='utf8')
     print ('Writing ZhConversion.php ... ')
     f.write(php)
     f.close()
