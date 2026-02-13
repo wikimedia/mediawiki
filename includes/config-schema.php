@@ -2184,7 +2184,7 @@ return [
 			],
 			'WatchlistExpiry' => false,
 			'EnableWatchstarPopover' => false,
-			'EnableWatchlistLabels' => false,
+			'EnableWatchlistLabels' => true,
 			'WatchlistLabelsMaxPerUser' => 100,
 			'WatchlistPurgeRate' => 0.1,
 			'WatchlistExpiryMaxDuration' => '1 year',

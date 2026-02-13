@@ -7145,7 +7145,7 @@ config-schema:
             Whether to enable the watchstar popover.
             @since 1.47
     EnableWatchlistLabels:
-        default: false
+        default: true
         type: boolean
         description: |-
             Whether to enable the watchlist labels feature.

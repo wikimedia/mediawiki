@@ -11409,7 +11409,7 @@ class MainConfigSchema {
 	 * @since 1.46
 	 */
 	public const EnableWatchlistLabels = [
-		'default' => false,
+		'default' => true,
 		'type' => 'boolean',
 	];
 
