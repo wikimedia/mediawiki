@@ -63,9 +63,7 @@
 				</ul>
 			</cdx-message>
 		</div>
-		<user-lookup
-			v-model="store.targetUser"
-		></user-lookup>
+		<user-lookup></user-lookup>
 		<div v-if="store.showIPTempBlockMessage" class="mw-block-target-ip-tempuser-info">
 			{{ $i18n( 'block-target-ip-tempuser-info' ) }}
 		</div>

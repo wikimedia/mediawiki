@@ -467,4 +467,180 @@ class CodexModuleTest extends ResourceLoaderTestCase {
 		$this->assertEquals( 'test add icon', $icons['cdxIconAdd'] );
 		$this->assertEquals( 'test next icon', $icons['cdxIconNext'] );
 	}
+
+	/**
+	 * Build a CodexModule that reads Codex from the test fixture directory.
+	 */
+	private function newFixtureModule( array $moduleDefinition ): CodexModule {
+		$module = new class( $moduleDefinition ) extends CodexModule {
+			public const CODEX_DEFAULT_LIBRARY_DIR = CodexModuleTest::FIXTURE_PATH;
+		};
+		$module->setConfig( $this->getResourceLoaderContext()->getResourceLoader()->getConfig() );
+		return $module;
+	}
+
+	public static function provideMwComponentsExceptions() {
+		yield 'Unknown shared component' => [
+			[ 'mwComponents' => [ 'MwNonexistentComponent' ] ],
+			'"MwNonexistentComponent" is not a shared MediaWiki component and cannot be ' .
+				'included in the "mwComponents" array.',
+		];
+		yield 'Empty mwComponents array' => [
+			[ 'mwComponents' => [] ],
+			"All 'mwComponents' properties in your module definition file " .
+				'must either be omitted or be an array with at least one component name',
+		];
+		yield 'mwComponents is not an array' => [
+			[ 'mwComponents' => '' ],
+			"All 'mwComponents' properties in your module definition file " .
+				'must either be omitted or be an array with at least one component name',
+		];
+		yield 'Codex subset combined with the full Codex module' => [
+			[
+				'codexComponents' => [ 'CdxButton' ],
+				'dependencies' => [ '@wikimedia/codex' ],
+			],
+			'ResourceLoader modules using the CodexModule class cannot ' .
+				"list the '@wikimedia/codex' module as a dependency. " .
+				"Instead, use 'codexComponents' to require a subset of components.",
+		];
+	}
+
+	/**
+	 * @dataProvider provideMwComponentsExceptions
+	 */
+	public function testMwComponentsExceptions( array $moduleDefinition, string $message ) {
+		$this->expectException( InvalidArgumentException::class );
+		$this->expectExceptionMessage( $message );
+		$this->newFixtureModule( $moduleDefinition );
+	}
+
+	public function testMwComponentsWithCodexLibrary() {
+		// A module that already depends on the full Codex library adds no Codex of its own.
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'dependencies' => [ '@wikimedia/codex' ],
+		] );
+		$context = $this->getResourceLoaderContext();
+		$packageFiles = $testModule->getPackageFiles( $context );
+
+		$this->assertEquals(
+			[
+				'mwComponents.js',
+				'_mw/codex.js',
+				'_mw/components/common/utils.js',
+				'_mw/components/common/MwUserLookup.vue',
+			],
+			array_keys( $packageFiles['files'] ),
+			'Component files and their own dependencies are added, dependencies first'
+		);
+
+		$this->assertStringContainsString(
+			"require( '@wikimedia/codex' )",
+			$packageFiles['files']['_mw/codex.js']['content'],
+			'Shared components read Codex from the @wikimedia/codex module'
+		);
+
+		// Components in the 'mwComponents' array are proxied in mwComponents.js, so that
+		// requiring an undeclared component throws a custom error.
+		$this->assertStringContainsString(
+			'{"MwUserLookup":require( "./_mw/components/common/MwUserLookup.vue" )}',
+			$packageFiles['files']['mwComponents.js']['content']
+		);
+	}
+
+	public function testMwComponentsTreeShakeCodex() {
+		// A module that does not otherwise use Codex tree-shakes in only the Codex
+		// components that the shared components need. It must not pull in all of
+		// Codex for them.
+		//
+		// This asserts on the resolved component list rather than on the package
+		// files, because bundling CdxLookup reads its whole file closure from disk
+		// and the Codex fixture holds only the files of CdxButton and CdxMessage.
+		// testMwComponentsWithFullCodexLibrary() covers the resulting require path.
+		$testModule = $this->newFixtureModule( [ 'mwComponents' => [ 'MwUserLookup' ] ] );
+
+		$this->assertSame(
+			[ 'CdxLookup' ],
+			$testModule->getCodexComponents(),
+			'Only the Codex components that the shared component needs are bundled'
+		);
+		$this->assertNotContains(
+			'@wikimedia/codex',
+			$testModule->getDependencies(),
+			'The full Codex library is not pulled in'
+		);
+	}
+
+	public function testMwComponentsWithFullCodexLibrary() {
+		// The module bundles the whole library itself, so the shared components read
+		// Codex from that bundle rather than from the '@wikimedia/codex' module.
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'codexFullLibrary' => true,
+		] );
+		$context = $this->getResourceLoaderContext();
+		$packageFiles = $testModule->getPackageFiles( $context );
+
+		$this->assertStringContainsString(
+			"require( '../codex.js' )",
+			$packageFiles['files']['_mw/codex.js']['content']
+		);
+		$this->assertArrayHasKey( 'codex.js', $packageFiles['files'] );
+	}
+
+	public function testMwComponentsMainFile() {
+		$context = $this->getResourceLoaderContext();
+
+		// A module that declares no package files of its own gets the synthetic
+		// exports file as its main file.
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'dependencies' => [ '@wikimedia/codex' ],
+		] );
+		$this->assertEquals(
+			'mwComponents.js',
+			$testModule->getPackageFiles( $context )['main'],
+			'Synthetic exports file is the main file when the module declares none'
+		);
+
+		// Modules using the 'mwComponents' option keep their own main file.
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'dependencies' => [ '@wikimedia/codex' ],
+			'packageFiles' => [
+				[ 'name' => 'init.js', 'content' => '// entry point' ],
+			],
+		] );
+		$this->assertEquals(
+			'init.js',
+			$testModule->getPackageFiles( $context )['main'],
+			"Modules using the 'mwComponents' option keep their own main file"
+		);
+	}
+
+	public function testMwComponentsMessages() {
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'dependencies' => [ '@wikimedia/codex' ],
+			'messages' => [ 'monday', 'tuesday' ],
+		] );
+		$this->assertEquals(
+			[ 'monday', 'tuesday', 'ip_range_toolarge', 'nosuchusershort' ],
+			$testModule->getMessages(),
+			'Component messages are in addition to messages in the module definition'
+		);
+	}
+
+	public function testMwComponentsDependencies() {
+		$testModule = $this->newFixtureModule( [
+			'mwComponents' => [ 'MwUserLookup' ],
+			'dependencies' => [ '@wikimedia/codex', 'pinia' ],
+		] );
+		$this->assertEquals(
+			[ '@wikimedia/codex', 'mediawiki.api', 'mediawiki.util', 'pinia', 'vue' ],
+			$testModule->getDependencies(),
+			'Module dependencies of the shared components are added'
+		);
+	}
 }

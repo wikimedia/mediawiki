@@ -30,6 +30,7 @@ module.exports = {
 	// An array of glob patterns indicating a set of files for which coverage information should be
 	// collected
 	collectCoverageFrom: [
+		'resources/src/components/**/*.{js,vue}',
 		'resources/src/mediawiki.special.block/**/*.{js,vue}',
 		'resources/src/mediawiki.special.createaccount/**/*.{js,vue}',
 		'resources/src/mediawiki.skinning.typeaheadSearch/**/*.{js,vue}'
@@ -99,6 +100,7 @@ module.exports = {
 	moduleNameMapper: {
 		'icons.json$': '@wikimedia/codex-icons',
 		'mediawiki.codex.typeaheadSearch': '@wikimedia/codex',
+		'mwComponents\\.js$': '<rootDir>/tests/jest/__mocks__/mwComponents.js',
 		'mediawiki.page.ready$': '<rootDir>/resources/src/mediawiki.page.ready/ready.js',
 		'^mediawiki\\.languageselector\\.core$': '<rootDir>/resources/src/mediawiki.languageselector/core.js',
 		'^mediawiki\\.languageselector\\.lookup$': '<rootDir>/resources/src/mediawiki.languageselector/lookup.js'

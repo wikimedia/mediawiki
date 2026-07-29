@@ -2336,6 +2336,10 @@ return [
 		],
 	],
 	'mediawiki.special.block.codex' => [
+		'class' => CodexModule::class,
+		'mwComponents' => [
+			'MwUserLookup',
+		],
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.block',
 		'packageFiles' => [
 			'init.js',

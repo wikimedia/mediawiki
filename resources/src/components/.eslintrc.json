@@ -1,0 +1,30 @@
+{
+	"root": true,
+	"extends": [
+		"wikimedia/client",
+		"wikimedia/mediawiki",
+		"wikimedia/vue3/es2019"
+	],
+	"globals": {
+		"require": "readonly",
+		"module": "readonly"
+	},
+	"parserOptions": {
+		"sourceType": "module"
+	},
+	"rules": {
+		"vue/component-name-in-template-casing": [ "error", "kebab-case" ],
+		"jsdoc/no-undefined-types": [ 1, {
+			"definedTypes": [
+				"jQuery.Promise"
+			]
+		} ]
+	},
+	"settings": {
+		"jsdoc": {
+			"preferredTypes": {
+				"MenuItemData": "MenuItemData"
+			}
+		}
+	}
+}

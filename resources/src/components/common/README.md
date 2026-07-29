@@ -3,6 +3,46 @@
 This directory houses a set of shared Vue.js components for use within various MediaWiki features.
 Components defined here are built with the [Codex Design System](https://doc.wikimedia.org/codex/latest/).
 
+## Using a component
+
+Add the components you need to your ResourceLoader module with the `mwComponents` option of
+`CodexModule`, then read them from the generated `mwComponents.js` file:
+
+```php
+'example.module' => [
+	'class' => CodexModule::class,
+	'mwComponents' => [ 'MwUserLookup' ],
+	...
+];
+```
+
+```js
+const { MwUserLookup } = require( './mwComponents.js' );
+```
+
+`CodexModule` adds the i18n messages and the module dependencies that each component needs. It
+also bundles the Codex components that they use, so a module does not have to depend on the whole
+`@wikimedia/codex` module for them.
+
+## Adding a component
+
+Put the component in this directory, then register it in
+`includes/ResourceLoader/CodexModule.php`:
+
+- `MW_COMPONENTS` — the files the component needs, relative to `resources/src`. The component
+  itself goes last; anything it requires comes before it. ResourceLoader resolves a relative
+  `require()` only against the package files, so every file a component requires must be listed.
+- `MW_COMPONENT_CODEX_COMPONENTS` — the Codex components it uses, so that a module that does not
+  otherwise use Codex gets them tree-shaken in.
+- `MW_COMPONENT_MESSAGES` — the i18n message keys it uses.
+- `MW_COMPONENT_MODULE_DEPENDENCIES` — only if the component needs a module that is not already
+  listed there.
+
+Then add the component to:
+
+- `tests/jest/__mocks__/mwComponents.js`, so that Jest tests of consuming code resolve it;
+- a Jest test of its own in `tests/jest/components/common/`.
+
 ## Contents
 
 ### What belongs here
@@ -44,6 +84,14 @@ Components should align with the following guidelines:
 - Try to follow existing patterns in this library and in Codex. Examples: component APIs like props
   and slots, naming conventions, and coding patterns. This makes components easier to use and
   maintain.
+- Pass props and attributes through to the Codex component that the component wraps. Set
+  `inheritAttrs: false` and bind `v-bind="$attrs"` on the Codex component, so that the caller can
+  use the full Codex API without this component declaring each prop. Declare a prop only where the
+  component gives it a meaning of its own.
+- Use native HTML validation where the browser can do the work, and emit the result through a
+  `validate` event that carries a localized message, or `null` when the input is acceptable. Add a
+  Vue-powered check only where it is useful beyond a single feature. Keep the number of messages
+  small. The parent decides what to do with the error.
 
 ### Coding standards
 
