@@ -2850,7 +2850,7 @@
 			},
 			{
 				"name": "log_params",
-				"comment": "LF separated list (old system) or serialized PHP array (new system)",
+				"comment": "LF separated list (very old system), serialized PHP array, or JSON (see $wgLogParamsMigrationStage)",
 				"type": "blob",
 				"options": {
 					"notnull": true,

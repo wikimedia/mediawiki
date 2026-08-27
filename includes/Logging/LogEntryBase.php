@@ -11,7 +11,12 @@
 
 namespace MediaWiki\Logging;
 
+use MediaWiki\Json\FormatJson;
+use MediaWiki\Logger\LoggerFactory;
+use MediaWiki\MainConfigNames;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
+use RuntimeException;
 
 /**
  * Extends the LogEntry Interface with some basic functionality
@@ -38,12 +43,34 @@ abstract class LogEntryBase implements LogEntry {
 	/**
 	 * Create a blob from a parameter array
 	 *
+	 * The format (serialized PHP or JSON) depends on $wgLogParamsMigrationStage.
+	 * extractParams() reads both formats.
+	 *
 	 * @since 1.26
 	 * @param array $params
 	 * @return string
 	 */
 	public static function makeParamBlob( $params ) {
-		return serialize( (array)$params );
+		$params = (array)$params;
+		$migrationStage = MediaWikiServices::getInstance()->getMainConfig()
+			->get( MainConfigNames::LogParamsMigrationStage );
+		if ( !( $migrationStage & SCHEMA_COMPAT_WRITE_NEW ) ) {
+			return serialize( $params );
+		}
+
+		$blob = FormatJson::encode( $params, false, FormatJson::ALL_OK );
+		if ( $blob === false ) {
+			LoggerFactory::getInstance( 'logentry' )->warning(
+				'Log parameters could not be encoded as JSON, falling back to PHP serialization: {error}',
+				[
+					'error' => json_last_error_msg(),
+					'param_keys' => implode( ', ', array_keys( $params ) ),
+					'exception' => new RuntimeException( 'Log parameters could not be encoded as JSON' ),
+				]
+			);
+			return serialize( $params );
+		}
+		return $blob;
 	}
 
 	/**
@@ -52,9 +79,20 @@ abstract class LogEntryBase implements LogEntry {
 	 * @since 1.26
 	 * @param string $blob
 	 * @param ?string $logType Full log type of the corresponding log entry (see LogEntryBase::getFullType())
-	 * @return array|false Array on success, false if the blob is not serialized data
+	 * @return array|false Array on success, false if the blob is not valid data
 	 */
 	public static function extractParams( $blob, ?string $logType = null ): array|false {
+		if ( $blob === null || $blob === '' ) {
+			return false;
+		}
+
+		// Try JSON first (new format)
+		$result = json_decode( $blob, true );
+		if ( is_array( $result ) ) {
+			return $result;
+		}
+
+		// Fall back to PHP unserialize (legacy format)
 		// Don't allow serialized class instances, because log entries can be imported from user input (T422244).
 		// However, extensions currently may store arbitrary data in log params, so we need a way to allow
 		// such log entries to be handled. This is discouraged and the option may be removed in the future.

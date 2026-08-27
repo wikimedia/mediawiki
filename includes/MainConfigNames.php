@@ -1284,6 +1284,12 @@ class MainConfigNames {
 	public const FileSchemaMigrationStage = 'FileSchemaMigrationStage';
 
 	/**
+	 * Name constant for the LogParamsMigrationStage setting, for use with Config::get()
+	 * @see MainConfigSchema::LogParamsMigrationStage
+	 */
+	public const LogParamsMigrationStage = 'LogParamsMigrationStage';
+
+	/**
 	 * Name constant for the ExternalLinksDomainGaps setting, for use with Config::get()
 	 * @see MainConfigSchema::ExternalLinksDomainGaps
 	 */

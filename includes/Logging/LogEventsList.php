@@ -1003,11 +1003,15 @@ class LogEventsList extends ContextSource {
 			new LikeValue( $dbr->anyString(), '"blockId"', $dbr->anyString() )
 		);
 		if ( $blockId !== null ) {
-			$orCondsForBlockId[] = $dbr->expr(
-				'log_params',
-				IExpression::LIKE,
-				new LikeValue( $dbr->anyString(), "\"blockId\";i:$blockId;", $dbr->anyString() )
-			);
+			// log_params is JSON for new entries and serialized PHP for older ones
+			// (see LogEntryBase::makeParamBlob), so match the ID in either format.
+			foreach ( [ "\"blockId\";i:$blockId;", "\"blockId\":$blockId,", "\"blockId\":$blockId}" ] as $pattern ) {
+				$orCondsForBlockId[] = $dbr->expr(
+					'log_params',
+					IExpression::LIKE,
+					new LikeValue( $dbr->anyString(), $pattern, $dbr->anyString() )
+				);
+			}
 		}
 		$conds = [ $dbr->makeList( $orCondsForBlockId, LIST_OR ) ];
 

@@ -194,9 +194,12 @@ abstract class LogFormatterTestCase extends MediaWikiLangTestCase {
 			'log_page' => $data['page'] ?? 0,
 			'log_comment_text' => $data['comment'] ?? '',
 			'log_comment_data' => null,
-			'log_params' => $legacy
-				? self::encodeLegacy( $data['params'] )
-				: LogEntryBase::makeParamBlob( $data['params'] ),
+			// A string is used as the raw log_params blob, e.g. for rows in an older format
+			'log_params' => is_string( $data['params'] )
+				? $data['params']
+				: ( $legacy
+					? self::encodeLegacy( $data['params'] )
+					: LogEntryBase::makeParamBlob( $data['params'] ) ),
 			'log_deleted' => $data['deleted'] ?? 0,
 		];
 	}

@@ -105,9 +105,10 @@ class ManualLogEntry extends LogEntryBase implements Taggable {
 	 * Set extra log parameters.
 	 *
 	 * Takes an array in a parameter name => parameter value format. The array
-	 * will be converted to string via serialize() and stored in the log_params
-	 * database field. (If you want to store parameters in such a way that they
-	 * can be targeted by DB queries, use setRelations() instead.)
+	 * will be converted to string via LogEntryBase::makeParamBlob() and stored
+	 * in the log_params database field. (If you want to store parameters in
+	 * such a way that they can be targeted by DB queries, use setRelations()
+	 * instead.)
 	 *
 	 * You can pass these parameters to the log action message by prefixing the
 	 * keys with a number and optional type, using colons to separate the fields.

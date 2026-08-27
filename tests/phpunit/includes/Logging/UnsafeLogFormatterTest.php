@@ -11,7 +11,9 @@ use stdClass;
 class UnsafeLogFormatterTest extends LogFormatterTestCase {
 
 	public static function provideUnsafeLogDatabaseRows() {
-		// Despite a known log type, this hits UnsafeLogFormatter rather than DeleteLogFormatter
+		// Despite a known log type, this hits UnsafeLogFormatter rather than DeleteLogFormatter.
+		// Objects can only appear in log entries stored as serialized PHP (the format used
+		// before JSON), so the row uses a raw serialized blob.
 		return [
 			[
 				[
@@ -20,9 +22,9 @@ class UnsafeLogFormatterTest extends LogFormatterTestCase {
 					'comment' => '',
 					'namespace' => NS_MAIN,
 					'title' => 'Page',
-					'params' => [
+					'params' => serialize( [
 						'foo' => new stdClass(),
-					],
+					] ),
 				],
 				[
 					'text' => 'User performed unknown action "delete/delete" on Page (This log entry could not be shown, because its parameters contain unsafe serialized data.)',

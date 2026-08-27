@@ -411,6 +411,7 @@ return [
 			'RemoteVirtualDomainsMapping' => [
 			],
 			'FileSchemaMigrationStage' => 3,
+			'LogParamsMigrationStage' => 3,
 			'ExternalLinksDomainGaps' => [
 			],
 			'ContentHandlers' => [
@@ -3013,6 +3014,7 @@ return [
 			'VirtualDomainsMapping' => 'object',
 			'RemoteVirtualDomainsMapping' => 'object',
 			'FileSchemaMigrationStage' => 'integer',
+			'LogParamsMigrationStage' => 'integer',
 			'ExternalLinksDomainGaps' => 'object',
 			'ContentHandlers' => 'object',
 			'NamespaceContentModels' => 'object',

@@ -50,6 +50,10 @@ For notes on 1.47.x and older releases, see HISTORY.
 * $wgWatchUserPageOnAccountCreation controls whether newly created accounts
   watch their own user page and user talk page. Defaults to true (the previous
   behavior).
+* (T398151) Added $wgLogParamsMigrationStage, which controls whether new
+  log entries store their parameters (log_params) as JSON (SCHEMA_COMPAT_NEW)
+  or as serialized PHP (SCHEMA_COMPAT_OLD, the default and previous behavior).
+  Both formats are read regardless of this setting.
 * …
 
 ==== Changed configuration ====

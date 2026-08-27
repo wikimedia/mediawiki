@@ -1269,6 +1269,12 @@ $wgRemoteVirtualDomainsMapping = null;
 $wgFileSchemaMigrationStage = null;
 
 /**
+ * Config variable stub for the LogParamsMigrationStage setting, for use by phpdoc and IDEs.
+ * @see MediaWiki\MainConfigSchema::LogParamsMigrationStage
+ */
+$wgLogParamsMigrationStage = null;
+
+/**
  * Config variable stub for the ExternalLinksDomainGaps setting, for use by phpdoc and IDEs.
  * @see MediaWiki\MainConfigSchema::ExternalLinksDomainGaps
  */

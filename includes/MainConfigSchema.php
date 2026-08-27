@@ -3458,6 +3458,28 @@ class MainConfigSchema {
 	];
 
 	/**
+	 * Migration stage for the format of the log_params field in the logging table
+	 *
+	 * Controls which format new log entries are written in. Reading always
+	 * detects the format of each row, so both formats are read regardless
+	 * of this setting.
+	 *
+	 * Use the SCHEMA_COMPAT_XXX flags. Supported values:
+	 *
+	 *   - SCHEMA_COMPAT_OLD: write log parameters as serialized PHP
+	 *   - SCHEMA_COMPAT_NEW: write log parameters as JSON
+	 *
+	 * History:
+	 *   - 1.48: Added
+	 *
+	 * @since 1.48
+	 */
+	public const LogParamsMigrationStage = [
+		'default' => SCHEMA_COMPAT_OLD,
+		'type' => 'integer',
+	];
+
+	/**
 	 * Gaps in the externallinks table for certain domains.
 	 *
 	 * If you have identified certain domains for which externallinks searches are slow,

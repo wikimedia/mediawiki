@@ -14,6 +14,8 @@ use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MediaWiki\User\UserIdentity;
 use MediaWikiIntegrationTestCase;
+use Wikimedia\Rdbms\IExpression;
+use Wikimedia\Rdbms\LikeValue;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 
 /**
@@ -77,16 +79,18 @@ class BlockUserTest extends MediaWikiIntegrationTestCase {
 		// Get the most recent log for this block ID (reblocks use the same block ID
 		// and for this test we should assume the caller wants to test the just
 		// inserted block)
-		$associatedLoggingId = $this->getDb()->newSelectQueryBuilder()
+		// log_params is serialized PHP or JSON depending on $wgLogParamsMigrationStage;
+		// include the following delimiter so that e.g. 5 doesn't match 50
+		$dbr = $this->getDb();
+		$conds = [];
+		foreach ( [ "\"blockId\";i:$actualBlockId;", "\"blockId\":$actualBlockId,", "\"blockId\":$actualBlockId}" ] as $pattern ) {
+			$conds[] = $dbr->expr( 'log_params', IExpression::LIKE,
+				new LikeValue( $dbr->anyString(), $pattern, $dbr->anyString() ) );
+		}
+		$associatedLoggingId = $dbr->newSelectQueryBuilder()
 			->select( 'log_id' )
 			->from( 'logging' )
-			->where( [
-				'log_params ' . $this->getDb()->buildLike(
-					$this->getDb()->anyString(),
-					'"blockId";i:' . $actualBlockId . ';',
-					$this->getDb()->anyString()
-				),
-			] )
+			->where( $dbr->orExpr( $conds ) )
 			->orderBy( 'log_id', SelectQueryBuilder::SORT_DESC )
 			->caller( __METHOD__ )
 			->fetchField();
