@@ -3312,6 +3312,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\SpecialPage\\IncludableSpecialPage' => __DIR__ . '/includes/SpecialPage/IncludableSpecialPage.php',
 	'MediaWiki\\SpecialPage\\LoginSignupSpecialPage' => __DIR__ . '/includes/SpecialPage/LoginSignupSpecialPage.php',
 	'MediaWiki\\SpecialPage\\PageQueryPage' => __DIR__ . '/includes/SpecialPage/PageQueryPage.php',
+	'MediaWiki\\SpecialPage\\PageSizeQueryPage' => __DIR__ . '/includes/SpecialPage/PageSizeQueryPage.php',
 	'MediaWiki\\SpecialPage\\QueryPage' => __DIR__ . '/includes/SpecialPage/QueryPage.php',
 	'MediaWiki\\SpecialPage\\RedirectSpecialArticle' => __DIR__ . '/includes/SpecialPage/RedirectSpecialArticle.php',
 	'MediaWiki\\SpecialPage\\RedirectSpecialPage' => __DIR__ . '/includes/SpecialPage/RedirectSpecialPage.php',

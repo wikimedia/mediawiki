@@ -7,6 +7,7 @@
 namespace MediaWiki\Specials;
 
 use MediaWiki\Page\LinkBatchFactory;
+use MediaWiki\SpecialPage\PageSizeQueryPage;
 use MediaWiki\Title\NamespaceInfo;
 use Wikimedia\Rdbms\IConnectionProvider;
 
@@ -15,7 +16,7 @@ use Wikimedia\Rdbms\IConnectionProvider;
  *
  * @ingroup SpecialPage
  */
-class SpecialLongPages extends SpecialShortPages {
+class SpecialLongPages extends PageSizeQueryPage {
 
 	public function __construct(
 		NamespaceInfo $namespaceInfo,
@@ -23,21 +24,16 @@ class SpecialLongPages extends SpecialShortPages {
 		LinkBatchFactory $linkBatchFactory
 	) {
 		parent::__construct(
+			'Longpages',
 			$namespaceInfo,
-			$dbProvider,
-			$linkBatchFactory
 		);
-		$this->mName = 'Longpages';
+		$this->setDatabaseProvider( $dbProvider );
+		$this->setLinkBatchFactory( $linkBatchFactory );
 	}
 
 	/** @inheritDoc */
 	protected function sortDescending() {
 		return true;
-	}
-
-	/** @inheritDoc */
-	protected function getExcludedPageProperty(): ?string {
-		return null;
 	}
 
 	/** @inheritDoc */
