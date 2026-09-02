@@ -71,6 +71,8 @@ if ( $logDir ) {
 	// there will be an environment variable containing the group ID
 	// of the batch of tests being run in a process. Use this to group
 	// those logs together.
+	// TODO This code should go to TestSetup, and also consider going back to plain file names and using the
+	// per-process subdirectories instead.
 	$splitGroupLogId = getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
 
 	foreach ( $logFileNames as $key => $logFileName ) {
