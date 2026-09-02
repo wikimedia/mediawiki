@@ -10,6 +10,7 @@ use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Search\SearchEngineDummy;
 use MediaWiki\Session\CookieSessionProvider;
+use Wikimedia\Rdbms\DatabaseFactory;
 
 /**
  * Common code for test environment initialisation and teardown
@@ -194,6 +195,122 @@ class TestSetup {
 		// so floating-point numbers within serialized or JSON-encoded data
 		// will match the expected string representations (T116683).
 		ini_set( 'serialize_precision', -1 );
+
+		$envTestToken = getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
+		if ( $envTestToken !== false ) {
+			self::applyOverridesForParallelTests( $envTestToken );
+		}
+	}
+
+	/**
+	 * When running parallel tests, use different temp directories for each process, and under SQLite, also use
+	 * different databases to work around concurrency limitations.
+	 * Taken from https://github.com/AaronSchulz/mediawiki-developer-tools ParatestSettings.php
+	 */
+	public static function applyOverridesForParallelTests( string $testToken ): void {
+		global $wgTmpDirectory, $wgDirectoryMode, $wgDBtype, $wgDBservers, $wgUploadDirectory, $wgCacheDirectory;
+
+		/**
+		 * Make an empty SQLite DB with the same schema as the reference DB
+		 */
+		$initSQLiteSchemaClone = static function ( string $liveDbPath, string $cloneDbPath ) {
+			$fh = fopen( $cloneDbPath, 'c' );
+			if ( !flock( $fh, LOCK_EX ) ) {
+				throw new RuntimeException( "Failed to lock '$cloneDbPath'" );
+			}
+
+			$stat = fstat( $fh );
+			// Rebuild the temp DB for this slot. As an optimization, this is skipped if the DB already exists and
+			// it was created recently, in which case its schema is supposed to already be up-to-date.
+			$schemaMaxAgeSeconds = 15;
+			if ( !$stat['size'] || ( time() - $stat['mtime'] ) > $schemaMaxAgeSeconds ) {
+				ftruncate( $fh, 0 );
+
+				$getSQLiteHandle = static function ( $filename ) {
+					$p = [
+						'dbFilePath' => $filename,
+						'schema' => null,
+						'tablePrefix' => '',
+						'trxMode' => 'IMMEDIATE',
+					];
+
+					return ( new DatabaseFactory() )->create( 'sqlite', $p );
+				};
+
+				$dbl = $getSQLiteHandle( $liveDbPath );
+				$dbc = $getSQLiteHandle( $cloneDbPath );
+
+				$sqls = $dbl->selectFieldValues(
+					'sqlite_master',
+					'sql',
+					[
+						'type' => [ 'index', 'table' ],
+						"name NOT " . $dbl->buildLike( 'sqlite_', $dbl->anyString() ),
+						"name NOT " . $dbl->buildLike( 'searchindex_', $dbl->anyString() ),
+						"name NOT " . $dbl->buildLike( MediaWikiIntegrationTestCase::DB_PREFIX, $dbl->anyString() ),
+						"name NOT " . $dbl->buildLike( ParserTestRunner::DB_PREFIX, $dbl->anyString() ),
+					],
+					__FILE__
+				);
+				foreach ( $sqls as $sql ) {
+					// @phan-suppress-next-line SecurityCheck-SQLInjection Can't be checked statically
+					$dbc->query( $sql, __FILE__, $dbc::QUERY_CHANGE_SCHEMA );
+				}
+			}
+
+			flock( $fh, LOCK_UN );
+			fclose( $fh );
+		};
+
+		$wgTmpDirectory = wfTempDir() . "/$testToken";
+		// Clear leftovers from previous runs
+		wfRecursiveRemoveDir( $wgTmpDirectory );
+		mkdir( $wgTmpDirectory, $wgDirectoryMode );
+
+		// Normalize $wgDBservers if not set
+		if ( $wgDBtype === 'sqlite' && !is_array( $wgDBservers ) ) {
+			global $wgDBserver, $wgDBname, $wgDBuser, $wgDBpassword, $wgSQLiteDataDir;
+
+			$wgDBservers = [
+				[
+					'host' => $wgDBserver,
+					'dbname' => $wgDBname,
+					'user' => $wgDBuser,
+					'password' => $wgDBpassword,
+					'dbDirectory' => $wgSQLiteDataDir,
+					'type' => $wgDBtype,
+					'load' => 100
+				]
+			];
+		}
+
+		// Make $wgDBservers use the assigned temp dir where applicable
+		if ( is_array( $wgDBservers ) ) {
+			global $wgSQLiteDataDir, $wgDBname;
+
+			foreach ( $wgDBservers as $i => $server ) {
+				if ( $server['type'] !== 'sqlite' ) {
+					continue;
+				}
+				// Create or reuse the empty test DB for the assigned slot
+				$liveDbPath = ( $server['dbDirectory'] ?? $wgSQLiteDataDir ) . "/$wgDBname.sqlite";
+				$cloneDbPath = "$wgTmpDirectory/$wgDBname.sqlite";
+				$initSQLiteSchemaClone( $liveDbPath, $cloneDbPath );
+				// Avoid sharing certain resources among concurrent threads
+				$wgDBservers[$i]['dbDirectory'] = $wgTmpDirectory;
+				// Use the test DB with relaxed settings
+				$wgDBservers[$i]['variables'] = [
+					'temp_store' => 'MEMORY',
+					'synchronous' => 'OFF',
+					'journal_mode' => 'MEMORY',
+				];
+			}
+		}
+
+		// Avoid sharing certain resources among concurrent threads
+		$wgUploadDirectory = $wgTmpDirectory;
+		$wgCacheDirectory = $wgTmpDirectory;
+		$wgSQLiteDataDir = $wgTmpDirectory;
 	}
 
 	/**
