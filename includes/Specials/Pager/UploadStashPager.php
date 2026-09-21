@@ -44,6 +44,7 @@ class UploadStashPager extends TablePager {
 		// Set database before parent constructor to avoid setting it there
 		$this->mDb = $dbProvider->getReplicaDatabase();
 		$this->mDefaultDirection = IndexPager::DIR_DESCENDING;
+		$this->mDefaultLimit = 20;
 
 		parent::__construct( $context, $linkRenderer );
 	}
