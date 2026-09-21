@@ -55,6 +55,10 @@ class ImageHistoryPseudoPager extends ReverseChronologicalPager {
 	 * @param LinkBatchFactory|null $linkBatchFactory
 	 */
 	public function __construct( $imagePage, ?LinkBatchFactory $linkBatchFactory = null ) {
+		// Only display 10 revisions at once by default, otherwise the list is overwhelming
+		array_unshift( $this->mLimitsShown, 10 );
+		$this->mDefaultLimit = 10;
+
 		parent::__construct( $imagePage->getContext() );
 		$this->mImagePage = $imagePage;
 		$this->mTitle = $imagePage->getTitle()->createFragmentTarget( 'filehistory' );
@@ -62,15 +66,6 @@ class ImageHistoryPseudoPager extends ReverseChronologicalPager {
 		$this->mHist = [];
 		$this->mRange = [ 0, 0 ]; // display range
 
-		// Only display 10 revisions at once by default, otherwise the list is overwhelming
-		array_unshift( $this->mLimitsShown, 10 );
-		$this->mDefaultLimit = 10;
-		[ $this->mLimit, /* $offset */ ] =
-			$this->mRequest->getLimitOffsetForUser(
-				$this->getUser(),
-				$this->mDefaultLimit,
-				''
-			);
 		$this->linkBatchFactory = $linkBatchFactory ?? MediaWikiServices::getInstance()->getLinkBatchFactory();
 	}
 
