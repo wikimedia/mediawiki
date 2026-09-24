@@ -591,11 +591,10 @@ class LinkRenderer {
 	/**
 	 * Normalizes the provided target
 	 *
-	 * @internal For use by Linker::getImageLinkMTOParams()
 	 * @param LinkTarget|PageReference $target Page that will be visited when the user clicks on the link.
 	 * @return MWLinkTarget
 	 */
-	public function normalizeTarget( LinkTarget|PageReference $target ): MWLinkTarget {
+	private function normalizeTarget( LinkTarget|PageReference $target ): MWLinkTarget {
 		$target = $this->castToLinkTarget( $target );
 		if ( $target->getNamespace() === NS_SPECIAL && !$target->isExternal() ) {
 			[ $name, $subpage ] = $this->specialPageFactory->resolveAlias(

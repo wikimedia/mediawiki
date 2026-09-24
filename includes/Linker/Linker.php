@@ -531,9 +531,8 @@ class Linker {
 				}
 			}
 		} elseif ( isset( $frameParams['link-title'] ) && $frameParams['link-title'] !== '' ) {
-			$mtoParams['custom-title-link'] = Title::newFromLinkTarget(
-				self::getLinkRenderer()->normalizeTarget( $frameParams['link-title'] )
-			);
+			$linkTitle = Title::newFromLinkTarget( $frameParams['link-title'] );
+			$mtoParams['custom-title-link'] = $linkTitle->fixSpecialName();
 			if ( isset( $frameParams['link-title-query'] ) ) {
 				$mtoParams['custom-title-link-query'] = $frameParams['link-title-query'];
 			}
