@@ -15,6 +15,21 @@
 		"maxSize": null
 	},
 	{
+		"@note": "Used on mobile site.",
+		"resourceModule": "mediawiki.template",
+		"maxSize": "2KB"
+	},
+	{
+		"@note": "Used on mobile site.",
+		"resourceModule": "mediawiki.template.mustache",
+		"maxSize": "3.6KB"
+	},
+	{
+		"@note": "Safe to use on mobile site.",
+		"resourceModule": "mediawiki.DateFormatter",
+		"maxSize": "3.3KB"
+	},
+	{
 		"@note": "Community maintained code is out of scope for bundle size check",
 		"resourceModule": "user.options",
 		"maxSize": null
