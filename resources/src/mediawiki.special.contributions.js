@@ -13,6 +13,14 @@
 	}
 
 	$( () => {
+		$( '#namespace' ).closest( 'form' ).on( 'formdata', ( e ) => {
+			const formData = e.originalEvent.formData;
+			const namespaces = formData.get( 'namespace' );
+			if ( typeof namespaces === 'string' ) {
+				formData.set( 'namespace', namespaces.replace( /\r?\n/g, '|' ) );
+			}
+		} );
+
 		// Do not infuse the date input while it has user focus.
 		// This is especially important on Firefox, where hiding the native date input while the native
 		// date picker is open will cause the date picker to remain visible (but non-functional), but

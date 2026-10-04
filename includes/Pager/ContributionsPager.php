@@ -67,7 +67,7 @@ abstract class ContributionsPager extends RangeChronologicalPager {
 	protected $target;
 
 	/**
-	 * @var string|int A single namespace number, or an empty string for all namespaces
+	 * @var int[]|string Namespace numbers, or an empty string for all namespaces
 	 */
 	private $namespace;
 
@@ -216,6 +216,12 @@ abstract class ContributionsPager extends RangeChronologicalPager {
 		}
 
 		$this->namespace = $options['namespace'] ?? '';
+		if ( $this->namespace === [] ) {
+			$this->namespace = '';
+		}
+		if ( $this->namespace !== '' && !is_array( $this->namespace ) ) {
+			$this->namespace = [ intval( $this->namespace ) ];
+		}
 		$this->tagFilter = $options['tagfilter'] ?? false;
 		$this->tagInvert = $options['tagInvert'] ?? false;
 		$this->nsInvert = $options['nsInvert'] ?? false;
@@ -460,10 +466,13 @@ abstract class ContributionsPager extends RangeChronologicalPager {
 	protected function getNamespaceCond(): array {
 		if ( $this->namespace !== '' ) {
 			$dbr = $this->getDatabase();
-			$namespaces = [ $this->namespace ];
+			$namespaces = $this->namespace;
 			$eq_op = $this->nsInvert ? '!=' : '=';
 			if ( $this->associated ) {
-				$namespaces[] = $this->namespaceInfo->getAssociated( $this->namespace );
+				foreach ( $this->namespace as $namespace ) {
+					$namespaces[] = $this->namespaceInfo->getAssociated( $namespace );
+				}
+				$namespaces = array_values( array_unique( $namespaces ) );
 			}
 			return [ $dbr->expr( $this->pageNamespaceField, $eq_op, $namespaces ) ];
 		}
@@ -500,7 +509,7 @@ abstract class ContributionsPager extends RangeChronologicalPager {
 	}
 
 	/**
-	 * @return int|string
+	 * @return int[]|string
 	 */
 	public function getNamespace() {
 		return $this->namespace;

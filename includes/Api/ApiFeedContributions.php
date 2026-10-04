@@ -253,6 +253,7 @@ class ApiFeedContributions extends ApiBase {
 				ParamValidator::PARAM_REQUIRED => true,
 			],
 			'namespace' => [
+				ParamValidator::PARAM_ISMULTI => true,
 				ParamValidator::PARAM_TYPE => 'namespace'
 			],
 			'year' => [

@@ -7,6 +7,7 @@ use MediaWiki\Tests\Api\ApiTestCase;
 use MediaWiki\Tests\ChangeTags\RestrictedTagTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
+use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\User;
 use MediaWiki\User\UserRigorOptions;
@@ -169,6 +170,38 @@ class ApiQueryUserContribsTest extends ApiTestCase {
 		$sorted = $ids;
 		rsort( $sorted );
 		$this->assertSame( $sorted, $ids, "IDs are sorted" );
+	}
+
+	public function testMultipleNamespaceFilter() {
+		$user = $this->getTestUser()->getUser();
+
+		foreach ( [
+			Title::makeTitle( NS_MAIN, 'ApiQueryUserContribsTestMainNamespace' ),
+			Title::makeTitle( NS_TALK, 'ApiQueryUserContribsTestTalkNamespace' ),
+			Title::makeTitle( NS_USER, 'ApiQueryUserContribsTestUserNamespace' ),
+		] as $title ) {
+			$status = $this->editPage(
+				$title,
+				'Test revision',
+				'Test edit',
+				null,
+				$user
+			);
+			$this->assertStatusGood( $status );
+		}
+
+		[ $result ] = $this->doApiRequest( [
+			'action' => 'query',
+			'list' => 'usercontribs',
+			'ucuser' => $user->getName(),
+			'ucnamespace' => NS_MAIN . '|' . NS_TALK,
+			'ucprop' => 'title',
+		] );
+
+		$namespaces = array_column( $result['query']['usercontribs'], 'ns' );
+		$this->assertContains( NS_MAIN, $namespaces );
+		$this->assertContains( NS_TALK, $namespaces );
+		$this->assertNotContains( NS_USER, $namespaces );
 	}
 
 	/** @dataProvider provideTagFilter */

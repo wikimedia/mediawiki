@@ -33,6 +33,8 @@ class SpecialContributionsTest extends SpecialPageTestBase {
 	private const CLAZZ = 'SpecialContributionTest';
 
 	private const PAGE_NAME = self::CLAZZ . 'TestBlaBlaTest';
+	private const TALK_PAGE_NAME = self::CLAZZ . 'TalkTest';
+	private const USER_PAGE_NAME = self::CLAZZ . 'UserTest';
 	/** @var Authority */
 	private static $admin;
 	/** @var User */
@@ -60,6 +62,18 @@ class SpecialContributionsTest extends SpecialPageTestBase {
 		$this->assertTrue(
 			$this->editPage(
 				self::PAGE_NAME, 'Test Content', 'test', NS_MAIN, self::$admin
+			)->isOK(),
+			'Edit failed for admin'
+		);
+		$this->assertTrue(
+			$this->editPage(
+				self::TALK_PAGE_NAME, 'Test Content', 'test', NS_TALK, self::$admin
+			)->isOK(),
+			'Edit failed for admin'
+		);
+		$this->assertTrue(
+			$this->editPage(
+				self::USER_PAGE_NAME, 'Test Content', 'test', NS_USER, self::$admin
 			)->isOK(),
 			'Edit failed for admin'
 		);
@@ -209,6 +223,19 @@ class SpecialContributionsTest extends SpecialPageTestBase {
 			] )
 		);
 		$this->assertStringNotContainsString( 'mw-pager-body', $html );
+	}
+
+	public function testExecuteMultipleNamespaces() {
+		[ $html ] = $this->executeSpecialPage(
+			self::$admin->getUser()->getName(),
+			new FauxRequest( [
+				'namespace' => NS_MAIN . '|' . NS_TALK,
+			] )
+		);
+
+		$this->assertStringContainsString( self::PAGE_NAME, $html );
+		$this->assertStringContainsString( self::TALK_PAGE_NAME, $html );
+		$this->assertStringNotContainsString( self::USER_PAGE_NAME, $html );
 	}
 
 	/** @dataProvider provideExecuteNoResultsForIPTarget */

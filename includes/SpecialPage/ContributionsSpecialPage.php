@@ -152,12 +152,7 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 		$this->opts['newOnly'] = $request->getBool( 'newOnly' );
 		$this->opts['hideMinor'] = $request->getBool( 'hideMinor' );
 
-		$ns = $request->getVal( 'namespace', null );
-		if ( $ns !== null && $ns !== '' && $ns !== 'all' ) {
-			$this->opts['namespace'] = intval( $ns );
-		} else {
-			$this->opts['namespace'] = '';
-		}
+		$this->opts['namespace'] = $this->getNamespaceFilterFromRequest();
 
 		// Backwards compatibility: Before using OOUI form the old HTML form had
 		// fields for nsInvert and associated. These have now been replaced with the
@@ -251,7 +246,7 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 
 		$this->opts = ContribsPager::processDateFilter( $this->opts );
 
-		if ( $this->opts['namespace'] !== '' && $this->opts['namespace'] < NS_MAIN ) {
+		if ( $this->opts['namespace'] !== '' && min( $this->opts['namespace'] ) < NS_MAIN ) {
 			$this->getOutput()->wrapWikiMsg(
 				"<div class=\"mw-negative-namespace-not-supported error\">\n\$1\n</div>",
 				[ 'negative-namespace-not-supported' ]
@@ -284,7 +279,7 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 				$feedParams['tagfilter'] = $this->opts['tagfilter'];
 			}
 			if ( $this->opts['namespace'] !== '' ) {
-				$feedParams['namespace'] = $this->opts['namespace'];
+				$feedParams['namespace'] = implode( '|', $this->opts['namespace'] );
 			}
 			// Don't use year and month for the feed URL, but pass them on if
 			// we redirect to API (if $feedType is specified)
@@ -406,6 +401,31 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 					[ $message, $target ] );
 			}
 		}
+	}
+
+	/**
+	 * Get selected namespace IDs from the request.
+	 *
+	 * @return int[]|string namespace IDs or an empty string for all namespaces
+	 */
+	private function getNamespaceFilterFromRequest() {
+		$namespaces = [];
+		foreach ( $this->getRequest()->getArray( 'namespace', [] ) as $namespace ) {
+			if ( !is_scalar( $namespace ) ) {
+				continue;
+			}
+			$namespaces = array_merge(
+				$namespaces,
+				explode( '|', (string)$namespace )
+			);
+		}
+		$namespaces = array_filter( $namespaces, static fn ( $ns ) => $ns !== '' && $ns !== 'all' );
+
+		if ( !$namespaces ) {
+			return '';
+		}
+
+		return array_values( array_unique( array_map( intval( ... ), $namespaces ) ) );
 	}
 
 	/**
@@ -884,14 +904,22 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 		$target = $pagerOptions['target'] ?? '';
 		$fields['target'] = $this->getTargetField( $target );
 
-		$ns = $pagerOptions['namespace'] ?? 'all';
+		$ns = $pagerOptions['namespace'] ?? '';
+		if ( is_array( $ns ) ) {
+			$ns = implode( "\n", $ns );
+		}
 		$fields['namespace'] = [
-			'type' => 'namespaceselect',
+			'type' => 'namespacesmultiselect',
 			'label' => $this->msg( 'namespace' )->text(),
 			'name' => 'namespace',
 			'cssclass' => 'namespaceselector',
 			'default' => $ns,
 			'id' => 'namespace',
+			'exists' => true,
+			'placeholder' => '',
+			'input' => [
+				'autocomplete' => false,
+			],
 			'section' => 'contribs-top',
 		];
 		$fields['nsFilters'] = [
@@ -899,8 +927,6 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 			'label' => '',
 			'name' => 'wpfilters',
 			'flatlist' => true,
-			// Only shown when namespaces are selected.
-			'hide-if' => [ '===', 'namespace', 'all' ],
 			'options-messages' => [
 				'invert' => 'nsInvert',
 				'namespace_association' => 'associated',
@@ -1021,7 +1047,11 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 			->setSubmitTextMsg( 'sp-contributions-submit' )
 			->setWrapperLegendMsg( $this->getFormWrapperLegendMessageKey() );
 
+		$request = $this->getRequest();
+		$originalNamespace = $request->getVal( 'namespace' );
+		$request->setVal( 'namespace', $ns );
 		$htmlForm->prepareForm();
+		$request->setVal( 'namespace', $originalNamespace );
 
 		// Submission is handled elsewhere, but do this to check for and display errors
 		$htmlForm->setSubmitCallback( static fn () => true );
