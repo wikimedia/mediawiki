@@ -98,6 +98,7 @@ class UpdateSpecialPagesTest extends MaintenanceBaseTestCase {
 
 	public function testExecuteWhenListIncludesMissingSpecialPage() {
 		$this->installMockSpecialPageFactory( null );
+		$this->expectCallToFatalError();
 		$this->maintenance->execute();
 
 		$actualOutput = $this->getActualOutputForAssertion();
