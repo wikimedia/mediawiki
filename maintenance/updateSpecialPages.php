@@ -61,8 +61,7 @@ class UpdateSpecialPages extends Maintenance {
 
 			$specialObj = $specialPageFactory->getPage( $special );
 			if ( !$specialObj ) {
-				$this->output( "No such special page: $special\n" );
-				return;
+				$this->fatalError( "No such special page: $special\n" );
 			}
 			if ( $specialObj instanceof QueryPage ) {
 				$queryPage = $specialObj;
