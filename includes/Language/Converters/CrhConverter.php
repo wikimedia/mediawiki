@@ -7,10 +7,8 @@
 namespace MediaWiki\Language\Converters;
 
 use LogicException;
-use MediaWiki\Language\Language;
 use MediaWiki\Language\LanguageConverterSpecific;
 use MediaWiki\Languages\Data\CrhExceptions;
-use MediaWiki\StubObject\StubUserLang;
 use Wikimedia\ReplacementArray;
 
 /**
@@ -80,18 +78,6 @@ class CrhConverter extends LanguageConverterSpecific {
 			'crh-cyrl' => 'crh-latn',
 			'crh-latn' => 'crh-cyrl',
 		];
-	}
-
-	/**
-	 * @param Language|StubUserLang $langobj
-	 */
-	public function __construct( $langobj ) {
-		parent::__construct( $langobj );
-
-		// No point delaying this since they're in code.
-		// Waiting until loadDefaultTables() means they never get loaded
-		// when the tables themselves are loaded from the cache.
-		$this->loadExceptions();
 	}
 
 	public const CYRILLIC_TO_LATIN = [
@@ -202,6 +188,9 @@ class CrhConverter extends LanguageConverterSpecific {
 		}
 
 		$this->loadTables();
+		// NOTE: Exception data is generated from source code. Don't load in loadDefaultTables,
+		// because that isn't always called, and is for stuff worth putting in a networked cache.
+		$this->loadExceptions();
 
 		if ( !isset( $this->mTables[$toVariant] ) ) {
 			throw new LogicException( "Broken variant table: " . implode( ',', array_keys( $this->mTables ) ) );
