@@ -5,6 +5,7 @@ use MediaWiki\Context\RequestContext;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Skin\Skin;
+use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -29,12 +30,15 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 	private const CACHE_BUSTING_PREFERENCES = [
 		//
 		// core
-		// changes output of search HTML and sticky header in Vector 2022
+		// changes output of search HTML in skins (T443087)
+		//
 		'search-special-page',
+		// (T444481)
+		'showhiddencats',
 		//
 		// MobileFrontend
 		//
-		// AMC changes menus
+		// AMC changes menus (T421748)
 		// TODO: This is not currently being detected because enabling
 		// mobile+AMC mode is a pain.
 		'mf_amc_optin',
@@ -48,7 +52,7 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		'parsermigration-parsoid-readviews',
 		'parsermigration',
 		//
-		// VisualEditor
+		// VisualEditor (T443089)
 		//
 		// these change the edit icons shown in page
 		'visualeditor-tabs',
@@ -56,14 +60,14 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		 "visualeditor-autodisable",
 		"visualeditor-betatempdisable",
 		//
-		// Vector
+		// Vector (T443088)
 		//
 		'vector-page-tools-pinned',
 		'vector-main-menu-pinned',
 		'vector-toc-pinned',
 		'vector-appearance-pinned',
 		//
-		// Extension:GrowthExperiments
+		// Extension:GrowthExperiments (T443090)
 		//
 		// Adds banner
 		'homepage_mobile_discovery_notice_seen',
@@ -108,7 +112,7 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		} elseif ( is_int( $default ) ) {
 			if ( $default === 0 ) {
 				// assume binary on/off
-				$default = 1;
+				$newValue = 1;
 			} elseif ( $default < 3 ) {
 				// change a 1 to a 0 or a 2 to 0.
 				// probably a [0,1,2] type
@@ -144,6 +148,103 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		$userOptionsManager->saveOptions( $user );
 	}
 
+	/**
+	 * Allow modifications to the skin prior to testing.
+	 *
+	 * @param Skin $skin
+	 */
+	protected function activateSkinForOutput( Skin $skin ): void {
+	}
+
+	/**
+	 * Assert the HTML output of two skins is likely to be the same
+	 *
+	 * @param SkinTemplate $skin1
+	 * @param SkinTemplate $skin2
+	 * @param array $ignoredClasses
+	 * @param callable|null $callback (optional) Scrubs items from data before testing
+	 * @param bool $testHtml whether to check the final output (when this passes you have ESI support!)
+	 */
+	private function compareSkinOutput(
+		SkinTemplate $skin1, SkinTemplate $skin2, array $ignoredClasses = [], ?callable $callback = null, bool $testHtml = false
+	) {
+		$skin1User = $skin1->getUser();
+		$skin1Type = $skin1User->isAnon() ? 'anonymous' : ( $skin1User->isNamed() ? 'named' : 'temp user' );
+		$skin2User = $skin2->getUser();
+		$skin2Type = $skin2User->isAnon() ? 'anonymous' : ( $skin2User->isNamed() ? 'named' : 'temp user' );
+		$skinName = $skin1->getSkinName();
+
+		// Read each skin's output in full before moving to the next, so a seam
+		// that re-activates shared state for $skin2 can't clobber $skin1's output.
+		$this->activateSkinForOutput( $skin1 );
+		$bodyAttrs1 = $skin1->getOutput()->getBodyAttributes( $skin1 );
+		$html1 = $skinName === 'minerva' ? $skin1->generateHTML() : null;
+		$skin1Data = $skin1->getTemplateData();
+
+		$this->activateSkinForOutput( $skin2 );
+		$bodyAttrs2 = $skin2->getOutput()->getBodyAttributes( $skin2 );
+		$html2 = $skinName === 'minerva' ? $skin2->generateHTML() : null;
+		$skin2Data = $skin2->getTemplateData();
+
+		$this->assertSame(
+			array_keys( $bodyAttrs1 ),
+			array_keys( $bodyAttrs2 ),
+			'both body tags for two users (' . $skin1Type . ' and ' . $skin2Type . ') should share the same attributes'
+		);
+
+		foreach ( $bodyAttrs1 as $key => $value ) {
+			$attribute2Value = $bodyAttrs2[$key];
+			$attribute1Value = $value;
+			if ( $key === 'class' ) {
+				$filterFn = static function ( $class ) use ( $ignoredClasses ) {
+					return $class && !in_array( $class, $ignoredClasses );
+				};
+				$attribute1Value = array_filter( explode( ' ', $attribute1Value ), $filterFn );
+				$attribute2Value = array_filter( explode( ' ', $attribute2Value ), $filterFn );
+				sort( $attribute1Value );
+				sort( $attribute2Value );
+			}
+			$this->assertSame(
+				$attribute1Value,
+				$attribute2Value,
+				'body tag attribute ' . $key . ' for two users (' . $skin1Type . ' and ' . $skin2Type . ') should be same'
+			);
+		}
+
+		// Minerva now supports ESI fragments, so no need to compare template data.
+		if ( $testHtml ) {
+			$this->assertSame(
+				$html1,
+				$html2,
+				'HTML for two users (' . $skin1Type . ' and ' . $skin2Type . ') should be same.'
+			);
+		}
+
+		if ( $callback ) {
+			$skin1Data = $callback( $skin1Data );
+			$skin2Data = $callback( $skin2Data );
+		}
+
+		// A key present in only one of the two arrays (e.g. a conditionally-unset
+		// 'html-*' blob) would otherwise go uncompared below, since the loop only
+		// walks $skin1Data's keys.
+		$this->assertEqualsCanonicalizing(
+			array_keys( $skin1Data ),
+			array_keys( $skin2Data ),
+			'Skin template data keys for two users (' . $skin1Type . ' and ' . $skin2Type .
+				') should match in ' . $skinName
+		);
+
+		foreach ( $skin1Data as $key => $value ) {
+				$this->assertSame(
+				$value,
+				$skin2Data[ $key ],
+				'Skin key ' . $key . ' for two users (' . $skin1Type .
+					' and ' . $skin2Type . ') should be same in ' . $skinName
+				);
+		}
+	}
+
 	 /**
 	  * Prepares a skin for testing, assigning context and output page
 	  *
@@ -173,7 +274,18 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 
 		$skinFactory = $services->getSkinFactory();
 		$skin = $skinFactory->makeSkin( $skinName );
-		$outputPage = new OutputPage( $context );
+		// Mock getCategoryLinks() so the categories-dependent output (e.g. wgCategories)
+		// is actually exercised by the cacheability comparison below, rather than
+		// trivially matching because both users' test page has no categories.
+		$outputPage = $this->getMockBuilder( OutputPage::class )
+			->setConstructorArgs( [ $context ] )
+			->onlyMethods( [ 'getCategoryLinks' ] )
+			->getMock();
+		$outputPage->method( 'getCategoryLinks' )
+			->willReturn( [
+				'normal' => [ 'Test category' ],
+				'hidden' => [ 'Hidden category' ],
+			] );
 		$context->setOutput( $outputPage );
 		$skin->setContext( $context );
 		$context->setSkin( $skin );
@@ -185,10 +297,33 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		return 'vector-2022';
 	}
 
-	private static function unsetUsernameItems( Skin $skin, array &$menus ): void {
-		unset( $menus['user-menu']['readinglists'] );
-		unset( $menus['user-menu']['mytalk'] );
+	private static function unsetSidebarItems( Skin $skin, array &$sidebar ): void {
+		$sidebar['navigation'] = array_filter( $sidebar['navigation'], static function ( $item ) {
+			$id = $item['id'] ?? null;
+			// T443081
+			return $id ? !in_array( $id, [ 'n-sitesupport' ] ) : true;
+		} );
+		$sidebar['TOOLBOX'] = array_filter( $sidebar['TOOLBOX'], static function ( $item ) {
+			$id = $item['id'] ?? null;
+			return $id ? !in_array( $id, [
+				// T443083
+				'parsermigration-switch',
+				'parsermigration-report-bug',
+				// T443092
+				't-upload'
+			] ) : true;
+		} );
+	}
+
+	private static function unsetRegisteredUserItems( Skin $skin, array &$menus ): void {
+		//
+		// T443080
+		//
 		unset( $menus['user-menu']['sandbox'] );
+		//
+		// T443079
+		//
+		unset( $menus['user-menu']['mytalk'] );
 		unset( $menus['user-menu']['userpage'] );
 		unset( $menus['user-page']['userpage'] );
 		unset( $menus['user-menu']['mycontris'] );
@@ -197,9 +332,34 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		unset( $menus['user-menu']['uploads'] );
 		// From AdminLinks extension (T445751)
 		unset( $menus['user-menu']['adminlinks'] );
+		unset( $menus['user-menu']['logout'] );
+	}
+
+	private static function unsetNamedUserItems( Skin $skin, array &$menus ): void {
+		self::unsetRegisteredUserItems( $skin, $menus );
+		//
+		// T441365
+		//
+		unset( $menus['user-menu']['readinglists'] );
+	}
+
+	private static function unsetTemporaryUserItems( Skin $skin, array &$menus ): void {
+		self::unsetRegisteredUserItems( $skin, $menus );
+		//
+		// T443741
+		//
+		unset( $menus['user-menu']['createaccount'] );
+		unset( $menus['user-menu']['login'] );
+		//
+		// Donate link for Vector 2022
+		//
+		unset( $menus['user-menu']['sitesupport'] );
 	}
 
 	private static function unsetLoggedInOnlyItems( Skin $skin, array &$menus ): void {
+		//
+		// T443071
+		//
 		unset( $menus['user-menu']['personaldashboard'] );
 		unset( $menus['user-menu']['preferences'] );
 		unset( $menus['user-menu']['betafeatures'] );
@@ -209,16 +369,25 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		unset( $menus['user-menu']['sitesupport'] );
 		unset( $menus['user-menu']['logout'] );
 
+		//
+		// T443077
+		//
 		unset( $menus['actions']['watch'] );
 	}
 
 	private static function unsetPermissionBasedItems( Skin $skin, array &$menus ): void {
+		//
+		// T443074
+		//
 		unset( $menus['actions']['protect'] );
 		unset( $menus['actions']['move'] );
 		unset( $menus['actions']['delete'] );
 	}
 
 	private static function unsetNotificationItems( Skin $skin, array &$menus ): void {
+		//
+		// T443071
+		//
 		unset( $menus['notifications']['notifications-alert'] );
 		unset( $menus['notifications']['notifications-notice'] );
 		unset( $menus['notifications']['talk-alert'] );
@@ -227,10 +396,14 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 	}
 
 	private static function unsetEditCountItems( Skin $skin, array &$menus ): void {
+		// phab:T363032
 		unset( $menus['user-menu']['watchlist'] );
 	}
 
 	private static function unsetWatchItems( Skin $skin, array &$menus ): void {
+		//
+		// T443075
+		//
 		unset( $menus['actions']['watch'] );
 		unset( $menus['actions']['unwatch'] );
 	}
@@ -256,9 +429,12 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			// Vary by edit count
 			self::unsetEditCountItems( $skin, $menus );
 			// Vary by username
-			self::unsetUsernameItems( $skin, $menus );
+			self::unsetNamedUserItems( $skin, $menus );
 			// Notifications based.
 			self::unsetNotificationItems( $skin, $menus );
+		}, false );
+		$this->setTemporaryHook( 'SidebarBeforeOutput', static function ( $skin, &$sidebar ) {
+			self::unsetSidebarItems( $skin, $sidebar );
 		}, false );
 		// Check template data
 		$loggedinUser = $this->getTestUser()->getUser();
@@ -314,26 +490,7 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			$title
 		);
 		$skinExtendedUserExtended = $this->prepareSkin( $skinName, $title, $loggedinUserExtended );
-		$extendedUserSkinData = $skinExtendedUserExtended->getTemplateData();
-		$bodyAttrsLoggedInUser = $skinLoggedIn->getOutput()->getBodyAttributes(
-			$skinLoggedIn
-		);
-		$bodyAttrsLoggedInUserExtended = $skinExtendedUserExtended->getOutput()->getBodyAttributes(
-			$skinExtendedUserExtended
-		);
-		$this->assertSame(
-			$bodyAttrsLoggedInUser,
-			$bodyAttrsLoggedInUserExtended,
-			'body tag should not vary by user'
-		);
-		$this->assertSame(
-			array_keys( $namedSkinData ),
-			array_keys( $extendedUserSkinData ),
-			'Skin template data keys should not vary for different logged in users.'
-		);
-		foreach ( $extendedUserSkinData as $key => $value ) {
-			$this->assertSame( $value, $namedSkinData[ $key ], 'Skin key ' . $key . ' varies for logged in user types in skin ' . $skinName );
-		}
+		$this->compareSkinOutput( $skinLoggedIn, $skinExtendedUserExtended );
 	}
 
 	/**
@@ -349,7 +506,7 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		$this->enableAutoCreateTempUser();
 		$skinName = $this->getSkin();
 		$this->setTemporaryHook( 'SkinTemplateNavigation::Universal', static function ( $skin, &$menus ) {
-			self::unsetUsernameItems( $skin, $menus );
+			self::unsetTemporaryUserItems( $skin, $menus );
 		}, false );
 		// Check template data
 		$loggedinUser = $this->getTestUser()->getUser();
@@ -361,21 +518,140 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		$userTmpTwo = $statusTwo->getUser();
 		$skinTmp = $this->prepareSkin( $skinName, $title, $userTmp );
 		$skinTmpTwo = $this->prepareSkin( $skinName, $title, $userTmpTwo );
-		$tmpSkinData = $skinTmp->getTemplateData();
-		$tmpSkinDataTwo = $skinTmpTwo->getTemplateData();
-		$bodyAttrsTmp = $skinTmp->getOutput()->getBodyAttributes(
-			$skinTmp
+		$this->compareSkinOutput( $skinTmp, $skinTmpTwo );
+	}
+
+	/**
+	 * Tests whether a registered user's HTML matches an anonymous user.
+	 *
+	 * @coversNothing
+	 *
+	 * @return void
+	 * @throws \Wikimedia\RequestTimeout\TimeoutException
+	 * @throws MediaWiki\Config\ConfigException
+	 */
+	public function testCachingEligibilityRegisteredVsAnonymous() {
+		$skinName = $this->getSkin();
+		$this->setTemporaryHook( 'SkinTemplateNavigation::Universal', static function ( $skin, &$menus ) {
+			self::unsetNamedUserItems( $skin, $menus );
+			self::unsetLoggedInOnlyItems( $skin, $menus );
+			self::unsetPermissionBasedItems( $skin, $menus );
+		}, false );
+		$this->setTemporaryHook( 'SidebarBeforeOutput', static function ( $skin, &$sidebar ) {
+			self::unsetSidebarItems( $skin, $sidebar );
+		}, false );
+		$title = $this->getExistingTestPage()->getTitle();
+		$skinAnon = $this->prepareSkin( $skinName, $title, new User() );
+		$skinRegistered = $this->prepareSkin( $skinName, $title, $this->getTestUser()->getUser() );
+
+		$this->compareSkinOutput(
+			$skinAnon,
+			$skinRegistered,
+			//
+			// phab:T443066
+			//
+			[
+				'mw-editable',
+				'minerva--history-page-action-enabled'
+			],
+			static function ( $data ) {
+				//
+				// phab:T443068
+				//
+				unset( $data['data-page-toolbar'] );
+				unset( $data['data-minerva-page-actions'] );
+				unset( $data['data-portlets']['data-views'] );
+
+				//
+				// phab:T443740
+				//
+				unset( $data['data-donation-banner'] );
+
+				//
+				// phab:T443070
+				//
+				unset( $data['is-anon'] );
+
+				//
+				// phab:T443072
+				//
+				unset( $data['data-main-menu'] );
+
+				// phab: T443071
+				//
+				unset( $data['data-vector-user-links'] );
+				unset( $data['data-portlets']['data-notifications'] );
+				unset( $data['data-minerva-notifications'] );
+				return $data;
+			}
 		);
-		$bodyAttrsTmpTwo = $skinTmpTwo->getOutput()->getBodyAttributes(
-			$skinTmpTwo
+	}
+
+	/**
+	 * Tests whether a temporary user's HTML matches an anonymous user.
+	 *
+	 * @coversNothing
+	 *
+	 * @return void
+	 * @throws \Wikimedia\RequestTimeout\TimeoutException
+	 * @throws MediaWiki\Config\ConfigException
+	 */
+	public function testCachingEligibilityTemporaryUserVsAnonymous() {
+		$this->enableAutoCreateTempUser();
+		$skinName = $this->getSkin();
+		$this->setTemporaryHook( 'SkinTemplateNavigation::Universal', static function ( $skin, &$menus ) {
+			self::unsetTemporaryUserItems( $skin, $menus );
+		}, false );
+		$this->setTemporaryHook( 'SidebarBeforeOutput', static function ( $skin, &$sidebar ) {
+			self::unsetSidebarItems( $skin, $sidebar );
+		}, false );
+		$title = $this->getExistingTestPage()->getTitle();
+		$skinAnon = $this->prepareSkin( $skinName, $title, new User() );
+		$tuc = $this->getServiceContainer()->getTempUserCreator();
+		$status = $tuc->create( null, new FauxRequest() );
+		$userTmp = $status->getUser();
+		$skinTmp = $this->prepareSkin( $skinName, $title, $userTmp );
+
+		$this->compareSkinOutput(
+			$skinAnon,
+			$skinTmp,
+			[
+				'minerva--history-page-action-enabled',
+				'mw-editable'
+			],
+			static function ( $data ) use ( $skinName ) {
+				//
+				// phab:T443070
+				//
+				unset( $data['is-anon'] );
+
+				if ( $skinName !== 'vector-2022' ) {
+					unset( $data['data-portlets']['data-user-page'] );
+					unset( $data['data-portlets']['data-notifications'] );
+					unset( $data['data-donation-banner'] );
+					unset( $data['data-minerva-notifications'] );
+					unset( $data['data-minerva-page-actions'] );
+					return $data;
+				}
+				//
+				// phab:T443088
+				//
+				unset( $data['data-main-menu']['is-pinned'] );
+				unset( $data['data-main-menu']['data-pinnable-header']['is-pinned'] );
+				unset( $data['data-page-toolbar']['data-page-tools'] );
+
+				//
+				// phab:T443738
+				//
+				unset( $data['data-vector-user-links'] );
+				unset( $data['data-portlets']['data-user-page'] );
+				unset( $data['data-portlets']['data-notifications'] );
+				return $data;
+			},
+			// Blocked on
+			// T443738
+			// T443066
+			false
 		);
-		$this->assertSame(
-			$bodyAttrsTmp,
-			$bodyAttrsTmpTwo,
-			'body tag for two different temp user should be same'
-		);
-		foreach ( $tmpSkinData as $key => $value ) {
-			$this->assertSame( $value, $tmpSkinDataTwo[ $key ], 'Skin key ' . $key . ' varies for temp user types in skin ' . $skinName );
-		}
 	}
 }
