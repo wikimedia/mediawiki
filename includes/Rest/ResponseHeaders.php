@@ -15,6 +15,7 @@ class ResponseHeaders {
 	public const CACHE_CONTROL = 'Cache-Control';
 	public const CONTENT_LANGUAGE = 'Content-Language';
 	public const CONTENT_TYPE = 'Content-Type';
+	public const CONTENT_DISPOSITION = 'Content-Disposition';
 	public const DEPRECATION = 'Deprecation';
 	public const ETAG = 'ETag';
 	public const EXPIRES = 'Expires';
@@ -43,6 +44,12 @@ class ResponseHeaders {
 		],
 		self::CONTENT_TYPE => [
 			'messageKey' => 'rest-responseheader-desc-contenttype',
+			'schema' => [
+				'type' => 'string'
+			]
+		],
+		self::CONTENT_DISPOSITION => [
+			'messageKey' => 'rest-responseheader-desc-contentdisposition',
 			'schema' => [
 				'type' => 'string'
 			]
