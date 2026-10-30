@@ -393,6 +393,7 @@
 	"rest-param-value-list-item.md": "* `$1`: $2",
 	"rest-responseheader-desc-cachecontrol": "Dictates caching behavior for a browser, letting it know how often to refresh locally stored resources.",
 	"rest-responseheader-desc-deprecation": "Dictates caching behavior for a browser, letting it know how often to refresh locally stored resources.",
+	"rest-responseheader-desc-contentdisposition": "Indicates whether the content should be displayed inline on a browser or downloaded as an attachment, potentially with a given filename.",
 	"rest-responseheader-desc-contentlanguage": "Informs the client about the intended audience's natural language(s) for the returned content.",
 	"rest-responseheader-desc-contenttype": "Indicates the original media type of a resource before any content encoding is applied.",
 	"rest-responseheader-desc-etag": "Provides a unique identifier for a specific version of a resource, allowing clients to make conditional requests based on the resource's state.",
