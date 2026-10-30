@@ -395,11 +395,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		unset( $menus['notifications']['notifications'] );
 	}
 
-	private static function unsetEditCountItems( Skin $skin, array &$menus ): void {
-		// phab:T363032
-		unset( $menus['user-menu']['watchlist'] );
-	}
-
 	private static function unsetWatchItems( Skin $skin, array &$menus ): void {
 		//
 		// T443075
@@ -426,8 +421,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			self::unsetPermissionBasedItems( $skin, $menus );
 			// Watching a page changes the watch icon and label
 			self::unsetWatchItems( $skin, $menus );
-			// Vary by edit count
-			self::unsetEditCountItems( $skin, $menus );
 			// Vary by username
 			self::unsetNamedUserItems( $skin, $menus );
 			// Notifications based.
