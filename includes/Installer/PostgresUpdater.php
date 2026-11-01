@@ -131,64 +131,6 @@ class PostgresUpdater extends DatabaseUpdater {
 	}
 
 	/**
-	 * @param string $table
-	 * @param string $pkey
-	 * @param string $ns
-	 */
-	protected function addSequence( $table, $pkey, $ns ) {
-		if ( !$this->db->sequenceExists( $ns ) ) {
-			$this->output( "Creating sequence $ns\n" );
-			if ( $pkey !== false ) {
-				$table = $this->db->addIdentifierQuotes( $table );
-				$this->db->query( "CREATE SEQUENCE $ns OWNED BY $table.$pkey", __METHOD__ );
-				$this->setDefault( $table, $pkey, '"nextval"(\'"' . $ns . '"\'::"regclass")' );
-			} else {
-				$this->db->query( "CREATE SEQUENCE $ns", __METHOD__ );
-			}
-		}
-	}
-
-	/**
-	 * @param string $table
-	 * @param string $ns
-	 */
-	protected function dropSequence( $table, $ns ) {
-		if ( $this->db->sequenceExists( $ns ) ) {
-			$this->output( "Dropping sequence $ns\n" );
-			$this->db->query( "DROP SEQUENCE $ns CASCADE", __METHOD__ );
-		}
-	}
-
-	/**
-	 * @param string $old
-	 * @param string $new
-	 */
-	protected function renameSequence( $old, $new ) {
-		if ( $this->db->sequenceExists( $new ) ) {
-			$this->output( "...sequence $new already exists.\n" );
-
-			return;
-		}
-		if ( $this->db->sequenceExists( $old ) ) {
-			$this->output( "Renaming sequence $old to $new\n" );
-			$this->db->query( "ALTER SEQUENCE $old RENAME TO $new", __METHOD__ );
-		}
-	}
-
-	/**
-	 * @param string $table
-	 * @param string $pkey
-	 * @param string $seq
-	 */
-	protected function setSequenceOwner( $table, $pkey, $seq ) {
-		if ( $this->db->sequenceExists( $seq ) ) {
-			$this->output( "Setting sequence $seq owner to $table.$pkey\n" );
-			$table = $this->db->addIdentifierQuotes( $table );
-			$this->db->query( "ALTER SEQUENCE $seq OWNED BY $table.$pkey", __METHOD__ );
-		}
-	}
-
-	/**
 	 * @param string $old
 	 * @param string $new
 	 * @param string|false $patch
