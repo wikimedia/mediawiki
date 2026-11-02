@@ -140,6 +140,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 ===== New development-only external libraries =====
 
 * Added globals at 17.14.0.
+* Added brianium/paratest >= 6.0.0
 * …
 
 ==== Changed external libraries ====
