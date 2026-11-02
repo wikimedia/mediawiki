@@ -2,6 +2,8 @@
 
 namespace MediaWiki\PageEdit;
 
+use MediaWiki\Content\Content;
+
 /**
  * @internal
  * @since 1.47
@@ -10,14 +12,12 @@ class PageEditResult {
 
 	public function __construct(
 		private readonly PageEditStatus $status,
-		private readonly int|false $contentLength,
+		private readonly ?Content $content,
 		private readonly bool $isConflict,
 		private readonly ?bool $nullEdit,
 		private readonly int $parentRevId,
-		private readonly ?bool $redirect,
 		private readonly string $section,
 		private readonly string $sectionanchor,
-		private readonly string $textbox1,
 	) {
 	}
 
@@ -25,8 +25,11 @@ class PageEditResult {
 		return $this->status;
 	}
 
-	public function getContentLength(): false|int {
-		return $this->contentLength;
+	/**
+	 * @return Content|null This can only be null if the edit failed because the content couldn't be unserialized
+	 */
+	public function getContent(): ?Content {
+		return $this->content;
 	}
 
 	public function isConflict(): bool {
@@ -41,20 +44,12 @@ class PageEditResult {
 		return $this->parentRevId;
 	}
 
-	public function isRedirect(): ?bool {
-		return $this->redirect;
-	}
-
 	public function getSection(): string {
 		return $this->section;
 	}
 
 	public function getSectionanchor(): string {
 		return $this->sectionanchor;
-	}
-
-	public function getTextbox1(): string {
-		return $this->textbox1;
 	}
 
 }

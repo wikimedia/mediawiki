@@ -6,6 +6,7 @@
 
 namespace MediaWiki\EditPage\Constraint;
 
+use MediaWiki\Content\Content;
 use MediaWiki\Page\PageReference;
 use MediaWiki\PageEdit\PageEditAttemptState;
 use MediaWiki\PageEdit\PageEditStatus;
@@ -25,18 +26,20 @@ class DefaultTextConstraint extends EditConstraint {
 	public function __construct(
 		private readonly ShadowPageLoader $shadowPageLoader,
 		private readonly PageReference $title,
-		private readonly string $userProvidedText,
+		private readonly Content $userProvidedContent,
 		private readonly PageEditAttemptState $editAttemptState,
 	) {
 	}
 
 	public function checkConstraint(): PageEditStatus {
 		$defaultContent = $this->shadowPageLoader->get( $this->title )?->getPreloadContent();
-		// TODO: check whether JSON reserialization causes a mismatch
-		$defaultText = $defaultContent?->serialize() ?? '';
-		if ( !$this->editAttemptState->shouldAllowBlankArticle() && $this->userProvidedText === $defaultText ) {
+		if ( !$this->editAttemptState->shouldAllowBlankArticle() &&
+			// TODO: check whether JSON reserialization causes a mismatch
+			( $this->userProvidedContent->equals( $defaultContent ) ||
+				( $this->userProvidedContent->isEmpty() && $defaultContent === null ) )
+		) {
 			$this->editAttemptState->setAllowBlankArticle( true );
-			$warning = $defaultText === ''
+			$warning = ( $defaultContent === null || $defaultContent->isEmpty() )
 				? 'edit-constraint-defaulttext-blank-warning'
 				: 'edit-constraint-defaulttext-default-warning';
 			return PageEditStatus::newGood( self::AS_BLANK_ARTICLE )

@@ -41,11 +41,10 @@ class PageEditInputs {
 
 	public function __construct(
 		private Authority $authority,
-		private string $contentModel,
+		private PageEditContent $content,
 		private IContextSource $context,
 		private ProperPageIdentity $page,
 		private string $summary,
-		private string $textbox1,
 	) {
 		$this->attemptState = new PageEditAttemptState();
 		$this->starttime = wfTimestampNow();
@@ -101,8 +100,8 @@ class PageEditInputs {
 		return $this;
 	}
 
-	public function getContentModel(): string {
-		return $this->contentModel;
+	public function getContent(): PageEditContent {
+		return $this->content;
 	}
 
 	public function getContext(): IContextSource {
@@ -233,10 +232,6 @@ class PageEditInputs {
 
 	public function getSummary(): string {
 		return $this->summary;
-	}
-
-	public function getTextbox1(): string {
-		return $this->textbox1;
 	}
 
 	public function getUndidRev(): int {

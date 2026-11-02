@@ -13,6 +13,7 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Page\ProperPageIdentity;
 use MediaWiki\Page\WikiPageFactory;
 use MediaWiki\PageEdit\PageEdit;
+use MediaWiki\PageEdit\PageEditContent;
 use MediaWiki\PageEdit\PageEditInputs;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Permissions\RateLimiter;
@@ -74,11 +75,10 @@ class PageEditUnitTest extends MediaWikiUnitTestCase {
 	): PageEditInputs {
 		$inputs = new PageEditInputs(
 			authority: $authority ?? $this->mockAnonNullAuthority(),
-			contentModel: CONTENT_MODEL_WIKITEXT,
+			content: PageEditContent::fromText( 'Test edit text', CONTENT_MODEL_WIKITEXT ),
 			context: $this->createMock( IContextSource::class ),
 			page: $this->createMock( ProperPageIdentity::class ),
 			summary: 'Test edit summary',
-			textbox1: 'Test edit text',
 		);
 
 		$inputs->setMarkAsBot( $markAsBot );

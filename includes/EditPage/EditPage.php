@@ -15,6 +15,7 @@ use MediaWiki\Content\Content;
 use MediaWiki\Content\ContentHandler;
 use MediaWiki\Content\ContentSerializationException;
 use MediaWiki\Content\IContentHandlerFactory;
+use MediaWiki\Content\TextContent;
 use MediaWiki\Content\UnknownContentModelException;
 use MediaWiki\Content\UnsupportedContentFormatException;
 use MediaWiki\Context\DerivativeContext;
@@ -49,6 +50,7 @@ use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Page\WikiPage;
 use MediaWiki\PageEdit\PageEditAttemptState;
+use MediaWiki\PageEdit\PageEditContent;
 use MediaWiki\PageEdit\PageEditFactory;
 use MediaWiki\PageEdit\PageEditInputs;
 use MediaWiki\PageEdit\PageEditStatus;
@@ -1973,11 +1975,10 @@ class EditPage implements IEditObject {
 
 		$inputs = ( new PageEditInputs(
 			authority: $this->getAuthority(),
-			contentModel: $this->contentModel,
+			content: PageEditContent::fromText( $this->textbox1, $this->contentModel ),
 			context: $this->context,
 			page: $this->page,
 			summary: $this->summary,
-			textbox1: $this->textbox1,
 		) )
 			->setAttemptState( $this->editAttemptState )
 			->setAutoSumm( $this->autoSumm )
@@ -2007,11 +2008,18 @@ class EditPage implements IEditObject {
 		$pageEditResult = $pageEdit->edit();
 
 		// PageEdit writes to those properties, so update them for backwards compatibility
-		$this->contentLength = $pageEditResult->getContentLength();
+		$content = $pageEditResult->getContent();
+		if ( $content ) {
+			if ( $this->isConflict ) {
+				$this->textbox1 = $content instanceof TextContent ? $content->getText() : '';
+			} else {
+				$this->textbox1 = $content->serialize();
+			}
+			$this->contentLength = strlen( $this->textbox1 );
+		}
 		$this->isConflict = $pageEditResult->isConflict();
 		$this->parentRevId = $pageEditResult->getParentRevId();
 		$this->section = $pageEditResult->getSection();
-		$this->textbox1 = $pageEditResult->getTextbox1();
 
 		if ( !$pageEditResult->getStatus()->isOK() ) {
 			$failed = $pageEditResult->getStatus()->getFailedConstraint();
@@ -2029,8 +2037,8 @@ class EditPage implements IEditObject {
 		if ( $pageEditResult->isNullEdit() !== null ) {
 			$result['nullEdit'] = $pageEditResult->isNullEdit();
 		}
-		if ( $pageEditResult->isRedirect() !== null ) {
-			$result['redirect'] = $pageEditResult->isRedirect();
+		if ( $pageEditResult->getStatus()->isOK() && $content ) {
+			$result['redirect'] = $content->isRedirect();
 		}
 
 		return $pageEditResult->getStatus();
