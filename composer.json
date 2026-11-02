@@ -88,6 +88,7 @@
 		"zordius/lightncandy": "1.2.6"
 	},
 	"require-dev": {
+		"brianium/paratest": ">= 6.0.0",
 		"composer/spdx-licenses": "1.6.0",
 		"doctrine/dbal": "3.10.6",
 		"doctrine/sql-formatter": "1.5.4",
@@ -186,6 +187,11 @@
 			"Composer\\Config::disableProcessTimeout",
 			"@phpunit:config",
 			"phpunit"
+		],
+		"phpunit-parallel": [
+			"Composer\\Config::disableProcessTimeout",
+			"@phpunit:config",
+			"paratest --runner WrapperRunner"
 		],
 		"phpunit:config": "@php tests/phpunit/generatePHPUnitConfig.php",
 		"phpunit:unit": "@phpunit --colors=always --testsuite=core:unit,extensions:unit",

@@ -67,17 +67,15 @@ if ( $logDir ) {
 		'ratelimit' => 'mw-ratelimit',
 		'error' => 'mw-error',
 	];
-	// For PHPUnit tests run in parallel via ComposerLaunchParallel,
-	// there will be an environment variable containing the group ID
-	// of the batch of tests being run in a process. Use this to group
-	// those logs together.
+
+	// For PHPUnit tests run in parallel, group logs by process.
 	// TODO This code should go to TestSetup, and also consider going back to plain file names and using the
 	// per-process subdirectories instead.
-	$splitGroupLogId = getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
+	$testToken = getenv( 'TEST_TOKEN' ) ?: getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
 
 	foreach ( $logFileNames as $key => $logFileName ) {
-		if ( $splitGroupLogId !== false ) {
-			$logFileNames[$key] = "$logDir/$logFileName.split-group-$splitGroupLogId.log";
+		if ( $testToken !== false ) {
+			$logFileNames[$key] = "$logDir/$logFileName.split-group-$testToken.log";
 		} else {
 			$logFileNames[$key] = "$logDir/$logFileName.log";
 		}
@@ -94,7 +92,7 @@ if ( $logDir ) {
 	$wgDebugLogGroups['error'] = $logFileNames['error'];
 	$wgDebugLogGroups['exception'] = $logFileNames['error'];
 }
-unset( $logDir, $logFileNames, $splitGroupLogId );
+unset( $logDir, $logFileNames, $testToken );
 
 /**
  * Make testing possible (or easier)

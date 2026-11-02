@@ -196,7 +196,7 @@ class TestSetup {
 		// will match the expected string representations (T116683).
 		ini_set( 'serialize_precision', -1 );
 
-		$envTestToken = getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
+		$envTestToken = getenv( 'TEST_TOKEN' ) ?: getenv( 'MW_PHPUNIT_SPLIT_GROUP_ID' );
 		if ( $envTestToken !== false ) {
 			self::applyOverridesForParallelTests( $envTestToken );
 		}
