@@ -1778,7 +1778,7 @@ abstract class UploadBase {
 
 			// Change href with animate from (http://html5sec.org/#137).
 			if ( $stripped === 'attributename'
-				&& $strippedElement === 'animate'
+				&& ( $strippedElement === 'animate' || $strippedElement === 'animatetransform' )
 				&& $this->stripXmlNamespace( $value ) === 'href'
 			) {
 				wfDebug( __METHOD__ . ": Found animate that might be changing href using from "
