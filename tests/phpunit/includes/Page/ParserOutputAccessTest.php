@@ -1912,7 +1912,7 @@ class ParserOutputAccessTest extends ParserCacheTestBase {
 		$this->assertNotNull( $cached );
 
 		// but if we clear the local cache it's not ACTUALLY cached
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$this->assertNull( $access->getCachedParserOutput(
 			$page,
 			$parserOptions,
@@ -2055,7 +2055,7 @@ class ParserOutputAccessTest extends ParserCacheTestBase {
 		DeferredUpdates::doUpdates();
 
 		// clear local POA cache as it is not checked for expiry (should it??)
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 
 		// check that the cache has been cleared for all three parserOptions
 		$page = $this->getExistingTestPage( __METHOD__ );

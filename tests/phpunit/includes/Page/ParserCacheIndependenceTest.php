@@ -78,7 +78,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 
 		// Second access: postproc cache hits
 		$this->trackerWrapper->reset();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$page = $this->getExistingTestPage( __METHOD__ );
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [
@@ -88,7 +88,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 		// other post-processing options: hit the primary cache
 		$parserOptions->setOption( 'injectTOC', false );
 		$this->trackerWrapper->reset();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$page = $this->getExistingTestPage( __METHOD__ );
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [
@@ -100,7 +100,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 		// remove from primary - postproc still hits
 		$caches["{$infix}pcache"]->deleteOptionsKey( $page );
 		$this->trackerWrapper->reset();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$page = $this->getExistingTestPage( __METHOD__ );
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [
@@ -113,7 +113,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 		$parserOptions->enablePostproc();
 		$parserOptions->setOption( 'enableSectionEditLinks', false );
 		$this->trackerWrapper->reset();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$page = $this->getExistingTestPage( __METHOD__ );
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [
@@ -125,7 +125,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 
 		// now primary has been regenerated
 		$parserOptions = $parserOptions->clearPostproc();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		self::assertNotNull( $access->getCachedParserOutput( $page, $parserOptions, $page->getRevisionRecord() ) );
 
 		// let's drop postproc entries - we still get the primary pcache entries
@@ -134,7 +134,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 		$parserOptions->setUseParsoid();
 		$parserOptions->enablePostproc();
 		$this->trackerWrapper->reset();
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$page = $this->getExistingTestPage( __METHOD__ );
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [
@@ -155,7 +155,7 @@ class ParserCacheIndependenceTest extends ParserCacheTestBase {
 		DeferredUpdates::doUpdates();
 
 		$page = $this->getExistingTestPage( __METHOD__ );
-		$access->clearLocalCache();
+		$access->clearProcessCache();
 		$this->trackerWrapper->reset();
 		$access->getParserOutput( $page, $parserOptions, $page->getRevisionRecord() );
 		$this->assertArrayEquals( [

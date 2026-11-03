@@ -297,6 +297,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   SpecialWhatLinksHereBacklinkQuery hook instead.
 * EditPage::getEditToolbar() always returns null and has been
   deprecated.
+* ParserOutputAccess::clearLocalCache() has been deprecated. Use
+  ParserOutputAccess::clearProcessCache() instead.
 * RevisionStore::getRecentChange() has been deprecated and emits deprecation
   warnings. Use RecentChangeLookup::getRecentChangeByRevision() instead.
 * RevisionStore::getRcIdIfUnpatrolled() has been deprecated without a

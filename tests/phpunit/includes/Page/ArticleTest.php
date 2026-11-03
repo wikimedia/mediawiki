@@ -526,7 +526,7 @@ class ArticleTest extends ParserCacheTestBase {
 
 		// Clear the per-process local cache (since even uncacheable parses
 		// are actually cached in the local cache)
-		$this->getServiceContainer()->getParserOutputAccess()->clearLocalCache();
+		$this->getServiceContainer()->getParserOutputAccess()->clearProcessCache();
 		$this->resetServices();
 
 		$req = new FauxRequest( [

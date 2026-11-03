@@ -837,11 +837,20 @@ class ParserOutputAccess implements LoggerAwareInterface {
 	}
 
 	/**
-	 * Clear the local cache
+	 * Clear the in-process cache
+	 * @since 1.48
+	 */
+	public function clearProcessCache(): void {
+		$this->localCache->clear();
+	}
+
+	/**
+	 * Clear the in-process cache
 	 * @since 1.45
+	 * @deprecated since 1.48, use ::clearProcessCache() instead
 	 */
 	public function clearLocalCache() {
-		$this->localCache->clear();
+		$this->clearProcessCache();
 	}
 
 	/** @internal */
