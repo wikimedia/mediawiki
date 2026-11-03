@@ -811,7 +811,7 @@ REGEX;
 
 			// Change href with animate from (http://html5sec.org/#137).
 			if ( $stripped === 'attributename'
-				&& $strippedElement === 'animate'
+				&& ( $strippedElement === 'animate' || $strippedElement === 'animatetransform' )
 				&& $this->stripXmlNamespace( $value ) === 'href'
 			) {
 				$this->logger->debug(
