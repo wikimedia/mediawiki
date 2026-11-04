@@ -398,7 +398,20 @@ abstract class OwnersStructureTestBase extends TestCase {
 		$ownedFolders = $ownership['folders'];
 		$ownedFiles = $ownership['files'];
 
+		// check owned files
+		foreach ( $ownedFiles as $file ) {
+			$this->assertTrue(
+				is_file( $this->getRootFolder() . '/' . $file ),
+				"File $file exists in the repository."
+			);
+		}
+
 		foreach ( $folders as $checkFolder ) {
+			// check folder exists
+			$this->assertTrue(
+				is_dir( $this->getRootFolder() . '/' . $checkFolder ),
+				"Folder $checkFolder exists in the repository."
+			);
 			$this->checkFilesAreOwned(
 				$this->getFilesInFolder( $checkFolder ),
 				$ownedFiles,
