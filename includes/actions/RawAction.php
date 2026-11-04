@@ -171,29 +171,38 @@ class RawAction extends FormlessAction {
 			}
 		}
 
-		// Don't allow loading non-protected pages as javascript.
-		// In the future, we may further restrict this to only CONTENT_MODEL_JAVASCRIPT
-		// in NS_MEDIAWIKI or NS_USER, as well as including other config types,
+		// Don't allow loading non-protected pages as JavaScript or CSS.
+		// In the future, we may further restrict this to only
+		// CONTENT_MODEL_JAVASCRIPT or CONTENT_MODEL_CSS in NS_MEDIAWIKI or NS_USER,
 		// but for now be more permissive. Allowing protected pages outside
 		// NS_USER and NS_MEDIAWIKI in particular should be considered a temporary
 		// allowance.
+		$isAllowedConfigPage = match ( $contentType ) {
+			'text/javascript' => $title->isSiteJsConfigPage() || $title->isUserJsConfigPage(),
+			'text/css' => $title->isSiteCssConfigPage() || $title->isUserCssConfigPage(),
+			default => false,
+		};
 		$pageRestrictions = $this->restrictionStore->getRestrictions( $title, 'edit' );
 		if (
-			$contentType === 'text/javascript' &&
-			!$title->isUserJsConfigPage() &&
+			( $contentType === 'text/javascript' || $contentType === 'text/css' ) &&
+			!$isAllowedConfigPage &&
 			!$title->inNamespace( NS_MEDIAWIKI ) &&
 			!in_array( 'sysop', $pageRestrictions ) &&
 			!in_array( 'editprotected', $pageRestrictions )
 		) {
 
+			$what = match ( $contentType ) {
+				'text/javascript' => 'JS',
+				'text/css' => 'CSS',
+			};
 			$log = LoggerFactory::getInstance( "security" );
-			$log->info( "Blocked loading unprotected JS {title} for {user}",
+			$log->info( "Blocked loading unprotected $what {title} for {user}",
 				[
 					'user' => $this->getUser()->getName(),
 					'title' => $title->getPrefixedDBkey(),
 				]
 			);
-			throw new HttpError( 403, wfMessage( 'unprotected-js' ) );
+			throw new HttpError( 403, wfMessage( 'unprotected-js-css' ) );
 		}
 
 		// Content-Type: text/javascript should only work when the following are true:
@@ -201,10 +210,14 @@ class RawAction extends FormlessAction {
 		// page title ends in .js or .vue
 		// page content type is CONTENT_MODEL_JAVASCRIPT or CONTENT_MODEL_VUE
 		// currntly only logging to determine how many pages would be impacted by this change
-		if ( $contentType === 'text/javascript' ) {
-			if ( !( $title->isSiteJsConfigPage() || $title->isUserJsConfigPage() ) ) {
+		if ( $contentType === 'text/javascript' || $contentType === 'text/css' ) {
+			if ( !$isAllowedConfigPage ) {
+				$what = match ( $contentType ) {
+					'text/javascript' => 'JS',
+					'text/css' => 'CSS',
+				};
 				$log = LoggerFactory::getInstance( "security" );
-				$log->info( "Did not block loading unprotected JS {title} for {user} with more restrictions",
+				$log->info( "Did not block loading unprotected $what {title} for {user} with more restrictions",
 					[
 						'user' => $this->getUser()->getName(),
 						'title' => $title->getPrefixedDBkey(),
