@@ -33,8 +33,8 @@ class SpecialMypage extends RedirectSpecialArticle {
 
 	/** @inheritDoc */
 	public function getRedirect( $subpage ) {
-		// T120386 - disallow raw action
-		if ( $this->getRequest()->getRawVal( 'action' ) === 'raw' ) {
+		// T120386, T442575 - disallow raw action
+		if ( strtolower( $this->getRequest()->getRawVal( 'action' ) ?? '' ) === 'raw' ) {
 			return false;
 		}
 
@@ -62,10 +62,8 @@ class SpecialMypage extends RedirectSpecialArticle {
 	}
 
 	protected function showNoRedirectPage() {
-		$action = $this->getRequest()->getRawVal( 'action' ) ?? 'view';
-		$this->getOutput()->addHTML(
-			$this->msg( 'mypage-disallowed-action' )->params( $action )->escaped()
-		);
+		$this->getOutput()->setPageTitleMsg( $this->msg( 'errorpagetitle' ) );
+		$this->getOutput()->addHTML( $this->msg( 'special-disallowed-raw-action' )->escaped() );
 	}
 
 }
