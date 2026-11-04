@@ -586,26 +586,6 @@ class ActionEntryPointTest extends MediaWikiIntegrationTestCase {
 		$this->assertNotNull( $response->getHeader( 'Cache-Control' ) );
 	}
 
-	/**
-	 * T419192: headers set by action=raw still reach the client through a
-	 * hidden redirect.
-	 */
-	public function testHiddenRedirectRawActionSendsContentType() {
-		$this->setUpHiddenRedirects();
-		$this->editPage( 'HiddenRedirectTarget', 'Content' );
-
-		$request = new FauxRequest( [
-			'title' => 'Special:MyLanguage/HiddenRedirectTarget',
-			'action' => 'raw',
-		] );
-		$this->runAsUser( $request, $this->getTestUser()->getUser() );
-
-		$this->assertStringStartsWith(
-			'text/x-wiki',
-			(string)$request->response()->getHeader( 'Content-Type' )
-		);
-	}
-
 	public function testForceSafeMode() {
 		$skin = Skin::normalizeKey( $this->getServiceContainer()->getMainConfig()->get( MainConfigNames::DefaultSkin ) );
 		$this->setService( 'UserOptionsLookup', new StaticUserOptionsLookup(

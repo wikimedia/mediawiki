@@ -47,6 +47,22 @@ class SpecialMytalkTest extends SpecialPageTestBase {
 		);
 	}
 
+	public function testRawActionNotRedirected(): void {
+		$this->disableAutoCreateTempUser();
+		[ $html, $response ] = $this->executeSpecialPage(
+			'Testing',
+			new FauxRequest( [ 'action' => 'raw', 'ctype' => 'text/css' ] ),
+			null,
+			$this->mockRegisteredNullAuthority()
+		);
+		$this->assertNull( $response->getHeader( 'LOCATION' ), 'action=raw must not redirect' );
+		$this->assertStringContainsString(
+			'(special-disallowed-raw-action)',
+			$html,
+			'The refusal message is shown'
+		);
+	}
+
 	private function testRedirect( Authority $user, string $subpage = '' ) {
 		[ , $response ] = $this->executeSpecialPage(
 			$subpage,
