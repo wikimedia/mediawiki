@@ -221,6 +221,8 @@ class RawActionTest extends MediaWikiIntegrationTestCase {
 	public static function provideAllowContentType() {
 		$all = [ 'text/javascript', 'text/css', 'application/json' ];
 		$allNonJs = [ 'application/json', 'text/css' ];
+		$allNonCss = [ 'application/json', 'text/javascript' ];
+		$json = [ 'application/json' ];
 
 		// Format: message => [ Page title, Accepted types, Strict accepted types, Protected (yes/no/any) ]
 		// * Accepted types: List of `action=raw&ctype=...` values for which we allow a response, no error.
@@ -234,27 +236,28 @@ class RawActionTest extends MediaWikiIntegrationTestCase {
 		// and all types including JS if protected, but that emits a warning.
 
 		// phpcs:disable Universal.WhiteSpace, MediaWiki.WhiteSpace
-		yield 'Any normal page'             => [ 'Hello',                 $allNonJs,  null,       false ];
-		yield 'Any normal page (P)'         => [ 'Hello',                 $all,       $allNonJs,  true  ];
+		yield 'Any normal page'             => [ 'Hello',                 $json,      null,       false ];
+		yield 'Any normal page (P)'         => [ 'Hello',                 $all,       $json,      true  ];
 
-		yield 'Site JS page'                => [ 'MediaWiki:Foo.js',      $all,       null,             ];
+		yield 'Site JS page'                => [ 'MediaWiki:Foo.js',      $all,       $allNonCss,       ];
 		yield 'Site CSS page'               => [ 'MediaWiki:Foo.css',     $all,       $allNonJs,        ];
-		yield 'Site JSON page'              => [ 'MediaWiki:Foo.json',    $all,       $allNonJs,        ];
-		yield 'Site wiki page'              => [ 'MediaWiki:Foo',         $all,       $allNonJs,        ];
+		yield 'Site JSON page'              => [ 'MediaWiki:Foo.json',    $all,       $json,            ];
+		yield 'Site wiki page'              => [ 'MediaWiki:Foo',         $all,       $json,            ];
 
-		yield 'Existing user JS page'       => [ 'User:Exists/foo.js',    $all,       null,             ];
+		yield 'Existing user JS page'       => [ 'User:Exists/foo.js',    $allNonCss, null,       false ];
+		yield 'Existing user JS page (P)'   => [ 'User:Exists/foo.js',    $all,       $allNonCss, true  ];
 		yield 'Existing user CSS page'      => [ 'User:Exists/foo.css',   $allNonJs,  null,       false ];
 		yield 'Existing user CSS page (P)'  => [ 'User:Exists/foo.css',   $all,       $allNonJs,  true  ];
-		yield 'Existing user JSON page'     => [ 'User:Exists/foo.json',  $allNonJs,  null,       false ];
-		yield 'Existing user JSON page (P)' => [ 'User:Exists/foo.json',  $all,       $allNonJs,  true  ];
-		yield 'Existing user wiki page'     => [ 'User:Exists/foo',       $allNonJs,  null,       false ];
-		yield 'Existing user wiki page (P)' => [ 'User:Exists/foo',       $all,       $allNonJs,  true  ];
+		yield 'Existing user JSON page'     => [ 'User:Exists/foo.json',  $json,      null,       false ];
+		yield 'Existing user JSON page (P)' => [ 'User:Exists/foo.json',  $all,       $json,      true  ];
+		yield 'Existing user wiki page'     => [ 'User:Exists/foo',       $json,      null,       false ];
+		yield 'Existing user wiki page (P)' => [ 'User:Exists/foo',       $all,       $json,      true  ];
 
 		yield 'Missing user JS page'        => [ 'User:Missing/foo.js',   [],         null,             ];
 		yield 'Missing user CSS page'       => [ 'User:Missing/foo.css',  [],         null,             ];
 		yield 'Missing user JSON page'      => [ 'User:Missing/foo.json', [],         null,             ];
-		yield 'Missing user wiki page'      => [ 'User:Missing/foo',      $allNonJs,  null,       false ];
-		yield 'Missing user wiki page (P)'  => [ 'User:Missing/foo',      $all,       $allNonJs,  true  ];
+		yield 'Missing user wiki page'      => [ 'User:Missing/foo',      $json,      null,       false ];
+		yield 'Missing user wiki page (P)'  => [ 'User:Missing/foo',      $all,       $json,      true  ];
 		// phpcs:enable
 	}
 
