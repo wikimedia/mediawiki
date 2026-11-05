@@ -11,7 +11,6 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Request\FauxRequest;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use RuntimeException;
@@ -24,7 +23,6 @@ use Wikimedia\TestingAccessWrapper;
  * @covers \MediaWiki\Api\ApiPageSet
  */
 class ApiPageSetTest extends ApiTestCase {
-	use DummyServicesTrait;
 
 	public static function provideRedirectMergePolicy() {
 		return [

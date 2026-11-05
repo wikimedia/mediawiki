@@ -14,7 +14,6 @@ use MediaWiki\Revision\MutableRevisionRecord;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Session\Token;
 use MediaWiki\Status\Status;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWikiIntegrationTestCase;
 use MockTitleTrait;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -26,7 +25,6 @@ use Wikimedia\Message\MessageValue;
  */
 class CreationHandlerTest extends MediaWikiIntegrationTestCase {
 	use ActionModuleBasedHandlerTestTrait;
-	use DummyServicesTrait;
 	use MockTitleTrait;
 
 	private function newHandler( $resultData, $throwException = null, $csrfSafe = false ) {

@@ -17,7 +17,6 @@ use MediaWiki\Tests\Language\LocalizationUpdateSpyTrait;
 use MediaWiki\Tests\Recentchanges\ChangeTrackingUpdateSpyTrait;
 use MediaWiki\Tests\Rest\Handler\MediaTestTrait;
 use MediaWiki\Tests\Search\SearchUpdateSpyTrait;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MediaWiki\Watchlist\WatchedItemStore;
@@ -32,7 +31,6 @@ use Wikimedia\Rdbms\IDBAccessObject;
  * @group Database
  */
 class MovePageTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use MediaTestTrait;
 	use ChangeTrackingUpdateSpyTrait;
 	use SearchUpdateSpyTrait;

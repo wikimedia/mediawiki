@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\ExternalUserNames;
 
@@ -9,7 +8,6 @@ use MediaWiki\User\ExternalUserNames;
  * @group Database
  */
 class ExternalUserNamesTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	public static function provideGetUserLinkTitle() {
 		return [

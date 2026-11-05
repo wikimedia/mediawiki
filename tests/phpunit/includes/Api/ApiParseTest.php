@@ -19,7 +19,6 @@ use MediaWiki\Skin\SkinFactory;
 use MediaWiki\Skin\SkinFallback;
 use MediaWiki\Tests\Mocks\Content\DummySerializeErrorContentHandler;
 use MediaWiki\Tests\Mocks\PoolCounter\MockPoolCounterFailing;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\TitleValue;
 
 /**
@@ -30,7 +29,6 @@ use MediaWiki\Title\TitleValue;
  * @covers \MediaWiki\Api\ApiParse
  */
 class ApiParseTest extends ApiTestCase {
-	use DummyServicesTrait;
 
 	/** @var int */
 	protected static $pageId;

@@ -11,7 +11,6 @@ use MediaWiki\Permissions\RateLimiter;
 use MediaWiki\Permissions\RateLimitSubject;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Request\WebRequest;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\ActorStore;
@@ -30,7 +29,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @group Database
  */
 class UserTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use TempUserTestTrait;
 
 	/** Constant for self::testIsBlockedFrom */

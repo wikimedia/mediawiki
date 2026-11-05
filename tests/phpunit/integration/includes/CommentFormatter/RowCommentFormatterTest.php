@@ -6,14 +6,12 @@ use MediaWiki\CommentFormatter\CommentParser;
 use MediaWiki\CommentFormatter\RowCommentFormatter;
 use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Tests\Unit\CommentFormatter\CommentFormatterTestUtils;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 
 /**
  * @covers \MediaWiki\CommentFormatter\RowCommentFormatter
  * @covers \MediaWiki\CommentFormatter\RowCommentIterator
  */
 class RowCommentFormatterTest extends \MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	private function getParser() {
 		return new class extends CommentParser {

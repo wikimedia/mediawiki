@@ -17,7 +17,6 @@ use MediaWiki\Page\WikiPage;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Status\Status;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -38,7 +37,6 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
  * @group Database
  */
 class WatchActionTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use MockAuthorityTrait;
 
 	private WatchAction $watchAction;

@@ -3,7 +3,6 @@
 use MediaWiki\FileBackend\FileBackendGroup;
 use MediaWiki\FileBackend\LockManager\LockManagerGroupFactory;
 use MediaWiki\MainConfigNames;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\WikiMap\WikiMap;
 use Wikimedia\ObjectCache\EmptyBagOStuff;
 
@@ -12,7 +11,6 @@ use Wikimedia\ObjectCache\EmptyBagOStuff;
  */
 class FileBackendGroupIntegrationTest extends MediaWikiIntegrationTestCase {
 	use FileBackendGroupTestTrait;
-	use DummyServicesTrait;
 
 	private static function getWikiID() {
 		return WikiMap::getCurrentWikiId();

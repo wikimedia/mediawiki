@@ -7,7 +7,6 @@ use MediaWiki\Language\LCStoreStaticArray;
 use MediaWiki\Language\LocalisationCache;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Tests\Mocks\Language\MockLocalisationCacheTrait;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWikiIntegrationTestCase;
 use UnexpectedValueException;
 use Wikimedia\Leximorph\Provider\PluralRules as LeximorphPluralRulesProvider;
@@ -20,7 +19,6 @@ use Wikimedia\TestingAccessWrapper;
  * @author Niklas Laxström
  */
 class LocalisationCacheTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use MockLocalisationCacheTrait;
 
 	public function testPluralRulesFallback() {

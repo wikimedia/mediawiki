@@ -26,7 +26,6 @@ use MediaWiki\Tests\ExpectCallbackTrait;
 use MediaWiki\Tests\Language\LocalizationUpdateSpyTrait;
 use MediaWiki\Tests\Recentchanges\ChangeTrackingUpdateSpyTrait;
 use MediaWiki\Tests\Search\SearchUpdateSpyTrait;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
@@ -45,7 +44,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @group Database
  */
 class WikiPageDbTest extends MediaWikiLangTestCase {
-	use DummyServicesTrait;
 	use MockAuthorityTrait;
 	use TempUserTestTrait;
 	use ChangeTrackingUpdateSpyTrait;

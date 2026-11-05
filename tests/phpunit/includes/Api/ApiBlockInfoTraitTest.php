@@ -7,7 +7,6 @@ use MediaWiki\Block\CompositeBlock;
 use MediaWiki\Block\DatabaseBlock;
 use MediaWiki\Block\SystemBlock;
 use MediaWiki\Block\UserBlockTarget;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\User\UserIdentityValue;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\TestingAccessWrapper;
@@ -17,7 +16,6 @@ use Wikimedia\TestingAccessWrapper;
  * @covers \MediaWiki\Api\ApiBlockInfoHelper
  */
 class ApiBlockInfoTraitTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	protected function setUp(): void {
 		parent::setUp();

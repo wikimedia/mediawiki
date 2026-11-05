@@ -16,7 +16,6 @@ use MediaWiki\Request\WebRequest;
 use MediaWiki\Skin\Skin;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Tests\MockEnvironment;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\MalformedTitleException;
@@ -35,7 +34,6 @@ use Wikimedia\TestingAccessWrapper;
  */
 class ActionEntryPointTest extends MediaWikiIntegrationTestCase {
 	use TempUserTestTrait;
-	use DummyServicesTrait;
 	use MockAuthorityTrait;
 
 	protected function setUp(): void {

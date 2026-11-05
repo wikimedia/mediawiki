@@ -9,7 +9,6 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Status\Status;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\User\Options\StaticUserOptionsLookup;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\PasswordReset;
@@ -27,7 +26,6 @@ use Psr\Log\NullLogger;
  * @group Database
  */
 class PasswordResetTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	private const VALID_IP = '1.2.3.4';
 	private const VALID_EMAIL = 'foo@bar.baz';

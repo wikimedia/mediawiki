@@ -7,7 +7,6 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Revision\MutableRevisionRecord;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\TalkPageNotificationManager;
 use MediaWiki\User\UserIdentity;
@@ -20,7 +19,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @group Database
  */
 class TalkPageNotificationManagerTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	private function editUserTalk( UserIdentity $user, string $text ): RevisionRecord {
 		// UserIdentity doesn't have getUserPage/getTalkPage, but we can easily recreate

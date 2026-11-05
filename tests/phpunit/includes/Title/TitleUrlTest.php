@@ -2,7 +2,6 @@
 
 use MediaWiki\MainConfigNames;
 use MediaWiki\Parser\Sanitizer;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 
 /**
@@ -16,7 +15,6 @@ use MediaWiki\Title\Title;
  * @covers \MediaWiki\Title\Title::getInternalURL
  */
 class TitleUrlTest extends MediaWikiLangTestCase {
-	use DummyServicesTrait;
 
 	protected function setUp(): void {
 		parent::setUp();

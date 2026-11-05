@@ -12,7 +12,6 @@ use MediaWiki\ResourceLoader\LessVarFileModule;
 use MediaWiki\ResourceLoader\MessageBlobStore;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use MediaWiki\Skin\SkinFactory;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use RuntimeException;
 use Wikimedia\TestingAccessWrapper;
 
@@ -22,7 +21,6 @@ use Wikimedia\TestingAccessWrapper;
  * @covers \MediaWiki\ResourceLoader\FileModule
  */
 class FileModuleTest extends ResourceLoaderTestCase {
-	use DummyServicesTrait;
 
 	protected function setUp(): void {
 		parent::setUp();

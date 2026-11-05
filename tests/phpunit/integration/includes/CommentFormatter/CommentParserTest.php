@@ -13,7 +13,6 @@ use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Revision\MutableRevisionRecord;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 
 /**
@@ -22,7 +21,6 @@ use MediaWiki\Title\Title;
  * @group Database
  */
 class CommentParserTest extends \MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use LinkCacheTestTrait;
 
 	/**

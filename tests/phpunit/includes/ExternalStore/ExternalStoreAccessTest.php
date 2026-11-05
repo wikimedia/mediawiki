@@ -7,7 +7,6 @@ use MediaWiki\ExternalStore\ExternalStoreAccess;
 use MediaWiki\ExternalStore\ExternalStoreFactory;
 use MediaWiki\ExternalStore\ExternalStoreMedium;
 use MediaWiki\ExternalStore\ExternalStoreMemory;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWikiIntegrationTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 
@@ -15,7 +14,6 @@ use PHPUnit\Framework\MockObject\MockObject;
  * @covers \MediaWiki\ExternalStore\ExternalStoreAccess
  */
 class ExternalStoreAccessTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 
 	public function testBasic() {
 		$active = [ 'memory' ];

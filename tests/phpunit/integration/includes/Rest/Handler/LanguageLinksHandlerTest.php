@@ -10,7 +10,6 @@ use MediaWiki\Page\PageIdentity;
 use MediaWiki\Rest\Handler\LanguageLinksHandler;
 use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Rest\RequestData;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\Message\MessageValue;
@@ -22,7 +21,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @group Database
  */
 class LanguageLinksHandlerTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use HandlerTestTrait;
 
 	public function addDBData() {

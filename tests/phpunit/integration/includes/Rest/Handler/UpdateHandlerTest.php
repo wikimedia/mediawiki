@@ -21,7 +21,6 @@ use MediaWiki\Revision\MutableRevisionRecord;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Session\Token;
 use MediaWiki\Status\Status;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use MediaWikiLangTestCase;
@@ -37,7 +36,6 @@ use Wikimedia\UUID\GlobalIdGenerator;
  */
 class UpdateHandlerTest extends MediaWikiLangTestCase {
 	use ActionModuleBasedHandlerTestTrait;
-	use DummyServicesTrait;
 	use MockTitleTrait;
 
 	private function newHandler( $resultData, $throwException = null, $csrfSafe = false ) {

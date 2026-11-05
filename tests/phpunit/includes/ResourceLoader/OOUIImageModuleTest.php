@@ -7,14 +7,12 @@ use MediaWiki\HookContainer\StaticHookRegistry;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader\OOUIImageModule;
 use MediaWiki\Skin\SkinFactory;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 
 /**
  * @group ResourceLoader
  * @covers \MediaWiki\ResourceLoader\OOUIImageModule
  */
 class OOUIImageModuleTest extends ResourceLoaderTestCase {
-	use DummyServicesTrait;
 
 	public function testNonDefaultSkin() {
 		$module = new OOUIImageModule( [

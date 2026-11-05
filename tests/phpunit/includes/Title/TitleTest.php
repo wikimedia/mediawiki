@@ -11,7 +11,6 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Message\Message;
 use MediaWiki\Page\Article;
 use MediaWiki\Page\PageIdentityValue;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
@@ -25,7 +24,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @group Title
  */
 class TitleTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use LinkCacheTestTrait;
 
 	private const int NS_TEST = 12302;

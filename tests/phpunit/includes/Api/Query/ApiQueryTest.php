@@ -10,7 +10,6 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Tests\Api\ApiTestCase;
 use MediaWiki\Tests\Api\MockApiQueryBase;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use Wikimedia\TestingAccessWrapper;
 
@@ -21,7 +20,6 @@ use Wikimedia\TestingAccessWrapper;
  * @covers \MediaWiki\Api\ApiQuery
  */
 class ApiQueryTest extends ApiTestCase {
-	use DummyServicesTrait;
 
 	protected function setUp(): void {
 		parent::setUp();

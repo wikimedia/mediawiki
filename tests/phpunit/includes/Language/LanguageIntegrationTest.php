@@ -20,7 +20,6 @@ use MediaWiki\Languages\LanguageAr;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\Unit\Language\LanguageNameUtilsTestTrait;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\User\Options\StaticUserOptionsLookup;
@@ -35,7 +34,6 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @covers \MediaWiki\Language\LanguageNameUtils
  */
 class LanguageIntegrationTest extends LanguageClassesTestCase {
-	use DummyServicesTrait;
 	use LanguageNameUtilsTestTrait;
 
 	private function newLanguage( $class = Language::class, $code = 'en' ) {

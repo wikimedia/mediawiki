@@ -9,7 +9,6 @@ use MediaWiki\Rest\Module\AudienceDesignation;
 use MediaWiki\Rest\Module\ModuleAvailability;
 use MediaWiki\Rest\Module\ModuleInfo;
 use MediaWiki\Rest\Module\ModuleManager;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWikiIntegrationTestCase;
 use Wikimedia\Message\ITextFormatter;
 use Wikimedia\TestingAccessWrapper;
@@ -19,7 +18,6 @@ use Wikimedia\TestingAccessWrapper;
  */
 class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 	use RestTestTrait;
-	use DummyServicesTrait;
 
 	public function setUp(): void {
 		parent::setUp();

@@ -1,13 +1,10 @@
 <?php
 namespace MediaWiki\Tests\Logging;
 
-use MediaWiki\Tests\Unit\DummyServicesTrait;
-
 /**
  * @covers \MediaWiki\Logging\ImportLogFormatter
  */
 class ImportLogFormatterTest extends LogFormatterTestCase {
-	use DummyServicesTrait;
 
 	/**
 	 * Provide different rows from the logging table to test

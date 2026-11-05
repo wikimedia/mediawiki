@@ -27,7 +27,6 @@ use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Revision\SlotRoleRegistry;
 use MediaWiki\Storage\BlobStore;
 use MediaWiki\Storage\SqlBlobStore;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
@@ -56,7 +55,6 @@ use Wikimedia\TestingAccessWrapper;
  * @covers \MediaWiki\Revision\RevisionStore
  */
 class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use TempUserTestTrait;
 
 	/**

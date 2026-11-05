@@ -23,7 +23,6 @@ use MediaWiki\Rest\RequestData;
 use MediaWiki\Rest\Router;
 use MediaWiki\Rest\Validator\Validator;
 use MediaWiki\Session\Session;
-use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentityValue;
 use Wikimedia\Message\MessageSpecifier;
@@ -42,7 +41,6 @@ use Wikimedia\TestingAccessWrapper;
  * @group Database
  */
 class RestStructureTest extends MediaWikiIntegrationTestCase {
-	use DummyServicesTrait;
 	use JsonSchemaAssertionTrait;
 
 	private const SPEC_FILES = [
