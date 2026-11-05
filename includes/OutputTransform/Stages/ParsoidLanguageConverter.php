@@ -385,7 +385,10 @@ class ParsoidLanguageConverter extends OutputTransformStage {
 			}
 			// Make absolute URL, for compatibility with passes which use
 			// relative URLs here.
-			if ( str_starts_with( $href, $pageFragmentPrefix ) ) {
+			if (
+				str_starts_with( $href, $pageFragmentPrefix ) ||
+				DOMCompat::getClassList( $a )->contains( 'mw-selflink-fragment' )
+			) {
 				// relative URLs to current page should not be redlinks
 				continue;
 			} elseif ( str_starts_with( $href, './' ) ) {

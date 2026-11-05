@@ -70,8 +70,17 @@ class ExpandRelativeAttrs extends ContentDOMTransformStage {
 		// This ensures that those fragments include any URL query params
 		// and resolve internally. (Ex: on pages with ?useparsoid=1,
 		// cite link fragments should not take you to a different page).
+		// Self links are also marked with a class, which catches cases
+		// where the href uses percent-encoding or a different namespace
+		// name than $pageFragmentPrefix (T436914).
+		$hashPos = strpos( $href, '#' );
 		if ( $pageFragmentPrefix && str_starts_with( $href, $pageFragmentPrefix ) ) {
 			$href = substr( $href, strlen( $pageFragmentPrefix ) - 1 );
+		} elseif (
+			$hashPos !== false &&
+			DOMCompat::getClassList( $node )->contains( 'mw-selflink-fragment' )
+		) {
+			$href = substr( $href, $hashPos );
 		} else {
 			// Using PROTO_CANONICAL here to work around issues some clients
 			// have with protocol-relative URLs (T431358)
