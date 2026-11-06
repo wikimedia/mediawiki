@@ -97,6 +97,12 @@ class HTMLSelectAndOtherField extends HTMLSelectField {
 	}
 
 	/** @inheritDoc */
+	protected function getSelectClass(): string {
+		// The wrapper has the 'cssclass' class, as in the OOUI widget
+		return '';
+	}
+
+	/** @inheritDoc */
 	protected function getOOUIModules() {
 		return [ 'mediawiki.widgets.SelectWithInputWidget', 'mediawiki.widgets.visibleLengthLimit' ];
 	}

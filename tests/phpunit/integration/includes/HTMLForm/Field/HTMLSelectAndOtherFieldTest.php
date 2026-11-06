@@ -33,7 +33,7 @@ class HTMLSelectAndOtherFieldTest extends HTMLFormFieldTestCase {
 			[ 'b: Ripe', 'b', 'Ripe' ],
 			<<<HTML
 			<div id="mw-input-testfield" class="mw-htmlform-select-and-other-field my-field">
-				<select name="testfield" id="mw-input-testfield-select" class="my-field">
+				<select name="testfield" id="mw-input-testfield-select">
 					<option value="other">htmlform-selectorother-other</option>
 					<option value="a">Apple</option>
 					<option value="b" selected="">Banana</option>
@@ -100,7 +100,7 @@ class HTMLSelectAndOtherFieldTest extends HTMLFormFieldTestCase {
 			false,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-and-other-field my-field">
-					<select name="testfield" id="mw-input-testfield-select" class="cdx-select my-field">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 						<option value="other">htmlform-selectorother-other</option>
 						<option value="a">Apple</option>
 						<option value="b" selected="">Banana</option>
