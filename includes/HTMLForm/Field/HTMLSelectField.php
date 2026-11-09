@@ -37,7 +37,7 @@ class HTMLSelectField extends HTMLFormField {
 	 * @stable to override
 	 */
 	public function getInputHTML( $value ) {
-		$select = new XmlSelect( $this->mName, $this->mID, strval( $value ) );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), strval( $value ) );
 
 		if ( $this->isDisabledNoJs( $this->mParent->mFieldData ) ) {
 			$select->setAttribute( 'disabled', 'disabled' );
@@ -85,7 +85,7 @@ class HTMLSelectField extends HTMLFormField {
 
 	/** @inheritDoc */
 	public function getInputCodex( $value, $hasErrors ) {
-		$select = new XmlSelect( $this->mName, $this->mID, strval( $value ) );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), strval( $value ) );
 
 		if ( $this->isDisabledNoJs( $this->mParent->mFieldData ) ) {
 			$select->setAttribute( 'disabled', 'disabled' );

@@ -48,6 +48,15 @@ class HTMLSelectAndOtherField extends HTMLSelectField {
 		$this->mFlatOptions = self::flattenOptions( $this->getOptions() );
 	}
 
+	/**
+	 * @inheritDoc
+	 *
+	 * The wrapper div has the field id, but a label cannot point to a div.
+	 */
+	protected function getLabelForId(): string {
+		return $this->mID . '-select';
+	}
+
 	/** @inheritDoc */
 	public function getInputHTML( $value ) {
 		$select = parent::getInputHTML( $value[1] );
@@ -67,7 +76,6 @@ class HTMLSelectAndOtherField extends HTMLSelectField {
 			'disabled',
 			'tabindex',
 			'maxlength', // gets dynamic with javascript, see mediawiki.htmlform.js
-			'maxlength-unit', // 'bytes' or 'codepoints', see mediawiki.htmlform.js
 		];
 
 		$textAttribs += $this->getAttributes( $allowedParams );
@@ -185,7 +193,6 @@ class HTMLSelectAndOtherField extends HTMLSelectField {
 			'disabled',
 			'tabindex',
 			'maxlength', // gets dynamic with javascript, see mediawiki.htmlform.js
-			'maxlength-unit', // 'bytes' or 'codepoints', see mediawiki.htmlform.js
 		];
 
 		$textInputAttribs += $this->getAttributes( $allowedParams );
