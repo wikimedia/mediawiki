@@ -56,7 +56,7 @@ class HTMLExpiryFieldTest extends HTMLFormFieldTestCase {
 			false,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-					<select name="testfield" class="cdx-select">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 						<option value="other">htmlform-selectorother-other</option>
 						<option value="1 day">1 day</option>
 						<option value="1 week" selected="">1 week</option>
@@ -74,7 +74,7 @@ class HTMLExpiryFieldTest extends HTMLFormFieldTestCase {
 			false,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-					<select name="testfield" class="cdx-select">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 						<option value="other" selected="">htmlform-selectorother-other</option>
 						<option value="1 day">1 day</option>
 					</select>

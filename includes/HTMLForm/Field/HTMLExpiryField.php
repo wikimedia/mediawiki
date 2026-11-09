@@ -67,6 +67,11 @@ class HTMLExpiryField extends HTMLFormField {
 	}
 
 	/** @inheritDoc */
+	protected function getLabelForId(): string {
+		return $this->relativeField->getLabelForId();
+	}
+
+	/** @inheritDoc */
 	public function getInputCodex( $value, $hasErrors ) {
 		return $this->relativeField->getInputCodex( $value, $hasErrors );
 	}
