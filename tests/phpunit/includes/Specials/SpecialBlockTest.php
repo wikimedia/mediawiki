@@ -332,7 +332,7 @@ class SpecialBlockTest extends SpecialPageTestBase {
 		$wrappedPage->target = $block->getTarget();
 		$fields = $wrappedPage->getFormFields();
 
-		$this->assertSame( '', $fields['Reason']['default'] );
+		$this->assertArrayNotHasKey( 'default', $fields['Reason'] );
 	}
 
 	public function testMaybeAlterFormDefaultsPartial() {
