@@ -18,7 +18,7 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 			'a',
 			<<<HTML
 			<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-				<select name="testfield">
+				<select name="testfield" id="mw-input-testfield-select">
 					<option value="other">htmlform-selectorother-other</option>
 					<option value="a" selected="">Apple</option>
 					<option value="b">Banana</option>
@@ -54,6 +54,11 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 		];
 	}
 
+	public function testLabelPointsToSelect() {
+		$field = $this->constructField( [ 'options' => [ 'Apple' => 'a' ], 'label' => 'Fruit' ] );
+		$this->assertStringContainsString( 'for="mw-input-testfield-select"', $field->getLabelHtml() );
+	}
+
 	public static function provideInputCodex(): iterable {
 		yield 'value in options' => [
 			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
@@ -61,7 +66,7 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 			false,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-					<select name="testfield" class="cdx-select">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 						<option value="other">htmlform-selectorother-other</option>
 						<option value="a" selected="">Apple</option>
 						<option value="b">Banana</option>
@@ -79,7 +84,7 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 			false,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-or-other my-field">
-					<select name="testfield" class="cdx-select">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 						<option value="other" selected="">htmlform-selectorother-other</option>
 						<option value="a">Apple</option>
 					</select>
@@ -96,7 +101,7 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 			true,
 			<<<HTML
 				<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-					<select name="testfield" class="cdx-select" disabled="" tabindex="3">
+					<select name="testfield" id="mw-input-testfield-select" class="cdx-select" disabled="" tabindex="3">
 						<option value="other" selected="">htmlform-selectorother-other</option>
 						<option value="a">Apple</option>
 					</select>
@@ -116,7 +121,7 @@ class HTMLSelectOrOtherFieldTest extends HTMLFormFieldTestCase {
 			<div class="mw-htmlform-field-HTMLSelectOrOtherField cdx-field">
 				<div class="cdx-field__control">
 					<div id="mw-input-testfield" class="mw-htmlform-select-or-other">
-						<select name="testfield" class="cdx-select">
+						<select name="testfield" id="mw-input-testfield-select" class="cdx-select">
 							<option value="other">htmlform-selectorother-other</option>
 							<option value="a" selected="">Apple</option>
 							<option value="b">Banana</option>

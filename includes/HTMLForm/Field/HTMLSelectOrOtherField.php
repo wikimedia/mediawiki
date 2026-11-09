@@ -51,7 +51,7 @@ class HTMLSelectOrOtherField extends HTMLTextField {
 
 		$selected = $valInSelect ? $value : 'other';
 
-		$select = new XmlSelect( $this->mName, false, $selected );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), $selected );
 		$select->addOptions( $this->getOptions() );
 
 		$tbAttribs = [ 'size' => $this->getSize() ];
@@ -90,6 +90,15 @@ class HTMLSelectOrOtherField extends HTMLTextField {
 			$wrapperAttribs,
 			"$select<br />\n$textbox"
 		);
+	}
+
+	/**
+	 * @inheritDoc
+	 *
+	 * The wrapper div has the field id, but a label cannot point to a div.
+	 */
+	protected function getLabelForId(): string {
+		return $this->mID . '-select';
 	}
 
 	/** @inheritDoc */
@@ -193,7 +202,7 @@ class HTMLSelectOrOtherField extends HTMLTextField {
 		$selected = $valInSelect ? $value : 'other';
 
 		// Create the <select> element.
-		$select = new XmlSelect( $this->mName, false, $selected );
+		$select = new XmlSelect( $this->mName, $this->getLabelForId(), $selected );
 		// TODO: Add support for error class once it's implemented in the Codex CSS-only Select.
 		$select->setAttribute( 'class', 'cdx-select' );
 		$select->addOptions( $this->getOptions() );
