@@ -555,12 +555,39 @@ class SpecialBlock extends FormSpecialPage {
 			'cssclass' => 'mw-block-confirm',
 		];
 
-		$this->maybeAlterFormDefaults( $a );
+		// Do not load the settings of a hidden block for a performer that cannot see it
+		if ( !$this->shouldHideTargetFromPerformer( $this->getAuthority(), $this->target ) ) {
+			$this->maybeAlterFormDefaults( $a );
+		}
 
 		// Allow extensions to add more fields
 		$this->getHookRunner()->onSpecialBlockModifyFormFields( $this, $a );
 
 		return $a;
+	}
+
+	/**
+	 * Check if a performer has the ability to see the target. If the performer doesn't have the
+	 * 'hideuser' right and the block on a user target is hidden, then the performer is disallowed
+	 * from seeing the block/target.
+	 *
+	 * @param Authority $performer
+	 * @param UserIdentity|string|null $target
+	 * @return bool
+	 */
+	private function shouldHideTargetFromPerformer( Authority $performer, $target = null ): bool {
+		// Nothing to hide if target isn't a User as only Users can be hidden
+		if ( !$target instanceof UserIdentity ) {
+			return false;
+		}
+
+		// If the authority has 'hideuser', this always returns false
+		if ( $performer->isAllowed( 'hideuser' ) ) {
+			return false;
+		}
+
+		$block = $this->blockStore->newFromTarget( $target );
+		return $block instanceof DatabaseBlock && $block->getHideName();
 	}
 
 	/**
