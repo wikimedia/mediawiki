@@ -8,12 +8,14 @@ namespace MediaWiki\Skin;
 
 use MediaWiki\Block\Block;
 use MediaWiki\Context\ContextSource;
+use MediaWiki\Context\IContextSource;
 use MediaWiki\HookContainer\ProtectedHookAccessorTrait;
 use MediaWiki\Html\Html;
 use MediaWiki\Language\Language;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Output\OutputStrategy;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Parser\Sanitizer;
 use MediaWiki\ResourceLoader as RL;
@@ -91,6 +93,21 @@ abstract class Skin extends ContextSource {
 	private $componentRegistry = null;
 
 	private ?ParserOptions $parserOptions = null;
+
+	private ?OutputStrategy $outputStrategy = null;
+
+	/**
+	 * @inheritDoc
+	 */
+	public function setContext( IContextSource $context ) {
+		// Reset context-derived caches so they are rebuilt for the new context.
+		// mRelevantUser and mRelevantTitle are intentionally not reset here —
+		// they are explicitly set by callers via setRelevantUser/setRelevantTitle
+		// and must survive a context swap.
+		$this->sidebar = null;
+		$this->languageLinks = null;
+		parent::setContext( $context );
+	}
 
 	/**
 	 * Get the current major version of Skin. This is used to manage changes
@@ -333,6 +350,11 @@ abstract class Skin extends ContextSource {
 	 *     - `user-interface-preferences`
 	 *     - `user-page`
 	 *     - `user-menu`
+	 *
+	 *  - `fragments`: Which fragments the skin supports for ESI rendering. Fragments
+	 *    are used to render parts of the skin that can be cached and reused across pages.
+	 *
+	 *     Default: `[]`
 	 */
 	public function __construct( $options = null ) {
 		if ( is_string( $options ) ) {
@@ -2465,6 +2487,7 @@ abstract class Skin extends ContextSource {
 			'scripts' => [],
 			'toc' => true,
 			'format' => 'html',
+			'fragments' => [],
 			'bodyClasses' => [],
 			'clientPrefEnabled' => false,
 			'responsive' => false,
@@ -2600,6 +2623,16 @@ abstract class Skin extends ContextSource {
 	public function getParserOptions(): ?ParserOptions {
 		return $this->parserOptions;
 	}
+
+	public function setOutputStrategy( OutputStrategy $outputStrategy ): void {
+		$this->outputStrategy = $outputStrategy;
+	}
+
+	protected function getOutputStrategy(): OutputStrategy {
+		$this->outputStrategy ??= MediaWikiServices::getInstance()->getOutputStrategy();
+		return $this->outputStrategy;
+	}
+
 }
 
 /** @deprecated class alias since 1.44 */

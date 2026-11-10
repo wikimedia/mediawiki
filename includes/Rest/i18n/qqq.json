@@ -183,6 +183,8 @@
 	"rest-param-desc-pagehistory-filter": "{{Experimental}} Page history filter parameter description",
 	"rest-param-desc-search-q": "{{Experimental}} Search phrase being searched",
 	"rest-param-desc-search-limit": "{{Experimental}} The number of items to be returned",
+	"rest-param-desc-skin-name": "{{Experimental}} The Skin name",
+	"rest-param-desc-skin-fragment-name": "{{Experimental}} The HTML Fragment name",
 	"rest-param-desc-transform-from": "{{Experimental}} Transform from parameter description",
 	"rest-param-desc-transform-format": "{{Experimental}} Transform format parameter description",
 	"rest-param-desc-transform-title": "{{Experimental}} Transform title parameter description",

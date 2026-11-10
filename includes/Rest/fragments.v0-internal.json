@@ -11,6 +11,21 @@
 		}
 	],
 	"paths": {
+		"/{skin}/{fragment}": {
+			"get": {
+				"tags": [
+					"HTML Fragments"
+				],
+				"handler": {
+					"class": "MediaWiki\\Rest\\Handler\\SkinFragmentHandler",
+					"services": [
+						"SkinFactory",
+						"OutputStrategy",
+						"SessionManager"
+					]
+				}
+			}
+		},
 		"/user_bar": {
 			"get": {
 				"tags": [

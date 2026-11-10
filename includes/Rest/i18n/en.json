@@ -178,6 +178,8 @@
 	"rest-param-desc-pagehistory-filter": "Use a filter to return only revisions tagged as (reverted, anonymous, bot, minor). Accepts one filter per request.",
 	"rest-param-desc-search-q": "Search terms",
 	"rest-param-desc-search-limit": "Maximum number of search results to return, between 1 and 100. Default: 50",
+	"rest-param-desc-skin-name": "Skin name",
+	"rest-param-desc-skin-fragment-name": "Page fragment name",
 	"rest-param-desc-transform-from": "Transform from",
 	"rest-param-desc-transform-format": "Transform format",
 	"rest-param-desc-transform-title": "Transform title",

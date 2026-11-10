@@ -3,8 +3,13 @@
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Output\OutputStrategy;
+use MediaWiki\Request\FauxRequest;
+use MediaWiki\Skin\Fragments\SkinSupportingFragments;
 use MediaWiki\Skin\SkinMustache;
+use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
+use MediaWiki\User\User;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -13,6 +18,17 @@ use PHPUnit\Framework\MockObject\MockObject;
  * @group Database
  */
 class SkinMustacheTest extends MediaWikiIntegrationTestCase {
+
+	use TempUserTestTrait;
+
+	private const ESI_INCLUDE = '<!--esi <esi:include src="/esi/test/foobar" /> -->';
+
+	protected function setUp(): void {
+		parent::setUp();
+
+		// Avoid failures if CentralAuth is loaded and configured to use SUL3
+		$this->clearHook( 'AuthManagerFilterProviders' );
+	}
 
 	/**
 	 * @param string $html
@@ -125,5 +141,100 @@ class SkinMustacheTest extends MediaWikiIntegrationTestCase {
 		foreach ( $searchData as $key => $_ ) {
 			$this->validateTemplateData( $searchData, $key );
 		}
+	}
+
+	/**
+	 * A skin for the given user. Its page template is
+	 * tests/phpunit/data/templates/skin_fragments.mustache, which prints ANON or USER
+	 * and then the foobar fragment ("hello world!").
+	 *
+	 * @param User $user
+	 * @param string|null $mode Value of $wgOutputUseFragments. Null turns fragments off.
+	 * @param string[] $fragments
+	 */
+	private function newFragmentSkin(
+		User $user,
+		?string $mode,
+		array $fragments = [ 'foobar' ]
+	): SkinMustache {
+		$this->overrideConfigValue( MainConfigNames::OutputUseFragments, $mode );
+
+		$context = new RequestContext();
+		$context->setTitle( Title::makeTitle( NS_MAIN, 'Mustache skin' ) );
+		$context->setUser( $user );
+
+		$options = [
+			'name' => 'test',
+			'templateDirectory' => dirname( __DIR__, 2 ) . '/data/templates',
+			'template' => 'skin_fragments',
+			'fragments' => $fragments,
+		];
+		$skin = new class( $options ) extends SkinMustache implements SkinSupportingFragments {
+			public function getTemplateData() {
+				return [ 'is-anon' => $this->getUser()->isAnon() ];
+			}
+		};
+		$context->setSkin( $skin );
+		$skin->setContext( $context );
+
+		return $skin;
+	}
+
+	public function testGenerateHTMLWithFragmentsDisabled() {
+		$skin = $this->newFragmentSkin( new User(), null );
+
+		$html = $skin->generateHTML();
+
+		$this->assertStringContainsString( 'hello world!', $html );
+		$this->assertStringNotContainsString( 'esi:include', $html );
+	}
+
+	public function testGenerateHTMLWrapsFragmentForAnonymousUser() {
+		$skin = $this->newFragmentSkin( new User(), OutputStrategy::MODE_ESI );
+
+		$html = $skin->generateHTML();
+
+		$this->assertStringContainsString( self::ESI_INCLUDE, $html );
+		$this->assertStringContainsString(
+			"<!--esi <esi:remove> -->hello world!\n<!--esi </esi:remove> -->", $html
+		);
+	}
+
+	public function testGenerateHTMLDoesNotWrapFragmentForNamedUser() {
+		$skin = $this->newFragmentSkin( $this->getTestUser()->getUser(), OutputStrategy::MODE_ESI );
+
+		$html = $skin->generateHTML();
+
+		$this->assertStringContainsString( 'USER hello world!', $html );
+		$this->assertStringNotContainsString( 'esi:include', $html );
+	}
+
+	private function newTempUser(): User {
+		$this->enableAutoCreateTempUser();
+		$status = $this->getServiceContainer()->getTempUserCreator()
+			->create( null, new FauxRequest() );
+
+		$this->assertStatusOK( $status );
+		return $status->getUser();
+	}
+
+	public function testGenerateHTMLRendersTempUserPageAsAnonymous() {
+		$tempUser = $this->newTempUser();
+		$skin = $this->newFragmentSkin( $tempUser, OutputStrategy::MODE_ESI );
+
+		$html = $skin->generateHTML();
+
+		$this->assertStringContainsString( 'ANON ' . self::ESI_INCLUDE, $html );
+		$this->assertSame( $tempUser, $skin->getUser() );
+	}
+
+	public function testGenerateHTMLRendersTempUserPageAsAnonymousWithoutSkinFragments() {
+		$tempUser = $this->newTempUser();
+		$skin = $this->newFragmentSkin( $tempUser, OutputStrategy::MODE_ESI, [] );
+
+		$html = $skin->generateHTML();
+
+		$this->assertSame( 'ANON', trim( $html ) );
+		$this->assertSame( $tempUser, $skin->getUser() );
 	}
 }

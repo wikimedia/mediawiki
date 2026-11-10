@@ -2962,6 +2962,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\Rest\\Handler\\SitemapHandlerBase' => __DIR__ . '/includes/Rest/Handler/SitemapHandlerBase.php',
 	'MediaWiki\\Rest\\Handler\\SitemapIndexHandler' => __DIR__ . '/includes/Rest/Handler/SitemapIndexHandler.php',
 	'MediaWiki\\Rest\\Handler\\SitemapPageHandler' => __DIR__ . '/includes/Rest/Handler/SitemapPageHandler.php',
+	'MediaWiki\\Rest\\Handler\\SkinFragmentHandler' => __DIR__ . '/includes/Rest/Handler/SkinFragmentHandler.php',
 	'MediaWiki\\Rest\\Handler\\TransformHandler' => __DIR__ . '/includes/Rest/Handler/TransformHandler.php',
 	'MediaWiki\\Rest\\Handler\\TransformHtmlToWikitextHandler' => __DIR__ . '/includes/Rest/Handler/TransformHtmlToWikitextHandler.php',
 	'MediaWiki\\Rest\\Handler\\TransformHtmlToWikitextRevisionHandler' => __DIR__ . '/includes/Rest/Handler/TransformHtmlToWikitextRevisionHandler.php',

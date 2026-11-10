@@ -798,6 +798,7 @@ class SkinTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValues( [
 			MainConfigNames::UploadNavigationUrl => false,
 			MainConfigNames::EnableUploads => false,
+			MainConfigNames::OutputUseFragments => null,
 		] );
 
 		$skin = new class extends Skin {

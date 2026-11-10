@@ -3188,6 +3188,7 @@ class OutputPage extends ContextSource {
 			}
 
 			$sk = $this->getSkin();
+			$sk->setOutputStrategy( MediaWikiServices::getInstance()->getOutputStrategy() );
 			$skinOptions = $sk->getOptions();
 
 			if ( $skinOptions['format'] === 'json' ) {

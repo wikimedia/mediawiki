@@ -11,5 +11,7 @@ namespace MediaWiki\Skin\Fragments;
  * @since 1.48
  */
 interface SkinSupportingFragments {
-	public function getFragment( string $fragment, array $templateData ): string;
+
+	public function getFragment( string $fragmentName, array $templateData ): string;
+
 }

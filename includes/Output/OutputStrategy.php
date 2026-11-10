@@ -24,11 +24,12 @@ class OutputStrategy {
 			// when fragmentsSupported is null, false or an empty string
 			return false;
 		}
+
 		$selectedSkin = $context->getSkin();
 		if ( !$selectedSkin instanceof SkinSupportingFragments ) {
 			return false;
 		}
-		// @TODO Add a config to limit by skin
+
 		$user = $context->getUser();
 		return $user->isAnon() || $user->isTemp();
 	}

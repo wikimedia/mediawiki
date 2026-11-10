@@ -9,6 +9,7 @@
 namespace MediaWiki\Skin;
 
 use InvalidArgumentException;
+use MediaWiki\Context\IContextSource;
 use MediaWiki\Debug\MWDebug;
 use MediaWiki\Html\Html;
 use MediaWiki\Language\LanguageCode;
@@ -70,6 +71,18 @@ class SkinTemplate extends Skin {
 	private $contentNavigationCached;
 	/** @var array|null */
 	private $portletsCached;
+
+	/**
+	 * @inheritDoc
+	 */
+	public function setContext( IContextSource $context ) {
+		// reset any cached data from previous runs since we have
+		// changed the context.
+		$this->portletsCached = null;
+		$this->contentNavigationCached = null;
+		$this->templateContextSet = false;
+		parent::setContext( $context );
+	}
 
 	/**
 	 * Create the template engine object; we feed it a bunch of data
@@ -140,6 +153,7 @@ class SkinTemplate extends Skin {
 	 * render method can rewrite this method, for example to use
 	 * TemplateParser::processTemplate
 	 * @since 1.35
+	 *
 	 * @return string HTML is the contents of the body tag e.g. <body>...</body>
 	 */
 	public function generateHTML() {

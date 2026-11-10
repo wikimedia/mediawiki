@@ -78,6 +78,8 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
+		// Disable ESI - to check it is ESI ready. ESI mode will ignore problems.
+		$this->setMwGlobals( 'wgOutputUseFragments', null );
 		// Avoid failures if CentralAuth is loaded and configured to use SUL3
 		$this->clearHook( 'AuthManagerFilterProviders' );
 	}
