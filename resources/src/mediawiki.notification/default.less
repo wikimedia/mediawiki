@@ -83,3 +83,33 @@
 	background-color: @background-color-notice-subtle;
 	border-color: @border-color-notice;
 }
+
+// Show notifications at the bottom of the screen on mobile, where the header uses the top.
+@media screen and ( max-width: @max-width-breakpoint-mobile ) {
+	.mw-notification-area {
+		// Ignore the scroll-based layout mode, which expects a top position.
+		position: fixed;
+		top: auto;
+		bottom: 0;
+		left: 0;
+		width: auto;
+	}
+
+	// Override the `top` that skins set for the layout mode.
+	.mw-notification-area.mw-notification-area-layout {
+		top: auto;
+	}
+
+	.mw-notification {
+		transform: translateY( 35px );
+	}
+
+	.mw-notification-visible {
+		transform: translateY( 0 );
+	}
+
+	// Repeat the rule, so that `.mw-notification` above does not override it.
+	.mw-notification-replaced {
+		transform: translateY( -35px );
+	}
+}
