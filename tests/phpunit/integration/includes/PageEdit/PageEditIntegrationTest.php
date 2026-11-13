@@ -6,6 +6,8 @@ use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\EditPage\IEditObject;
+use MediaWiki\MainConfigNames;
+use MediaWiki\MainConfigSchema;
 use MediaWiki\Page\PageIdentityValue;
 use MediaWiki\Page\ProperPageIdentity;
 use MediaWiki\PageEdit\PageEdit;
@@ -13,6 +15,7 @@ use MediaWiki\PageEdit\PageEditContent;
 use MediaWiki\PageEdit\PageEditFactory;
 use MediaWiki\PageEdit\PageEditInputs;
 use MediaWiki\Revision\RevisionStore;
+use MediaWiki\Tests\Mocks\Content\DummySerializeErrorContentHandler;
 use MediaWiki\Title\Title;
 use MediaWiki\User\Options\StaticUserOptionsLookup;
 use MediaWikiIntegrationTestCase;
@@ -33,6 +36,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 	private function newPageEdit(
 		ProperPageIdentity $page,
 		TestUser $user,
+		?string $contentModel = null,
 		?IContextSource $context = null,
 		?string $edittime = null,
 		?int $editRevId = null,
@@ -47,7 +51,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 		$context->setUser( $user->getUser() );
 		$inputs = ( new PageEditInputs(
 			authority: $user->getAuthority(),
-			content: PageEditContent::fromText( $text, $wikiPage->getTitle()->getContentModel() ),
+			content: PageEditContent::fromText( $text, $contentModel ?? $wikiPage->getTitle()->getContentModel() ),
 			context: $context,
 			page: $wikiPage,
 			summary: $summary,
@@ -302,6 +306,24 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 			[ true ],
 			[ false ]
 		];
+	}
+
+	public function testCannotUnserializeContent() {
+		$this->overrideConfigValue( MainConfigNames::ContentHandlers, [
+			'testing' => DummySerializeErrorContentHandler::class
+		] + MainConfigSchema::getDefaultValue( MainConfigNames::ContentHandlers ) );
+
+		$pageEdit = $this->newPageEdit(
+			$this->getNonexistingTestPage(),
+			$this->getTestUser(),
+			contentModel: 'testing',
+		);
+
+		$result = $pageEdit->edit();
+		$this->assertStatusError( 'content-failed-to-parse', $result->getStatus() );
+		$this->assertNull( $result->getContent() );
+		$this->assertFalse( $result->isConflict() );
+		$this->assertNull( $result->isNullEdit() );
 	}
 
 }
