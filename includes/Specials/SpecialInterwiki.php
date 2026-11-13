@@ -505,7 +505,10 @@ class SpecialInterwiki extends SpecialPage {
 			$this->getOutput()->addHTML(
 				Html::rawElement(
 					'h2',
-					[ 'class' => 'interwikitable-global' ],
+					[
+						'class' => 'interwikitable-global',
+						'id' => 'mw-interwiki-global-links'
+					],
 					$this->msg( 'interwiki-global-links' )->parse()
 				)
 			);
@@ -521,7 +524,10 @@ class SpecialInterwiki extends SpecialPage {
 				$this->getOutput()->addHTML(
 					Html::rawElement(
 						'h2',
-						[ 'class' => 'interwikitable-local' ],
+						[
+							'class' => 'interwikitable-local',
+							'id' => 'mw-interwiki-local-links'
+						],
 						$this->msg( 'interwiki-local-links' )->parse()
 					)
 				);
@@ -530,7 +536,10 @@ class SpecialInterwiki extends SpecialPage {
 				$this->getOutput()->addHTML(
 					Html::rawElement(
 						'h2',
-						[ 'class' => 'interwikitable-local' ],
+						[
+							'class' => 'interwikitable-local',
+							'id' => 'mw-interwiki-local-links'
+						],
 						$this->msg( 'interwiki-links' )->parse()
 					)
 				);
@@ -552,7 +561,10 @@ class SpecialInterwiki extends SpecialPage {
 			$this->getOutput()->addHTML(
 				Html::rawElement(
 					'h2',
-					[ 'class' => 'interwikitable-language' ],
+						[
+							'class' => 'interwikitable-language',
+							'id' => 'mw-interwiki-language-links'
+						],
 					$this->msg( $header )->parse()
 				)
 			);
