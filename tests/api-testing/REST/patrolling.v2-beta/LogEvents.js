@@ -158,7 +158,7 @@ describe( 'patrolling.v2-beta logevents', () => {
 				assert.notProperty( body, 'items' );
 				assert.equal( body.logid, firstEntryId );
 				assert.equal( body.type, 'delete' );
-				assert.sameTitle( body.title, firstTitle );
+				assert.sameTitle( body.page.title, firstTitle );
 				assert.equal( body.user, mindy.username );
 
 				// eslint-disable-next-line no-unused-expressions

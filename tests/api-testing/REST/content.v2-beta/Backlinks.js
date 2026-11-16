@@ -21,7 +21,8 @@ describe( 'GET /pages/{title}/backlinks', () => {
 	let client, bob;
 
 	const backlinksUrl = ( title ) => `${ pathPrefix }/pages/${ utils.dbkey( title ) }/backlinks`;
-	const titles = ( body ) => body.items.map( ( item ) => item.title );
+	// Pages are shared vocabulary page references, with titles in DB key form (T440117)
+	const titles = ( body ) => body.items.map( ( item ) => item.page.title.replace( /_/g, ' ' ) );
 
 	before( async () => {
 		bob = await action.bob();
@@ -53,9 +54,9 @@ describe( 'GET /pages/{title}/backlinks', () => {
 			] );
 
 			// Each item identifies the linking page.
-			const item = body.items.find( ( i ) => i.title === linksToEsther1 );
+			const item = body.items.find( ( i ) => i.page.title === utils.dbkey( linksToEsther1 ) );
 			assert.isNumber( item.pageid );
-			assert.equal( item.ns, 0 );
+			assert.equal( item.page.namespace, 0 );
 
 			// Everything fits on one page, so there is nothing to continue.
 			assert.isNull( body.pagination.next );

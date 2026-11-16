@@ -35,9 +35,10 @@ class ApiQueryBacklinksTest extends ApiTestCase {
 
 		// Each item identifies a linking page. This is the essential assertion:
 		// the item schema was injected into the list envelope.
-		$this->assertSame( [ 'pageid', 'ns', 'title' ], $itemsSchema['items']['required'] );
+		$this->assertSame( [ 'pageid', 'page' ], $itemsSchema['items']['required'] );
 		$this->assertSame( 'integer', $itemsSchema['items']['properties']['pageid']['type'] );
-		$this->assertSame( 'integer', $itemsSchema['items']['properties']['ns']['type'] );
-		$this->assertSame( 'string', $itemsSchema['items']['properties']['title']['type'] );
+		$page = $itemsSchema['items']['properties']['page'];
+		$this->assertSame( 'integer', $page['properties']['namespace']['type'] );
+		$this->assertSame( 'string', $page['properties']['title']['type'] );
 	}
 }

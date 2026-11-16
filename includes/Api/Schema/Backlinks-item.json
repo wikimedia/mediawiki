@@ -1,10 +1,17 @@
 {
 	"type": "object",
-	"required": [ "pageid", "ns", "title" ],
+	"required": [ "pageid", "page" ],
 	"properties": {
 		"pageid": { "type": "integer" },
-		"ns": { "type": "integer", "description": "Namespace number" },
-		"title": { "type": "string", "description": "Prefixed page title" },
+		"page": {
+			"type": "object",
+			"x-comment": "The PageReference of the shared vocabulary, https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json#/$defs/PageReference. Inlined until that URL resolves, see includes/Rest/schemas/vocabulary-v1-beta.json.",
+			"required": [ "namespace", "title" ],
+			"properties": {
+				"namespace": { "type": "integer", "description": "Namespace number" },
+				"title": { "type": "string", "description": "Title with the namespace prefix, with underscores" }
+			}
+		},
 		"redirect": {
 			"type": "boolean",
 			"description": "Only present, and true, if the page is a redirect."
@@ -14,11 +21,17 @@
 			"description": "Pages that link to this redirect. Only present if requested with the redirect parameter.",
 			"items": {
 				"type": "object",
-				"required": [ "pageid", "ns", "title" ],
+				"required": [ "pageid", "page" ],
 				"properties": {
 					"pageid": { "type": "integer" },
-					"ns": { "type": "integer" },
-					"title": { "type": "string" },
+					"page": {
+						"type": "object",
+						"required": [ "namespace", "title" ],
+						"properties": {
+							"namespace": { "type": "integer" },
+							"title": { "type": "string" }
+						}
+					},
 					"redirect": { "type": "boolean" }
 				}
 			}

@@ -8,11 +8,15 @@
 
 namespace MediaWiki\Api;
 
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabTerm;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use stdClass;
+use Wikimedia\Assert\Assert;
+use Wikimedia\Assert\ParameterAssertionException;
 use Wikimedia\Rdbms\IDatabase;
 use Wikimedia\Rdbms\IExpression;
 use Wikimedia\Rdbms\IReadableDatabase;
@@ -495,12 +499,27 @@ abstract class ApiQueryBase extends ApiBase {
 	 * Add information (title and namespace) about a Title object to a
 	 * result array
 	 * @param array &$arr Result array à la ApiResult
-	 * @param Title $title
+	 * @param Title $title A page of this wiki. Passing an interwiki title is deprecated
+	 *  since 1.48: it is not a page of the vocabulary, so it gets the old ns and title keys.
 	 * @param string $prefix Module prefix
+	 * @throws ParameterAssertionException If the array already has the key of the page
 	 */
 	public static function addTitleInfo( &$arr, $title, $prefix = '' ) {
-		$arr[$prefix . 'ns'] = $title->getNamespace();
-		$arr[$prefix . 'title'] = $title->getPrefixedText();
+		// Other dialects than the action API's nest the page under the prefix, or under 'page'
+		$key = rtrim( $prefix, '_' ) ?: 'page';
+		Assert::parameter( !array_key_exists( $key, $arr ), '$arr', "already has a '$key' key" );
+		if ( $title->isExternal() ) {
+			wfDeprecatedMsg( __METHOD__ . ' with an interwiki title is deprecated, ' .
+				'add its namespace and title yourself', '1.48' );
+			$arr[$prefix . 'ns'] = $title->getNamespace();
+			$arr[$prefix . 'title'] = $title->getPrefixedText();
+			return;
+		}
+		// Shared between calls, a result can hold thousands of titles
+		static $options = [];
+		$options[$prefix] ??= [ 'fields' => [ 'id' => false ], 'prefix' => $prefix ];
+		$arr[$key] = VocabTerm::pageReference( $title )
+			->withOptionsFor( VocabDialect::ActionLegacy, $options[$prefix] );
 	}
 
 	/**

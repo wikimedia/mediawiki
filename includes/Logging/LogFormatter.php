@@ -1044,7 +1044,16 @@ class LogFormatter {
 					$title = SpecialPage::getTitleFor( 'Badtitle', $value );
 				}
 				$value = [];
-				ApiQueryBase::addTitleInfo( $value, $title, "{$name}_" );
+				if ( $title->isExternal() ) {
+					// A page of another wiki, not part of the vocabulary: keep the keys the API has always had.
+					// The namespace of an external title is meaningless (always 0), but clients
+					// may rely on the key being present, so it is kept for compatibility.
+					// TODO: Find a better representation for REST mode, e.g. an ExternalLink vocabulary term.
+					$value["{$name}_ns"] = $title->getNamespace();
+					$value["{$name}_title"] = $title->getPrefixedText();
+				} else {
+					ApiQueryBase::addTitleInfo( $value, $title, "{$name}_" );
+				}
 				return $value;
 
 			case 'user':

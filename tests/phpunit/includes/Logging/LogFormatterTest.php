@@ -394,7 +394,10 @@ class LogFormatterTest extends MediaWikiLangTestCase {
 		ApiResult::setIndexedTagName( $expected, 'param' );
 		ApiResult::setArrayType( $expected, 'assoc' );
 
-		$this->assertEquals( $expected, $formatter->formatParametersForApi() );
+		// As API clients see them, with vocabulary terms rendered
+		$result = new ApiResult( false );
+		$result->addValue( null, 'params', $formatter->formatParametersForApi() );
+		$this->assertEquals( $expected, $result->getResultData( [ 'params' ] ) );
 	}
 
 	public static function provideApiParamFormatting() {

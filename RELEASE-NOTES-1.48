@@ -220,6 +220,12 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 === Action API internal changes in 1.48 ===
 
+* ApiQueryBase::addTitleInfo() now adds a VocabTerm to the array, under the
+  prefix or 'page', instead of the namespace and title. The same applies to
+  page parameters in LogFormatter::formatParametersForApi(). Read such arrays
+  through ApiResult::getResultData() to get the values as clients see them.
+  It throws if the array already has that key. api.php output does not
+  change. (T440117)
 * …
 
 === Languages updated in 1.48 ===
@@ -357,6 +363,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 === Deprecations in 1.48 ===
 
+* Passing an interwiki title to ApiQueryBase::addTitleInfo() is deprecated,
+  since it is not a page of the wiki. Add its namespace and title to the
+  array directly instead. (T440117)
 * Xml::escapeTagsOnly() is unused and has been deprecated.
 * The SpecialWhatLinksHereQuery hook has been deprecated. Use the
   SpecialWhatLinksHereBacklinkQuery hook instead.

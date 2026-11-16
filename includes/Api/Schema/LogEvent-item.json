@@ -2,8 +2,16 @@
 	"type": "object",
 	"properties": {
 		"logid": { "type": "integer", "description": "Log entry ID. Only present if requested with the ids prop." },
-		"ns": { "type": "integer", "description": "Namespace of the target page. Only present if requested with the title prop." },
-		"title": { "type": "string", "description": "Prefixed title of the target page. Only present if requested with the title prop." },
+		"page": {
+			"type": "object",
+			"description": "The target page. Only present if requested with the title prop.",
+			"x-comment": "The PageReference of the shared vocabulary, https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json#/$defs/PageReference. Inlined until that URL resolves.",
+			"required": [ "namespace", "title" ],
+			"properties": {
+				"namespace": { "type": "integer", "description": "Namespace ID" },
+				"title": { "type": "string", "description": "Title with the namespace prefix, with underscores" }
+			}
+		},
 		"pageid": { "type": "integer", "description": "ID of the page that has the target title now, 0 if there is none. Only present if requested with the ids prop." },
 		"logpage": { "type": "integer", "description": "ID of the target page when the entry was made, 0 if there was none. Only present if requested with the ids prop." },
 		"revid": { "type": "integer", "description": "ID of the revision the entry is about, if there is one. Only present if requested with the ids prop." },

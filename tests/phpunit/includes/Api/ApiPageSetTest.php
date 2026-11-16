@@ -205,6 +205,13 @@ class ApiPageSetTest extends ApiTestCase {
 		$this->assertSame( $expectedRedirects, $pageSet->getRedirectTitlesAsResult() );
 	}
 
+	/** The data as clients see it, with vocabulary terms rendered */
+	private static function render( array $data ): array {
+		$result = new ApiResult( false );
+		$result->addValue( null, 'data', $data );
+		return $result->getResultData( [ 'data' ] );
+	}
+
 	public function testSpecialRedirects() {
 		$id1 = $this->editPage( 'UTApiPageSet', 'UTApiPageSet in the default language' )
 			->getNewRevision()->getPageId();
@@ -237,7 +244,7 @@ class ApiPageSetTest extends ApiTestCase {
 			[ 'ns' => NS_SPECIAL, 'title' => 'Special:MyPage', 'special' => true ],
 			[ 'ns' => NS_SPECIAL, 'title' => 'Special:MyTalk/subpage', 'special' => true ],
 			[ 'ns' => NS_SPECIAL, 'title' => 'Special:MyLanguage/UTApiPageSet', 'special' => true ],
-		], $pageSet->getInvalidTitlesAndRevisions() );
+		], self::render( $pageSet->getInvalidTitlesAndRevisions() ) );
 		$this->assertEquals( [
 		], $pageSet->getAllTitlesByNamespace() );
 
@@ -255,7 +262,7 @@ class ApiPageSetTest extends ApiTestCase {
 			[ 'ns' => NS_SPECIAL, 'title' => 'Special:MyContributions', 'special' => true ],
 			[ 'ns' => NS_USER, 'title' => "User:$userName", 'missing' => true ],
 			[ 'ns' => NS_USER_TALK, 'title' => "User talk:$userName/subpage", 'missing' => true ],
-		], $pageSet->getInvalidTitlesAndRevisions() );
+		], self::render( $pageSet->getInvalidTitlesAndRevisions() ) );
 		$this->assertEquals( [
 			NS_MAIN => [ 'UTApiPageSet' => $id1 ],
 			NS_USER => [ $userDbkey => -2 ],
@@ -276,7 +283,7 @@ class ApiPageSetTest extends ApiTestCase {
 			[ 'ns' => NS_SPECIAL, 'title' => 'Special:MyContributions', 'special' => true ],
 			[ 'ns' => NS_USER, 'title' => "User:$userName", 'missing' => true ],
 			[ 'ns' => NS_USER_TALK, 'title' => "User talk:$userName/subpage", 'missing' => true ],
-		], $pageSet->getInvalidTitlesAndRevisions() );
+		], self::render( $pageSet->getInvalidTitlesAndRevisions() ) );
 		$this->assertEquals( [
 			NS_MAIN => [ 'UTApiPageSet/de' => $id2 ],
 			NS_USER => [ $userDbkey => -2 ],

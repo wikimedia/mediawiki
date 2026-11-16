@@ -2,8 +2,16 @@
 	"type": "object",
 	"properties": {
 		"pageid": { "type": "integer", "description": "ID of the member page. Only present if requested with the ids prop." },
-		"ns": { "type": "integer", "description": "Namespace of the member page. Only present if requested with the title prop." },
-		"title": { "type": "string", "description": "Prefixed title of the member page. Only present if requested with the title prop." },
+		"page": {
+			"type": "object",
+			"description": "The member page. Only present if requested with the title prop.",
+			"x-comment": "The PageReference of the shared vocabulary, https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json#/$defs/PageReference. Inlined until that URL resolves.",
+			"required": [ "namespace", "title" ],
+			"properties": {
+				"namespace": { "type": "integer", "description": "Namespace ID" },
+				"title": { "type": "string", "description": "Title with the namespace prefix, with underscores" }
+			}
+		},
 		"sortkey": {
 			"type": "string",
 			"description": "Sort key of the member in the category, as a hexadecimal string. Only present if requested with the sortkey prop."

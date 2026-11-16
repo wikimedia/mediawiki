@@ -161,7 +161,7 @@ describe( 'navigation.v2-beta categories', () => {
 				assert.match( header[ 'content-type' ], /^application\/json/ );
 
 				assert.sameMembers(
-					body.items.map( ( item ) => utils.dbkey( item.title ) ),
+					body.items.map( ( item ) => utils.dbkey( item.page.title ) ),
 					[ firstMember, secondMember, `Category:${ subcategoryName }` ].map( utils.dbkey )
 				);
 
@@ -175,7 +175,7 @@ describe( 'navigation.v2-beta categories', () => {
 				assert.equal( res.status, 200, res.text );
 				assert.lengthOf( res.body.items, 1 );
 				assert.equal( res.body.items[ 0 ].type, 'subcat' );
-				assert.sameTitle( res.body.items[ 0 ].title, `Category:${ subcategoryName }` );
+				assert.sameTitle( res.body.items[ 0 ].page.title, `Category:${ subcategoryName }` );
 			} );
 
 			it( 'should return no members for a category that does not exist', async () => {

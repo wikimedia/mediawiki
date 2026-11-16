@@ -140,7 +140,7 @@ abstract class LogFormatterTestCase extends MediaWikiLangTestCase {
 
 		$this->assertSame( // ensure types and array key order
 			$extra['api'],
-			self::removeApiMetaData( $formatter->formatParametersForApi() ),
+			self::removeApiMetaData( self::renderVocabTerms( $formatter->formatParametersForApi() ) ),
 			'Api log params is equal to expected array'
 		);
 
@@ -208,6 +208,15 @@ abstract class LogFormatterTestCase extends MediaWikiLangTestCase {
 		$html = str_replace( '&quot;', '"', $html );
 		$html = preg_replace( '/\xE2\x80[\x8E\x8F]/', '', $html ); // Strip lrm/rlm
 		return trim( strip_tags( $html ) );
+	}
+
+	/**
+	 * The parameters as API clients see them, with vocabulary terms rendered.
+	 */
+	protected static function renderVocabTerms( array $params ): array {
+		$result = new ApiResult( false );
+		$result->addValue( null, 'params', $params );
+		return $result->getResultData( [ 'params' ] );
 	}
 
 	protected static function removeApiMetaData( $val ) {
