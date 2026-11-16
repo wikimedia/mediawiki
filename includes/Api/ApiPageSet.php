@@ -1452,7 +1452,8 @@ class ApiPageSet extends ApiBase {
 	 */
 	public function populateGeneratorData( &$result, array $path = [] ) {
 		if ( $result instanceof ApiResult ) {
-			$data = $result->getResultData( $path );
+			// Keep vocabulary terms, entries may be added back below
+			$data = $result->getResultData( $path, [ 'Dialect' => false ] );
 			if ( $data === null ) {
 				return true;
 			}

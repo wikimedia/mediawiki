@@ -631,7 +631,10 @@ class ApiMain extends ApiBase {
 		$this->statsFactory = $services->getStatsFactory();
 
 		$this->mResult =
-			new ApiResult( $this->getConfig()->get( MainConfigNames::APIMaxResultSize ) );
+			new ApiResult(
+				$this->getConfig()->get( MainConfigNames::APIMaxResultSize ),
+				$services->getVocabRendererFactory()
+			);
 
 		// Setup uselang. This doesn't use $this->getParameter()
 		// because we're not ready to handle errors yet.

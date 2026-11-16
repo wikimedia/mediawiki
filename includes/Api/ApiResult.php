@@ -8,6 +8,10 @@ namespace MediaWiki\Api;
 
 use Exception;
 use InvalidArgumentException;
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabRenderer;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
+use MediaWiki\Api\Vocab\VocabTerm;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use RuntimeException;
@@ -157,8 +161,13 @@ class ApiResult implements ApiSerializable {
 
 	/**
 	 * @param int|false $maxSize Maximum result "size", or false for no limit
+	 * @param VocabRendererFactory|null $vocabRendererFactory Renders VocabTerm values when
+	 *  the result is read (since 1.48, experimental, see T440117)
 	 */
-	public function __construct( $maxSize ) {
+	public function __construct(
+		$maxSize,
+		private ?VocabRendererFactory $vocabRendererFactory = null,
+	) {
 		$this->maxSize = $maxSize;
 		$this->reset();
 	}
@@ -242,26 +251,45 @@ class ApiResult implements ApiSerializable {
 	 *  - 'none': Do not strip metadata.
 	 *  - 'bc': Like 'all', but leave certain pre-1.25 keys.
 	 *
+	 * Dialect: (VocabDialect|false) The dialect to render VocabTerm values in,
+	 *  VocabDialect::ActionLegacy by default. False keeps the terms, for code that
+	 *  reads values in order to add them back, or renders them itself, like the REST
+	 *  adapters. Experimental, see T440117.
+	 *
 	 * @since 1.25
 	 * @param array|string|null $path Path to fetch, see ApiResult::addValue
 	 * @param array $transforms See above
 	 * @return mixed Result data, or null if not found
 	 */
 	public function getResultData( $path = [], $transforms = [] ) {
+		$dialect = $transforms['Dialect'] ?? VocabDialect::ActionLegacy;
+		$renderer = $dialect === false ? null : $this->getVocabRendererFactory()->getRenderer( $dialect );
+
 		$path = (array)$path;
+
 		if ( !$path ) {
-			return self::applyTransformations( $this->data, $transforms );
+			return self::applyTransformations( $this->data, $transforms, $renderer );
 		}
 
 		$last = array_pop( $path );
 		$ret = &$this->path( $path, 'dummy' );
+
 		if ( !isset( $ret[$last] ) ) {
 			return null;
 		} elseif ( is_array( $ret[$last] ) ) {
-			return self::applyTransformations( $ret[$last], $transforms );
+			return self::applyTransformations( $ret[$last], $transforms, $renderer );
+		} elseif ( $ret[$last] instanceof VocabTerm && $renderer ) {
+			$rendered = $renderer->render( $ret[$last] );
+			return is_array( $rendered ) ? self::applyTransformations( $rendered, $transforms ) : $rendered;
 		} else {
 			return $ret[$last];
 		}
+	}
+
+	private function getVocabRendererFactory(): VocabRendererFactory {
+		// shortcut: global fallback for results not created by ApiMain, inject where it matters
+		$this->vocabRendererFactory ??= MediaWikiServices::getInstance()->getVocabRendererFactory();
+		return $this->vocabRendererFactory;
 	}
 
 	/**
@@ -315,9 +343,12 @@ class ApiResult implements ApiSerializable {
 					"Conflicting keys ($keys) when attempting to merge element $name"
 				);
 			}
-		} elseif ( $value !== $arr[$name] ) {
+		} elseif ( $value instanceof VocabTerm ? $value != $arr[$name] : $value !== $arr[$name] ) {
+			// Terms are new objects each time, so the same page added twice is equal, not identical
+			$describe = static fn ( $v ) => is_object( $v ) ? get_debug_type( $v ) : $v;
 			throw new RuntimeException(
-				"Attempting to add element $name=$value, existing value is {$arr[$name]}"
+				"Attempting to add element $name={$describe( $value )}, " .
+					"existing value is {$describe( $arr[$name] )}"
 			);
 		}
 	}
@@ -328,6 +359,11 @@ class ApiResult implements ApiSerializable {
 	 * @return array|mixed|string
 	 */
 	private static function validateValue( $value ) {
+		// Pages and users stay terms, rendered when the result is read, see VocabRenderer
+		$term = is_object( $value ) ? VocabTerm::fromValue( $value ) : null;
+		if ( $term ) {
+			return $term;
+		}
 		if ( is_object( $value ) ) {
 			// Note we use is_callable() here instead of instanceof because
 			// ApiSerializable is an informal protocol (see docs there for details).
@@ -805,9 +841,12 @@ class ApiResult implements ApiSerializable {
 	 * @since 1.25
 	 * @param array $dataIn
 	 * @param array $transforms
+	 * @param VocabRenderer|null $renderer Renders VocabTerm values, null to keep them
 	 * @return array|stdClass
 	 */
-	protected static function applyTransformations( array $dataIn, array $transforms ) {
+	protected static function applyTransformations(
+		array $dataIn, array $transforms, ?VocabRenderer $renderer = null
+	) {
 		$strip = $transforms['Strip'] ?? 'none';
 		if ( $strip === 'base' ) {
 			$transforms['Strip'] = 'none';
@@ -815,6 +854,10 @@ class ApiResult implements ApiSerializable {
 		$transformTypes = $transforms['Types'] ?? null;
 		if ( $transformTypes !== null && !is_array( $transformTypes ) ) {
 			throw new InvalidArgumentException( __METHOD__ . ':Value for "Types" must be an array' );
+		}
+
+		if ( $renderer ) {
+			$dataIn = $renderer->renderTerms( $dataIn );
 		}
 
 		$metadata = [];
@@ -887,7 +930,7 @@ class ApiResult implements ApiSerializable {
 		$defaultType = 'array';
 		$maxKey = -1;
 		foreach ( $data as $k => &$v ) {
-			$v = is_array( $v ) ? self::applyTransformations( $v, $transforms ) : $v;
+			$v = is_array( $v ) ? self::applyTransformations( $v, $transforms, $renderer ) : $v;
 			if ( $boolKeys !== null && is_bool( $v ) && !isset( $boolKeys[$k] ) ) {
 				if ( !$v ) {
 					unset( $data[$k] );
@@ -1110,6 +1153,9 @@ class ApiResult implements ApiSerializable {
 	 */
 	private static function size( $value ) {
 		$s = 0;
+		if ( $value instanceof VocabTerm ) {
+			return $value->getSizeEstimate();
+		}
 		if ( is_array( $value ) ) {
 			foreach ( $value as $k => $v ) {
 				if ( !self::isMetadataKey( $k ) ) {

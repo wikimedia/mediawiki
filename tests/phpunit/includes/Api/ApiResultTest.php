@@ -7,6 +7,7 @@ use Exception;
 use InvalidArgumentException;
 use MediaWiki\Api\ApiErrorFormatter;
 use MediaWiki\Api\ApiResult;
+use MediaWiki\Api\Vocab\VocabTerm;
 use MediaWiki\Message\Message;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
@@ -106,8 +107,10 @@ class ApiResultTest extends MediaWikiIntegrationTestCase {
 		$obj = (object)[ 'foo' => 1, 'bar' => 2 ];
 		ApiResult::setValue( $arr, 'title', $title );
 		ApiResult::setValue( $arr, 'obj', $obj );
+		// Pages stay terms, rendered when a result is read, see ApiResultVocabTest
+		$this->assertInstanceOf( VocabTerm::class, $arr['title'] );
+		unset( $arr['title'] );
 		$this->assertSame( [
-			'title' => (string)$title,
 			'obj' => [ 'foo' => 1, 'bar' => 2, ApiResult::META_TYPE => 'assoc' ],
 		], $arr );
 
