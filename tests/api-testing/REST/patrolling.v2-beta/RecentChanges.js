@@ -61,7 +61,7 @@ describe( 'patrolling.v2-beta recentchanges', () => {
 				const { status, body } = res;
 
 				assert.equal( status, 200, res.text );
-				assert.equal( body.items[ 0 ].user, alice.username );
+				assert.equal( body.items[ 0 ].user.name, alice.username );
 				assert.equal( body.items[ 0 ].comment, 'second edit' );
 				assert.isBoolean( body.items[ 0 ].minor );
 				assert.property( body.items[ 0 ], 'timestamp' );

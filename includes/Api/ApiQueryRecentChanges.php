@@ -8,12 +8,17 @@
 
 namespace MediaWiki\Api;
 
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabTerm;
 use MediaWiki\CommentFormatter\RowCommentFormatter;
 use MediaWiki\CommentStore\CommentStore;
 use MediaWiki\Logging\LogEventsList;
 use MediaWiki\Logging\LogFormatterFactory;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Page\PageIdentity;
+use MediaWiki\Page\PageIdentityValue;
+use MediaWiki\Page\PageReferenceValue;
 use MediaWiki\ParamValidator\TypeDef\NamespaceDef;
 use MediaWiki\ParamValidator\TypeDef\UserDef;
 use MediaWiki\RecentChanges\ChangesList;
@@ -25,7 +30,7 @@ use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Revision\SlotRoleRegistry;
 use MediaWiki\Title\Title;
-use MediaWiki\User\UserNameUtils;
+use MediaWiki\User\UserIdentityValue;
 use stdClass;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\IntegerDef;
@@ -53,7 +58,6 @@ class ApiQueryRecentChanges extends ApiQueryGeneratorBase implements ApiRestHybr
 		private readonly CommentStore $commentStore,
 		private readonly RowCommentFormatter $commentFormatter,
 		private readonly SlotRoleRegistry $slotRoleRegistry,
-		private readonly UserNameUtils $userNameUtils,
 		private readonly LogFormatterFactory $logFormatterFactory,
 		private readonly ChangesListQueryFactory $changesListQueryFactory,
 		private readonly RecentChangeLookup $recentChangeLookup,
@@ -412,8 +416,6 @@ class ApiQueryRecentChanges extends ApiQueryGeneratorBase implements ApiRestHybr
 	 * @return array An array mapping strings (descriptors) to their respective string values.
 	 */
 	public function extractRowInfo( $row ) {
-		/* Determine the title of the page that has been changed. */
-		$title = Title::makeTitle( $row->rc_namespace, $row->rc_title );
 		$user = $this->getUser();
 
 		/* Our output data. */
@@ -433,11 +435,18 @@ class ApiQueryRecentChanges extends ApiQueryGeneratorBase implements ApiRestHybr
 			if ( !$isLog ||
 				LogEventsList::userCanBitfield( $row->rc_deleted, LogPage::DELETED_ACTION, $user )
 			) {
-				if ( $this->fld_title ) {
-					ApiQueryBase::addTitleInfo( $vals, $title );
-				}
+				// Log entries can be about pages that cannot exist, such as special pages, which have no ID
+				$page = VocabTerm::page(
+					PageIdentityValue::tryNew(
+						(int)$row->rc_cur_id, (int)$row->rc_namespace, $row->rc_title, PageIdentity::LOCAL
+					) ?? PageReferenceValue::localReference( (int)$row->rc_namespace, $row->rc_title )
+				);
+				$vals['page'] = $page->withOptionsFor( VocabDialect::ActionLegacy, [ 'fields' => [
+					'namespace' => $this->fld_title,
+					'title' => $this->fld_title,
+					'id' => $this->fld_ids,
+				] ] );
 				if ( $this->fld_ids ) {
-					$vals['pageid'] = (int)$row->rc_cur_id;
 					$vals['revid'] = (int)$row->rc_this_oldid;
 					$vals['old_revid'] = (int)$row->rc_last_oldid;
 				}
@@ -455,21 +464,11 @@ class ApiQueryRecentChanges extends ApiQueryGeneratorBase implements ApiRestHybr
 				$anyHidden = true;
 			}
 			if ( RevisionRecord::userCanBitfield( $row->rc_deleted, RevisionRecord::DELETED_USER, $user ) ) {
-				if ( $this->fld_user ) {
-					$vals['user'] = $row->rc_user_text;
-				}
-
-				if ( $this->fld_userid ) {
-					$vals['userid'] = (int)$row->rc_user;
-				}
-
-				if ( isset( $row->rc_user_text ) && $this->userNameUtils->isTemp( $row->rc_user_text ) ) {
-					$vals['temp'] = true;
-				}
-
-				if ( !$row->rc_user ) {
-					$vals['anon'] = true;
-				}
+				$rcUser = new UserIdentityValue( (int)$row->rc_user, $row->rc_user_text );
+				$vals['user'] = VocabTerm::user( $rcUser )->withOptionsFor( VocabDialect::ActionLegacy, [ 'fields' => [
+					'name' => $this->fld_user,
+					'id' => $this->fld_userid,
+				] ] );
 			}
 		}
 

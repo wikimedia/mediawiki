@@ -3,15 +3,28 @@
 	"properties": {
 		"rcid": { "type": "integer", "description": "Recent change ID. Only present if requested with the ids prop." },
 		"type": { "type": "string", "description": "Kind of change: edit, new, log, categorize or external." },
-		"ns": { "type": "integer", "description": "Namespace of the page. Only present if requested with the title prop." },
-		"title": { "type": "string", "description": "Prefixed title of the page. Only present if requested with the title prop." },
-		"pageid": { "type": "integer", "description": "Page ID. Only present if requested with the ids prop." },
+		"page": {
+			"type": "object",
+			"description": "The changed page. Only present if requested with the title or ids prop.",
+			"x-comment": "The PageIdentity of the shared vocabulary, https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json#/$defs/PageIdentity. Inlined until that URL resolves.",
+			"properties": {
+				"namespace": { "type": "integer", "description": "Namespace ID" },
+				"title": { "type": "string", "description": "Title with the namespace prefix, with underscores" },
+				"id": { "type": "integer", "description": "Page ID, 0 if the page does not exist. Only present if requested with the ids prop." }
+			}
+		},
 		"revid": { "type": "integer", "description": "Revision ID, 0 for a change that is not an edit. Only present if requested with the ids prop." },
 		"old_revid": { "type": "integer", "description": "Revision ID of the previous revision, 0 if there is none. Only present if requested with the ids prop." },
-		"user": { "type": "string", "description": "Name of the user who made the change. Only present if requested with the user prop." },
-		"userid": { "type": "integer", "description": "ID of the user who made the change, 0 for an anonymous user. Only present if requested with the userid prop." },
-		"anon": { "type": "boolean", "description": "Present, and true, if the user is anonymous." },
-		"temp": { "type": "boolean", "description": "Present, and true, if the user is a temporary account." },
+		"user": {
+			"type": "object",
+			"description": "The user who made the change. Only present if requested with the user or userid prop.",
+			"x-comment": "The UserIdentity of the shared vocabulary, https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json#/$defs/UserIdentity. Inlined until that URL resolves.",
+			"properties": {
+				"name": { "type": "string", "description": "User name, or IP address of an anonymous user" },
+				"id": { "type": "integer", "description": "User ID. Only present for registered users." },
+				"type": { "type": "string", "enum": [ "named", "temp", "anonymous", "external" ] }
+			}
+		},
 		"bot": { "type": "boolean", "description": "Whether the change was made by a bot. Only present if requested with the flags prop." },
 		"new": { "type": "boolean", "description": "Whether the change created a page. Only present if requested with the flags prop." },
 		"minor": { "type": "boolean", "description": "Whether the change is a minor edit. Only present if requested with the flags prop." },

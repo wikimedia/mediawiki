@@ -437,7 +437,6 @@ class ApiQuery extends ApiBase {
 				'CommentStore',
 				'RowCommentFormatter',
 				'SlotRoleRegistry',
-				'UserNameUtils',
 				'LogFormatterFactory',
 				'ChangesListQueryFactory',
 				'RecentChangeLookup',
