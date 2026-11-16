@@ -2,6 +2,7 @@
 	"mwapi": "1.2.0",
 	"moduleId": "navigation/v2-beta",
 	"errorSchemaVersion": "2.0",
+	"vocabularyDialect": "rest26",
 	"info": {
 		"version": "1.0.0",
 		"title": "Navigation API",

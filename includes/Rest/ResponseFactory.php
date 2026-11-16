@@ -3,6 +3,7 @@
 namespace MediaWiki\Rest;
 
 use InvalidArgumentException;
+use MediaWiki\Api\Vocab\VocabRenderer;
 use stdClass;
 use Throwable;
 use Wikimedia\Message\ITextFormatter;
@@ -22,9 +23,15 @@ class ResponseFactory {
 	 *        error responses. Should always be given, but for backwards
 	 *        compatibility it is acceptable to pass an array of ITextFormatter
 	 *        objects or nothing. This will however trigger a deprecation warning.
+	 * @param VocabRenderer|null $vocabRenderer Renders pages, users and other values of the
+	 *        shared vocabulary in JSON responses, in the dialect of the module (see the
+	 *        vocabularyDialect key in module definitions). Should always be given: leaving
+	 *        it out triggers a deprecation warning, and then nothing is rendered, as before.
+	 *        Experimental, see T440117.
 	 */
 	public function __construct(
 		ErrorFormatter|array|null $errorFormatter = null,
+		private readonly ?VocabRenderer $vocabRenderer = null,
 	) {
 		if ( $errorFormatter === null ) {
 			wfDeprecatedMsg( 'Calling new ' . __CLASS__ . ' without arguments is ' .
@@ -38,6 +45,10 @@ class ResponseFactory {
 				'Tests should use RestTestTrait::newResponseFactory(). ' .
 				'The constructor signature is not stable.', '1.48' );
 			$errorFormatter = new ErrorFormatterV1( $errorFormatter, false );
+		} elseif ( !$vocabRenderer ) {
+			wfDeprecatedMsg( 'Calling new ' . __CLASS__ . ' without a VocabRenderer is ' .
+				'deprecated. Tests should use RestTestTrait::newResponseFactory(). ' .
+				'The constructor signature is not stable.', '1.48' );
 		}
 
 		$this->errorFormatter = $errorFormatter;
@@ -77,6 +88,10 @@ class ResponseFactory {
 	 */
 	public function createJson( $value, $contentType = null ) {
 		$contentType ??= self::CT_JSON;
+		// Only the deprecated constructor calls leave the renderer out
+		if ( $this->vocabRenderer ) {
+			$value = $this->vocabRenderer->renderTree( $value );
+		}
 		$response = new Response( $this->encodeJson( $value ) );
 		$response->setHeader( 'Content-Type', $contentType );
 		return $response;

@@ -15,6 +15,9 @@ use MediaWiki\Api\ApiRestHelperContext;
 use MediaWiki\Api\ApiRestHybrid;
 use MediaWiki\Api\ApiUsageException;
 use MediaWiki\Api\IApiMessage;
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabTerm;
+use MediaWiki\Page\PageReferenceValue;
 use MediaWiki\Rest\Handler\GenericActionHandler;
 use MediaWiki\Rest\Handler\GenericListHandler;
 use MediaWiki\Rest\RequestData;
@@ -296,6 +299,23 @@ class GenericListHandlerTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ [ 'title' => 'A' ], [ 'title' => 'B' ] ], $data['items'] );
 		// The module reports no continuation, which means "no more pages".
 		$this->assertNull( $data['pagination']['next'] );
+	}
+
+	public function testGet_vocabularyTerms() {
+		$item = [
+			'pageid' => 7,
+			'page' => VocabTerm::pageReference( PageReferenceValue::localReference( NS_TALK, 'Foo_bar' ) )
+				->withOptionsFor( VocabDialect::ActionLegacy, [ 'fields' => [ 'id' => false ] ] ),
+		];
+		$handler = $this->newHandler( [ 'resultData' => [ $item ] ] );
+
+		$data = $this->executeHandlerAndGetBodyData( $handler, new RequestData( [ 'method' => 'GET' ] ) );
+
+		// The canonical shape, while api.php still gets ns and title
+		$this->assertSame(
+			[ [ 'pageid' => 7, 'page' => [ 'namespace' => NS_TALK, 'title' => 'Talk:Foo_bar' ] ] ],
+			$data['items']
+		);
 	}
 
 	public function testExecute_pagination() {

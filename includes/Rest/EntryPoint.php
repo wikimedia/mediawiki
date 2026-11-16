@@ -98,6 +98,7 @@ class EntryPoint extends MediaWikiEntryPoint {
 			$context->getRequest()->getSession(),
 			$services->getUrlUtils(),
 			$jsonLocalizer,
+			$services->getVocabRendererFactory(),
 		) )
 			->setCors( $cors )
 			->setStats( $stats );

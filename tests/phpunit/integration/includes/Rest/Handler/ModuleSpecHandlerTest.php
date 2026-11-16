@@ -79,6 +79,7 @@ class ModuleSpecHandlerTest extends MediaWikiIntegrationTestCase {
 			$this->getSession( true ),
 			$services->getUrlUtils(),
 			new JsonLocalizer( $formatter ),
+			$services->getVocabRendererFactory(),
 		) );
 	}
 

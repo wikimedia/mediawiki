@@ -2,6 +2,8 @@
 
 namespace MediaWiki\Rest;
 
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Http\Telemetry;
@@ -106,6 +108,8 @@ class Router {
 	 * @param Session $session
 	 * @param UrlUtils $urlUtils
 	 * @param JsonLocalizer $jsonLocalizer Used to localize the spec of the modules it instantiates.
+	 * @param VocabRendererFactory $vocabRendererFactory Renders the shared vocabulary for
+	 *   modules that set vocabularyDialect. Experimental, see T440117.
 	 * @internal
 	 */
 	public function __construct(
@@ -124,6 +128,7 @@ class Router {
 		private readonly Session $session,
 		private readonly UrlUtils $urlUtils,
 		private readonly JsonLocalizer $jsonLocalizer,
+		private readonly VocabRendererFactory $vocabRendererFactory,
 	) {
 		$options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 
@@ -236,7 +241,7 @@ class Router {
 	}
 
 	private function getModuleMapCacheKey(): string {
-		return $this->cacheBag->makeKey( __CLASS__, 'map', '2' );
+		return $this->cacheBag->makeKey( __CLASS__, 'map', '3' );
 	}
 
 	/**
@@ -278,6 +283,7 @@ class Router {
 					'pathPrefix' => $id,
 					'specFile' => $file,
 					'errorSchemaVersion' => $spec['errorSchemaVersion'] ?? null,
+					'vocabularyDialect' => $spec['vocabularyDialect'] ?? null,
 				];
 			} else {
 				// Old-style route file containing a flat list of routes.
@@ -312,6 +318,7 @@ class Router {
 				'routeFiles' => $noPrefixFiles,
 				'extraRoutes' => $this->extraRoutes,
 				'errorSchemaVersion' => null,
+				'vocabularyDialect' => null,
 			];
 		}
 
@@ -759,6 +766,14 @@ class Router {
 			]
 		);
 
-		return new ResponseFactory( $errorFormatter );
+		// Responses render the shared vocabulary in the dialect of the module, see T440117
+		$dialectName = $moduleInfo['vocabularyDialect'] ?? VocabDialect::Rest26->value;
+		$dialect = VocabDialect::tryFrom( $dialectName );
+		// The action API's dialect is for api.php only
+		if ( $dialect === null || $dialect === VocabDialect::ActionLegacy ) {
+			throw new ModuleConfigurationException( "Unsupported vocabularyDialect: $dialectName" );
+		}
+
+		return new ResponseFactory( $errorFormatter, $this->vocabRendererFactory->getRenderer( $dialect ) );
 	}
 }

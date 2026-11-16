@@ -29,6 +29,11 @@
 		"errorSchemaVersion": {
 			"description": "The version of the error response schema used by the module.",
 			"type": "string"
+		},
+		"vocabularyDialect": {
+			"description": "The dialect in which JSON responses render values of the shared vocabulary, such as pages and users. Defaults to rest26. Experimental, see T440117.",
+			"type": "string",
+			"enum": [ "rest26" ]
 		}
 	},
 	"definitions": {

@@ -3,6 +3,9 @@
 namespace MediaWiki\Tests\Rest;
 
 use GuzzleHttp\Psr7\Uri;
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabRenderer;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Rest\BasicAccess\StaticBasicAuthorizer;
@@ -1003,6 +1006,32 @@ class RouterTest extends MediaWikiUnitTestCase {
 
 		$this->expectException( ModuleConfigurationException::class );
 		$wrapper->getModuleResponseFactory( [ 'errorSchemaVersion' => '99.99' ], $request );
+	}
+
+	public function testGetModuleResponseFactory_vocabularyDialect() {
+		$renderer = $this->createMock( VocabRenderer::class );
+		$factory = $this->createMock( VocabRendererFactory::class );
+		// Modules without the key get rest26 too
+		$factory->expects( $this->exactly( 2 ) )->method( 'getRenderer' )
+			->with( VocabDialect::Rest26 )->willReturn( $renderer );
+		$router = $this->newRouter( [ 'vocabRendererFactory' => $factory ] );
+		$wrapper = TestingAccessWrapper::newFromObject( $router );
+		$request = new RequestData();
+
+		foreach ( [ [ 'vocabularyDialect' => 'rest26' ], [] ] as $moduleInfo ) {
+			$rf = $wrapper->getModuleResponseFactory( $moduleInfo, $request );
+			$this->assertSame( $renderer, TestingAccessWrapper::newFromObject( $rf )->vocabRenderer );
+		}
+
+		$this->expectException( ModuleConfigurationException::class );
+		$wrapper->getModuleResponseFactory( [ 'vocabularyDialect' => 'rest99' ], $request );
+	}
+
+	public function testGetModuleResponseFactory_actionDialectIsNotForRest() {
+		$wrapper = TestingAccessWrapper::newFromObject( $this->newRouter() );
+
+		$this->expectException( ModuleConfigurationException::class );
+		$wrapper->getModuleResponseFactory( [ 'vocabularyDialect' => 'action-legacy' ], new RequestData() );
 	}
 
 	public function testGetModuleResponseFactory_V2() {

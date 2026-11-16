@@ -112,7 +112,8 @@ abstract class ActionModuleBasedHandler extends Handler {
 			);
 		}
 
-		$actionModuleResult = $apiMain->getResult()->getResultData( null, [ 'Strip' => 'all' ] );
+		// Vocabulary terms are kept for the ResponseFactory, which renders them in the module's dialect
+		$actionModuleResult = $apiMain->getResult()->getResultData( null, [ 'Strip' => 'all', 'Dialect' => false ] );
 
 		// construct result
 		$resultData = $this->mapActionModuleResult( $actionModuleResult );

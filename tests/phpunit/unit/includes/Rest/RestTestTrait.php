@@ -2,6 +2,8 @@
 
 namespace MediaWiki\Tests\Rest;
 
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Rest\BasicAccess\StaticBasicAuthorizer;
@@ -20,6 +22,7 @@ use MediaWiki\Tests\Rest\Handler\SessionHelperTestTrait;
 use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Utils\UrlUtils;
+use MediaWikiIntegrationTestCase;
 use MediaWikiTestCaseTrait;
 use Psr\Container\ContainerInterface;
 use Wikimedia\ObjectCache\EmptyBagOStuff;
@@ -65,7 +68,15 @@ trait RestTestTrait {
 			);
 		}
 
-		return new ResponseFactory( $errorFormatter );
+		$vocabRenderer = $this->getVocabRendererFactoryForTest()->getRenderer( VocabDialect::Rest26 );
+		return new ResponseFactory( $errorFormatter, $vocabRenderer );
+	}
+
+	private function getVocabRendererFactoryForTest(): VocabRendererFactory {
+		// Unit tests have no service container
+		return $this instanceof MediaWikiIntegrationTestCase
+			? $this->getServiceContainer()->getVocabRendererFactory()
+			: new VocabRendererFactory( $this->getDummyTitleFormatter(), $this->getDummyUserNameUtils() );
 	}
 
 	/**
@@ -228,7 +239,9 @@ trait RestTestTrait {
 			$params['urlUtils'] ?? new UrlUtils( [
 				UrlUtils::SERVER => $config[MainConfigNames::CanonicalServer] ?? 'https://wiki.example.com',
 			] ),
-			$params['jsonLocalizer'] ?? new JsonLocalizer( array_first( $textFormatters ) )
+			$params['jsonLocalizer'] ?? new JsonLocalizer( array_first( $textFormatters ) ),
+			// As EntryPoint does, so that modules with a vocabularyDialect render it
+			$params['vocabRendererFactory'] ?? $this->getVocabRendererFactoryForTest()
 		);
 	}
 

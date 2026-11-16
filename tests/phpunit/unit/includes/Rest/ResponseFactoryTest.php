@@ -6,6 +6,9 @@ use ArrayIterator;
 use Exception;
 use InvalidArgumentException;
 use JsonSchemaAssertionTrait;
+use MediaWiki\Api\Vocab\VocabDialect;
+use MediaWiki\Api\Vocab\VocabRenderer;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Rest\ErrorFormatterV1;
 use MediaWiki\Rest\ErrorFormatterV2;
 use MediaWiki\Rest\HttpException;
@@ -44,12 +47,18 @@ class ResponseFactoryTest extends MediaWikiUnitTestCase {
 		];
 	}
 
+	private function newVocabRenderer(): VocabRenderer {
+		return ( new VocabRendererFactory( $this->getDummyTitleFormatter(), $this->getDummyUserNameUtils() ) )
+			->getRenderer( VocabDialect::Rest26 );
+	}
+
 	private function createResponseFactory() {
 		$textFormatters = [ $this->getDummyTextFormatter() ];
 		// Supply tracing data so that 5xx errors carry a reqId, mirroring
 		// production where Router::getTracingData() provides the request id.
 		return new ResponseFactory(
-			new ErrorFormatterV1( $textFormatters, false, [ 'request_id' => 'test-request-id' ] )
+			new ErrorFormatterV1( $textFormatters, false, [ 'request_id' => 'test-request-id' ] ),
+			$this->newVocabRenderer()
 		);
 	}
 
@@ -304,7 +313,7 @@ class ResponseFactoryTest extends MediaWikiUnitTestCase {
 
 	public function testGetResponseComponentsDescribesTheFormatterInUse() {
 		$errorFormatter = new ErrorFormatterV2( [], false, [] );
-		$components = ( new ResponseFactory( $errorFormatter ) )->getResponseComponents();
+		$components = ( new ResponseFactory( $errorFormatter, $this->newVocabRenderer() ) )->getResponseComponents();
 
 		$this->assertSame(
 			[ '$ref' => '#/components/schemas/GenericErrorResponseModel' ],
@@ -366,7 +375,7 @@ class ResponseFactoryTest extends MediaWikiUnitTestCase {
 		foreach ( $variants as $variant => $ef ) {
 			$localCopy = str_replace( 'https://', MW_INSTALL_PATH . '/maintenance/external-schemas/', $ef->getOpenApiSchema()['$ref'] );
 			$schema = json_decode( file_get_contents( $localCopy ), true );
-			$json = (string)$createResponse( new ResponseFactory( $ef ) )->getBody();
+			$json = (string)$createResponse( new ResponseFactory( $ef, $this->newVocabRenderer() ) )->getBody();
 			$this->assertMatchesJsonSchema( $schema, $json, [], $variant );
 			$body = json_decode( $json, true );
 
