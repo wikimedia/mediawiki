@@ -1,0 +1,75 @@
+{
+	"x-comment": "Placeholder location. This schema is meant to be published at https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json, which is how other schemas refer to it. Experimental, see T440117. No field is nullable: fields that do not apply are omitted.",
+	"x-id": "https://schema.wikimedia.org/repositories/mediawiki/api/fragments/vocabulary-v1-beta.json",
+	"$defs": {
+		"PageReference": {
+			"type": "object",
+			"description": "A page that may or may not exist, including pages that cannot exist, such as special pages.",
+			"required": [ "namespace", "title" ],
+			"properties": {
+				"namespace": {
+					"type": "integer",
+					"description": "Namespace ID, e.g. 1 for talk pages or -1 for special pages."
+				},
+				"title": {
+					"type": "string",
+					"description": "Title including the namespace prefix, with underscores instead of spaces, e.g. \"Talk:John_Doe\"."
+				}
+			}
+		},
+		"PageIdentity": {
+			"description": "A page reference with the page ID. The ID is 0 if the page does not exist, and omitted if the page cannot exist.",
+			"allOf": [
+				{ "$ref": "#/$defs/PageReference" },
+				{
+					"type": "object",
+					"properties": {
+						"id": { "type": "integer", "minimum": 0 },
+						"unprefixed_title": {
+							"type": "string",
+							"description": "Title without the namespace prefix, e.g. \"John_Doe\". Only present when requested."
+						}
+					}
+				}
+			]
+		},
+		"RevisionReference": {
+			"type": "object",
+			"required": [ "id", "page_id" ],
+			"properties": {
+				"id": { "type": "integer", "minimum": 1 },
+				"page_id": { "type": "integer", "minimum": 1 }
+			}
+		},
+		"UserIdentity": {
+			"type": "object",
+			"required": [ "name", "type" ],
+			"properties": {
+				"name": {
+					"type": "string",
+					"description": "User name with spaces, or the IP address of an anonymous user."
+				},
+				"id": {
+					"type": "integer",
+					"minimum": 1,
+					"description": "User ID. Only present for registered users (named or temporary)."
+				},
+				"type": {
+					"type": "string",
+					"enum": [ "named", "temp", "anonymous", "external" ],
+					"description": "\"external\" is an unregistered name that is not an IP address, e.g. from an import or a reserved name like \"MediaWiki default\"."
+				}
+			}
+		},
+		"Timestamp": {
+			"type": "string",
+			"format": "date-time",
+			"description": "ISO 8601 in UTC, e.g. \"2026-11-10T12:13:14Z\"."
+		},
+		"Expiry": {
+			"type": "string",
+			"pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+			"description": "When something expires: a timestamp like Timestamp, or an empty string if it never expires. Not null, since event schemas do not allow null values."
+		}
+	}
+}

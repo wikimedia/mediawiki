@@ -30,6 +30,7 @@
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\HttpFactory;
 use MediaWiki\Actions\ActionFactory;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Auth\Throttler;
 use MediaWiki\Block\AutoblockExemptionList;
@@ -3183,6 +3184,13 @@ return [
 	'UserRequirementsConditionValidator' => static function (): UserRequirementsConditionValidator {
 		return new UserRequirementsConditionValidator(
 			LoggerFactory::getInstance( 'UserGroupManager' ),
+		);
+	},
+
+	'VocabRendererFactory' => static function ( MediaWikiServices $services ): VocabRendererFactory {
+		return new VocabRendererFactory(
+			$services->getTitleFormatter(),
+			$services->getUserNameUtils()
 		);
 	},
 

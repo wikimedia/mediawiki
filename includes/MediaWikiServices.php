@@ -8,6 +8,7 @@ namespace MediaWiki;
 
 use LogicException;
 use MediaWiki\Actions\ActionFactory;
+use MediaWiki\Api\Vocab\VocabRendererFactory;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Block\AutoblockExemptionList;
 use MediaWiki\Block\BlockActionInfo;
@@ -2471,6 +2472,14 @@ class MediaWikiServices extends ServiceContainer {
 	 */
 	public function getUserRequirementsConditionValidator(): UserRequirementsConditionValidator {
 		return $this->getService( 'UserRequirementsConditionValidator' );
+	}
+
+	/**
+	 * @since 1.48
+	 * @unstable Experimental, see T440117
+	 */
+	public function getVocabRendererFactory(): VocabRendererFactory {
+		return $this->getService( 'VocabRendererFactory' );
 	}
 
 	/**
