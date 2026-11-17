@@ -46,18 +46,21 @@ abstract class Preprocessor {
 			],
 			'min' => 2,
 			'max' => 3,
+			'depthLimit' => 5000,
 		],
 		'[' => [
 			'end' => ']',
 			'names' => [ 2 => null ],
 			'min' => 2,
 			'max' => 2,
+			'depthLimit' => 5000,
 		],
 		'-{' => [
 			'end' => '}-',
 			'names' => [ 2 => null ],
 			'min' => 2,
 			'max' => 2,
+			'depthLimit' => 5000,
 		],
 	];
 
