@@ -8,6 +8,7 @@ use MediaWiki\Parser\Preprocessor;
 use MediaWiki\Parser\Preprocessor_Hash;
 use MediaWiki\User\User;
 use MediaWikiIntegrationTestCase;
+use ReflectionProperty;
 use Wikimedia\ObjectCache\HashBagOStuff;
 use Wikimedia\ObjectCache\WANObjectCache;
 
@@ -174,6 +175,23 @@ class PreprocessorTest extends MediaWikiIntegrationTestCase {
 		// have no semantic value
 		$xml = preg_replace( '!</?equals>!', '', $xml );
 		return $xml;
+	}
+
+	public function testNestingDepthLimits() {
+		$reflection = new ReflectionProperty( Preprocessor::class, 'rules' );
+		$n = $reflection->getValue( $this->preprocessor )['{']['depthLimit'];
+
+		// Test enforcement of depth limit (over limit)
+		$wikitext = str_repeat( '{{TPL|', $n + 2 ) . str_repeat( '}}', $n + 2 );
+		$xml = $this->preprocessToXml( $wikitext );
+		$this->assertMatchesRegularExpression( "#^.*>TPL\|{{TPL\|{{TPL\|<.*>}}}}</root>$#", $xml );
+
+		// Test enforcement of depth limit (under limit -- so)
+		$wikitext = str_repeat( '{{TPL|', $n - 1 ) . str_repeat( '}}', $n - 1 );
+		$xml = $this->preprocessToXml( $wikitext );
+		$this->assertStringNotContainsString( "{{", $xml );
+		$this->assertStringNotContainsString( "}}", $xml );
+		$this->assertStringContainsString( ">TPL<", $xml );
 	}
 
 	/**
