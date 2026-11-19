@@ -159,7 +159,46 @@ class ActionEntryPoint extends MediaWikiEntryPoint {
 		// Note that the OutputPage object in $context may have been replaced,
 		// so better fetch it again here.
 		$output = $context->getOutput();
-		$this->outputResponsePayload( $output->output( true ) );
+		$content = $output->output( true );
+		$this->sendHiddenRedirectHeaders( $request, $output );
+		$this->outputResponsePayload( $content );
+	}
+
+	/**
+	 * Send the status and headers written while serving a hidden redirect.
+	 *
+	 * When performRequest() serves the target of Special:MyPage, Special:MyTalk
+	 * or Special:MyLanguage in place ($wgHideIdentifiableRedirects, T109724),
+	 * it swaps the context request for a DerivativeRequest, whose response is a
+	 * FauxResponse. Everything written to it, including the X-Frame-Options,
+	 * Cache-Control and Vary headers from OutputPage::output(), must still reach
+	 * the client, so this runs after OutputPage::output().
+	 *
+	 * A redirect issued by the target is not sent: its Location can name the
+	 * user (e.g. a user page that redirects to Special:Contributions/<name>),
+	 * which serving the target in place exists to avoid.
+	 *
+	 * @param WebRequest $originalRequest The request the entry point started with
+	 * @param OutputPage $output
+	 */
+	private function sendHiddenRedirectHeaders( WebRequest $originalRequest, OutputPage $output ): void {
+		$contextRequest = $this->getContext()->getRequest();
+		if ( $contextRequest === $originalRequest || !( $contextRequest instanceof FauxRequest ) ) {
+			return;
+		}
+
+		$isRedirect = $output->getRedirect() !== '';
+		$fauxResponse = $contextRequest->response();
+		$realResponse = $originalRequest->response();
+		if ( $fauxResponse->getStatusCode() && !$isRedirect ) {
+			$realResponse->statusHeader( $fauxResponse->getStatusCode() );
+		}
+		foreach ( $fauxResponse->getHeaders() as $key => $value ) {
+			if ( $isRedirect && strtolower( $key ) === 'location' ) {
+				continue;
+			}
+			$realResponse->header( "$key: $value" );
+		}
 	}
 
 	/**
@@ -513,17 +552,8 @@ class ActionEntryPoint extends MediaWikiEntryPoint {
 				}
 			}
 
-			$contextRequest = $context->getRequest();
-			if ( $contextRequest instanceof FauxRequest ) {
-				$fauxResponse = $contextRequest->response();
-				if ( $fauxResponse->getStatusCode() ) {
-					$request->response()->statusHeader( $fauxResponse->getStatusCode() );
-				}
-
-				foreach ( $fauxResponse->getHeaders() as $key => $value ) {
-					$request->response()->header( "$key: $value" );
-				}
-			}
+			// Headers written to a FauxRequest's response (the hidden redirect
+			// above) are sent by execute(), after OutputPage::output().
 
 			$output->considerCacheSettingsFinal();
 		}
