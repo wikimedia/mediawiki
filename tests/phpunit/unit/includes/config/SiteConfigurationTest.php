@@ -138,12 +138,34 @@ class SiteConfigurationTest extends \MediaWikiUnitTestCase {
 			$this->mConf->siteFromDB( 'wikien' ),
 			'siteFromDB() on a non-existing wiki'
 		);
+		$this->assertSame(
+			[ 'wikipedia', 'zh-hans' ],
+			$this->mConf->siteFromDB( 'zh_hanswiki' ),
+			'multipart language name'
+		);
+		$this->assertSame(
+			[ 'wikipedia', 'zh-hans' ],
+			$this->mConf->siteFromDB( 'zh-hanswiki' ),
+			'multipart language name #2'
+		);
 
 		$this->mConf->suffixes = [ 'wiki', '' ];
 		$this->assertSame(
 			[ '', 'wikien' ],
 			$this->mConf->siteFromDB( 'wikien' ),
 			'siteFromDB() on a non-existing wiki (2)'
+		);
+
+		$this->mConf->suffixes = [ 'wiki', '' ];
+		$this->assertSame(
+			[ null, null ],
+			$this->mConf->siteFromDB( 'evil.com/xwiki' ),
+			'T445510'
+		);
+		$this->assertSame(
+			[ null, null ],
+			$this->mConf->siteFromDB( 'evil.com/x' ),
+			'T445510'
 		);
 	}
 
