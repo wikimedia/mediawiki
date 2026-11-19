@@ -39,6 +39,10 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 		];
 		$this->overrideConfigValue( MainConfigNames::RestModuleOverrides, $overrides );
 
+		// DevelopmentSettings.php publishes all audiences. Pin the overrides so the tests
+		// see the defaults regardless of the environment.
+		$this->overrideConfigValue( MainConfigNames::RestAudienceOverrides, [] );
+
 		$this->overrideConfigValue( MainConfigNames::RestExternalModules, [
 			'mockExternal/v1' => [
 				'info' => [
@@ -192,20 +196,28 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 			]
 		];
 
+		// Internal modules are hidden by default, so they need an override to be listed.
 		yield 'fragments.v0-internal' => [
 			[],
 			'fragments.v0-internal',
 			[
 				'groups' => [ 'internal' ],
 				'url' => '/rest/specs/v0/module/fragments/v0-internal',
-			]
+			],
+			[ 'internal' => [ 'availability' => 'published' ] ],
 		];
 	}
 
 	/**
 	 * @dataProvider provideSpecs
 	 */
-	public function testSpecs( array $extensionRouteFiles, string $needle, array $expected ) {
+	public function testSpecs(
+		array $extensionRouteFiles,
+		string $needle,
+		array $expected,
+		array $audienceOverrides = []
+	) {
+		$this->overrideConfigValue( MainConfigNames::RestAudienceOverrides, $audienceOverrides );
 		$moduleManager = $this->getModuleManager( $extensionRouteFiles );
 		$specs = $moduleManager->getApiSpecs();
 
@@ -238,6 +250,8 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 		$this->assertArrayNotHasKey( 'specs.v0', $specs );
 		$this->assertArrayNotHasKey( 'content.v2-beta', $specs );
 		$this->assertArrayNotHasKey( 'mw-extra', $specs );
+		// Internal modules are hidden by default.
+		$this->assertArrayNotHasKey( 'fragments.v0-internal', $specs );
 	}
 
 	public function testHasApiSpecs(): void {
@@ -252,9 +266,10 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 			// We don't expect people to actually use 'public', but if they do, it should work.
 			[ 'example/v1-public', ModuleAvailability::PUBLISHED ],
 
-			[ 'example/v1-internal', ModuleAvailability::PUBLISHED ],
+			// Restrictive defaults for the non-public audiences.
+			[ 'example/v1-internal', ModuleAvailability::HIDDEN ],
 
-			[ 'example/v1-beta', ModuleAvailability::PUBLISHED ],
+			[ 'example/v1-beta', ModuleAvailability::DISABLED ],
 
 			// We don't expect people to actually use 'invalid', but if they do, it should work.
 			[ 'example/v1-invalid', ModuleAvailability::DISABLED ],
@@ -295,9 +310,13 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'moduleId' => '',
 				'expected' => ModuleAvailability::HIDDEN,
 			],
-			'invalid audience override falls back to ModuleAvailability::getModuleAvailability' => [
-				'moduleId' => 'content/v2-beta',
-				'expected' => ModuleAvailability::PUBLISHED,
+			// The default for internal modules is HIDDEN, which tells the fall-through
+			// apart from disabling the module.
+			'invalid audience override falls back to the default' => [
+				'moduleId' => 'fragments/v0-internal',
+				'expected' => ModuleAvailability::HIDDEN,
+				'moduleOverrides' => [],
+				'audienceOverrides' => [ AudienceDesignation::INTERNAL->value => [ 'availability' => 'invalid' ] ],
 			],
 			'audience override without availability has no effect' => [
 				'moduleId' => 'site/v1',
@@ -308,15 +327,18 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'expected' => ModuleAvailability::PUBLISHED,
 				'moduleOverrides' => [ 'mockTwo/v1-internal' => [ 'availability' => 'published' ] ],
 			],
+			// The flat route is published by default, so HIDDEN can only come from
+			// the audience override.
 			'invalid module override falls through to the audience override' => [
-				'moduleId' => 'fragments/v0-internal',
-				'expected' => ModuleAvailability::DISABLED,
-				'moduleOverrides' => [ 'fragments/v0-internal' => [ 'availability' => 'gibberish' ] ],
+				'moduleId' => '',
+				'expected' => ModuleAvailability::HIDDEN,
+				'moduleOverrides' => [ '' => [ 'availability' => 'gibberish' ] ],
 			],
 			'invalid module and audience overrides fall back to the default' => [
-				'moduleId' => 'content/v2-beta',
-				'expected' => ModuleAvailability::PUBLISHED,
-				'moduleOverrides' => [ 'content/v2-beta' => [ 'availability' => 'gibberish' ] ],
+				'moduleId' => 'fragments/v0-internal',
+				'expected' => ModuleAvailability::HIDDEN,
+				'moduleOverrides' => [ 'fragments/v0-internal' => [ 'availability' => 'gibberish' ] ],
+				'audienceOverrides' => [ AudienceDesignation::INTERNAL->value => [ 'availability' => 'invalid' ] ],
 			],
 		];
 	}
@@ -327,12 +349,12 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 	public function testRestAudienceOverridesAvailability(
 		string $moduleId,
 		ModuleAvailability $expected,
-		array $moduleOverrides = []
+		array $moduleOverrides = [],
+		?array $audienceOverrides = null
 	): void {
 		$this->overrideConfigValue( MainConfigNames::RestModuleOverrides, $moduleOverrides );
-		$this->overrideConfigValue( MainConfigNames::RestAudienceOverrides, [
+		$this->overrideConfigValue( MainConfigNames::RestAudienceOverrides, $audienceOverrides ?? [
 			AudienceDesignation::INTERNAL->value => [ 'availability' => 'disabled' ],
-			AudienceDesignation::BETA->value => [ 'availability' => 'invalid' ],
 			AudienceDesignation::NONE->value => [ 'availability' => 'hidden' ],
 			// Only groups are overridden, so availability falls back to the default.
 			AudienceDesignation::PUBLIC->value => [ 'groups' => [ 'custom' ] ],
@@ -400,9 +422,11 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'moduleId' => 'site/v1',
 				'expected' => [ 'preferred' ],
 			],
+			// Internal modules are hidden by default, and hidden modules have no groups.
 			'local module with audience designation suffix' => [
 				'moduleId' => 'fragments/v0-internal',
 				'expected' => [ 'internal' ],
+				'overrides' => [ 'fragments/v0-internal' => [ 'availability' => 'discoverable' ] ],
 			],
 			'external module without suffix defaults to public audience group' => [
 				'moduleId' => 'mockExternal/v1',
@@ -684,10 +708,15 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'expectedAudience' => AudienceDesignation::PUBLIC,
 				'expectedMode' => ModuleAvailability::PUBLISHED,
 			],
+			'internal suffix' => [
+				'moduleId' => 'thing/v1-internal',
+				'expectedAudience' => AudienceDesignation::INTERNAL,
+				'expectedMode' => ModuleAvailability::HIDDEN,
+			],
 			'beta suffix' => [
 				'moduleId' => 'thing/v1-beta',
 				'expectedAudience' => AudienceDesignation::BETA,
-				'expectedMode' => ModuleAvailability::PUBLISHED,
+				'expectedMode' => ModuleAvailability::DISABLED,
 			],
 			'malformed id disables the module' => [
 				'moduleId' => 'restbase',
@@ -728,13 +757,29 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'moduleId' => 'site/v1',
 				'expected' => [ 'preferred' ],
 			],
+			'internal modules are hidden by default and have no groups' => [
+				'moduleId' => 'fragments/v0-internal',
+				'expected' => [],
+			],
+			'beta modules are disabled by default and have no groups' => [
+				'moduleId' => 'content/v2-beta',
+				'expected' => [],
+			],
 			'internal audience default' => [
 				'moduleId' => 'fragments/v0-internal',
 				'expected' => [ 'internal' ],
+				'overrides' => [],
+				'extensionModuleFiles' => [],
+				'externalModules' => null,
+				'audienceOverrides' => [ 'internal' => [ 'availability' => 'discoverable' ] ],
 			],
 			'beta audience default' => [
 				'moduleId' => 'content/v2-beta',
 				'expected' => [ 'beta' ],
+				'overrides' => [],
+				'extensionModuleFiles' => [],
+				'externalModules' => null,
+				'audienceOverrides' => [ 'beta' => [ 'availability' => 'discoverable' ] ],
 			],
 			'flat route' => [
 				'moduleId' => '',
@@ -752,6 +797,7 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'externalModules' => [
 					'thing/v1-beta' => [ 'info' => [ 'version' => '1' ], 'spec' => 'https://example.com/a' ],
 				],
+				'audienceOverrides' => [ 'beta' => [ 'availability' => 'discoverable' ] ],
 			],
 			'file-defined groups win over the audience default' => [
 				'moduleId' => 'mockWithGroups/v1',
@@ -777,7 +823,7 @@ class ModuleManagerTest extends MediaWikiIntegrationTestCase {
 				'overrides' => [],
 				'extensionModuleFiles' => [],
 				'externalModules' => null,
-				'audienceOverrides' => [ 'beta' => [ 'groups' => [ 'custom' ] ] ],
+				'audienceOverrides' => [ 'beta' => [ 'availability' => 'discoverable', 'groups' => [ 'custom' ] ] ],
 			],
 			'audience override groups win over file-defined groups' => [
 				'moduleId' => 'mockWithGroups/v1',

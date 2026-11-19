@@ -100,7 +100,7 @@ unset( $logDir, $logFileNames, $splitGroupLogId );
 
 global $wgRateLimits, $wgEnableJavaScriptTest,
 	$wgPasswordAttemptThrottle, $wgForceDeferredUpdatesPreSend,
-	$wgParsoidSettings, $wgMaxArticleSize;
+	$wgParsoidSettings, $wgMaxArticleSize, $wgRestAudienceOverrides;
 
 // Set almost infinite rate limits. This allows integration tests to run unthrottled
 // in CI and for devs locally (T225796), but doesn't turn a large chunk of production
@@ -147,6 +147,15 @@ $wgVueDevelopmentMode = true;
 // acquisition, to facilitate local development and testing
 $wgTempAccountCreationThrottle = [];
 $wgTempAccountNameAcquisitionThrottle = [];
+
+// Enable all modules, so they can be tested, and their
+// specification and documentation is available for client development.
+$wgRestAudienceOverrides = [
+	'public' => [ 'availability' => 'published' ],
+	'internal' => [ 'availability' => 'published' ],
+	'beta' => [ 'availability' => 'published' ],
+	'' => [ 'availability' => 'published' ],
+];
 
 /**
  * Experimental changes that may later become the default.

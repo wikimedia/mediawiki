@@ -23,8 +23,8 @@ class ModuleAvailabilityTest extends \MediaWikiUnitTestCase {
 	public static function provideGetModuleAvailabilityCases() {
 		yield from [
 			[ AudienceDesignation::PUBLIC, ModuleAvailability::PUBLISHED ],
-			[ AudienceDesignation::INTERNAL, ModuleAvailability::PUBLISHED ],
-			[ AudienceDesignation::BETA, ModuleAvailability::PUBLISHED ],
+			[ AudienceDesignation::INTERNAL, ModuleAvailability::HIDDEN ],
+			[ AudienceDesignation::BETA, ModuleAvailability::DISABLED ],
 			[ AudienceDesignation::NONE, ModuleAvailability::PUBLISHED ],
 			[ null, ModuleAvailability::DISABLED ],
 		];

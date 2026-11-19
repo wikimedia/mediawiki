@@ -41,8 +41,8 @@ enum ModuleAvailability: string {
 
 		return match ( $ad ) {
 			AudienceDesignation::PUBLIC => self::PUBLISHED,
-			AudienceDesignation::INTERNAL => self::PUBLISHED,
-			AudienceDesignation::BETA => self::PUBLISHED,
+			AudienceDesignation::INTERNAL => self::HIDDEN,
+			AudienceDesignation::BETA => self::DISABLED,
 			AudienceDesignation::NONE => self::PUBLISHED,
 		};
 	}

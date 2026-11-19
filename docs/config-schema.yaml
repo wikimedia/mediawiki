@@ -8171,15 +8171,8 @@ config-schema:
             properties: { availability: { type: string, enum: [disabled, hidden, discoverable, published] }, groups: { type: array, items: { type: string } } }
         description: |-
             Overrides by REST modules.
-            Possible overrides:
-            - availability: determines if the module is disabled, hidden,
-              discoverable, or published. See ModuleAvailability.
-            - groups: a list of groups (strings) associated with the module in the
-              discovery document.  Well-known groups are preferred, internal, beta,
-              and default (see AudienceDesignation::getDefaultGroups).
-            By default, availability and groups are determined by a module's
-            audience designation. Invalid availability values are ignored,
-            causing the default to be applied.
+            See RestAudienceOverrides for details of what can be overwritten.
+            Note that RestModuleOverrides takes precedence over RestAudienceOverrides.
             @see RestAudienceOverrides
             @unstable Introduced in 1.47. We may adjust this as we refine the available overrides.
     RestAudienceOverrides:
@@ -8193,8 +8186,32 @@ config-schema:
             enum: [public, internal, beta, '']
         description: |-
             Overrides by REST audience designation.
-            See RestModuleOverrides for possible overrides.
-            Note that per-module overrides take precedence over per-audience overrides.
+            Note that RestModuleOverrides takes precedence over RestAudienceOverrides.
+            The proeprties that can be overwritten are "availability" and "groups".
+            availability: determines if the module is disabled, hidden,
+            discoverable, or published (see ModuleAvailability).
+            Invalid availability values are ignored, falling back to
+            RestAudienceOverrides and then the defaults defined per
+            audience designation in ModuleAvailability::getModuleAvailability()
+            If not overwritten here or in RestModuleOverrides, a module's
+            availability is based on its audience designation, see
+            ModuleAvailability::getModuleAvailability().
+            The default mapping of audience to availability is:
+              - "public" => "published"
+              - "internal" => "hidden"
+              - "beta" => "disabled"
+              - "" => "published"
+            groups: a list of groups (strings) associated with the module in the
+            discovery document.  Well-known groups are "preferred", "internal", "beta",
+            "default", and "deprecated" (see AudienceDesignation::getDefaultGroups).
+            A module's default groups, if not overitten here or in
+            RestModuleOverrides, are based on the modules's audience:
+              - "public" => [ 'preferred' ],
+              - "internal" => [ 'internal' ],
+              - "beta" => [ 'beta' ],
+              - "" => [ 'default' ],
+            However, disabled and hidden modules have no groups assigned,
+            and deprecated modules get the 'deprecated' group added.
             @see RestModuleOverrides
             @unstable Introduced in 1.48. We may adjust this as we refine the available overrides.
     RestExternalModules:

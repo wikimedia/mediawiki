@@ -30,6 +30,10 @@ For notes on 1.47.x and older releases, see HISTORY.
   to be overwritten based on their audience designation (beta, internal, etc).
   This works just like $wgRestModuleOverrides, but removes the need to specify
   the overrides for each module separately.
+* The default REST module availability has changed, "beta" modules are now
+  disabled per default, and "internal" modules are hidden (undocumented).
+  This can be changed using $wgRestAudienceOverrides.
+  All modules are set to "published" in DevelopmentSettings.php.
 
 ==== New configuration ====
 
