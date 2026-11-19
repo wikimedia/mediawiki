@@ -588,6 +588,10 @@ class SiteConfiguration {
 			return [ $def['suffix'], $def['lang'] ];
 		}
 
+		if ( !preg_match( '/^[a-zA-Z0-9_\-]+$/', $wiki ) ) {
+			return [ null, null ];
+		}
+
 		$languageCode = str_replace( '_', '-', $wiki );
 		foreach ( $this->suffixes as $altSite => $suffix ) {
 			if ( $suffix === '' ) {
