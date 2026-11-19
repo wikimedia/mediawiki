@@ -282,8 +282,12 @@ abstract class ApiFormatBase extends ApiBase {
 				// When the format without suffix 'fm' is defined, there is a non-html version
 				if ( $this->getMain()->getModuleManager()->isDefined( $lcformat, 'format' ) ) {
 					if ( !$this->getRequest()->wasPosted() ) {
-						$nonHtmlUrl = strtok( $this->getRequest()->getFullRequestURL(), '?' )
-							. '?' . $this->getRequest()->appendQueryValue( 'format', $lcformat );
+						// Do not use the request URL here: the client chooses its path, and
+						// this message is parsed as wikitext, also on a read-denied error.
+						$urlUtils = MediaWikiServices::getInstance()->getUrlUtils();
+						$apiUrl = $urlUtils->expand( wfScript( 'api' ), PROTO_CURRENT ) ?? '';
+						$query = $this->getRequest()->appendQueryValue( 'format', $lcformat );
+						$nonHtmlUrl = $apiUrl . '?' . $query;
 						$msg = $context->msg( 'api-format-prettyprint-header-hyperlinked',
 							$format, $lcformat, $nonHtmlUrl );
 					} else {
