@@ -11,6 +11,7 @@ use MediaWiki\EditPage\EditPageStatus;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Permissions\Authority;
+use MediaWiki\Title\Title;
 
 /**
  * Verify user permissions:
@@ -38,7 +39,7 @@ class ImageRedirectConstraint extends EditConstraint {
 		// Check isn't simple enough to just repeat when getting the status
 		if ( $this->title->getNamespace() === NS_FILE &&
 			$this->newContent->isRedirect() &&
-			!$this->performer->isAllowed( 'upload' )
+			!$this->performer->definitelyCan( 'upload', Title::newFromLinkTarget( $this->title ) )
 		) {
 			$errorCode = $this->performer->getUser()->isRegistered() ?
 				self::AS_IMAGE_REDIRECT_LOGGED :
