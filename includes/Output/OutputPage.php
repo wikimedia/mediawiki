@@ -4844,6 +4844,7 @@ class OutputPage extends ContextSource {
 	 * If changes to the url propagate, this is not a problem (e.g. if the url is in
 	 * an external stylesheet).
 	 *
+	 * @see ResourceLoader::getRemotePath which does the inverse (local file to remote path)
 	 * @since 1.27
 	 * @param Config $config
 	 * @param string $path Path-absolute URL to file (from document root, must start with "/")

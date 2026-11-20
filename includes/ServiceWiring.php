@@ -2346,6 +2346,11 @@ return [
 				'loadScript' => $config->get( MainConfigNames::LoadScript ),
 				'maxageVersioned' => $maxage['versioned'] ?? null,
 				'maxageUnversioned' => $maxage['unversioned'] ?? null,
+				'remoteBasePaths' => [
+					$config->get( MainConfigNames::ExtensionDirectory ) =>
+						$config->get( MainConfigNames::ExtensionAssetsPath ),
+					MW_INSTALL_PATH => $config->get( MainConfigNames::ResourceBasePath ),
+				],
 			]
 		);
 

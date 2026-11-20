@@ -50,6 +50,7 @@ abstract class ResourceLoaderTestCase extends MediaWikiIntegrationTestCase {
 			null,
 			[
 				'loadScript' => '/w/load.php',
+				'remoteBasePaths' => [ MW_INSTALL_PATH => '/w' ],
 			]
 		);
 		$request = new FauxRequest( [
@@ -224,8 +225,8 @@ class ResourceLoaderFileModuleTestingSubclass extends FileModule {
 }
 
 class EmptyResourceLoader extends ResourceLoader {
-	public function __construct( ?Config $config = null, ?LoggerInterface $logger = null ) {
-		parent::__construct( $config ?: ResourceLoaderTestCase::getMinimalConfig(), $logger );
+	public function __construct( ?Config $config = null, ?LoggerInterface $logger = null, array $params = [] ) {
+		parent::__construct( $config ?: ResourceLoaderTestCase::getMinimalConfig(), $logger, params: $params );
 	}
 }
 

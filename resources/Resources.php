@@ -128,7 +128,6 @@ return [
 	],
 	'mediawiki.languageselector.core' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.languageselector',
-		'remoteBasePath' => '',
 		'packageFiles' => [
 			'core.js',
 			'useLanguageSelector.js',
@@ -143,7 +142,6 @@ return [
 	'mediawiki.languageselector.lookup' => [
 		'class' => 'MediaWiki\\ResourceLoader\\CodexModule',
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.languageselector',
-		'remoteBasePath' => '',
 		'packageFiles' => [
 			'lookup.js',
 			'useLanguageLookup.js',
@@ -175,7 +173,6 @@ return [
 	],
 	'mediawiki.base' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.base',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.base",
 		'packageFiles' => [
 			'mediawiki.base.js',
 			'log.js',
@@ -787,7 +784,6 @@ return [
 	],
 	'mediawiki.DateFormatter' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.DateFormatter',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.DateFormatter",
 		'packageFiles' => [
 			'DateFormatter.js',
 			[
@@ -846,7 +842,6 @@ return [
 	],
 	'mediawiki.feedback' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.feedback',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.feedback",
 		'packageFiles' => [
 			'feedback.js',
 			'FeedbackDialog.js',
@@ -930,7 +925,6 @@ return [
 	],
 	'mediawiki.htmlform' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.htmlform',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.htmlform",
 		'packageFiles' => [
 			'htmlform.js',
 			'autocomplete.js',
@@ -1040,7 +1034,6 @@ return [
 	],
 	'mediawiki.pager.codex' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.pager.codex',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.pager.codex",
 		'packageFiles' => [
 			'init.js',
 			'limitSelectors.js',
@@ -1083,7 +1076,6 @@ return [
 	],
 	'mediawiki.Title' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.Title',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.Title",
 		'packageFiles' => [
 			'Title.js',
 			'phpCharToUpper.json'
@@ -1101,7 +1093,6 @@ return [
 	],
 	'mediawiki.ForeignUpload' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src",
 		'packageFiles' => [
 			'mediawiki.ForeignUpload.js',
 			[
@@ -1187,7 +1178,6 @@ return [
 	],
 	'mediawiki.ForeignStructuredUpload.BookletLayout' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.ForeignStructuredUpload.BookletLayout',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.ForeignStructuredUpload.BookletLayout",
 		'packageFiles' => [
 			"index.js",
 			'ForeignStructuredUpload.js',
@@ -1232,7 +1222,6 @@ return [
 	],
 	'mediawiki.Uri' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.Uri',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.Uri",
 		'packageFiles' => [
 			'Uri.js',
 		],
@@ -1259,7 +1248,6 @@ return [
 	],
 	'mediawiki.util' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.util',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.util",
 		'packageFiles' => [
 			'util.js',
 			'jquery.accessKeyLabel.js',
@@ -1289,7 +1277,6 @@ return [
 	],
 	'mediawiki.cookie' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.cookie',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.cookie",
 		'packageFiles' => [
 			'index.js',
 			'jar.js',
@@ -1310,7 +1297,6 @@ return [
 	],
 	'mediawiki.visibleTimeout' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.visibleTimeout',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.visibleTimeout",
 		'packageFiles' => [
 			'visibleTimeout.js'
 		],
@@ -1320,7 +1306,6 @@ return [
 
 	'mediawiki.action.edit' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.action.edit',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.action.edit",
 		'packageFiles' => [
 			'edit.js',
 			'stash.js',
@@ -1403,7 +1388,6 @@ return [
 
 	'mediawiki.action.protect' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.action',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.action",
 		'packageFiles' => [
 			'mediawiki.action.protect.js',
 			[ 'name' => 'config.json', 'config' => [ MainConfigNames::CascadingRestrictionLevels ] ],
@@ -1428,7 +1412,6 @@ return [
 
 	'mediawiki.editRecovery.postEdit' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.editRecovery',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.editRecovery",
 		'packageFiles' => [
 			'postEdit.js',
 			'storage.js',
@@ -1440,7 +1423,6 @@ return [
 	],
 	'mediawiki.editRecovery.edit' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.editRecovery',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.editRecovery",
 		'packageFiles' => [
 			'edit.js',
 			'storage.js',
@@ -1472,7 +1454,6 @@ return [
 
 	'mediawiki.action.view.postEdit' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.action',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.action",
 		'packageFiles' => [
 			'mediawiki.action.view.postEdit.js',
 			[ 'name' => 'config.json', 'config' => [ MainConfigNames::EditSubmitButtonLabelPublish ] ],
@@ -1540,7 +1521,6 @@ return [
 
 	'mediawiki.language' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.language',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.language",
 		'scripts' => [
 			'mediawiki.language.init.js',
 			'mediawiki.language.js',
@@ -1597,7 +1577,6 @@ return [
 
 	'mediawiki.jqueryMsg' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.jqueryMsg',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.jqueryMsg",
 		'packageFiles' => [
 			'mediawiki.jqueryMsg.js',
 			[ 'name' => 'parserDefaults.json', 'callback' => static function (
@@ -1647,7 +1626,6 @@ return [
 
 	'mediawiki.language.names' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.language.names',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.language.names",
 		'packageFiles' => [
 			'names.js',
 			[ 'name' => 'names.json', 'callback' => static function ( Context $context ) {
@@ -1661,7 +1639,6 @@ return [
 
 	'mediawiki.language.specialCharacters' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.language.specialCharacters',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.language.specialCharacters",
 		'packageFiles' => [
 			'specialCharacters.js',
 			'specialcharacters.json'
@@ -1738,7 +1715,6 @@ return [
 	],
 	'mediawiki.page.ready' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.page.ready',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.page.ready",
 		'packageFiles' => [
 			'ready.js',
 			'updateThumbnailsToPreferredSize.js',
@@ -1793,7 +1769,6 @@ return [
 	],
 	'mediawiki.page.watch.ajax' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.page.watch.ajax',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.page.watch.ajax",
 		'packageFiles' => [
 			'watch-ajax.js',
 			[
@@ -1830,7 +1805,6 @@ return [
 	],
 	'mediawiki.page.preview' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src",
 		"class" => CodexModule::class,
 		"codexComponents" => [
 			"CdxMessage",
@@ -1901,7 +1875,6 @@ return [
 	// mediawiki.rcfilters.filters.dm into mediawiki.rcfilters.filters.ui, see T256836
 	'mediawiki.rcfilters.filters.ui' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.rcfilters',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.rcfilters",
 		'packageFiles' => [
 			'mw.rcfilters.js',
 			'utils.js',
@@ -2108,7 +2081,6 @@ return [
 	],
 	'mediawiki.interface.helpers.styles' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.interface.helpers.styles',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.interface.helpers.styles",
 		'class' => FileModule::class,
 		'lessMessages' => [
 			'comma-separator',
@@ -2150,7 +2122,6 @@ return [
 	],
 	'mediawiki.special.apisandbox' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.apisandbox',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.special.apisandbox",
 		'styles' => 'apisandbox.less',
 		'packageFiles' => [
 			'init.js',
@@ -2266,7 +2237,6 @@ return [
 	],
 	'mediawiki.special.block' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src",
 		'packageFiles' => [
 			'mediawiki.special.block.js',
 		],
@@ -2295,7 +2265,6 @@ return [
 	//      requiring or depending on this bundle is awkward)
 	'mediawiki.misc-authed-ooui' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.misc-authed-ooui',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.misc-authed-ooui",
 		'scripts' => [
 			'action.delete.js',
 			'special.changecredentials.js',
@@ -2330,7 +2299,6 @@ return [
 	// - .. contain only UI initialisation code (e.g. no public exports)
 	'mediawiki.misc-authed-pref' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.misc-authed-pref',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.misc-authed-pref",
 		'scripts' => [
 			'rightClickEdit.js',
 			'dblClickEdit.js',
@@ -2347,7 +2315,6 @@ return [
 	// - .. contain only UI initialisation code (e.g. no public exports)
 	'mediawiki.misc-authed-curate' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.misc-authed-curate',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.misc-authed-curate",
 		'scripts' => [
 			'patrol.js',
 			'rollback.js',
@@ -2370,7 +2337,6 @@ return [
 	],
 	'mediawiki.special.block.codex' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.block',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.special.block",
 		'packageFiles' => [
 			'init.js',
 			'util.js',
@@ -2603,7 +2569,6 @@ return [
 
 	'mediawiki.special.preferences.ooui' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.preferences.ooui',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.special.preferences.ooui",
 		'packageFiles' => [
 			'init.js',
 			'confirmClose.js',
@@ -2723,7 +2688,6 @@ return [
 	],
 	'mediawiki.special.upload' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.upload',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.special.upload",
 		'templates' => [
 			'thumbnail.html' => 'templates/thumbnail.html',
 		],
@@ -2787,7 +2751,6 @@ return [
 	'mediawiki.authenticationPopup' => [
 		'class' => CodexModule::class,
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.authenticationPopup',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.authenticationPopup",
 		'codexComponents' => [
 			'CdxButton',
 			'CdxDialog',
@@ -2861,7 +2824,6 @@ return [
 	],
 	'mediawiki.special.createaccount' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.createaccount',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.special.createaccount",
 		'packageFiles' => [
 			'signup.js',
 			'validators.js',
@@ -2895,7 +2857,6 @@ return [
 	],
 	'mediawiki.special.specialpages' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src",
 		'packageFiles' => [
 			'mediawiki.special.specialpages/init.js',
 		],
@@ -2905,7 +2866,6 @@ return [
 	],
 	'mediawiki.special.userrights' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src",
 		'packageFiles' => [
 			'mediawiki.special.userrights.js',
 		],
@@ -3010,7 +2970,6 @@ return [
 	],
 	'mediawiki.special.watchlistlabels.onboarding' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.special.watchlistlabels',
-		'remoteBasePath' => $wgResourceBasePath . '/resources/src/mediawiki.special.watchlistlabels',
 		'packageFiles' => [
 			'label-onboarding.js',
 			'LabelOnboarding.vue',
@@ -3041,7 +3000,6 @@ return [
 	],
 	'mediawiki.tempUserBanner' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.tempUserBanner',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.tempUserBanner",
 		'packageFiles' => [
 			'tempUserBanner.js',
 			[ 'name' => 'config.json', 'config' => [ MainConfigNames::AutoCreateTempUser ] ],
@@ -3066,7 +3024,6 @@ return [
 	],
 	'mediawiki.tempUserCreated' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.tempUserCreated',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.tempUserCreated",
 		'packageFiles' => [
 			'mediawiki.tempUserCreated.js',
 			'UserCreatedPopover.vue',
@@ -3116,7 +3073,6 @@ return [
 
 	'mediawiki.widgets' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.widgets',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.widgets",
 		'packageFiles' => [
 			'index.js',
 			[ 'name' => 'data.json', 'callback' => static function ( Context $context ) {
@@ -3240,7 +3196,6 @@ return [
 	],
 	'mediawiki.widgets.visibleLengthLimit' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.widgets.visibleLengthLimit',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.widgets.visibleLengthLimit",
 		'packageFiles' => [
 			'mediawiki.widgets.visibleLengthLimit.js',
 			[
@@ -3546,7 +3501,6 @@ return [
 	],
 	'mediawiki.watchstar.widgets' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.watchstar.widgets',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.watchstar.widgets",
 		'packageFiles' => [
 			'WatchlistPopup.js',
 			[ 'name' => 'data.json', 'callback' => static function ( MessageLocalizer $messageLocalizer ) {
@@ -3576,7 +3530,6 @@ return [
 	'mediawiki.watchstar.popover' => [
 		'class' => CodexModule::class,
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.watchstar.popover',
-		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.watchstar.popover",
 		'codexComponents' => [
 			'CdxButton',
 			'CdxField',

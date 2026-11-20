@@ -169,7 +169,6 @@ class ImageModuleTest extends ResourceLoaderTestCase {
 		$filePath = __DIR__ . '/../../data/rlfilepath';
 		$testModule = new ImageModule( [
 			'localBasePath' => $basePath,
-			'remoteBasePath' => 'blahblah',
 			'prefix' => 'foo',
 			'images' => [
 				'eye' => new FilePath( 'eye.svg', $filePath, 'rlfilepath' ),
@@ -185,7 +184,6 @@ class ImageModuleTest extends ResourceLoaderTestCase {
 		$testModule->setHookContainer( $hookContainer );
 		$expectedModule = new ImageModule( [
 			'localBasePath' => $filePath,
-			'remoteBasePath' => 'rlfilepath',
 			'prefix' => 'foo',
 			'images' => [
 				'eye' => 'eye.svg',

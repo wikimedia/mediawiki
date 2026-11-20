@@ -121,8 +121,7 @@ class OOUIImageModule extends ImageModule {
 			static function ( &$path ) use ( $dataPath ) {
 				$path = new FilePath(
 					dirname( $dataPath->getPath() ) . '/' . $path,
-					$dataPath->getLocalBasePath(),
-					$dataPath->getRemoteBasePath()
+					$dataPath->getLocalBasePath()
 				);
 			} :
 			static function ( &$path ) use ( $dataPath ) {

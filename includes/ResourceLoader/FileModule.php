@@ -40,9 +40,6 @@ class FileModule extends Module {
 	/** @var string Local base path, see __construct() */
 	protected $localBasePath = '';
 
-	/** @var string Remote base path, see __construct() */
-	protected $remoteBasePath = '';
-
 	/**
 	 * @var array<int,string|FilePath> List of JavaScript file paths to always include
 	 */
@@ -148,22 +145,16 @@ class FileModule extends Module {
 	 * Construct a new module from an options array.
 	 *
 	 * @param array $options See $wgResourceModules for the available options.
-	 * @param string|null $localBasePath Base path to prepend to all local paths in $options.
-	 *     Defaults to MW_INSTALL_PATH
-	 * @param string|null $remoteBasePath Base path to prepend to all remote paths in $options.
-	 *     Defaults to $wgResourceBasePath
+	 * @param string|null $localBasePath Path to use if not set in $options.
+	 *     Defaults to MW_INSTALL_PATH.
 	 */
 	public function __construct(
 		array $options = [],
-		?string $localBasePath = null,
-		?string $remoteBasePath = null
+		?string $localBasePath = null
 	) {
 		// Flag to decide whether to automagically add the mediawiki.template module
 		$hasTemplates = false;
-		// localBasePath and remoteBasePath both have unbelievably long fallback chains
-		// and need to be handled separately.
-		[ $this->localBasePath, $this->remoteBasePath ] =
-			self::extractBasePaths( $options, $localBasePath, $remoteBasePath );
+		$this->localBasePath = self::extractBasePaths( $options, $localBasePath );
 
 		// Extract, validate and normalise remaining options
 		foreach ( $options as $member => $option ) {
@@ -249,64 +240,19 @@ class FileModule extends Module {
 	}
 
 	/**
-	 * Extract a pair of local and remote base paths from module definition information.
-	 * Implementation note: the amount of global state used in this function is staggering.
+	 * Extract a local base path from module definition information.
 	 *
 	 * @param array $options Module definition
-	 * @param string|null $localBasePath Path to use if not provided in module definition. Defaults
-	 *     to MW_INSTALL_PATH
-	 * @param string|null $remoteBasePath Path to use if not provided in module definition. Defaults
-	 *     to $wgResourceBasePath
-	 * @return string[] [ localBasePath, remoteBasePath ]
+	 * @param string|null $localBasePath Path to use if not set in $options.
+	 *     Defaults to MW_INSTALL_PATH.
+	 * @return string
 	 */
 	public static function extractBasePaths(
 		array $options = [],
-		$localBasePath = null,
-		$remoteBasePath = null
+		$localBasePath = null
 	) {
-		// The different ways these checks are done, and their ordering, look very silly,
-		// but were preserved for backwards-compatibility just in case. Tread lightly.
-
-		$remoteBasePath ??= MediaWikiServices::getInstance()->getMainConfig()
-			->get( MainConfigNames::ResourceBasePath );
-
-		if ( isset( $options['remoteExtPath'] ) ) {
-			$extensionAssetsPath = MediaWikiServices::getInstance()->getMainConfig()
-				->get( MainConfigNames::ExtensionAssetsPath );
-			$remoteBasePath = $extensionAssetsPath . '/' . $options['remoteExtPath'];
-		}
-
-		if ( isset( $options['remoteSkinPath'] ) ) {
-			$stylePath = MediaWikiServices::getInstance()->getMainConfig()
-				->get( MainConfigNames::StylePath );
-			$remoteBasePath = $stylePath . '/' . $options['remoteSkinPath'];
-		}
-
-		if ( array_key_exists( 'localBasePath', $options ) ) {
-			$localBasePath = (string)$options['localBasePath'];
-		}
-
-		if ( array_key_exists( 'remoteBasePath', $options ) ) {
-			$remoteBasePath = (string)$options['remoteBasePath'];
-		}
-
-		if ( $localBasePath === null ) {
-			$localBasePath = MW_INSTALL_PATH;
-		}
-
-		if ( $remoteBasePath === '' ) {
-			// If MediaWiki is installed at the document root (not recommended),
-			// then wgScriptPath is set to the empty string by the installer to
-			// ensure safe concatenating of file paths (avoid "/" + "/foo" being "//foo").
-			// However, this also means the path itself can be an invalid URI path,
-			// as those must start with a slash. Within ResourceLoader, we will not
-			// do such primitive/unsafe slash concatenation and use URI resolution
-			// instead, so beyond this point, to avoid fatal errors in CSSMin::resolveUrl(),
-			// do a best-effort support for docroot installs by casting this to a slash.
-			$remoteBasePath = '/';
-		}
-
-		return [ $localBasePath, $remoteBasePath ];
+		// T32956: Inject this via ResourceLoader class or make it mandatory?
+		return $options['localBasePath'] ?? $localBasePath ?? MW_INSTALL_PATH;
 	}
 
 	/** @inheritDoc */
@@ -429,7 +375,7 @@ class FileModule extends Module {
 			foreach ( $list as $file ) {
 				$urls[$mediaType][] = OutputPage::transformResourcePath(
 					$this->getConfig(),
-					$this->getRemotePath( $file )
+					$context->getResourceLoader()->getRemotePath( $this->getLocalPath( $file ) )
 				);
 			}
 		}
@@ -674,7 +620,6 @@ class FileModule extends Module {
 			// The following properties are omitted because they don't affect the module response:
 			// - localBasePath (Per T104950; Changes when absolute directory name changes. If
 			//    this affects 'scripts' and other file paths, getFileHashes accounts for that.)
-			// - remoteBasePath (Per T104950)
 			// - dependencies (provided via startup module)
 			// - group (provided via startup module)
 			'styles',
@@ -755,25 +700,6 @@ class FileModule extends Module {
 		}
 
 		return "{$this->localBasePath}/$path";
-	}
-
-	/**
-	 * @param string|FilePath $path
-	 * @return string
-	 */
-	protected function getRemotePath( $path ) {
-		if ( $path instanceof FilePath ) {
-			if ( $path->getRemoteBasePath() !== null ) {
-				return $path->getRemotePath();
-			}
-			$path = $path->getPath();
-		}
-
-		if ( $this->remoteBasePath === '/' ) {
-			return "/$path";
-		} else {
-			return "{$this->remoteBasePath}/$path";
-		}
 	}
 
 	/**
@@ -930,10 +856,9 @@ class FileModule extends Module {
 
 			// Add new file paths, remapping them to refer to our directories and not use settings
 			// from the module we're modifying, which come from the base definition.
-			[ $localBasePath, $remoteBasePath ] = self::extractBasePaths( $overrides );
-
+			$localBasePath = self::extractBasePaths( $overrides );
 			foreach ( $paths as $path ) {
-				$styleFiles[] = new FilePath( $path, $localBasePath, $remoteBasePath );
+				$styleFiles[] = new FilePath( $path, $localBasePath );
 			}
 
 			$this->skinStyles[$skinName] = $styleFiles;
@@ -1073,7 +998,7 @@ class FileModule extends Module {
 	 */
 	protected function processStyle( $style, $styleLang, $path, Context $context ) {
 		$localPath = $this->getLocalPath( $path );
-		$remotePath = $this->getRemotePath( $path );
+		$remotePath = $context->getResourceLoader()->getRemotePath( $localPath );
 
 		if ( $styleLang === 'less' ) {
 			$style = $this->compileLessString( $style, $localPath, $context );
@@ -1333,7 +1258,7 @@ class FileModule extends Module {
 			return [
 				'name' => $fileInfo,
 				'type' => self::getPackageFileType( $fileInfo ),
-				'filePath' => new FilePath( $fileInfo, $this->localBasePath, $this->remoteBasePath )
+				'filePath' => new FilePath( $fileInfo, $this->localBasePath )
 			];
 		} elseif ( $fileInfo instanceof FilePath ) {
 			$fileInfo = [
@@ -1395,7 +1320,7 @@ class FileModule extends Module {
 					$expanded['callbackParam']
 				);
 				if ( $callbackResult instanceof FilePath ) {
-					$callbackResult->initBasePaths( $this->localBasePath, $this->remoteBasePath );
+					$callbackResult->initBasePaths( $this->localBasePath );
 					$expanded['versionFilePath'] = $callbackResult;
 				} else {
 					$expanded['definitionSummary'] = $callbackResult;
@@ -1410,7 +1335,7 @@ class FileModule extends Module {
 					$expanded['callbackParam']
 				);
 				if ( $callbackResult instanceof FilePath ) {
-					$callbackResult->initBasePaths( $this->localBasePath, $this->remoteBasePath );
+					$callbackResult->initBasePaths( $this->localBasePath );
 					$expanded['filePath'] = $callbackResult;
 				} else {
 					$expanded['content'] = $callbackResult;
@@ -1453,7 +1378,7 @@ class FileModule extends Module {
 		if ( $path instanceof FilePath ) {
 			return $path;
 		} elseif ( is_string( $path ) ) {
-			return new FilePath( $path, $this->localBasePath, $this->remoteBasePath );
+			return new FilePath( $path, $this->localBasePath );
 		} else {
 			throw new InvalidArgumentException( '$path must be either FilePath or string' );
 		}

@@ -422,13 +422,14 @@ class WikiModule extends Module {
 	 * @return array
 	 */
 	public function getStyles( Context $context ) {
+		// TODO: Why does this use $wgScriptPath instead of $wgResourceBasePath
 		$remoteDir = $this->getConfig()->get( MainConfigNames::ScriptPath );
 		if ( $remoteDir === '' ) {
 			// When the site is configured with the script path at the
 			// document root, MediaWiki uses an empty string but that is
 			// not a valid URI path. Expand to a slash to avoid fatals
 			// later in CSSMin::resolveUrl().
-			// See also FilePath::extractBasePaths, T282280.
+			// See also ResourceLoader::getRemotePath, T282280.
 			$remoteDir = '/';
 		}
 

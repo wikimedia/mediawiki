@@ -317,21 +317,14 @@ class ConvertExtensionToRegistration extends Maintenance {
 				if ( !$defaults ) {
 					$defaults['localBasePath'] = $data['localBasePath'];
 					unset( $data['localBasePath'] );
-					if ( isset( $data[$remote] ) ) {
-						$defaults[$remote] = $data[$remote];
-						unset( $data[$remote] );
-					}
 				} else {
 					if ( $data['localBasePath'] === $defaults['localBasePath'] ) {
 						unset( $data['localBasePath'] );
 					}
-					if ( isset( $data[$remote] ) && isset( $defaults[$remote] )
-						&& $data[$remote] === $defaults[$remote]
-					) {
-						unset( $data[$remote] );
-					}
 				}
 			}
+			// T290932: Omit remoteExtPath, deprecated and no longer needed
+			unset( $data[$remote] );
 
 			$this->json[$realName][$name] = $data;
 		}

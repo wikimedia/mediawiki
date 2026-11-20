@@ -192,9 +192,7 @@
 		"entry": "entrypoints.json"
 	},
 	"ResourceFileModulePaths": {
-		"localBasePath": "modules/",
-		"remoteExtPath": "Example/modules/",
-		"remoteSkinPath": "skins/Example/"
+		"localBasePath": "modules/"
 	},
 	"ResourceModules": {
 		"file.module": {
@@ -290,8 +288,6 @@
 	"OOUIThemePaths": {
 		"ExampleTheme": {
 			"localBasePath": "themes/",
-			"remoteExtPath": "themes/remote/",
-			"remoteSkinPath": "themes/skin/",
 			"scripts": "theme.js",
 			"styles": "theme.css",
 			"images": "theme-images.json"

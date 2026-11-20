@@ -47,6 +47,7 @@ use Wikimedia\Minify\JavaScriptMinifierState;
 use Wikimedia\Minify\MinifierState;
 use Wikimedia\ObjectCache\BagOStuff;
 use Wikimedia\ObjectCache\HashBagOStuff;
+use Wikimedia\RelPath;
 use Wikimedia\RequestTimeout\TimeoutException;
 use Wikimedia\ScopedCallback;
 use Wikimedia\Stats\StatsFactory;
@@ -102,6 +103,7 @@ class ResourceLoader implements LoggerAwareInterface {
 	private $maxageVersioned;
 	/** @var int */
 	private $maxageUnversioned;
+	private array $remoteBasePaths;
 
 	/** @var Module[] Map of (module name => Module) */
 	private $modules = [];
@@ -143,6 +145,13 @@ class ResourceLoader implements LoggerAwareInterface {
 	 *    controls how quickly changes (in the module registry, dependency tree, or module content)
 	 *    will propagate to clients.
 	 *    Default: 5 minutes.
+	 *  - remoteBasePaths: Map from local base path (e.g. "/var/www/w" directory) to an absolute
+	 *    URL (e.g. "/w" or "https://example.org/w/"). Resources registered with ResourceLoader
+	 *    must be within these base paths to be served to the web. For example, an image
+	 *    referenced in a CSS file will be expanded and rewritten using this map, and in debug
+	 *    mode, CSS files may be served directly from their source. The local base paths must be
+	 *    absolute and must not include unresolved symlinks or relative ".." references.
+	 *    Default: From `$_SERVER['DOCUMENT_ROOT']` to `/`.
 	 */
 	public function __construct(
 		Config $config,
@@ -152,6 +161,9 @@ class ResourceLoader implements LoggerAwareInterface {
 	) {
 		$this->maxageVersioned = $params['maxageVersioned'] ?? 30 * 24 * 60 * 60;
 		$this->maxageUnversioned = $params['maxageUnversioned'] ?? 5 * 60;
+		$this->remoteBasePaths = $params['remoteBasePaths'] ?? [
+			realpath( $_SERVER['DOCUMENT_ROOT'] ) ?: __DIR__ => '/'
+		];
 
 		$this->config = $config;
 		$this->logger = $logger ?? new NullLogger();
@@ -1389,6 +1401,45 @@ MESSAGE;
 	}
 
 	/**
+	 * @since 1.48
+	 * @see OutputPage::transformResourcePath which does the inverse (remote path to local file)
+	 * @param string $localPath Local file path (must not contain symlinks)
+	 * @return string URL
+	 */
+	public function getRemotePath( string $localPath ): string {
+		foreach ( $this->remoteBasePaths as $localDir => $remotePath ) {
+			// We don't need to resolve $localDir with realpath() because we require
+			// it to be absolute and resolved already.
+			// We must not try to resolve $localPath with realpath(), because we support translating
+			// virtual files that don't exist on disk.
+			if ( !str_starts_with( $localPath, $localDir ) ) {
+				continue;
+			}
+			$relativePath = RelPath::getRelativePath( $localPath, $localDir );
+			if ( $remotePath === '' || $remotePath === '/' ) {
+				// If MediaWiki is installed at the document root (not recommended),
+				// then wgScriptPath is set to the empty string by the installer to
+				// ensure safe concatenating of file paths (avoid "/" + "/foo" being "//foo").
+				// However, this also means the path itself can be an invalid URI path,
+				// as those must start with a slash. Within ResourceLoader, we will not
+				// do such primitive/unsafe slash concatenation and use URI resolution
+				// instead, so beyond this point, to avoid fatal errors in CSSMin::resolveUrl(),
+				// do a best-effort support for docroot installs by casting this to a slash.
+				//
+				// The configured base path is required to be empty string for
+				// wikis in the domain root
+				//
+				// Don't insert another slash (T284391).
+				return '/' . $relativePath;
+
+			}
+			return rtrim( $remotePath, '/' ) . '/' . $relativePath;
+		}
+		$localBasePaths = implode( ',', array_keys( $this->remoteBasePaths ) );
+		throw new InvalidArgumentException( "File $localPath is outside remoteBasePaths $localBasePaths" );
+	}
+
+	/**
 	 * Add a package file to a MinifierState
 	 *
 	 * @param MinifierState $minifier
@@ -1403,8 +1454,12 @@ MESSAGE;
 		$isScript = ( $file['type'] ?? 'script' ) === 'script';
 		/** @var FilePath|null $filePath */
 		$filePath = $file['filePath'] ?? $file['virtualFilePath'] ?? null;
-		if ( $filePath !== null && $filePath->getRemoteBasePath() !== null ) {
-			$url = $filePath->getRemotePath();
+		if ( $filePath !== null && $filePath->getLocalBasePath() !== null ) {
+			// We prefer FileModule::getLocalPath but have to use FilePath::getLocalPath here,
+			// which requires a non-null FilePath::localBasePath. This is not guaranteed for
+			// user-defined FilePath objects, but it is guaranteed here because
+			// FileModule::expandFileInfo injects it via FilePath::initBasePaths.
+			$url = $this->getRemotePath( $filePath->getLocalPath() );
 		} else {
 			$ext = $isScript ? 'js' : 'json';
 			$scriptPath = $this->config->has( MainConfigNames::ScriptPath )

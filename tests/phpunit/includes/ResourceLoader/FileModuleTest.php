@@ -124,10 +124,8 @@ class FileModuleTest extends ResourceLoaderTestCase {
 
 	public function testGetScript() {
 		$localBasePath = __DIR__ . '/../../data/resourceloader';
-		$remoteBasePath = '/w';
 		$module = new FileModule( [
 			'localBasePath' => $localBasePath,
-			'remoteBasePath' => $remoteBasePath,
 			'scripts' => [ 'script-nosemi.js', 'script-comment.js' ],
 		] );
 		$module->setName( 'testing' );
@@ -141,8 +139,7 @@ class FileModuleTest extends ResourceLoaderTestCase {
 						'type' => 'script',
 						'filePath' => new FilePath(
 							'script-nosemi.js',
-							$localBasePath,
-							$remoteBasePath
+							$localBasePath
 						)
 					],
 					'script-comment.js' => [
@@ -151,8 +148,7 @@ class FileModuleTest extends ResourceLoaderTestCase {
 						'type' => 'script',
 						'filePath' => new FilePath(
 							'script-comment.js',
-							$localBasePath,
-							$remoteBasePath
+							$localBasePath
 						)
 					]
 				]
@@ -170,7 +166,6 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		$ctx = $this->getResourceLoaderContext();
 		$module = new FileModule( [
 			'localBasePath' => __DIR__ . '/../../data/resourceloader',
-			'remoteBasePath' => '/w/something',
 			'styles' => [ 'simple.css' ],
 		] );
 		$module->setName( 'testing' );
@@ -178,7 +173,7 @@ class FileModuleTest extends ResourceLoaderTestCase {
 
 		$this->assertEquals(
 			[ 'all' => [
-				'/w/something/simple.css'
+				'/w/tests/phpunit/data/resourceloader/simple.css?b5e66'
 			] ],
 			$module->getStyleURLsForDebug( $ctx ),
 			'style urls'
@@ -348,7 +343,6 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		$filePath = __DIR__ . '/../../data/rlfilepath';
 		$testModule = new FileModule( [
 			'localBasePath' => $basePath,
-			'remoteBasePath' => 'blahblah',
 			'styles' => new FilePath( 'style.css', $filePath, 'rlfilepath' ),
 			'skinStyles' => [
 				'vector' => new FilePath( 'skinStyle.css', $filePath, 'rlfilepath' ),
@@ -359,7 +353,6 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		$testModule->setName( 'testModule' );
 		$expectedModule = new FileModule( [
 			'localBasePath' => $filePath,
-			'remoteBasePath' => 'rlfilepath',
 			'styles' => 'style.css',
 			'skinStyles' => [
 				'vector' => 'skinStyle.css',
@@ -950,7 +943,10 @@ class FileModuleTest extends ResourceLoaderTestCase {
 
 	public function testIndirectDependenciesUpdate() {
 		$context = $this->getResourceLoaderContext();
-		$tempDir = $this->getNewTempDirectory();
+		// Based on MediaWikiIntegrationTestCase::getNewTempDirectory
+		$tempDir = tempnam( __DIR__ . '/../../data/resourceloader', 'testIndirectDependenciesUpdate' );
+		unlink( $tempDir );
+		$this->addTmpFiles( $tempDir );
 		$moduleDir = "$tempDir/resources/mymodule";
 		mkdir( $moduleDir, 0777, true );
 		$this->setMwGlobals( 'IP', $tempDir );

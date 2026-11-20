@@ -414,8 +414,7 @@ class StartUpModule extends Module {
 				[
 					'virtualFilePath' => new FilePath(
 						'resources/src/startup/startup.js',
-						MW_INSTALL_PATH,
-						$conf->get( MainConfigNames::ResourceBasePath )
+						MW_INSTALL_PATH
 					),
 					'content' => $startupCode,
 				],

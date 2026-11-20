@@ -23,7 +23,6 @@ Or, you can list the module in your extension's [ResourceLoader module](https://
 "ResourceModules": {
     "ext.MyExtension": {
         "localBasePath": "modules/ext.MyExtension",
-        "remoteExtPath": "MyExtension/modules/ext.MyExtension",
         "packageFiles": [
             "index.js"
         ],

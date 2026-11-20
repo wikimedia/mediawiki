@@ -278,15 +278,9 @@ class SkinModule extends FileModule {
 	 * - lessMessages: Interface message keys to export as LESS variables.
 	 *   See also LessVarFileModule.
 	 *
-	 * @param string|null $localBasePath
-	 * @param string|null $remoteBasePath
 	 * @see Additional options at $wgResourceModules
 	 */
-	public function __construct(
-		array $options = [],
-		$localBasePath = null,
-		$remoteBasePath = null
-	) {
+	public function __construct( array $options = [] ) {
 		$features = $options['features'] ?? self::DEFAULT_FEATURES_ABSENT;
 		$listMode = $features && array_is_list( $features );
 
@@ -331,7 +325,7 @@ class SkinModule extends FileModule {
 			$messages .= 'More information can be found at [[mw:Manual:ResourceLoaderSkinModule]]. ';
 			$options['deprecated'] = $messages;
 		}
-		parent::__construct( $options, $localBasePath, $remoteBasePath );
+		parent::__construct( $options );
 	}
 
 	/**
@@ -409,12 +403,7 @@ class SkinModule extends FileModule {
 	public function getFeatureFilePaths() {
 		// Bypass the current module paths so that these files are served from core,
 		// instead of the individual skin's module directory.
-		[ $defaultLocalBasePath, $defaultRemoteBasePath ] =
-			FileModule::extractBasePaths(
-				[],
-				null,
-				$this->getConfig()->get( MainConfigNames::ResourceBasePath )
-			);
+		$defaultLocalBasePath = FileModule::extractBasePaths();
 
 		$featureFilePaths = [];
 
@@ -424,8 +413,7 @@ class SkinModule extends FileModule {
 					foreach ( $files as $filepath ) {
 						$featureFilePaths[$mediaType][] = new FilePath(
 							$filepath,
-							$defaultLocalBasePath,
-							$defaultRemoteBasePath
+							$defaultLocalBasePath
 						);
 					}
 				}

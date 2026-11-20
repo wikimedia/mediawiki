@@ -133,7 +133,7 @@ function urlPathname( u ) {
 }
 
 // Lazily index .js files by basename under a directory subtree, so a file served
-// from a flattened path (e.g. remoteExtPath + bare filenames) can be traced back
+// from a flattened path (e.g. remoteBasePath + bare filenames) can be traced back
 // to its real location. Directories that never hold ResourceLoader-served source
 // are skipped, both to stay fast on large trees and to avoid basename clashes
 // with vendored or test copies (e.g. a language file also under resources/lib).

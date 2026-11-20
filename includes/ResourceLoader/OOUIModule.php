@@ -98,17 +98,15 @@ trait OOUIModule {
 		$themePaths = self::BUILTIN_THEME_PATHS;
 		$themePaths += ExtensionRegistry::getInstance()->getAttribute( 'OOUIThemePaths' );
 
-		[ $defaultLocalBasePath, $defaultRemoteBasePath ] =
-			FileModule::extractBasePaths();
+		$defaultLocalBasePath = FileModule::extractBasePaths();
 
 		// Allow custom themes' paths to be relative to the skin/extension that defines them,
 		// like with ResourceModuleSkinStyles
 		foreach ( $themePaths as &$paths ) {
-			[ $localBasePath, $remoteBasePath ] =
-				FileModule::extractBasePaths( $paths );
-			if ( $localBasePath !== $defaultLocalBasePath || $remoteBasePath !== $defaultRemoteBasePath ) {
+			$localBasePath = FileModule::extractBasePaths( $paths );
+			if ( $localBasePath !== $defaultLocalBasePath ) {
 				foreach ( $paths as &$path ) {
-					$path = new FilePath( $path, $localBasePath, $remoteBasePath );
+					$path = new FilePath( $path, $localBasePath );
 				}
 			}
 		}
@@ -134,8 +132,7 @@ trait OOUIModule {
 		if ( $path instanceof FilePath ) {
 			return new FilePath(
 				str_replace( '{module}', $module, $path->getPath() ),
-				$path->getLocalBasePath(),
-				$path->getRemoteBasePath()
+				$path->getLocalBasePath()
 			);
 		}
 

@@ -1243,16 +1243,15 @@ END
 
 	private function getResourceLoaderWithTestModules( ?Config $config = null ) {
 		$localBasePath = __DIR__ . '/../../data/resourceloader';
-		$remoteBasePath = '/w';
-		$rl = new EmptyResourceLoader( $config );
+		$rl = new EmptyResourceLoader( $config, null, [
+			'remoteBasePaths' => [ $localBasePath => '/w' ],
+		] );
 		$rl->register( 'test1', [
 			'localBasePath' => $localBasePath,
-			'remoteBasePath' => $remoteBasePath,
 			'scripts' => [ 'script-nosemi.js', 'script-comment.js' ],
 		] );
 		$rl->register( 'test2', [
 			'localBasePath' => $localBasePath,
-			'remoteBasePath' => $remoteBasePath,
 			'scripts' => [ 'script-nosemi-nonl.js' ],
 		] );
 		return $rl;

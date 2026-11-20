@@ -676,11 +676,11 @@
 				},
 				"remoteExtPath": {
 					"type": "string",
-					"description": "Base path to prepend to all remote paths, relative to $wgExtensionAssetsPath"
+					"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 				},
 				"remoteSkinPath": {
 					"type": "string",
-					"description": "Base path to prepend to all remote paths, relative to $wgStylePath"
+					"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 				}
 			}
 		},
@@ -704,15 +704,15 @@
 								},
 								"remoteBasePath": {
 									"type": "string",
-									"description": "Base path to prepend to all remote paths. Defaults to $wgScriptPath"
+									"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 								},
 								"remoteExtPath": {
 									"type": "string",
-									"description": "Equivalent of remoteBasePath, but relative to $wgExtensionAssetsPath"
+									"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 								},
 								"remoteSkinPath": {
 									"type": "string",
-									"description": "Equivalent of remoteBasePath, but relative to $wgStylePath"
+									"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 								},
 								"skipFunction": {
 									"type": "string",
@@ -989,15 +989,15 @@
 						},
 						"remoteBasePath": {
 							"type": "string",
-							"description": "Base path to prepend to all remote paths. Defaults to $wgScriptPath"
+							"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 						},
 						"remoteExtPath": {
 							"type": "string",
-							"description": "Equivalent of remoteBasePath, but relative to $wgExtensionAssetsPath"
+							"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 						},
 						"remoteSkinPath": {
 							"type": "string",
-							"description": "Equivalent of remoteBasePath, but relative to $wgStylePath"
+							"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 						},
 						"skipFunction": {
 							"type": "string",
@@ -1214,11 +1214,11 @@
 						},
 						"remoteExtPath": {
 							"type": "string",
-							"description": "Base path to prepend to all remote paths, relative to $wgExtensionAssetsPath"
+							"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 						},
 						"remoteSkinPath": {
 							"type": "string",
-							"description": "Base path to prepend to all remote paths, relative to $wgStylePath"
+							"description": "Deprecated and ignored since MediaWiki 1.48 (T290932)"
 						},
 						"scripts": {
 							"type": "string",

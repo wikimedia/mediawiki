@@ -16,7 +16,6 @@ return [
 
 	'vue-test-utils' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/lib/vue-test-utils',
-		'remoteBasePath' => "$wgResourceBasePath/resources/lib/vue-test-utils",
 		'packageFiles' => [
 			[
 				'name' => 'vue-test-utils.js',

@@ -474,6 +474,13 @@ class MainConfigSchema {
 	/**
 	 * The URL path of the extensions directory.
 	 *
+	 * This exists primarily to support developer setups that clone the mediawiki/extensions.git
+	 * meta repository outside the MediaWiki install path. This requires:
+	 *
+	 * 1. set $wgExtensionDirectory
+	 * 2. expose this on your webserver if not already
+	 * 3. set $wgExtensionAssetsPath
+	 *
 	 * Defaults to "{$wgResourceBasePath}/extensions".
 	 *
 	 * @since 1.16
@@ -5752,23 +5759,6 @@ class MainConfigSchema {
 	 *
 	 *   Default: `$IP`
 	 *
-	 * - remoteBasePath `{string}`:
-	 *   Base URL path to prepend to relative file paths specified in other options.
-	 *   This is used to form URLs for files, such as when referencing images in
-	 *   stylesheets, or in debug mode to serve JavaScript files directly.
-	 *
-	 *   Default: @ref $wgResourceBasePath (which defaults to @ref $wgScriptPath)
-	 *
-	 * - remoteExtPath `{string}`:
-	 *   Shortcut for `remoteBasePath` that is relative to $wgExtensionAssetsPath.
-	 *   Use this when defining modules from an extension, so as to avoid hardcoding
-	 *   the script path of the %MediaWiki install or the location of the extensions
-	 *   directory.
-	 *
-	 *   This option is mutually exclusive with `remoteBasePath`.
-	 *
-	 * - remoteSkinPath `{string}`: Like `remoteExtPath`, but relative to $wgStylePath.
-	 *
 	 * - styles `{string[]|string|array<string,array>}`:
 	 *   Styles to always include in the module.
 	 *   %File path or list of file paths, relative to `localBasePath`.
@@ -5892,7 +5882,6 @@ class MainConfigSchema {
 	 * ```
 	 * "ext.myExtension": {
 	 *   "localBasePath": "modules/ext.MyExtension",
-	 *   "remoteExtPath": "MyExtension/modules/ext.MyExtension"
 	 * }
 	 * ```
 	 *
@@ -5901,7 +5890,6 @@ class MainConfigSchema {
 	 * ```
 	 * $wgResourceModules['mediawiki.example'] = [
 	 *   'localBasePath' => "$IP/resources/src/mediawiki.example",
-	 *   'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.example",
 	 * ];
 	 * ```
 	 *
@@ -5946,7 +5934,6 @@ class MainConfigSchema {
 	 * ```
 	 * "ext.myExtension": {
 	 *     "localBasePath": "modules/ext.MyExtension",
-	 *     "remoteExtPath": "MyExtension/modules/ext.MyExtension",
 	 *     "packageFiles": [
 	 *       "index.js",
 	 *       "utils.js",
@@ -6074,8 +6061,7 @@ class MainConfigSchema {
 	 * disabled by a skin. To provide default styles that may be extended or replaced,
 	 * use `skinStyles['default']`.
 	 *
-	 * As with $wgResourceModules, always set the localBasePath and remoteBasePath
-	 * keys (or one of remoteExtPath/remoteSkinPath).
+	 * As with $wgResourceModules, always set the localBasePath set.
 	 *
 	 * **Example:**
 	 *
@@ -6083,7 +6069,6 @@ class MainConfigSchema {
 	 * $wgResourceModuleSkinStyles['foo'] = [
 	 *   'bar' => 'bar.css',
 	 *   'quux' => 'quux.css',
-	 *   'remoteSkinPath' => 'Foo/styles',
 	 *   'localBasePath' => __DIR__ . '/styles',
 	 * ];
 	 * ```
@@ -6110,9 +6095,14 @@ class MainConfigSchema {
 	];
 
 	/**
-	 * The default 'remoteBasePath' value for instances of MediaWiki\ResourceLoader\FileModule.
+	 * The public URL to MW_INSTALL_PATH for serving static files.
+	 *
+	 * Used by ResourceLoader when referencing image, CSS, or JavaScript files.
 	 *
 	 * Defaults to $wgScriptPath.
+	 *
+	 * @see \MediaWiki\ResourceLoader\ResourceLoader::__construct
+	 * @since 1.18
 	 */
 	public const ResourceBasePath = [
 		'default' => null,

@@ -828,14 +828,13 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 	public static function provideExtractResourceLoaderModules() {
 		$dir = dirname( self::getExtensionPath() );
 		return [
-			'Generic module with localBasePath/remoteExtPath specified' => [
+			'Generic module with localBasePath specified' => [
 				// Input
 				[
 					'ResourceModules' => [
 						'test.foo' => [
 							'styles' => 'foobar.js',
 							'localBasePath' => '',
-							'remoteExtPath' => 'FooBar',
 						],
 					],
 				],
@@ -845,7 +844,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 						'test.foo' => [
 							'styles' => 'foobar.js',
 							'localBasePath' => $dir,
-							'remoteExtPath' => 'FooBar',
 						],
 					],
 				],
@@ -855,7 +853,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 				[
 					'ResourceFileModulePaths' => [
 						'localBasePath' => 'modules',
-						'remoteExtPath' => 'FooBar/modules',
 					],
 					'ResourceModules' => [
 						// No paths
@@ -866,7 +863,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 						'test.bar' => [
 							'styles' => 'bar.js',
 							'localBasePath' => 'subdir',
-							'remoteExtPath' => 'FooBar/subdir',
 						],
 						// Custom class with no paths set
 						'test.class' => [
@@ -887,24 +883,20 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 						'test.foo' => [
 							'styles' => 'foo.js',
 							'localBasePath' => "$dir/modules",
-							'remoteExtPath' => 'FooBar/modules',
 						],
 						'test.bar' => [
 							'styles' => 'bar.js',
 							'localBasePath' => "$dir/subdir",
-							'remoteExtPath' => 'FooBar/subdir',
 						],
 						'test.class' => [
 							'class' => 'FooBarModule',
 							'extra' => 'argument',
 							'localBasePath' => "$dir/modules",
-							'remoteExtPath' => 'FooBar/modules',
 						],
 						'test.class.with.path' => [
 							'class' => 'FooBarPathModule',
 							'extra' => 'argument',
 							'localBasePath' => $dir,
-							'remoteExtPath' => 'FooBar/modules',
 						]
 					],
 				],
@@ -914,7 +906,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 				[
 					'ResourceFileModulePaths' => [
 						'localBasePath' => '',
-						'remoteSkinPath' => 'FooBar',
 					],
 					'ResourceModuleSkinStyles' => [
 						'foobar' => [
@@ -928,7 +919,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 						'foobar' => [
 							'test.foo' => 'foo.css',
 							'localBasePath' => $dir,
-							'remoteSkinPath' => 'FooBar',
 						],
 					],
 				],
@@ -938,12 +928,10 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 				[
 					'ResourceFileModulePaths' => [
 						'localBasePath' => '',
-						'remoteSkinPath' => 'FooBar',
 					],
 					'ResourceModuleSkinStyles' => [
 						'foobar' => [
 							'test.foo' => 'foo.css',
-							'remoteSkinPath' => 'BarFoo'
 						],
 					],
 				],
@@ -953,7 +941,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 						'foobar' => [
 							'test.foo' => 'foo.css',
 							'localBasePath' => $dir,
-							'remoteSkinPath' => 'BarFoo',
 						],
 					],
 				],
@@ -963,7 +950,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 				[
 					'QUnitTestModule' => [
 						'localBasePath' => '',
-						'remoteExtPath' => 'Foo',
 						'scripts' => 'bar.js',
 					],
 				],
@@ -972,7 +958,6 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 					'QUnitTestModule' => [
 						'test.FooBar' => [
 							'localBasePath' => $dir,
-							'remoteExtPath' => 'Foo',
 							'scripts' => 'bar.js',
 						],
 					],
@@ -1251,7 +1236,7 @@ class ExtensionProcessorTest extends MediaWikiUnitTestCase {
 		$schemaFileHash = md5_file( "$IP/docs/extension.schema.v1.json", false );
 
 		$this->assertSame(
-			'b4986223bfc79824b9aa77dcf982e53e',
+			'e4cc4fa972dea0c8d9105d63dd50e86f',
 			$schemaFileHash,
 			"Manifest_version 1 is frozen and should not be changed or given new features" );
 	}

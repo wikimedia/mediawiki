@@ -64,10 +64,8 @@ class CodexModule extends FileModule {
 	 *  - codexFullLibrary: whether to load the entire Codex library
 	 *  - codexStyleOnly: whether to include only style files
 	 *  - codexScriptOnly: whether to include only script files
-	 * @param string|null $localBasePath [optional]
-	 * @param string|null $remoteBasePath [optional]
 	 */
-	public function __construct( array $options = [], $localBasePath = null, $remoteBasePath = null ) {
+	public function __construct( array $options = [] ) {
 		if ( isset( $options[ 'codexComponents' ] ) ) {
 			if ( !is_array( $options[ 'codexComponents' ] ) || count( $options[ 'codexComponents' ] ) === 0 ) {
 				throw new InvalidArgumentException(
@@ -122,7 +120,7 @@ class CodexModule extends FileModule {
 			);
 		}
 
-		parent::__construct( $options, $localBasePath, $remoteBasePath );
+		parent::__construct( $options );
 	}
 
 	/**
@@ -267,13 +265,11 @@ class CodexModule extends FileModule {
 	 * @param string $file File name
 	 */
 	private function makeFilePath( string $file ): FilePath {
-		$remoteBasePath = $this->getConfig()->get( MainConfigNames::ResourceBasePath );
 		$devDir = $this->getConfig()->get( MainConfigNames::CodexDevelopmentDir );
 		if ( $devDir === null ) {
 			$filePath = new FilePath(
 				static::CODEX_DEFAULT_LIBRARY_DIR . '/' . $file,
-				MW_INSTALL_PATH,
-				$remoteBasePath
+				MW_INSTALL_PATH
 			);
 			if ( !file_exists( $filePath->getLocalPath() ) ) {
 				throw new RuntimeException( "Could not find Codex file `{$filePath->getLocalPath()}`" );
