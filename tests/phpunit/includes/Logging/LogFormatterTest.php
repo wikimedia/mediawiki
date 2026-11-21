@@ -749,6 +749,45 @@ class LogFormatterTest extends MediaWikiLangTestCase {
 		);
 	}
 
+	private function getCreateLogActionText( Title $title ): string {
+		$this->overrideConfigValue(
+			MainConfigNames::LogActionsHandlers,
+			[ 'create/create' => LogFormatter::class ]
+		);
+		$entry = new ManualLogEntry( 'create', 'create' );
+		$entry->setPerformer( $this->user );
+		$entry->setTarget( $title );
+		$formatter = $this->getServiceContainer()->getLogFormatterFactory()->newFromEntry( $entry );
+		$formatter->setContext( $this->context );
+		return $formatter->getActionText();
+	}
+
+	/**
+	 * @covers \MediaWiki\Logging\LogFormatter::getActionText
+	 */
+	public function testCreateLogLinksToRedirectWithRedirectNo() {
+		$this->editPage( 'LogFormatterTest target', 'Target page' );
+		$title = Title::makeTitle( NS_MAIN, 'LogFormatterTest redirect' );
+		$this->editPage( $title, '#REDIRECT [[LogFormatterTest target]]' );
+
+		$this->assertStringContainsString(
+			htmlspecialchars( $title->getLocalURL( [ 'redirect' => 'no' ] ) ),
+			$this->getCreateLogActionText( $title )
+		);
+	}
+
+	/**
+	 * @covers \MediaWiki\Logging\LogFormatter::getActionText
+	 */
+	public function testCreateLogLinksToNormalPageWithoutRedirectParameter() {
+		$title = Title::makeTitle( NS_MAIN, 'LogFormatterTest page' );
+		$this->editPage( $title, 'Some text' );
+
+		$html = $this->getCreateLogActionText( $title );
+		$this->assertStringContainsString( htmlspecialchars( $title->getLocalURL() ) . '"', $html );
+		$this->assertStringNotContainsString( 'redirect=no', $html );
+	}
+
 	/**
 	 * @param string $expected Expected IRC text without colors codes
 	 * @param string $type Log type (move, delete, suppress, patrol ...)
