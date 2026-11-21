@@ -567,7 +567,7 @@ class FileModule extends Module {
 			foreach ( $expandedPackageFiles['files'] as $fileInfo ) {
 				$filePath = $fileInfo['filePath'] ?? $fileInfo['versionFilePath'] ?? null;
 				if ( $filePath instanceof FilePath ) {
-					$files[] = $filePath->getLocalPath();
+					$files[] = $this->getLocalPath( $filePath );
 				}
 			}
 		}
@@ -577,7 +577,7 @@ class FileModule extends Module {
 		foreach ( $scriptFileInfos as $fileInfo ) {
 			$filePath = $fileInfo['filePath'] ?? $fileInfo['versionFilePath'] ?? null;
 			if ( $filePath instanceof FilePath ) {
-				$files[] = $filePath->getLocalPath();
+				$files[] = $this->getLocalPath( $filePath );
 			}
 		}
 
@@ -694,7 +694,7 @@ class FileModule extends Module {
 	protected function getLocalPath( $path ) {
 		if ( $path instanceof FilePath ) {
 			if ( $path->getLocalBasePath() !== null ) {
-				return $path->getLocalPath();
+				return $path->getLocalBasePath() . '/' . $path->getPath();
 			}
 			$path = $path->getPath();
 		}

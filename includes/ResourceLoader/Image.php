@@ -187,7 +187,10 @@ class Image {
 	 */
 	protected function getLocalPath( $path ) {
 		if ( $path instanceof FilePath ) {
-			return $path->getLocalPath();
+			if ( $path->getLocalBasePath() !== null ) {
+				return $path->getLocalBasePath() . '/' . $path->getPath();
+			}
+			$path = $path->getPath();
 		}
 
 		return "{$this->basePath}/$path";

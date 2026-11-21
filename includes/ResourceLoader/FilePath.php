@@ -34,11 +34,13 @@ class FilePath {
 	}
 
 	/**
+	 * @deprecated since 1.48 Use FileModule::getLocalPath() instead
 	 * @return string
 	 * @throws RuntimeException If the base path was not provided. You must either provide the base
 	 *   path in the constructor, or use FileModule::getLocalPath() instead.
 	 */
 	public function getLocalPath(): string {
+		wfDeprecated( __METHOD__, '1.48' );
 		if ( $this->localBasePath === null ) {
 			throw new RuntimeException( 'Base path was not provided' );
 		}

@@ -186,7 +186,7 @@ class CodexModule extends FileModule {
 		// Add messages used inside Codex Vue components. The message keys are defined in the
 		// "messageKeys.json" file from the Codex package
 		if ( $this->codexFullLibrary || ( !$this->isStyleOnly && count( $this->codexComponents ) > 0 ) ) {
-			$messageKeyFilePath = $this->makeFilePath( 'messageKeys.json' )->getLocalPath();
+			$messageKeyFilePath = $this->getLocalPath( $this->makeFilePath( 'messageKeys.json' ) );
 			$messageKeys = json_decode( file_get_contents( $messageKeyFilePath ), true );
 			$messages = array_merge( $messages, $messageKeys );
 		}
@@ -211,7 +211,7 @@ class CodexModule extends FileModule {
 
 	/** @inheritDoc */
 	protected function processStyle( $style, $styleLang, $path, Context $context ) {
-		$pathAsString = $path instanceof FilePath ? $path->getLocalPath() : $path;
+		$pathAsString = $this->getLocalPath( $path );
 		if ( str_starts_with( $pathAsString, $this->getCodexDirectory() ) ) {
 			// This is a Codex style file, don't do any processing.
 			// We need to avoid CSSJanus flipping in particular, because we're using RTL-specific
@@ -271,8 +271,8 @@ class CodexModule extends FileModule {
 				static::CODEX_DEFAULT_LIBRARY_DIR . '/' . $file,
 				MW_INSTALL_PATH
 			);
-			if ( !file_exists( $filePath->getLocalPath() ) ) {
-				throw new RuntimeException( "Could not find Codex file `{$filePath->getLocalPath()}`" );
+			if ( !file_exists( $this->getLocalPath( $filePath ) ) ) {
+				throw new RuntimeException( "Could not find Codex file `{$this->getLocalPath($filePath)}`" );
 			}
 			return $filePath;
 		}
@@ -285,23 +285,15 @@ class CodexModule extends FileModule {
 				"or disable Codex development mode by setting \$wgCodexDevelopmentDir = null;"
 			);
 		}
-		$path = $devDir . '/packages/codex/dist/' . $file;
-		if ( !file_exists( $path ) ) {
+		$path = new FilePath( $file, $devDir . '/packages/codex/dist' );
+		if ( !file_exists( $this->getLocalPath( $path ) ) ) {
 			throw new RuntimeException(
-				"Could not find Codex file `$path`. " .
+				"Could not find Codex file `$file`. " .
 				"You may need to run `npm run build-all` in the `$devDir` directory, " .
 				"or you may be using a version of Codex that is too old for this version of MediaWiki."
 			);
 		}
-
-		// Return a modified FilePath object that bypasses LocalBasePath
-		// HACK: We do have to set LocalBasePath to a non-null value, otherwise
-		// FileModule::getLocalPath() will still prepend its own base path
-		return new class ( $path, '' ) extends FilePath {
-			public function getLocalPath(): string {
-				return $this->getPath();
-			}
-		};
+		return $path;
 	}
 
 	/**
@@ -314,7 +306,7 @@ class CodexModule extends FileModule {
 	 */
 	private function getCodexDirectory() {
 		// Reuse the logic in makeFilePath by passing in an empty path
-		return $this->makeFilePath( '' )->getLocalPath();
+		return $this->getLocalPath( $this->makeFilePath( '' ) );
 	}
 
 	private function isDevelopmentMode(): bool {
@@ -359,7 +351,7 @@ class CodexModule extends FileModule {
 		}
 		$manifestFile = $themeManifestNames[ $theme ][ $direction ];
 		$manifestFilePath = $this->makeFilePath( "modules/$manifestFile" );
-		return $manifestFilePath->getLocalPath();
+		return $this->getLocalPath( $manifestFilePath );
 	}
 
 	/**
@@ -587,8 +579,9 @@ class CodexModule extends FileModule {
 			if ( $devWarning ) {
 				$this->packageFiles[] = [
 					'name' => 'codex.js',
-					'callback' => static function () use ( $jsFilePath, $devWarning ) {
-						return $devWarning . ';' . file_get_contents( $jsFilePath->getLocalPath() );
+					'callback' => function () use ( $jsFilePath, $devWarning ) {
+						return $devWarning . ';'
+							. file_get_contents( $this->getLocalPath( $jsFilePath ) );
 					},
 					'versionCallback' => static function () use ( $jsFilePath ) {
 						return $jsFilePath;

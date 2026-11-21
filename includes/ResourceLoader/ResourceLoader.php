@@ -1459,7 +1459,7 @@ MESSAGE;
 			// which requires a non-null FilePath::localBasePath. This is not guaranteed for
 			// user-defined FilePath objects, but it is guaranteed here because
 			// FileModule::expandFileInfo injects it via FilePath::initBasePaths.
-			$url = $this->getRemotePath( $filePath->getLocalPath() );
+			$url = $this->getRemotePath( $filePath->getLocalBasePath() . '/' . $filePath->getPath() );
 		} else {
 			$ext = $isScript ? 'js' : 'json';
 			$scriptPath = $this->config->has( MainConfigNames::ScriptPath )

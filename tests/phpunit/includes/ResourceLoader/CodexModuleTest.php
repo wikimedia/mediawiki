@@ -349,14 +349,14 @@ class CodexModuleTest extends ResourceLoaderTestCase {
 		$packageFiles = $testModule->getPackageFiles( $context );
 		$this->assertEquals(
 			$devDir . '/packages/codex/dist/modules/CdxButton.js',
-			$packageFiles[ 'files' ][ '_codex/CdxButton.js' ][ 'filePath' ]->getLocalPath(),
+			$testWrapper->getLocalPath( $packageFiles[ 'files' ][ '_codex/CdxButton.js' ][ 'filePath' ] ),
 			'Package file paths are based on dev mode path'
 		);
 
 		$styleFiles = $testModule->getStyleFiles( $context );
 		$this->assertEquals(
 			$devDir . '/packages/codex/dist/modules/CdxButton.css',
-			$styleFiles[ 'all' ][ 0 ]->getLocalPath(),
+			$testWrapper->getLocalPath( $styleFiles[ 'all' ][ 0 ] ),
 			'Style file paths are based on dev mode path'
 		);
 
@@ -375,14 +375,14 @@ class CodexModuleTest extends ResourceLoaderTestCase {
 		$packageFiles = $fullLibraryModule->getPackageFiles( $context );
 		$this->assertEquals(
 			$devDir . '/packages/codex/dist/codex.umd.cjs',
-			$packageFiles[ 'files' ][ 'codex.js' ][ 'versionFilePath' ]->getLocalPath(),
+			$testWrapper->getLocalPath( $packageFiles[ 'files' ][ 'codex.js' ][ 'versionFilePath' ] ),
 			'Full library module script path is based on dev mode path'
 		);
 
 		$styleFiles = $fullLibraryModule->getStyleFiles( $context );
 		$this->assertEquals(
 			$devDir . '/packages/codex/dist/codex.style.css',
-			$styleFiles[ 'all' ][ 0 ]->getLocalPath(),
+			$testWrapper->getLocalPath( $styleFiles[ 'all' ][ 0 ] ),
 			'Full library module style path is based on dev mode path'
 		);
 	}

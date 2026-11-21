@@ -267,7 +267,7 @@ class ResourcesTest extends MediaWikiIntegrationTestCase {
 					continue;
 				}
 				$relativePath = $fileInfo['filePath']->getPath();
-				$localPath = $fileInfo['filePath']->getLocalPath();
+				$localPath = $moduleProxy->getLocalPath( $fileInfo['filePath'] );
 				$this->assertFileExists(
 					$localPath,
 					"File '$relativePath' referenced by '$moduleName' must exist."
