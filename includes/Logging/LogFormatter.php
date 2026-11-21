@@ -667,7 +667,12 @@ class LogFormatter {
 		$params = $this->extractParameters();
 		$params[0] = Message::rawParam( $this->getPerformerElement() );
 		$params[1] = $this->canView( LogPage::DELETED_USER ) ? $entry->getPerformerIdentity()->getName() : '';
-		$params[2] = Message::rawParam( $this->makePageLink( $entry->getTarget() ) );
+		$target = $entry->getTarget();
+		// Link a page created as a redirect with redirect=no, so that the created
+		// page itself is shown rather than its target (T211943)
+		$query = $entry->getFullType() === 'create/create' && $target->isRedirect()
+			? [ 'redirect' => 'no' ] : [];
+		$params[2] = Message::rawParam( $this->makePageLink( $target, $query ) );
 
 		// Bad things happens if the numbers are not in correct order
 		ksort( $params );
