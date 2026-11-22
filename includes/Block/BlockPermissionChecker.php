@@ -171,7 +171,7 @@ class BlockPermissionChecker {
 			// Blocked admin is trying to alter their own block
 
 			// Self-blocked admins can always remove or alter their block
-			if ( $block->getBlocker() && $performerIdentity->equals( $block->getBlocker() ) ) {
+			if ( $this->isSelfBlocked( $block, $performerIdentity ) ) {
 				return true;
 			}
 
@@ -194,6 +194,19 @@ class BlockPermissionChecker {
 
 		// User is blocked and no exception took effect
 		return 'ipbblocked';
+	}
+
+	/**
+	 * Whether all applicable blocks were imposed by the blocked user.
+	 */
+	private function isSelfBlocked( Block $block, UserIdentity $user ): bool {
+		foreach ( $block->toArray() as $originalBlock ) {
+			$blocker = $originalBlock->getBlocker();
+			if ( !$blocker || !$user->equals( $blocker ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
