@@ -145,16 +145,11 @@ class FileModule extends Module {
 	 * Construct a new module from an options array.
 	 *
 	 * @param array $options See $wgResourceModules for the available options.
-	 * @param string|null $localBasePath Path to use if not set in $options.
-	 *     Defaults to MW_INSTALL_PATH.
 	 */
-	public function __construct(
-		array $options = [],
-		?string $localBasePath = null
-	) {
+	public function __construct( array $options = [] ) {
 		// Flag to decide whether to automagically add the mediawiki.template module
 		$hasTemplates = false;
-		$this->localBasePath = self::extractBasePaths( $options, $localBasePath );
+		$this->localBasePath = self::extractBasePaths( $options );
 
 		// Extract, validate and normalise remaining options
 		foreach ( $options as $member => $option ) {
@@ -243,16 +238,11 @@ class FileModule extends Module {
 	 * Extract a local base path from module definition information.
 	 *
 	 * @param array $options Module definition
-	 * @param string|null $localBasePath Path to use if not set in $options.
-	 *     Defaults to MW_INSTALL_PATH.
 	 * @return string
 	 */
-	public static function extractBasePaths(
-		array $options = [],
-		$localBasePath = null
-	) {
+	public static function extractBasePaths( array $options = [] ) {
 		// T32956: Inject this via ResourceLoader class or make it mandatory?
-		return $options['localBasePath'] ?? $localBasePath ?? MW_INSTALL_PATH;
+		return $options['localBasePath'] ?? MW_INSTALL_PATH;
 	}
 
 	/** @inheritDoc */

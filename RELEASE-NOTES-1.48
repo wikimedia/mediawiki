@@ -185,6 +185,8 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 * ResourceLoader::inDebugMode(), deprecated since 1.47, has been
   removed.
+* ResourceLoader\FileModule $localBasePath argument has been removed
+  without deprecation. Use $options['localBasePath'] instead.
 * LanguageQqx::getMessage(), deprecated since 1.41, has been removed
   along with the LanguageQqx class. Use
   LanguageFactory::getLanguage( 'qqx' ) instead.
