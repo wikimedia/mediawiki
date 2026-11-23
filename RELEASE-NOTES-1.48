@@ -59,6 +59,9 @@ For notes on 1.47.x and older releases, see HISTORY.
   log entries store their parameters (log_params) as JSON (SCHEMA_COMPAT_NEW)
   or as serialized PHP (SCHEMA_COMPAT_OLD, the default and previous behavior).
   Both formats are read regardless of this setting.
+* Added a new 'userrights-limited' right, required for group changes that
+  $wgAddGroups, $wgRemoveGroups, $wgGroupsAddToSelf and $wgGroupsRemoveFromSelf
+  allow. It is given to all users by default, but not included in grants.
 * …
 
 ==== Changed configuration ====
