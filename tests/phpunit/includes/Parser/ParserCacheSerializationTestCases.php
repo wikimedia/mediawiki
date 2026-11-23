@@ -323,6 +323,12 @@ abstract class ParserCacheSerializationTestCases {
 		$parserOutputWithMetadata->setNewSection( true );
 		$parserOutputWithMetadata->setOutputFlag( ParserOutputFlags::VARY_REVISION_ID );
 
+		// Maps keyed by namespace ID with only NS_MAIN, which json_encode() writes as a JSON list (T441424)
+		$parserOutputWithMainNamespaceLinks = new ParserOutput( '' );
+		$parserOutputWithMainNamespaceLinks->addLink( Title::makeTitle( NS_MAIN, 'Link1' ), 42 );
+		$parserOutputWithMainNamespaceLinks->addTemplate( Title::makeTitle( NS_MAIN, 'Template1' ), 43, 4343 );
+		$parserOutputWithMainNamespaceLinks->addExistenceDependency( Title::makeTitle( NS_MAIN, 'Link2' ) );
+
 		$parserOutputWithMetadataPost1_44 = clone $parserOutputWithMetadata;
 		// Non-standard output flags were deprecated in MW 1.45
 		$parserOutputWithMetadataPost1_44->setOutputFlag( ParserOutputFlags::VARY_REVISION_ID, false );
@@ -784,7 +790,28 @@ abstract class ParserCacheSerializationTestCases {
 					$testCase->assertNull( $object->getContentHolder()->getAsHtmlString() );
 					$testCase->assertEquals( '1.2.3', $object->getContentHolder()->getBasePageBundle()->getContentVersion() );
 				}
-			]
+			],
+			'withMainNamespaceLinks' => [
+				'instance' => $parserOutputWithMainNamespaceLinks,
+				'assertions' => static function ( MediaWikiIntegrationTestCase $testCase, ParserOutput $object ) {
+					$linkStrings = static fn ( array $list ) => array_map(
+						static fn ( $item ) => [ 'link' => strval( $item['link'] ) ] + $item,
+						$list
+					);
+					$testCase->assertSame(
+						[ [ 'link' => '0:Link1', 'pageid' => 42 ] ],
+						$linkStrings( $object->getLinkList( ParserOutputLinkTypes::LOCAL ) )
+					);
+					$testCase->assertSame(
+						[ [ 'link' => '0:Template1', 'pageid' => 43, 'revid' => 4343 ] ],
+						$linkStrings( $object->getLinkList( ParserOutputLinkTypes::TEMPLATE ) )
+					);
+					$testCase->assertSame(
+						[ [ 'link' => '0:Link2' ] ],
+						$linkStrings( $object->getLinkList( ParserOutputLinkTypes::EXISTENCE ) )
+					);
+				}
+			],
 		];
 		// We don't serialize or restore parseStartTime any more, so
 		// ensure that it is cleared in the instances we are going to
