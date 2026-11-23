@@ -1309,7 +1309,8 @@ class UserGroupManagerTest extends MediaWikiIntegrationTestCase {
 		);
 
 		$user = $this->getTestUser( [ 'bureaucrat', 'sysop' ] )->getUser();
-		$changeableGroups = $manager->getGroupsChangeableBy( new SimpleAuthority( $user, [] ) );
+		$changeableGroups = $manager->getGroupsChangeableBy(
+			new SimpleAuthority( $user, [ 'userrights-limited' ] ) );
 		$this->assertGroupsEquals(
 			[
 				'add' => [ 'sysop', 'bureaucrat', 'rollback' ],
@@ -1320,8 +1321,21 @@ class UserGroupManagerTest extends MediaWikiIntegrationTestCase {
 			$changeableGroups
 		);
 
-		$user = $this->getTestUser( [ 'flood' ] )->getUser();
+		// Without the userrights-limited right, the group configuration has no effect
 		$changeableGroups = $manager->getGroupsChangeableBy( new SimpleAuthority( $user, [] ) );
+		$this->assertGroupsEquals(
+			[
+				'add' => [],
+				'remove' => [],
+				'add-self' => [],
+				'remove-self' => [],
+			],
+			$changeableGroups
+		);
+
+		$user = $this->getTestUser( [ 'flood' ] )->getUser();
+		$changeableGroups = $manager->getGroupsChangeableBy(
+			new SimpleAuthority( $user, [ 'userrights-limited' ] ) );
 		$this->assertGroupsEquals(
 			[
 				'add' => [],

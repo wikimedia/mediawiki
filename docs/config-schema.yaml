@@ -5186,7 +5186,7 @@ config-schema:
         mergeStrategy: array_plus_2d
         default:
             '*': { createaccount: true, autocreateaccount: true, read: true, edit: true, createpage: true, createtalk: true, viewmyprivateinfo: true, editmyprivateinfo: true, editmyoptions: true }
-            user: { move: true, move-subpages: true, move-rootuserpages: true, move-categorypages: true, movefile: true, read: true, edit: true, createpage: true, createtalk: true, upload: true, reupload: true, reupload-shared: true, minoredit: true, editmyusercss: true, editmyuserjson: true, editmyuserjs: true, editmyuserjsredirect: true, sendemail: true, applychangetags: true, changetags: true, viewmywatchlist: true, editmywatchlist: true, createwithcontentmodel: true, logout: true }
+            user: { move: true, move-subpages: true, move-rootuserpages: true, move-categorypages: true, movefile: true, read: true, edit: true, createpage: true, createtalk: true, upload: true, reupload: true, reupload-shared: true, minoredit: true, editmyusercss: true, editmyuserjson: true, editmyuserjs: true, editmyuserjsredirect: true, sendemail: true, applychangetags: true, changetags: true, viewmywatchlist: true, editmywatchlist: true, createwithcontentmodel: true, logout: true, userrights-limited: true }
             autoconfirmed: { autoconfirmed: true, editsemiprotected: true }
             bot: { bot: true, autoconfirmed: true, editsemiprotected: true, nominornewtalk: true, autopatrol: true, suppressredirect: true, apihighlimits: true }
             sysop: { block: true, createaccount: true, createpreviouslyrenamedaccount: true, delete: true, bigdelete: true, deletedhistory: true, deletedtext: true, undelete: true, editcontentmodel: true, editinterface: true, editsitejson: true, edituserjson: true, import: true, importupload: true, move: true, move-subpages: true, move-rootuserpages: true, move-categorypages: true, patrol: true, autopatrol: true, protect: true, editprotected: true, rollback: true, upload: true, reupload: true, reupload-shared: true, unwatchedpages: true, autoconfirmed: true, editsemiprotected: true, ipblock-exempt: true, blockemail: true, markbotedits: true, apihighlimits: true, browsearchive: true, noratelimit: true, movefile: true, unblockself: true, suppressredirect: true, mergehistory: true, managechangetags: true, deletechangetags: true }
@@ -5279,6 +5279,8 @@ config-schema:
             ```
             This allows users in the '*' group (i.e. any user) to remove themselves from
             any group that they happen to be in.
+            The user also needs the 'userrights-limited' right for these settings to
+            have an effect.
     GroupsRemoveFromSelf:
         default: {  }
         type: object
@@ -5522,6 +5524,9 @@ config-schema:
             ```
             $wgRemoveGroups['sysop'] = [ 'sysop', 'bot' ];
             ```
+            The user making the change also needs the 'userrights-limited' right for
+            these settings to have an effect. Users with the 'userrights' right can
+            add and remove all groups.
     RemoveGroups:
         default: {  }
         type: object
