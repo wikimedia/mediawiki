@@ -1144,6 +1144,10 @@ class UserGroupManager {
 	/**
 	 * Returns an array of groups that this $actor can add and remove.
 	 *
+	 * An authority with the 'userrights' right can change all groups. Otherwise, the
+	 * authority must have the 'userrights-limited' right to make the changes that
+	 * $wgAddGroups, $wgRemoveGroups, $wgGroupsAddToSelf and $wgGroupsRemoveFromSelf allow.
+	 *
 	 * @since 1.37
 	 * @param Authority $authority
 	 * @return array [
@@ -1164,6 +1168,16 @@ class UserGroupManager {
 			return [
 				'add' => $all,
 				'remove' => $all,
+				'add-self' => [],
+				'remove-self' => []
+			];
+		}
+
+		// Changes allowed by $wgAddGroups and similar settings need the userrights-limited right
+		if ( !$authority->isAllowed( 'userrights-limited' ) ) {
+			return [
+				'add' => [],
+				'remove' => [],
 				'add-self' => [],
 				'remove-self' => []
 			];

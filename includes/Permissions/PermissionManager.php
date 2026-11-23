@@ -211,6 +211,7 @@ class PermissionManager {
 		'upload_by_url',
 		'userrights',
 		'userrights-interwiki',
+		'userrights-limited',
 		'viewmyprivateinfo',
 		'viewmywatchlist',
 		'viewsuppressed',

@@ -1212,6 +1212,7 @@ return [
 					'editcontentmodel' => true,
 					'viewmywatchlist' => true,
 					'editmywatchlist' => true,
+					'userrights-limited' => true,
 				],
 				'autoconfirmed' => [
 					'autoconfirmed' => true,
