@@ -1242,4 +1242,42 @@ class ApiParseTest extends ApiTestCase {
 		);
 		$this->assertInstanceOf( ParserOutput::class, $po );
 	}
+
+	public static function provideParseroutputLinks() {
+		yield 'T441424: links to namespace 0 only' => [
+			'[[Foo]] [[Bar]]',
+			'{"0":{"Foo":0,"Bar":0}}',
+		];
+		yield 'links to several namespaces' => [
+			'[[Foo]] [[Template:Bar]]',
+			'{"0":{"Foo":0},"10":{"Bar":0}}',
+		];
+		yield 'no links' => [
+			'No links',
+			'{}',
+		];
+	}
+
+	/** @dataProvider provideParseroutputLinks */
+	public function testParseroutputPropLinksShape( string $text, string $expectedLinks ) {
+		$res = $this->doApiRequest( [
+			'action' => 'parse',
+			'title' => __CLASS__,
+			'text' => $text,
+			'prop' => 'parseroutput',
+		], null, true );
+
+		// Transform the result the way ApiFormatJson does
+		$parserOutput = $res[3]->getResult()->getResultData(
+			[ 'parse', 'parseroutput' ],
+			[ 'Types' => [ 'AssocAsObject' => true ], 'Strip' => 'all' ]
+		);
+		// Page ids are not important, we want to check the shape
+		foreach ( $parserOutput->Links as $titles ) {
+			foreach ( $titles as $dbkey => $id ) {
+				$titles->$dbkey = 0;
+			}
+		}
+		$this->assertSame( $expectedLinks, json_encode( $parserOutput->Links ) );
+	}
 }

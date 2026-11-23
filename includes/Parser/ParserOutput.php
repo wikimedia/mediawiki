@@ -3341,6 +3341,9 @@ class ParserOutput extends CacheTime implements ContentMetadataCollector {
 			'TOCData' => Hint::build( TOCData::class, Hint::ONLY_FOR_DECODE ),
 			'WarningMsgs' => Hint::build( MessageValue::class, Hint::LIST, Hint::ONLY_FOR_DECODE ),
 			'ContentHolder' => Hint::build( ContentHolder::class ),
+			// Keyed by namespace ID, these would become a JSON list with only NS_MAIN (T441424)
+			// @phan-suppress-next-line PhanUndeclaredClassReference 'array' is handled by JsonCodec
+			'Links', 'Templates', 'TemplateIds', 'ExistenceLinks' => Hint::build( 'array', Hint::ALLOW_OBJECT ),
 			default => null,
 		};
 	}

@@ -1542,6 +1542,29 @@ class ParserOutputTest extends MediaWikiLangTestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Parser\ParserOutput::jsonClassHintFor
+	 */
+	public function testNamespaceMapsSerializeAsObjects() {
+		$codec = new JsonCodec();
+		$po = new ParserOutput;
+		$po->addLink( Title::makeTitle( NS_MAIN, 'Link1' ), 42 );
+		$po->addTemplate( Title::makeTitle( NS_MAIN, 'Template1' ), 43, 4343 );
+
+		$json = json_decode( $codec->serialize( $po ) );
+		$this->assertEquals( (object)[ '0' => (object)[ 'Link1' => 42 ] ], $json->Links );
+		$this->assertEquals( (object)[ '0' => (object)[ 'Template1' => 43 ] ], $json->Templates );
+		$this->assertEquals( (object)[ '0' => (object)[ 'Template1' => 4343 ] ], $json->TemplateIds );
+		$this->assertEquals( (object)[], $json->ExistenceLinks );
+
+		// toJsonArray() returns these maps as stdClass, they must come back as arrays
+		$po2 = TestingAccessWrapper::newFromObject( $codec->newFromJsonArray( $codec->toJsonArray( $po ) ) );
+		$this->assertSame( [ 0 => [ 'Link1' => 42 ] ], $po2->mLinks );
+		$this->assertSame( [ 0 => [ 'Template1' => 43 ] ], $po2->mTemplates );
+		$this->assertSame( [ 0 => [ 'Template1' => 4343 ] ], $po2->mTemplateIds );
+		$this->assertSame( [], $po2->existenceLinks );
+	}
+
+	/**
 	 * @covers \MediaWiki\Parser\ParserOutput::getCacheTime()
 	 * @covers \MediaWiki\Parser\ParserOutput::setCacheTime()
 	 */
