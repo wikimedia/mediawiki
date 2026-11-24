@@ -86,4 +86,26 @@ class ApiFeedContributionsTest extends ApiTestCase {
 			$feed->getUrl()
 		);
 	}
+
+	public function testTagFilter() {
+		$user = $this->getMutableTestUser()->getUser();
+		$changeTagsStore = $this->getServiceContainer()->getChangeTagsStore();
+		$changeTagsStore->defineTag( 'feed-test-tag' );
+		$this->editPage( 'FeedTagFilterTest untagged', 'a', '', NS_MAIN, $user );
+		$revId = $this->editPage( 'FeedTagFilterTest tagged', 'b', '', NS_MAIN, $user )
+			->getNewRevision()->getId();
+		$changeTagsStore->updateTags( [ 'feed-test-tag' ], [], $rcId, $revId );
+
+		$res = $this->doApiRequest( [
+			'action' => 'feedcontributions',
+			'user' => $user->getName(),
+			'feedformat' => 'rss',
+			'tagfilter' => 'feed-test-tag',
+		], null, true );
+
+		$feedData = $res[3]->getResult()->getResultData( null, [ 'Strip' => 'none' ] );
+		$items = $feedData['_feeditems'];
+		$this->assertCount( 1, $items, 'Only the tagged edit is in the feed (T438055)' );
+		$this->assertSame( 'FeedTagFilterTest tagged', $items[0]->getTitle() );
+	}
 }

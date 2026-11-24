@@ -116,7 +116,7 @@ class ApiFeedContributions extends ApiBase {
 				'namespace' => $params['namespace'],
 				'start' => $params['start'],
 				'end' => $params['end'],
-				'tagFilter' => $params['tagfilter'],
+				'tagfilter' => $params['tagfilter'],
 				'deletedOnly' => $params['deletedonly'],
 				'topOnly' => $params['toponly'],
 				'newOnly' => $params['newonly'],
