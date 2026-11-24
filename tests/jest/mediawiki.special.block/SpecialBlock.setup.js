@@ -578,6 +578,37 @@ function mockMwApiGet( additionalMocks = [] ) {
 			params: {
 				list: 'logevents|blocks',
 				letype: 'block',
+				letitle: 'User:PartiallyBlockedNoPagesUser'
+			},
+			response: {
+				query: {
+					blocks: [
+						{
+							id: 1112,
+							user: 'PartiallyBlockedNoPagesUser',
+							by: 'Admin',
+							timestamp: '2024-09-17T14:30:51Z',
+							expiry: '2094-09-17T14:30:51Z',
+							'duration-l10n': '50 years',
+							reason: 'The only page in this block was deleted',
+							anononly: false,
+							nocreate: false,
+							autoblock: true,
+							noemail: false,
+							hidden: false,
+							allowusertalk: true,
+							partial: true,
+							restrictions: []
+						}
+					],
+					logevents: []
+				}
+			}
+		},
+		{
+			params: {
+				list: 'logevents|blocks',
+				letype: 'block',
 				letitle: 'User:PartiallyBlockedUser'
 			},
 			response: {

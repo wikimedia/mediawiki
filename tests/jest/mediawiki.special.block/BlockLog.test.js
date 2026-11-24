@@ -106,6 +106,18 @@ describe( 'BlockLog', () => {
 		expect( rows[ 0 ].find( 'ul' ).text() ).toContain( 'blocklist-editing blocklist-editing-page Foobar' );
 	} );
 
+	it( 'should not show a partial block with no restrictions left as sitewide (T440545)', async () => {
+		mockMwConfigGet( { blockTargetUser: 'PartiallyBlockedNoPagesUser' } );
+		const wrapper = mount( BlockLog, {
+			propsData: { blockLogType: 'active' },
+			global: { plugins: [ createTestingPinia( { stubActions: false } ) ] }
+		} );
+		await flushPromises();
+		const rows = wrapper.findAll( 'table.cdx-table__table tbody tr' );
+		expect( rows ).toHaveLength( 1 );
+		expect( rows[ 0 ].find( '.mw-block-log__parameters' ).text() ).not.toContain( 'blocklist-editing-sitewide' );
+	} );
+
 	it( 'should show relative expiries where appropriate', async () => {
 		mockMwConfigGet( { blockTargetUser: 'BlockedALot' } );
 		const wrapper = mount( BlockLog, {

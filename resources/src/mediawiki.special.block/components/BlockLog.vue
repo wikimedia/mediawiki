@@ -100,8 +100,9 @@
 										</li>
 									</ul>
 								</li>
-								<!-- sitewide block -->
-								<li v-else>
+								<!-- sitewide block (a partial block can have no restrictions left,
+								for example when its only page was deleted, T440545) -->
+								<li v-else-if="!item.partial">
 									{{ mw.message( 'blocklist-editing-sitewide' ).text() }}
 								</li>
 								<!-- parameters (stuff from the "Block details" section) -->
