@@ -3410,6 +3410,16 @@ config-schema:
             Set BrowserFormatDetection to false to fallback to the browser defaults.
             @since 1.37
             @see https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html
+    OutputUseFragments:
+        default: null
+        type:
+            - string
+            - 'null'
+        description: |-
+            Whether the page composition via dynamic fragments ( like ESI or SSI ) is enabled. When
+            enabled the MediaWiki response will wrap user specific HTML elements with selected
+            directives. At this moment we only support ESI.
+            Accepted values are `null` and "esi"
     SkinMetaTags:
         default: {  }
         type: object

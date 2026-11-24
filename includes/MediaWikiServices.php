@@ -103,6 +103,7 @@ use MediaWiki\Mail\NotificationEmail\NotificationEmailSender;
 use MediaWiki\Media\MediaHandlerFactory;
 use MediaWiki\Notification\NotificationService;
 use MediaWiki\ObjectCache\ObjectCacheFactory;
+use MediaWiki\Output\OutputStrategy;
 use MediaWiki\OutputTransform\DefaultOutputPipelineFactory;
 use MediaWiki\OutputTransform\OutputTransformPipeline;
 use MediaWiki\Page\ContentModelChangeFactory;
@@ -1724,6 +1725,13 @@ class MediaWikiServices extends ServiceContainer {
 	 */
 	public function getOldRevisionImporter(): OldRevisionImporter {
 		return $this->getService( 'OldRevisionImporter' );
+	}
+
+	/**
+	 * @since 1.48
+	 */
+	public function getOutputStrategy(): OutputStrategy {
+		return $this->getService( 'OutputStrategy' );
 	}
 
 	/**

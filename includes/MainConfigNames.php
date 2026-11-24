@@ -2028,6 +2028,12 @@ class MainConfigNames {
 	public const BrowserFormatDetection = 'BrowserFormatDetection';
 
 	/**
+	 * Name constant for the OutputUseFragments setting, for use with Config::get()
+	 * @see MainConfigSchema::OutputUseFragments
+	 */
+	public const OutputUseFragments = 'OutputUseFragments';
+
+	/**
 	 * Name constant for the SkinMetaTags setting, for use with Config::get()
 	 * @see MainConfigSchema::SkinMetaTags
 	 */

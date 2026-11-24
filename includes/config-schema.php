@@ -679,6 +679,7 @@ return [
 			],
 			'SiteNotice' => '',
 			'BrowserFormatDetection' => 'telephone=no',
+			'OutputUseFragments' => null,
 			'SkinMetaTags' => [
 			],
 			'DefaultSkin' => 'vector-2022',
@@ -3091,6 +3092,10 @@ return [
 			'OverrideUcfirstCharacters' => 'object',
 			'XhtmlNamespaces' => 'object',
 			'BrowserFormatDetection' => 'string',
+			'OutputUseFragments' => [
+				'string',
+				'null',
+			],
 			'SkinMetaTags' => 'object',
 			'SkipSkins' => 'object',
 			'FragmentMode' => 'array',

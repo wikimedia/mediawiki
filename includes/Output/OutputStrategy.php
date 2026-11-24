@@ -11,8 +11,19 @@ use MediaWiki\Skin\Fragments\SkinSupportingFragments;
  * @since 1.48
  */
 class OutputStrategy {
+
+	public const MODE_ESI = 'esi';
+
+	public function __construct(
+		private readonly ?string $fragmentsSupported = null,
+	) {
+	}
+
 	public function areFragmentsEnabled( IContextSource $context ): bool {
-		// @TODO add a config variable that enables/disables fragments support
+		if ( (string)$this->fragmentsSupported === '' ) {
+			// when fragmentsSupported is null, false or an empty string
+			return false;
+		}
 		$selectedSkin = $context->getSkin();
 		if ( !$selectedSkin instanceof SkinSupportingFragments ) {
 			return false;
@@ -20,5 +31,14 @@ class OutputStrategy {
 		// @TODO Add a config to limit by skin
 		$user = $context->getUser();
 		return $user->isAnon() || $user->isTemp();
+	}
+
+	/**
+	 * Returns the fragment decorator for the configured mode.
+	 */
+	public function getDecorator(): ESIFragmentDecorator {
+		// ESIFragmentDecorator handles both the enabled and disabled (passthrough) cases.
+		// When SSI support is added, this will select the appropriate decorator by mode.
+		return new ESIFragmentDecorator( $this );
 	}
 }

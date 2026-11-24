@@ -5479,6 +5479,18 @@ class MainConfigSchema {
 	];
 
 	/**
+	 * Whether the page composition via dynamic fragments ( like ESI or SSI ) is enabled. When
+	 * enabled the MediaWiki response will wrap user specific HTML elements with selected
+	 * directives. At this moment we only support ESI.
+	 *
+	 * Accepted values are `null` and "esi"
+	 */
+	public const OutputUseFragments = [
+		'default' => null,
+		'type' => '?string',
+	];
+
+	/**
 	 * An array of open graph tags which should be added by all skins.
 	 *
 	 * Accepted values are "og:site_name", "og:title", "og:type" and "twitter:card".

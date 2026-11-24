@@ -2013,6 +2013,12 @@ $wgSiteNotice = null;
 $wgBrowserFormatDetection = null;
 
 /**
+ * Config variable stub for the OutputUseFragments setting, for use by phpdoc and IDEs.
+ * @see MediaWiki\MainConfigSchema::OutputUseFragments
+ */
+$wgOutputUseFragments = null;
+
+/**
  * Config variable stub for the SkinMetaTags setting, for use by phpdoc and IDEs.
  * @see MediaWiki\MainConfigSchema::SkinMetaTags
  */

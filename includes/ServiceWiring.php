@@ -158,6 +158,7 @@ use MediaWiki\Message\MessageFormatterFactory;
 use MediaWiki\Notification\MiddlewareChain;
 use MediaWiki\Notification\NotificationService;
 use MediaWiki\ObjectCache\ObjectCacheFactory;
+use MediaWiki\Output\OutputStrategy;
 use MediaWiki\OutputTransform\DefaultOutputPipelineFactory;
 use MediaWiki\OutputTransform\OutputTransformPipeline;
 use MediaWiki\Page\ContentModelChangeFactory;
@@ -1812,6 +1813,13 @@ return [
 			$services->getWikiPageFactory(),
 			$services->getPageUpdaterFactory(),
 			$services->getUserFactory()
+		);
+	},
+
+	'OutputStrategy' => static function ( MediaWikiServices $services ): OutputStrategy {
+		$config = $services->getMainConfig();
+		return new OutputStrategy(
+			$config->get( MainConfigNames::OutputUseFragments )
 		);
 	},
 
