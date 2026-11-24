@@ -2522,7 +2522,8 @@ return [
 	],
 	'mediawiki.special.changeslist' => [
 		'styles' => [
-			'resources/src/mediawiki.special.changeslist/changeslist.less'
+			'resources/src/mediawiki.special.changeslist/changeslist.less',
+			'resources/src/mediawiki.special.changeslist/watchlistexpiry.less',
 		],
 		'skinStyles' => [
 			'default' => 'resources/src/mediawiki.special.changeslist/default.less',
@@ -2530,7 +2531,6 @@ return [
 	],
 	'mediawiki.special.changeslist.watchlistexpiry' => [
 		'scripts' => 'resources/src/mediawiki.special.changeslist.watchlistexpiry/watchlistexpiry.js',
-		'styles' => 'resources/src/mediawiki.special.changeslist.watchlistexpiry/watchlistexpiry.less',
 		'messages' => [
 			'parentheses',
 			'watchlist-expiry-days-left',
@@ -2538,7 +2538,6 @@ return [
 		],
 		'dependencies' => [
 			'mediawiki.special',
-			'oojs-ui.styles.icons-interactions'
 		],
 	],
 	'mediawiki.special.changeslist.enhanced' => [
