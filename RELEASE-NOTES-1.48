@@ -104,6 +104,10 @@ For notes on 1.47.x and older releases, see HISTORY.
   one event is emitted per affected entity. Together they provide a modern
   replacement for the ChangeTagsAfterUpdateTags hook. Tags attached to a
   recentchanges row alone are not reported by an event yet.
+* (T444158) The new extendStashEdit JavaScript hook lets extensions add
+  parameters to the action=stashedit API request that the wikitext editor
+  sends before an edit is saved. It works like the extendLogout hook, see
+  mw.Api#prepareExtensibleApiRequest.
 * DatabaseBlock has new isDeferred() and setDeferred() methods. Deferred blocks
   are stored with the DatabaseBlockStore::DELETED_DEFERRED bit set in
   bl_deleted, which can be combined with the existing hide user and hide block

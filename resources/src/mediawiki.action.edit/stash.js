@@ -79,7 +79,24 @@ $( () => {
 			params.text = lastText;
 		}
 
-		const req = api.postWithToken( 'csrf', params );
+		// The request can be aborted while implementations of the extendStashEdit hook
+		// are still adding parameters, so abort using a signal rather than through the
+		// promise returned by postWithToken().
+		const abortController = new mw.Api.AbortController();
+		const req = $.when( api.prepareExtensibleApiRequest( 'extendStashEdit' ) )
+			.then( null, ( err ) => {
+				mw.errorLogger.logError(
+					err instanceof Error ? err : new Error( 'extendStashEdit handler rejected: ' + err ),
+					'error.stash'
+				);
+				return $.Deferred().reject( err );
+			} )
+			.then( ( extraParams ) => api.postWithToken(
+				'csrf',
+				Object.assign( {}, extraParams, params ),
+				{ signal: abortController.signal }
+			) )
+			.promise( { abort: () => abortController.abort() } );
 		stashReq = req;
 		req.then( ( data ) => {
 			if ( req === stashReq ) {
