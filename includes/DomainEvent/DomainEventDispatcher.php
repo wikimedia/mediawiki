@@ -2,6 +2,7 @@
 namespace MediaWiki\DomainEvent;
 
 use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Rdbms\IDatabase;
 
 /**
  * Service for sending domain events to registered listeners.
@@ -23,10 +24,14 @@ interface DomainEventDispatcher {
 	 * but guaranteed delivery is not a hard requirement of this interface.
 	 * An application may guarantee delivery of domain events by providing
 	 * an appropriate implementation (a transactional outbox).
+	 *
+	 * @param DomainEvent $event
+	 * @param IConnectionProvider|IDatabase $dbProvider The database connection used to make the change, or a provider
+	 *        of the local primary database. IDatabase is accepted since 1.48.
 	 */
 	public function dispatch(
 		DomainEvent $event,
-		IConnectionProvider $dbProvider
+		IConnectionProvider|IDatabase $dbProvider
 	): void;
 
 }

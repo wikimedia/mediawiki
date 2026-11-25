@@ -133,6 +133,48 @@ class EventDispatchEngineTest extends MediaWikiUnitTestCase {
 		$this->assertSame( 0, $callCount, 'After-commit listener should not have been called' );
 	}
 
+	public function testDispatchWithDatabase(): void {
+		$engine = $this->newDispatchEngine();
+		$dbw = new MockDatabase();
+
+		$callCount = 0;
+		$engine->registerListener(
+			'Tested',
+			static function () use ( &$callCount ) {
+				$callCount++;
+			}
+		);
+
+		$dbw->begin();
+		$engine->dispatch( $this->newEvent( 'Tested' ), $dbw );
+		$dbw->commit();
+
+		DeferredUpdates::doUpdates();
+
+		$this->assertSame( 1, $callCount, 'Listener should have been called' );
+	}
+
+	public function testRollbackWithDatabase(): void {
+		$engine = $this->newDispatchEngine();
+		$dbw = new MockDatabase();
+
+		$callCount = 0;
+		$engine->registerListener(
+			'Tested',
+			static function () use ( &$callCount ) {
+				$callCount++;
+			}
+		);
+
+		$dbw->begin();
+		$engine->dispatch( $this->newEvent( 'Tested' ), $dbw );
+		$dbw->rollback();
+
+		DeferredUpdates::doUpdates();
+
+		$this->assertSame( 0, $callCount, 'Listener should not have been called after a rollback' );
+	}
+
 	public function testRegisterSubscriber() {
 		$engine = $this->newDispatchEngine();
 

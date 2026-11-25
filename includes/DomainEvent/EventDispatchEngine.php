@@ -6,6 +6,7 @@ use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\MWCallableUpdate;
 use Wikimedia\ObjectFactory\ObjectFactory;
 use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Rdbms\IDatabase;
 
 /**
  * Implementation of DomainEventDispatcher and DomainEventSource based on
@@ -46,13 +47,14 @@ class EventDispatchEngine implements DomainEventDispatcher, DomainEventSource {
 	 *
 	 * Listeners are invoked through DeferredUpdates.
 	 */
-	public function dispatch( DomainEvent $event, IConnectionProvider $dbProvider ): void {
+	public function dispatch( DomainEvent $event, IConnectionProvider|IDatabase $dbProvider ): void {
+		$dbw = $dbProvider instanceof IDatabase ? $dbProvider : $dbProvider->getPrimaryDatabase();
 		foreach ( $event->getEventTypeChain() as $type ) {
-			$this->dispatchAs( $type, $event, $dbProvider );
+			$this->dispatchAs( $type, $event, $dbw );
 		}
 	}
 
-	private function dispatchAs( string $type, DomainEvent $event, IConnectionProvider $dbProvider ): void {
+	private function dispatchAs( string $type, DomainEvent $event, IDatabase $dbw ): void {
 		$this->resolveSubscribers( $type );
 		$listeners = $this->listeners[ $type ] ?? [];
 
@@ -63,7 +65,7 @@ class EventDispatchEngine implements DomainEventDispatcher, DomainEventSource {
 
 		// Push a DeferredUpdate for listeners registered for handling AFTER_COMMIT.
 		foreach ( $listeners ?? [] as $callback ) {
-			$this->push( $callback, $event, $dbProvider );
+			$this->push( $callback, $event, $dbw );
 		}
 	}
 
@@ -179,16 +181,13 @@ class EventDispatchEngine implements DomainEventDispatcher, DomainEventSource {
 
 	/**
 	 * Push a deferred update that will eventually call invoke() unless the
-	 * current transaction in $dbProvider is not successful.
+	 * current transaction in $dbw is not successful.
 	 */
 	private function push(
 		callable $callback,
 		DomainEvent $event,
-		IConnectionProvider $dbProvider
+		IDatabase $dbw
 	) {
-		// TODO: DeferredUpdates should take a more abstract representation of
-		// the current transactional context!
-		$dbw = $dbProvider->getPrimaryDatabase();
 		DeferredUpdates::addUpdate( new MWCallableUpdate(
 			function () use ( $callback, $event ) {
 				$this->invoke( $callback, $event );
