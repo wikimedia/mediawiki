@@ -3,6 +3,7 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\OutputTransform;
 
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Parser\ParserOutput;
 
@@ -59,6 +60,11 @@ class OutputTransformPipeline {
 	 *  - includeDebugInfo: (bool) render PP limit report in HTML. Default: false
 	 */
 	public function run( ParserOutput $in, ParserOptions $popts, array $options ): ParserOutput {
+		$timer = MediaWikiServices::getInstance()->getStatsFactory()
+			->getTiming( 'OutputTransformPipeline_seconds' )
+			->setLabel( 'type', $popts->getUseParsoid() ? 'parsoid' : 'legacy' )
+			->start();
+
 		// Initialize some $options from the ParserOutput
 		$options += [
 			'wrapperDivClass' => $in->getWrapperDivClass(),
@@ -82,6 +88,8 @@ class OutputTransformPipeline {
 		if ( $oldWatcher !== false ) {
 			$popts->registerWatcher( $oldWatcher );
 		}
+
+		$timer->stop();
 		return $out;
 	}
 }
