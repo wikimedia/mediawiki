@@ -1441,11 +1441,9 @@ class EditPage implements IEditObject {
 		$services = MediaWikiServices::getInstance();
 		$request = $this->context->getRequest();
 
-		$content = false;
-
 		// For non-existent articles and new sections, use preload text if any.
 		if ( !$this->page->exists() || $this->section === 'new' ) {
-			$content = $services->getPreloadedContentBuilder()->getPreloadedContent(
+			return $services->getPreloadedContentBuilder()->getPreloadedContent(
 				$this->page,
 				$this->context->getUser(),
 				$request->getVal( 'preload' ),
@@ -1462,12 +1460,11 @@ class EditPage implements IEditObject {
 				$this->contentModel,
 				$this->section,
 			);
-			$content = $orig ? $orig->getSection( $this->section ) : null;
 
-			if ( !$content ) {
-				$content = $defaultContent;
-			}
+			return $orig?->getSection( $this->section ) ?: $defaultContent;
 		} else {
+			$content = false;
+
 			$undoafter = $request->getInt( 'undoafter' );
 			$undo = $request->getInt( 'undo' );
 
@@ -1551,7 +1548,6 @@ class EditPage implements IEditObject {
 					$undoMsg = 'norev';
 				}
 
-				$out = $this->context->getOutput();
 				// Messages: undo-success, undo-failure, undo-main-slot-only, undo-norev,
 				// undo-nochange.
 				$class = "mw-undo-{$undoMsg}";
@@ -1566,18 +1562,14 @@ class EditPage implements IEditObject {
 				);
 			}
 
-			if ( $content === false ) {
-				$content = $this->pageEditingHelper->getOriginalContent(
-					$this->getAuthority(),
-					$this->page,
-					$this->mArticle->fetchRevisionRecord(),
-					$this->contentModel,
-					$this->section,
-				);
-			}
+			return $content ?: $this->pageEditingHelper->getOriginalContent(
+				$this->getAuthority(),
+				$this->page,
+				$this->mArticle->fetchRevisionRecord(),
+				$this->contentModel,
+				$this->section,
+			);
 		}
-
-		return $content;
 	}
 
 	/**
