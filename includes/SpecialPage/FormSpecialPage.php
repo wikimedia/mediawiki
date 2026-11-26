@@ -12,6 +12,7 @@ namespace MediaWiki\SpecialPage;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\HTMLForm\HTMLForm;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Request\DerivativeRequest;
 use MediaWiki\Status\Status;
 use MediaWiki\User\User;
@@ -233,8 +234,13 @@ abstract class FormSpecialPage extends SpecialPage {
 		$this->checkPermissions();
 
 		if ( $this->requiresUnblock() ) {
-			$block = $user->getBlock();
-			if ( $block && $block->isSitewide() ) {
+			// Do not materialize blocks on pages that accept GET requests.
+			// On these pages, the request method must not change the result.
+			$block = MediaWikiServices::getInstance()->getDeferredBlockMaterializer()->getBlockForSitewide(
+				$user,
+				$this->getRequest()->wasPosted() && $this->requiresPost()
+			);
+			if ( $block ) {
 				throw new UserBlockedError(
 					$block,
 					$user,

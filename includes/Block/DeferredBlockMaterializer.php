@@ -23,6 +23,7 @@ use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use Psr\Log\LoggerInterface;
 use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\Rdbms\ReadOnlyMode;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 use Wikimedia\Timestamp\TimestampFormat as TS;
@@ -101,31 +102,45 @@ class DeferredBlockMaterializer {
 	 *   active for this attempt. Empty array if there are no such blocks.
 	 */
 	public function materializeForAction( string $action, User $user, $page ): array {
-		$sessionUser = RequestContext::getMain()->getUser();
-		if (
-			!$sessionUser->isSafeToLoad()
-			|| $sessionUser->getName() !== $user->getName()
-			|| !$user->isRegistered()
-		) {
-			return [];
-		}
+		return $this->materializeMatching(
+			$user,
+			fn ( DatabaseBlock $block ) => $this->permissionManager->blockPreventsAction(
+				$block, $action, $user, $page
+			)
+		);
+	}
 
-		$materialized = [];
-		$isReadOnly = $this->readOnlyMode->isReadOnly();
-		foreach ( $this->getDeferredBlocks( $user ) as $block ) {
-			if ( !$this->permissionManager->blockPreventsAction( $block, $action, $user, $page ) ) {
-				continue;
-			}
-			// In the read-only mode, we include all applicable deferred blocks in the result, to
-			// imitate that they took place and prevent the action from happening.
-			if ( $this->materialize( $block ) || $isReadOnly ) {
-				$materialized[] = $block;
-			}
-		}
-		if ( $materialized && !$isReadOnly ) {
-			$this->blockManager->clearUserCache( $user );
-		}
-		return $materialized;
+	/**
+	 * Materialize the sitewide deferred blocks of the user.
+	 *
+	 * @param UserIdentity $user The user that attempts the action
+	 * @return DatabaseBlock[] See materializeForAction()
+	 */
+	private function materializeForSitewide( UserIdentity $user ): array {
+		return $this->materializeMatching(
+			$user,
+			static fn ( DatabaseBlock $block ) => $block->isSitewide()
+		);
+	}
+
+	/**
+	 * Get the sitewide block of the user.
+	 *
+	 * If $materialize is true, first materialize the sitewide deferred blocks. In
+	 * read-only mode, these blocks stay deferred, but the result includes them.
+	 *
+	 * @param User $user The user that attempts the action
+	 * @param bool $materialize Set to true only when the user attempts an action that
+	 *   a sitewide block prevents
+	 * @return Block|null All the blocks of the user, or null if the user has no sitewide block
+	 */
+	public function getBlockForSitewide( User $user, bool $materialize ): ?Block {
+		$deferredBlocks = $materialize ? $this->materializeForSitewide( $user ) : [];
+		$block = $user->getBlock(
+			$materialize ? IDBAccessObject::READ_LATEST : IDBAccessObject::READ_NORMAL
+		);
+		$block = $this->mergeDeferredAndOrdinaryBlocks( $deferredBlocks, $block );
+		return $block && $block->isSitewide() ? $block : null;
 	}
 
 	/**
@@ -157,6 +172,42 @@ class DeferredBlockMaterializer {
 			return CompositeBlock::createFromBlocks( ...$individualBlocks );
 		}
 		return $individualBlocks[0] ?? null;
+	}
+
+	/**
+	 * @param UserIdentity $user
+	 * @param callable(DatabaseBlock):bool $filter Return true to materialize the block
+	 * @return DatabaseBlock[] The deferred blocks that prevent the action and
+	 *   materialized. If the wiki is read-only, these blocks stay deferred
+	 *   (DatabaseBlock::isDeferred() is true), and the caller should treat them as
+	 *   active for this attempt. Empty array if there are no such blocks.
+	 */
+	private function materializeMatching( UserIdentity $user, callable $filter ): array {
+		$sessionUser = RequestContext::getMain()->getUser();
+		if (
+			!$sessionUser->isSafeToLoad()
+			|| $sessionUser->getName() !== $user->getName()
+			|| !$user->isRegistered()
+		) {
+			return [];
+		}
+
+		$materialized = [];
+		$isReadOnly = $this->readOnlyMode->isReadOnly();
+		foreach ( $this->getDeferredBlocks( $user ) as $block ) {
+			if ( !$filter( $block ) ) {
+				continue;
+			}
+			// In the read-only mode, we include all applicable deferred blocks in the result, to
+			// imitate that they took place and prevent the action from happening.
+			if ( $this->materialize( $block ) || $isReadOnly ) {
+				$materialized[] = $block;
+			}
+		}
+		if ( $materialized && !$isReadOnly ) {
+			$this->blockManager->clearUserCache( $user );
+		}
+		return $materialized;
 	}
 
 	/**

@@ -27,14 +27,14 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * @covers \MediaWiki\Permissions\UserAuthority
  */
 class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
+	use DeferredBlockTestTrait;
 
 	private User $target;
 	private User $sysop;
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->overrideConfigValue( MainConfigNames::EnableMultiBlocks, true );
-		$this->setGroupPermissions( 'sysop', 'deferredblock', true );
+		$this->enableDeferredBlocks();
 		$this->target = $this->getTestUser()->getUser();
 		$this->sysop = $this->getTestUser( [ 'sysop', 'suppress' ] )->getUser();
 		RequestContext::getMain()->setUser( $this->target );
@@ -47,16 +47,14 @@ class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
 		?string $target = null,
 		string|bool $conflictMode = BlockUser::CONFLICT_FAIL
 	): DatabaseBlock {
-		$status = $this->getServiceContainer()->getBlockUserFactory()->newBlockUser(
+		return $this->placeTestDeferredBlock(
 			$target ?? $this->target,
 			$this->sysop,
+			$options,
+			$restrictions,
 			$expiry,
-			'test deferred block',
-			[ 'isDeferred' => true ] + $options,
-			$restrictions
-		)->placeBlock( $conflictMode );
-		$this->assertStatusGood( $status );
-		return $status->getValue();
+			$conflictMode
+		);
 	}
 
 	/**
@@ -70,12 +68,6 @@ class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
 
 	private function getMaterializer(): DeferredBlockMaterializer {
 		return $this->getServiceContainer()->getDeferredBlockMaterializer();
-	}
-
-	private function isDeferred( DatabaseBlock $block ): bool {
-		return $this->getServiceContainer()->getDatabaseBlockStore()
-			->newFromID( $block->getId(), true, false, true )
-			->isDeferred();
 	}
 
 	private function getLogRows( string $logType, ?string $logAction = null ): array {
@@ -385,5 +377,56 @@ class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
 		$ids = array_map( static fn ( Block $b ) => $b->getId(), $result );
 		sort( $ids );
 		$this->assertSame( [ $block1->getId(), $block2->getId() ], $ids );
+	}
+
+	private function placePartialBlock( string $page, bool $deferred ): DatabaseBlock {
+		$options = [ 'isPartial' => true ];
+		$restrictions = [ new PageRestriction( 0, $this->getExistingTestPage( $page )->getId() ) ];
+		if ( $deferred ) {
+			return $this->placeDeferredBlock( 'infinity', $options, $restrictions, null, BlockUser::CONFLICT_NEW );
+		}
+		return $this->placeTestBlock( $this->target, $this->sysop, $options, $restrictions );
+	}
+
+	public static function provideMaterialize(): array {
+		return [
+			'Materialize' => [ true ],
+			'Do not materialize' => [ false ],
+		];
+	}
+
+	/** @dataProvider provideMaterialize */
+	public function testGetBlockForSitewide( bool $materialize ): void {
+		$block = $this->placeDeferredBlock();
+
+		$result = $this->getMaterializer()->getBlockForSitewide( $this->target, $materialize );
+		$this->assertSame( $materialize, $result !== null );
+		$this->assertSame( !$materialize, $this->isDeferred( $block ) );
+	}
+
+	public function testGetBlockForSitewideIgnoresPartialBlock(): void {
+		$deferred = $this->placePartialBlock( 'Blocked page', true );
+		$this->placePartialBlock( 'Other page', false );
+
+		$this->assertNull( $this->getMaterializer()->getBlockForSitewide( $this->target, true ) );
+		$this->assertTrue( $this->isDeferred( $deferred ) );
+	}
+
+	public function testGetBlockForSitewideNotMaterializedForOtherUser(): void {
+		$block = $this->placeDeferredBlock();
+		RequestContext::getMain()->setUser( $this->sysop );
+
+		$this->assertNull( $this->getMaterializer()->getBlockForSitewide( $this->target, true ) );
+		$this->assertTrue( $this->isDeferred( $block ) );
+	}
+
+	public function testGetBlockForSitewideWhenReadOnly(): void {
+		$block = $this->placeDeferredBlock();
+		$this->overrideConfigValue( MainConfigNames::ReadOnly, 'Testing' );
+
+		$result = $this->getMaterializer()->getBlockForSitewide( $this->target, true );
+		$this->assertNotNull( $result );
+		$this->assertTrue( $result->isSitewide() );
+		$this->assertTrue( $this->isDeferred( $block ) );
 	}
 }
