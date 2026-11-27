@@ -807,6 +807,11 @@ class Linker {
 			if ( isset( $hp['height'] ) ) {
 				$hp20['height'] = $hp['height'] * 2;
 			}
+			// Doubling a huge size overflows to a float that can't be cast back to int (T446412).
+			// A float compares to PHP_INT_MAX as 2^63, so >= catches that value too.
+			if ( $hp20['width'] >= PHP_INT_MAX || ( $hp20['height'] ?? 0 ) >= PHP_INT_MAX ) {
+				return;
+			}
 			$thumb20 = $file->transform( $hp20 );
 			if ( $thumb20 && !$thumb20->isError() && $thumb20->getUrl() !== $thumb->getUrl() ) {
 				$thumb->responsiveUrls['2'] = $thumb20->getUrl();
