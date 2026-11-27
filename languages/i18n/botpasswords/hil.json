@@ -25,6 +25,7 @@
 	"botpasswords-bad-appid": "Ang ngalan sang bot nga \" $1 \" indi balido.",
 	"botpasswords-toolong-restrictions": "Madamo gid sing mga IP address ukon mga range nga ginsulod.",
 	"botpasswords-toolong-grants": "Madamo gid sing napili nga mga grant.",
+	"botpasswords-too-many": "Nalab-ot mo ang pinakamataas nga limitasyon nga $1 {{PLURAL:$1|password sang bot|mga password sang bot}}. Palihog panasa ang pila ka nagaluntad nga mga password sang bot antes maghimo sang bag-o.",
 	"botpasswords-insert-failed": "Napaslawan sa pagdugang sang ngalan sang bot nga \" $1 \". Gindugang na bala ini?",
 	"botpasswords-update-failed": "Napaslawan sa pag-update sang ngalan sang bot nga \" $1 \". Ginpanas bala ini?",
 	"botpasswords-created-title": "Ginhimo ang password sang bot",

@@ -4012,5 +4012,6 @@
 	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo",
 	"diff-usergroups": "$1 {{PLURAL:$1| käyttäjäryhmä|käyttäjäryhmää}}",
 	"languageselector-no-results": "Tuloksia ei löytynyt.",
-	"languageselector-invalid-input": "”$1” ei ole kelvollinen kieli."
+	"languageselector-invalid-input": "”$1” ei ole kelvollinen kieli.",
+	"mypage-disallowed-action": "Turvallisuussyistä toimintoa ”$1” ei voi käyttää toimintosivulla Special:MyPage."
 }

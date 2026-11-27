@@ -104,7 +104,8 @@
 			"Тест",
 			"Чорний Кіт",
 			"아라",
-			"Ouclie"
+			"Ouclie",
+			"Mitte27"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|1=Категорія|Категорії}}",
@@ -193,7 +194,7 @@
 	"toolbox": "Інструменти",
 	"cactions": "Більше",
 	"tool-link-userrights": "Змінити групи {{GENDER:$1|користувача|користувачки}}",
-	"tool-link-userrights-readonly": "Перегляд груп {{GENDER:$1|користувача|користувачки}}",
+	"tool-link-userrights-readonly": "Групи {{GENDER:$1|користувача|користувачки}}",
 	"tool-link-emailuser": "Лист {{GENDER:$1|користувачеві|користувачці}}",
 	"imagepage": "Переглянути сторінку файлу",
 	"mediawikipage": "Переглянути сторінку повідомлення",

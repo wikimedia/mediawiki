@@ -3879,5 +3879,6 @@
 	"table-of-contents-hide-button-aria-label": "Itago ang listahan sang mga kaundan",
 	"diff-usergroups": "$1 {{PLURAL:$1|grupo sang user|mga grupo sang user}}",
 	"languageselector-no-results": "Wala sing nakita nga mga resulta.",
-	"languageselector-invalid-input": "Ang \"$1\" indi isa ka balido nga lenguahe."
+	"languageselector-invalid-input": "Ang \"$1\" indi isa ka balido nga lenguahe.",
+	"mypage-disallowed-action": "Para sa mga rason sa seguridad, ang aksyon nga \"$1\" indi magamit sa pahina nga Special:MyPage."
 }

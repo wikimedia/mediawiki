@@ -41,7 +41,8 @@
 			"Wladek92",
 			"Wyz",
 			"לערי ריינהארט",
-			"Alkmen-Alesia"
+			"Alkmen-Alesia",
+			"Eihel"
 		]
 	},
 	"preferences": "Préférences",
@@ -86,7 +87,7 @@
 	"prefs-i18n": "Préférences langagières",
 	"yourlanguage": "Langue :",
 	"yourgender": "Comment préférez-vous qu’on vous décrive ?",
-	"gender-notknown": "Personne modifiant les pages du wiki",
+	"gender-notknown": "Personne modifiant des pages du wiki",
 	"gender-unknown": "Le logiciel utilisera quand c’est possible des mots du genre neutre pour vous mentionner",
 	"gender-female": "Elle modifie des pages du wiki",
 	"gender-male": "Il modifie des pages du wiki",
