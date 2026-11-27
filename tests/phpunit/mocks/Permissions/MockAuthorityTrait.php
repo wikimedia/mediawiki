@@ -498,6 +498,12 @@ trait MockAuthorityTrait {
 		return $request;
 	}
 
+	private function newDeferredBlockMaterializer(): DeferredBlockMaterializer {
+		$materializer = $this->createMock( DeferredBlockMaterializer::class );
+		$materializer->method( 'mergeDeferredAndOrdinaryBlocks' )->willReturnArgument( 1 );
+		return $materializer;
+	}
+
 	private function newUserAuthority( array $options = [] ): UserAuthority {
 		$permissionManager = $options['permissionManager']
 			?? $this->newPermissionsManager( $options['permissions'] ?? [] );
@@ -515,7 +521,7 @@ trait MockAuthorityTrait {
 			$permissionManager,
 			$rateLimiter,
 			$blockErrorFormatter,
-			$options['deferredBlockMaterializer'] ?? $this->createMock( DeferredBlockMaterializer::class )
+			$options['deferredBlockMaterializer'] ?? $this->newDeferredBlockMaterializer()
 		);
 	}
 }
