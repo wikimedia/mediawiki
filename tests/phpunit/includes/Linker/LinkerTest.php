@@ -3,8 +3,10 @@
 use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\TextContent;
 use MediaWiki\Context\RequestContext;
+use MediaWiki\FileRepo\File\File;
 use MediaWiki\Linker\Linker;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Media\MediaTransformOutput;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\SpecialPage\SpecialPage;
@@ -420,5 +422,26 @@ class LinkerTest extends MediaWikiLangTestCase {
 			'Userlogin/JohnDoe',
 			'login'
 		];
+	}
+
+	public static function provideProcessResponsiveImagesOverflow() {
+		yield 'width' => [ [ 'width' => PHP_INT_MAX ] ];
+		yield 'height' => [ [ 'width' => 100, 'height' => PHP_INT_MAX ] ];
+		yield 'width 2^62' => [ [ 'width' => 2 ** 62 ] ];
+	}
+
+	/**
+	 * @dataProvider provideProcessResponsiveImagesOverflow
+	 * @covers \MediaWiki\Linker\Linker::processResponsiveImages
+	 */
+	public function testProcessResponsiveImagesOverflow( array $hp ) {
+		$this->overrideConfigValue( MainConfigNames::ResponsiveImages, true );
+		$file = $this->createMock( File::class );
+		$file->expects( $this->never() )->method( 'transform' );
+		$thumb = $this->createMock( MediaTransformOutput::class );
+		$thumb->method( 'isError' )->willReturn( false );
+
+		Linker::processResponsiveImages( $file, $thumb, $hp );
+		$this->assertSame( [], $thumb->responsiveUrls );
 	}
 }
