@@ -15,6 +15,61 @@ class PageEditingHelperIntegrationTest extends MediaWikiIntegrationTestCase {
 		return $this->getServiceContainer()->getService( '_PageEditingHelper' );
 	}
 
+	/**
+	 * @dataProvider provideExtractSectionTitle
+	 */
+	public function testExtractSectionTitle( string $section, ?string $expected ) {
+		$this->assertSame(
+			$expected,
+			$this->getPageEditingHelper()->extractSectionTitle( $section )
+		);
+	}
+
+	public static function provideExtractSectionTitle(): array {
+		return [
+			'simple heading' => [
+				"== Test ==\nJust a test section.",
+				'Test',
+			],
+			'no header' => [
+				'An initial section, no header.',
+				null,
+			],
+			'fake header after text (T34617)' => [
+				"An initial section with a fake header (T34617)\n\n== Test == ??\nwtf",
+				null,
+			],
+			'header followed by fake header' => [
+				"== Section ==\nfollowed by a fake == Non-section == ??\nnoooo",
+				'Section',
+			],
+			'trailing whitespace and CRLF (T37051)' => [
+				"== Section== \t\r\n followed by whitespace (T37051)",
+				'Section',
+			],
+			'piped wikilink stripped' => [
+				"== [[Link|Label]] ==\nBody",
+				'Label',
+			],
+			'blank heading' => [
+				"==   ==\nBlank heading",
+				null,
+			],
+		];
+	}
+
+	public function testFormatNewSectionSummary() {
+		$helper = $this->getPageEditingHelper();
+		$this->assertSame(
+			'/* My section */ new section',
+			$helper->formatNewSectionSummary( 'My section' )
+		);
+		$this->assertSame(
+			'/* Label */ new section',
+			$helper->formatNewSectionSummary( '[[Link|Label]]' )
+		);
+	}
+
 	public function testGuessSectionName() {
 		$helper = $this->getPageEditingHelper();
 		$this->assertEquals(

@@ -99,6 +99,7 @@ class ParserCoreTagHooks {
 		$attribs = array_map( $parser->killMarkers( ... ), $attribs );
 		$attribs = Sanitizer::validateTagAttributes( $attribs, 'pre' );
 
+		// @phan-suppress-next-line SecurityCheck-XSS $content is parsed or escaped above
 		return Html::rawElement( 'pre', $attribs, $content );
 	}
 

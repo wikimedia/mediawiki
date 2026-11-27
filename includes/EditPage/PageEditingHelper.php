@@ -16,6 +16,8 @@ use MediaWiki\Permissions\Authority;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\RevisionStore;
 use MediaWiki\Revision\SlotRecord;
+use Wikimedia\Message\ITextFormatter;
+use Wikimedia\Message\MessageValue;
 use Wikimedia\Rdbms\IDBAccessObject;
 
 /**
@@ -32,10 +34,45 @@ class PageEditingHelper {
 	public function __construct(
 		private readonly ServiceOptions $options,
 		private readonly IContentHandlerFactory $contentHandlerFactory,
+		private readonly ITextFormatter $contLangMsgTextFormatter,
 		private readonly ParserFactory $parserFactory,
 		private readonly RevisionStore $revisionStore,
 	) {
 		$this->options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
+	}
+
+	/**
+	 * Extract the raw heading text from a leading wikitext section header, if any.
+	 */
+	public function extractSectionHeading( string $text ): ?string {
+		if (
+			preg_match( '/^([=]{1,6})(.+?)\1[ \t]*(?:\r?\n|$)/', $text, $matches ) &&
+			trim( $matches[2] ) !== ''
+		) {
+			return trim( $matches[2] );
+		}
+		return null;
+	}
+
+	/**
+	 * Extract the stripped section title from a leading wikitext section header, if any.
+	 */
+	public function extractSectionTitle( string $text ): ?string {
+		$heading = $this->extractSectionHeading( $text );
+		if ( $heading === null ) {
+			return null;
+		}
+		return $this->parserFactory->getMainInstance()->stripSectionName( $heading );
+	}
+
+	/**
+	 * Format the automatic edit summary for a new section.
+	 */
+	public function formatNewSectionSummary( string $sectionTitle ): string {
+		$stripped = $this->parserFactory->getMainInstance()->stripSectionName( $sectionTitle );
+		return $this->contLangMsgTextFormatter->format(
+			MessageValue::new( 'newsectionsummary' )->plaintextParams( $stripped )
+		);
 	}
 
 	/**

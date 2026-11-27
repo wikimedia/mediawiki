@@ -1895,19 +1895,11 @@ class EditPage implements IEditObject {
 		Assert::precondition( $this->section === 'new', 'This method can only be called for new sections' );
 		Assert::precondition( $this->sectiontitle !== null, 'This method can only be called for new sections' );
 
-		$services = MediaWikiServices::getInstance();
-		$parser = $services->getParser();
-		$textFormatter = $services->getMessageFormatterFactory()->getTextFormatter(
-			$services->getContentLanguageCode()->toString()
-		);
-
 		// If no edit summary was specified and the section title is not empty, create
 		// a summary automatically from the section title and have it link to the new section.
 		// Otherwise, respect the summary as passed.
 		if ( $this->sectiontitle !== '' && $this->summary === '' ) {
-			$messageValue = MessageValue::new( 'newsectionsummary' )
-				->plaintextParams( $parser->stripSectionName( $this->sectiontitle ) );
-			$this->summary = $textFormatter->format( $messageValue );
+			$this->summary = $this->pageEditingHelper->formatNewSectionSummary( $this->sectiontitle );
 		}
 	}
 
@@ -2535,18 +2527,6 @@ class EditPage implements IEditObject {
 		);
 	}
 
-	/**
-	 * Extract the section title from current section text, if any.
-	 */
-	private static function extractSectionTitle( string $text ): string|false {
-		if ( preg_match( "/^(=+)(.+)\\1\\s*(\n|$)/i", $text, $matches ) ) {
-			return MediaWikiServices::getInstance()->getParser()
-				->stripSectionName( trim( $matches[2] ) );
-		} else {
-			return false;
-		}
-	}
-
 	private function showHeader(): void {
 		$out = $this->context->getOutput();
 		if ( $this->isConflict ) {
@@ -2561,8 +2541,9 @@ class EditPage implements IEditObject {
 				if ( $this->section === '0' ) {
 					$this->summary = "/* */ ";
 				} else {
-					$sectionTitle = self::extractSectionTitle( $this->textbox1 ); // FIXME: use Content object
-					if ( $sectionTitle !== false && $sectionTitle !== '' ) {
+					// FIXME: use Content object
+					$sectionTitle = $this->pageEditingHelper->extractSectionTitle( $this->textbox1 );
+					if ( $sectionTitle !== null && $sectionTitle !== '' ) {
 						$this->summary = "/* $sectionTitle */ ";
 					}
 				}

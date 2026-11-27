@@ -284,11 +284,11 @@ class PageEdit implements IEditObject {
 				# to edited section if header found.
 				# XXX: Might be better to integrate this into WikiPage::replaceSectionAtRev
 				# for duplicate heading checking and maybe parsing.
-				$hasmatch = preg_match( "/^ *([=]{1,6})(.*?)(\\1) *\\n/i", $this->textbox1, $matches );
+				$heading = $this->pageEditingHelper->extractSectionHeading( $this->textbox1 );
 				# We can't deal with anchors, includes, html etc in the header for now,
 				# headline would need to be parsed to improve this.
-				if ( $hasmatch && $matches[2] !== '' ) {
-					$this->sectionanchor = $this->pageEditingHelper->guessSectionName( $matches[2] );
+				if ( $heading !== null ) {
+					$this->sectionanchor = $this->pageEditingHelper->guessSectionName( $heading );
 				}
 			}
 

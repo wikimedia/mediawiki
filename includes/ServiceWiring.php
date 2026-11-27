@@ -3457,6 +3457,9 @@ return [
 		return new PageEditingHelper(
 			new ServiceOptions( PageEditingHelper::CONSTRUCTOR_OPTIONS, $services->getMainConfig() ),
 			$services->getContentHandlerFactory(),
+			$services->getMessageFormatterFactory()->getTextFormatter(
+				$services->getContentLanguageCode()->toString()
+			),
 			$services->getParserFactory(),
 			$services->getRevisionStore(),
 		);

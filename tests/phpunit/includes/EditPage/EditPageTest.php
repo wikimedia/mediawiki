@@ -29,7 +29,6 @@ use MediaWiki\User\UserIdentity;
 use MediaWiki\Utils\MWTimestamp;
 use MediaWiki\Watchlist\WatchlistLabel;
 use MediaWikiLangTestCase;
-use Wikimedia\TestingAccessWrapper;
 
 /**
  * @group Editing
@@ -81,42 +80,6 @@ class EditPageTest extends MediaWikiLangTestCase {
 		$groupManager = $this->getServiceContainer()->getUserGroupManager();
 		$groupManager->addUserToMultipleGroups(
 			self::$editUsers['UTSysop'], [ 'sysop', 'bureaucrat' ] );
-	}
-
-	/**
-	 * @dataProvider provideExtractSectionTitle
-	 * @covers \MediaWiki\EditPage\EditPage::extractSectionTitle
-	 */
-	public function testExtractSectionTitle( $section, $title ) {
-		$this->assertEquals(
-			$title,
-			TestingAccessWrapper::newFromClass( EditPage::class )->extractSectionTitle( $section )
-		);
-	}
-
-	public static function provideExtractSectionTitle() {
-		return [
-			[
-				"== Test ==\nJust a test section.",
-				"Test"
-			],
-			[
-				"An initial section, no header.",
-				false
-			],
-			[
-				"An initial section with a fake heder (T34617)\n\n== Test == ??\nwtf",
-				false
-			],
-			[
-				"== Section ==\nfollowed by a fake == Non-section == ??\nnoooo",
-				"Section"
-			],
-			[
-				"== Section== \t\r\n followed by whitespace (T37051)",
-				'Section',
-			],
-		];
 	}
 
 	protected function forceRevisionDate( WikiPage $page, $timestamp ) {

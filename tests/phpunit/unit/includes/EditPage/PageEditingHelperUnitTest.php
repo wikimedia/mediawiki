@@ -11,6 +11,7 @@ use MediaWiki\Page\PageIdentity;
 use MediaWiki\Parser\ParserFactory;
 use MediaWiki\Revision\RevisionStore;
 use MediaWikiUnitTestCase;
+use Wikimedia\Message\ITextFormatter;
 
 /**
  * @covers \MediaWiki\EditPage\PageEditingHelper
@@ -27,9 +28,33 @@ class PageEditingHelperUnitTest extends MediaWikiUnitTestCase {
 				MainConfigNames::EditSubmitButtonLabelPublish => false,
 			] ),
 			$contentHandlerFactory,
+			$this->createMock( ITextFormatter::class ),
 			$this->createMock( ParserFactory::class ),
 			$this->createMock( RevisionStore::class ),
 		);
+	}
+
+	/**
+	 * @dataProvider provideExtractSectionHeading
+	 */
+	public function testExtractSectionHeading( string $text, ?string $expected ) {
+		$this->assertSame(
+			$expected,
+			$this->createPageEditingHelper()->extractSectionHeading( $text )
+		);
+	}
+
+	public static function provideExtractSectionHeading(): array {
+		return [
+			'simple heading' => [ "== Test ==\nBody", 'Test' ],
+			'raw wikilink preserved' => [ "== [[Link|Label]] ==\nBody", '[[Link|Label]]' ],
+			'level-3 without trailing newline' => [ '=== Sub ===', 'Sub' ],
+			'trailing whitespace and CRLF (T37051)' => [ "== Section== \t\r\n followed by whitespace", 'Section' ],
+			'no heading' => [ 'No heading', null ],
+			'indented line is preformatted, not a heading' => [ " == Not a heading ==\nBody", null ],
+			'heading after non-heading line (T34617)' => [ "Intro\n\n== Heading ==\nBody", null ],
+			'blank heading' => [ "==   ==\nBody", null ],
+		];
 	}
 
 	public function testIsSupportedContentModel() {
