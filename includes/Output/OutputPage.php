@@ -3767,8 +3767,6 @@ class OutputPage extends ContextSource {
 	 */
 	final public function getBodyAttributes( Skin $sk ): array {
 		$services = MediaWikiServices::getInstance();
-		$lookupService = $services->getUserOptionsLookup();
-		$user = $this->getUser();
 		$skinOptions = $sk->getOptions();
 
 		$bodyClasses = [
@@ -3818,41 +3816,17 @@ class OutputPage extends ContextSource {
 	 * @return string The doctype, opening `<html>`, head element, and opening `<body>`
 	 */
 	public function headElement( Skin $sk, $includeStyle = true ) {
-		$services = MediaWikiServices::getInstance();
 		$config = $this->getConfig();
-		$user = $this->getUser();
-		$lookupService = $services->getUserOptionsLookup();
+		$outputStrategy = MediaWikiServices::getInstance()->getOutputStrategy();
 
-		$rlHtmlAtribs = $this->getRlClient()->getDocumentAttributes();
-		$skinHtmlAttribs = $sk->getHtmlElementAttributes();
-
-		$thumbnailIndex = $lookupService->getOption( $user, 'thumbsize' );
-		$defaultIndex = $lookupService->getDefaultOption( 'thumbsize' );
-		$defaultThumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$defaultIndex] ?? 250;
-		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? $defaultThumbnailSize;
-		$thumbValue = $thumbnailSize === $defaultThumbnailSize ? 'standard' : (
-			$thumbnailSize < $defaultThumbnailSize ? 'small' : 'large'
-		);
-
-		$underlineClass = match ( $lookupService->getIntOption( $user, 'underline', 2 ) ) {
-			0 => 'skin-underline-clientpref-never',
-			1 => 'skin-underline-clientpref-always',
-			default => 'skin-underline-clientpref-browser',
-		};
-
-		// The HTML classes MUST NOT vary by page, due to ESI constraints (T439272).
-		$htmlClass = Html::expandClassList( [
-			Html::expandClassList( $rlHtmlAtribs['class'] ?? [] ),
-			Html::expandClassList( $skinHtmlAttribs['class'] ?? [] ),
-			Html::expandClassList( $this->mAdditionalHtmlClasses ),
-			// This uses `-clientpref-` for now to support future customization for anonymous users.
-			'skin-thumbsize-clientpref-' . $thumbValue,
-			$underlineClass,
-		] );
-		$htmlAttribs = array_merge( $rlHtmlAtribs, $skinHtmlAttribs, [ 'class' => $htmlClass ] );
+		$htmlAttribs = $this->makeHtmlAttributes( $sk );
 
 		$pieces = [];
-		$pieces[] = Html::htmlHeader( $htmlAttribs );
+		$pieces[] = $outputStrategy->getDecorator()->decorate(
+			$this->getContext(),
+			static fn () => Html::htmlHeader( $htmlAttribs ),
+			'HtmlHeader'
+		);
 		$pieces[] = Html::openElement( 'head' );
 
 		if ( $this->getHTMLTitle() == '' ) {
@@ -3872,7 +3846,7 @@ class OutputPage extends ContextSource {
 		}
 
 		$pieces[] = Html::element( 'title', [], $this->getHTMLTitle() );
-		$pieces[] = $this->getRlClient()->getHeadHtml( $htmlClass );
+		$pieces[] = $this->getRlClient()->getHeadHtml( $htmlAttribs['class'] ?? '' );
 		$pieces[] = $this->buildExemptModules();
 		$pieces = array_merge( $pieces, array_values( $this->getHeadLinksArray() ) );
 		$pieces = array_merge( $pieces, array_values( $this->mHeadItems ) );
@@ -3890,6 +3864,46 @@ class OutputPage extends ContextSource {
 		], '' );
 
 		return self::combineWrappedStrings( $pieces );
+	}
+
+	/**
+	 * Build the attributes of the `<html>` tag.
+	 * @param Skin $sk
+	 * @return array<string,string> Keys are attribute names, values are attribute values
+	 */
+	public function makeHtmlAttributes( Skin $sk ) {
+		$services = MediaWikiServices::getInstance();
+		$config = $this->getConfig();
+		$user = $this->getUser();
+		$lookupService = $services->getUserOptionsLookup();
+
+		$rlHtmlAttribs = $this->getRlClient()->getDocumentAttributes();
+		$skinHtmlAttribs = $sk->getHtmlElementAttributes();
+
+		$thumbnailIndex = $lookupService->getOption( $user, 'thumbsize' );
+		$defaultIndex = $lookupService->getDefaultOption( 'thumbsize' );
+		$defaultThumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$defaultIndex] ?? 250;
+		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? $defaultThumbnailSize;
+		$thumbValue = $thumbnailSize === $defaultThumbnailSize ? 'standard' : (
+			$thumbnailSize < $defaultThumbnailSize ? 'small' : 'large'
+		);
+
+		$underlineClass = match ( $lookupService->getIntOption( $user, 'underline', 2 ) ) {
+			0 => 'skin-underline-clientpref-never',
+			1 => 'skin-underline-clientpref-always',
+			default => 'skin-underline-clientpref-browser',
+		};
+
+		// The HTML classes MUST NOT vary by page, due to ESI constraints (T439272).
+		$htmlClass = Html::expandClassList( [
+			Html::expandClassList( $rlHtmlAttribs['class'] ?? [] ),
+			Html::expandClassList( $skinHtmlAttribs['class'] ?? [] ),
+			Html::expandClassList( $this->mAdditionalHtmlClasses ),
+			// This uses `-clientpref-` for now to support future customization for anonymous users.
+			'skin-thumbsize-clientpref-' . $thumbValue,
+			$underlineClass,
+		] );
+		return array_merge( $rlHtmlAttribs, $skinHtmlAttribs, [ 'class' => $htmlClass ] );
 	}
 
 	/**

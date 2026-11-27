@@ -3,6 +3,7 @@
 namespace MediaWiki\Rest\Handler;
 
 use MediaWiki\Context\DerivativeContext;
+use MediaWiki\Html\Html;
 use MediaWiki\Output\OutputStrategy;
 use MediaWiki\Request\DerivativeRequest;
 use MediaWiki\Rest\Handler;
@@ -116,14 +117,19 @@ class SkinFragmentHandler extends FragmentHandler {
 		}
 
 		$fragments = $skin->getOptions()['fragments'] ?? [];
-		if ( !in_array( $fragmentName, $fragments ) ) {
-			throw new HttpException(
-				"The skin $skinName does not support ESI for a fragment by this name.",
-				404,
-			);
+		if ( in_array( $fragmentName, $fragments ) ) {
+			// Allow skins to define all fragments
+			// TODO do we allow them to override internal ones too?
+			return $skin->getFragment( $fragmentName, $skin->getTemplateData() );
 		}
-		// In this scenario we just get the fragment without decoration, as it supposed to be
-		// rendered as is
-		return $skin->getFragment( $fragmentName, $skin->getTemplateData() );
+
+		switch ( $fragmentName ) {
+			case 'HtmlHeader':
+				$output = $skin->getContext()->getOutput();
+				return Html::htmlHeader( $output->makeHtmlAttributes( $skin ) );
+			default:
+				throw new HttpException(
+					"The skin $skinName does not support ESI for a fragment by this name.", 404 );
+		}
 	}
 }
