@@ -19,7 +19,11 @@ use Wikimedia\ObjectFactory\ObjectFactory;
 class MWDebugTest extends MediaWikiIntegrationTestCase {
 
 	protected function setUp(): void {
-		$this->overrideConfigValue( MainConfigNames::DevelopmentWarnings, false );
+		$this->overrideConfigValues( [
+			MainConfigNames::DevelopmentWarnings => false,
+			// Make LegacyLogger forward messages to MWDebug, even without $wgDebugLogFile
+			MainConfigNames::DebugToolbar => true,
+		] );
 
 		// Ensure we're using a logger implementation that forwards to MWDebug.
 		LoggerFactory::registerProvider( ObjectFactory::getObjectFromSpec( [
