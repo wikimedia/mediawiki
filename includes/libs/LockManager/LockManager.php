@@ -237,7 +237,8 @@ abstract class LockManager implements ILockManager {
 	 * @inheritDoc
 	 */
 	final public function unlockKey( string $key ): bool {
-		return $this->unlockByType( [ self::LOCK_EX => [ $key ] ] )->isOK();
+		$status = $this->unlockByType( [ self::LOCK_EX => [ $key ] ] );
+		return $status->isOK() && !$status->hasMessage( 'lockmanager-notlocked' );
 	}
 
 	/**
