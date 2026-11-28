@@ -1,6 +1,7 @@
 <?php
 
 use MediaWiki\MainConfigNames;
+use MediaWiki\Media\TransformationalImageHandler;
 use MediaWiki\Page\PageIdentityValue;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\WikiMap\WikiMap;
@@ -618,11 +619,19 @@ class FileTest extends MediaWikiMediaTestCase {
 			'metadata' => []
 		];
 
-		$file->getHandler()->normaliseParams( $file, $params );
+		$handler = $file->getHandler();
+		if ( $handler instanceof TransformationalImageHandler ) {
+			$scalerType = TestingAccessWrapper::newFromObject( $handler )->getScalerType( null, false );
+			if ( $scalerType === 'client' ) {
+				$this->markTestSkipped( "Thumbnailing is not available for file type $type, try enabling ImageMagick" );
+			}
+		}
+
+		$handler->normaliseParams( $file, $params );
 		$thumbName = $file->thumbName( $params );
 		$thumbUrl = $file->getThumbUrl( $thumbName );
 		$thumbPath = $file->getThumbPath( $thumbName );
-		$thumb = $file->getHandler()->getTransform( $file, $thumbPath, $thumbUrl, $params );
+		$thumb = $handler->getTransform( $file, $thumbPath, $thumbUrl, $params );
 		$actual = array_last( explode( '/', $thumb->getUrl() ) );
 
 		if ( ( $expected >= $originalWidth && $type === 'image/jpeg' ) || $nativeSvg ) {
