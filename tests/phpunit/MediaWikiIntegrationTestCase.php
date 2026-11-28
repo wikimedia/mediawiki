@@ -223,8 +223,11 @@ abstract class MediaWikiIntegrationTestCase extends PHPUnit\Framework\TestCase {
 
 	// State variables holding data associated with DB connections.
 
+	/** @var WeakMap<IMaintainableDatabase,string> */
 	private static WeakMap $originalTablePrefixes;
+	/** @var WeakMap<IDatabase,class-string> */
 	private static WeakMap $curTestClasses;
+	/** @var WeakMap<IMaintainableDatabase,array> */
 	private static WeakMap $activeSchemaOverrides;
 
 	/** @var string[] */

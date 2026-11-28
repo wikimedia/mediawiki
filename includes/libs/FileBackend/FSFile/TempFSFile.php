@@ -30,7 +30,7 @@ class TempFSFile extends FSFile {
 	 * A WeakMap where the key is an object which depends on the file, and the
 	 * value is a TempFSFile responsible for deleting the file. This keeps each
 	 * TempFSFile alive until all associated objects have been destroyed.
-	 * @var WeakMap|null
+	 * @var WeakMap<object,self>|null
 	 */
 	private static $references;
 
