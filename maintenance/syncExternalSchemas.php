@@ -67,7 +67,8 @@ class SyncExternalSchemas extends Maintenance {
 			$path = $file->getPathname();
 			// Skip the README and anything else that isn't a schema, e.g. editor backups
 			if ( self::isSchema( $path ) ) {
-				$urls[] = 'https://' . substr( $path, strlen( $this->dir ) + 1 );
+				// Normalize windows path from \ to / before using as url
+				$urls[] = 'https://' . strtr( substr( $path, strlen( $this->dir ) + 1 ), '\\', '/' );
 			}
 		}
 		return $urls;
