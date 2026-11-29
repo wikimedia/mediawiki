@@ -190,6 +190,12 @@ class MainConfigNames {
 	public const AppleTouchIcon = 'AppleTouchIcon';
 
 	/**
+	 * Name constant for the WebAppManifest setting, for use with Config::get()
+	 * @see MainConfigSchema::WebAppManifest
+	 */
+	public const WebAppManifest = 'WebAppManifest';
+
+	/**
 	 * Name constant for the ReferrerPolicy setting, for use with Config::get()
 	 * @see MainConfigSchema::ReferrerPolicy
 	 */

@@ -35,6 +35,7 @@ return [
 			'Logos' => false,
 			'Favicon' => '/favicon.ico',
 			'AppleTouchIcon' => false,
+			'WebAppManifest' => false,
 			'ReferrerPolicy' => false,
 			'TmpDirectory' => false,
 			'UploadBaseUrl' => '',
@@ -2870,6 +2871,10 @@ return [
 				'null',
 			],
 			'Logos' => [
+				'object',
+				'boolean',
+			],
+			'WebAppManifest' => [
 				'object',
 				'boolean',
 			],

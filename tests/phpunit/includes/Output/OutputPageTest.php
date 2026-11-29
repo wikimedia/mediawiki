@@ -374,6 +374,21 @@ class OutputPageTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
+	public function testLinksWebAppManifest() {
+		$op = $this->newInstance( [ MainConfigNames::WebAppManifest => [] ] );
+
+		$this->assertSame(
+			'<link rel="manifest" href="/mw/rest.php/site/v1/manifest">',
+			$op->getHeadLinksArray()['manifest']
+		);
+	}
+
+	public function testOmitsWebAppManifestLinkWhenDisabled() {
+		$op = $this->newInstance( [ MainConfigNames::WebAppManifest => false ] );
+
+		$this->assertArrayNotHasKey( 'manifest', $op->getHeadLinksArray() );
+	}
+
 	/**
 	 * @dataProvider provideFeedLinkData
 	 */

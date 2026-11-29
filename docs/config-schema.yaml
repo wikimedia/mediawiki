@@ -290,6 +290,29 @@ config-schema:
             The URL path of the icon for iPhone and iPod Touch web app bookmarks.
             Defaults to no icon.
             @since 1.12
+    WebAppManifest:
+        default: false
+        type:
+            - object
+            - boolean
+        description: |-
+            The web app manifest, which browsers read to install the wiki as an app.
+            Set to an array to serve the manifest at /rest.php/site/v1/manifest and link it from
+            every page. MediaWiki generates its name, lang, dir, start_url, scope and display
+            members, and its icons member from $wgAppleTouchIcon. Members in the array are added
+            to the manifest, replacing generated members of the same name, so [] serves the
+            generated manifest as is:
+              $wgWebAppManifest = [
+                  'theme_color' => '#36c',
+                  'icons' => [
+                      [ 'src' => '/images/app-192.png', 'sizes' => '192x192', 'type' => 'image/png' ],
+                      [ 'src' => '/images/app-512.png', 'sizes' => '512x512', 'type' => 'image/png' ],
+                  ],
+              ];
+            The default, false, serves no manifest.
+            @see https://www.w3.org/TR/appmanifest/
+            @see \MediaWiki\Rest\Handler\WebAppManifestHandler
+            @since 1.48
     ReferrerPolicy:
         default: false
         type:

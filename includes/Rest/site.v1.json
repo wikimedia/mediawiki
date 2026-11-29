@@ -16,9 +16,30 @@
 			"name": "Sitemaps",
 			"description": "Operations related to sitemaps, which are XML files that provide information about the pages, videos, and other files on a site, and the relationships between them. Search engines read these files to more intelligently crawl a site.",
 			"x-i18n-description": "rest-tag-sitemaps-desc"
+		},
+		{
+			"name": "Web app manifest",
+			"description": "Operations related to the web app manifest, which browsers read to install a site as an app.",
+			"x-i18n-description": "rest-tag-webappmanifest-desc"
 		}
 	],
 	"paths": {
+		"/manifest": {
+			"get": {
+				"tags": [
+					"Web app manifest"
+				],
+				"x-i18n-description": "rest-endpoint-desc-get-manifest",
+				"x-i18n-summary": "rest-endpoint-summ-get-manifest",
+				"handler": {
+					"class": "MediaWiki\\Rest\\Handler\\WebAppManifestHandler",
+					"services": [
+						"MainConfig",
+						"ContentLanguage"
+					]
+				}
+			}
+		},
 		"/sitemap/{indexId}": {
 			"get": {
 				"tags": [

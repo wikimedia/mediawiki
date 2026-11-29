@@ -175,6 +175,12 @@ $wgFavicon = null;
 $wgAppleTouchIcon = null;
 
 /**
+ * Config variable stub for the WebAppManifest setting, for use by phpdoc and IDEs.
+ * @see MediaWiki\MainConfigSchema::WebAppManifest
+ */
+$wgWebAppManifest = null;
+
+/**
  * Config variable stub for the ReferrerPolicy setting, for use by phpdoc and IDEs.
  * @see MediaWiki\MainConfigSchema::ReferrerPolicy
  */

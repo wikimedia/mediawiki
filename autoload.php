@@ -2964,6 +2964,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\Rest\\Handler\\TransformWikitextToLintTitleHandler' => __DIR__ . '/includes/Rest/Handler/TransformWikitextToLintTitleHandler.php',
 	'MediaWiki\\Rest\\Handler\\UpdateHandler' => __DIR__ . '/includes/Rest/Handler/UpdateHandler.php',
 	'MediaWiki\\Rest\\Handler\\UserBarFragmentHandler' => __DIR__ . '/includes/Rest/Handler/UserBarFragmentHandler.php',
+	'MediaWiki\\Rest\\Handler\\WebAppManifestHandler' => __DIR__ . '/includes/Rest/Handler/WebAppManifestHandler.php',
 	'MediaWiki\\Rest\\HeaderContainer' => __DIR__ . '/includes/Rest/HeaderContainer.php',
 	'MediaWiki\\Rest\\HeaderParser\\HeaderParserBase' => __DIR__ . '/includes/Rest/HeaderParser/HeaderParserBase.php',
 	'MediaWiki\\Rest\\HeaderParser\\HeaderParserError' => __DIR__ . '/includes/Rest/HeaderParser/HeaderParserError.php',

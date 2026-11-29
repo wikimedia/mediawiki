@@ -4390,6 +4390,13 @@ class OutputPage extends ContextSource {
 			'title' => $this->msg( 'opensearch-desc' )->inContentLanguage()->text(),
 		] );
 
+		if ( $config->get( MainConfigNames::WebAppManifest ) !== false ) {
+			$tags['manifest'] = Html::element( 'link', [
+				'rel' => 'manifest',
+				'href' => wfScript( 'rest' ) . '/site/v1/manifest',
+			] );
+		}
+
 		$services = MediaWikiServices::getInstance();
 
 		# Real Simple Discovery link, provides auto-discovery information

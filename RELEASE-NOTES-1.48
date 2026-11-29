@@ -39,6 +39,9 @@ For notes on 1.47.x and older releases, see HISTORY.
   $wgDeviceBoundSessionChallengeTTL, $wgDeviceBoundSessionBindingTTL,
   $wgDeviceBoundSessionScopeExcludes and $wgDeviceBoundSessionsReportOnly,
   which restricts DBSC to a "report-only mode" and is enabled by default.
+* (T282500) Added $wgWebAppManifest. Set it to an array to serve a web app
+  manifest; members in the array replace or add to the generated ones. It
+  defaults to false, which serves no manifest.
 * $wgWatchUserPageOnAccountCreation controls whether newly created accounts
   watch their own user page and user talk page. Defaults to true (the previous
   behavior).
@@ -75,6 +78,12 @@ For notes on 1.47.x and older releases, see HISTORY.
   $wgDeviceBoundSessions. Adds the POST REST endpoints
   /dbsc/v0/register and /dbsc/v0/refresh and the
   device_bound_session table.
+* (T282500) MediaWiki can serve a web app manifest at /rest.php/site/v1/manifest
+  and link it from every page; enable it with $wgWebAppManifest. Chrome and
+  other Chromium browsers offer to install the wiki as an app once the manifest
+  lists icons with their sizes. While the manifest is enabled, home-screen
+  shortcuts made with Chrome for Android or Safari open the main page instead of
+  the page they were added from.
 * …
 
 === New developer features in 1.48 ===
