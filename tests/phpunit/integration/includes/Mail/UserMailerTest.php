@@ -65,7 +65,10 @@ class UserMailerTest extends MediaWikiIntegrationTestCase {
 
 		$this->assertStatusGood( $status );
 		$headers = $captured['headers'];
-		$this->assertSame( '"Sender" <from@example.com>', $headers['From'] );
+		$this->assertSame(
+			wfIsWindows() ? 'from@example.com' : '"Sender" <from@example.com>',
+			$headers['From']
+		);
 		$this->assertSame( 'from@example.com', $headers['Return-Path'] );
 		$this->assertSame( '1.0', $headers['MIME-Version'] );
 		$this->assertSame( 'text/plain; charset=UTF-8', $headers['Content-type'] );
@@ -112,7 +115,10 @@ class UserMailerTest extends MediaWikiIntegrationTestCase {
 		);
 
 		$this->assertStatusGood( $status );
-		$this->assertSame( '"Reply" <reply@example.com>', $captured['headers']['Reply-To'] );
+		$this->assertSame(
+			wfIsWindows() ? 'reply@example.com' : '"Reply" <reply@example.com>',
+			$captured['headers']['Reply-To']
+		);
 	}
 
 	/**
