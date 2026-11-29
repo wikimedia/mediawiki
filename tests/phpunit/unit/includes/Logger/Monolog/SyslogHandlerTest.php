@@ -41,6 +41,11 @@ class SyslogHandlerTest extends \MediaWikiUnitTestCase {
 	}
 
 	public function testHeaderPriorityTracksFacility() {
+		if ( !defined( 'LOG_LOCAL0' ) ) {
+			// Use of LOG_LOCAL0 through LOG_LOCAL7 for the facility parameter of openlog() is not available in Windows
+			$this->markTestSkipped( 'LOG_LOCAL0 required' );
+		}
+
 		$handler = new SyslogHandler( 'myapp', 'localhost', 514, LOG_LOCAL0, Level::Debug );
 		$w = TestingAccessWrapper::newFromObject( $handler );
 
