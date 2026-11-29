@@ -186,8 +186,8 @@ class GlobalIdGeneratorTest extends PHPUnit\Framework\TestCase {
 	protected function setUp(): void {
 		$this->globalIdGenerator = new GlobalIdGenerator(
 			wfTempDir(),
-			static function ( $command ) {
-				return Shell::command( $command )->execute();
+			static function ( $command ): string {
+				return Shell::command( $command )->execute()->getStdout();
 			}
 		);
 	}
