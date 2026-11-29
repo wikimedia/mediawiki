@@ -1799,7 +1799,8 @@ class User implements Stringable, Authority, UserIdentity, UserEmailContact {
 		if ( $req ) {
 			$status = $manager->allowsAuthenticationDataChange( $req );
 			if ( $status->isOK() ) {
-				$manager->changeAuthenticationData( $req );
+				// isAddition avoids invalidating the user's bot passwords
+				$manager->changeAuthenticationData( $req, isAddition: true );
 			}
 		}
 	}
