@@ -239,6 +239,9 @@ class DeviceBoundSessionHandlersTest extends MediaWikiUnitTestCase {
 			'private_key_type' => OPENSSL_KEYTYPE_EC,
 			'curve_name' => 'prime256v1',
 		] );
+		if ( $pk === false ) {
+			self::markTestSkipped( 'Cannot create openssl private key, maybe missing proper openssl.cnf file' );
+		}
 		$d = openssl_pkey_get_details( $pk );
 		return [ $pk, [
 			'kty' => 'EC',
