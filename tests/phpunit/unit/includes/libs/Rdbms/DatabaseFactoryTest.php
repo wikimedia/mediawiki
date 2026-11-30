@@ -25,19 +25,26 @@ class DatabaseFactoryTest extends TestCase {
 			'dbname' => 'i'
 		];
 
-		$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'mysql', $p, $m ) );
-		$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'MySql', $p, $m ) );
-		$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'MySQL', $p, $m ) );
-		$this->assertInstanceOf( DatabasePostgres::class, $factory->create( 'postgres', $p, $m ) );
-		$this->assertInstanceOf( DatabasePostgres::class, $factory->create( 'Postgres', $p, $m ) );
+		if ( extension_loaded( 'mysqli' ) ) {
+			$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'mysql', $p, $m ) );
+			$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'MySql', $p, $m ) );
+			$this->assertInstanceOf( DatabaseMySQL::class, $factory->create( 'MySQL', $p, $m ) );
+		}
 
-		$x = $p + [ 'dbFilePath' => 'some/file.sqlite' ];
-		$this->assertInstanceOf( DatabaseSqlite::class, $factory->create( 'sqlite', $x, $m ) );
-		$x = $p + [ 'dbDirectory' => 'some/file' ];
-		$this->assertInstanceOf( DatabaseSqlite::class, $factory->create( 'sqlite', $x, $m ) );
+		if ( extension_loaded( 'pgsql' ) ) {
+			$this->assertInstanceOf( DatabasePostgres::class, $factory->create( 'postgres', $p, $m ) );
+			$this->assertInstanceOf( DatabasePostgres::class, $factory->create( 'Postgres', $p, $m ) );
+		}
 
-		$conn = $factory->create( 'sqlite', $p, $m );
-		$this->assertEquals( 'localhost', $conn->getServer() );
-		$this->assertEquals( 'localdb', $conn->getServerName() );
+		if ( extension_loaded( 'pdo_sqlite' ) ) {
+			$x = $p + [ 'dbFilePath' => 'some/file.sqlite' ];
+			$this->assertInstanceOf( DatabaseSqlite::class, $factory->create( 'sqlite', $x, $m ) );
+			$x = $p + [ 'dbDirectory' => 'some/file' ];
+			$this->assertInstanceOf( DatabaseSqlite::class, $factory->create( 'sqlite', $x, $m ) );
+
+			$conn = $factory->create( 'sqlite', $p, $m );
+			$this->assertEquals( 'localhost', $conn->getServer() );
+			$this->assertEquals( 'localdb', $conn->getServerName() );
+		}
 	}
 }
