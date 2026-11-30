@@ -5,12 +5,44 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
-== MediaWiki 1.47.0-PRERELEASE ==
+== MediaWiki 1.47.0 ==
 
-THIS IS NOT A RELEASE YET
-
-MediaWiki 1.47 is a pre-release testing branch, and is not recommended
-for use in production.
+=== Changes since MediaWiki 1.47.0-rc.1 ===
+* Localisation updates.
+* (T279120) RawAction: Enable full CDN caching for canonical CSS/JSON/JS URLs.
+* (T279120) RawAction: Reduce action=raw maxage without CSS/JSON/JS ctype
+  to 5s.
+* (T279120) RawAction: Improve test coverage.
+* (T279120) RawAction: Add tests for not found, unreg user, unprotected
+  namespace.
+* (T192727) Invalidate emailed temporary passwords on email address change.
+* (T444437) Add missing prefix search for special page sub-pages.
+* ApiBase: Keep the module prefix after a submodule parameter.
+* Fix variable name ($privateKey → $publicKey).
+* (T438209) maintenance: Move external-schemas/ into maintenance/.
+* (T445168) Special:FilePath: Do not show an error before the form is used.
+* (T290932) OutputPage: Minor simplifying of transformResourcePath() logic.
+* (T370431) Add explicit typing for visibility "newBits".
+* (T347123) Rdbms: Avoid setting group_concat_max_len in MariaDB.
+* Auth: Avoid using ILB::getReaderIndex() in AuthManager.
+* (T347123) rdbms: Open the replica probe connection in the caller's pool.
+* Rdbms: Move X-Database-Lagged message to rdbms channel.
+* (T430717) MagicWordFactory: Remove 'isbn' from $mVariableIDs.
+* Rdbms: Document LikeMatch and LikeValue better.
+* (T347123) Skin: Avoid DB query for $wgRightsPage in
+  SkinComponentCopyright.
+* (T446101) HTMLFormField: Include conflicting option key in duplicate
+  option log.
+* (T446250) SvgHandler: Put input before -thumbnail in ImageMagick
+  converter.
+* (T446340) Upgrade symfony/*.
+* (T445568) PoolCounterRedis: Assign a session ID to each instance.
+* tests: Fix MWDebugTest failure when logging not configured.
+* tests: Skip FileTest for image/tiff files when not configured.
+* tests: Fix ApiQuerySiteinfoTest when an extension has its own vendor dir.
+* (T428516) tests: Skip SVG verification tests on buggy version of libxml2.
+* (T399990) SpecialVersion: Add libxml2 version.
+* (T446342) Updated lcobucci/jwt from 5.6.0 to 5.6.2 and allow 5.7.0.
 
 === Changes since MediaWiki 1.47.0-rc.0 ===
 Security patches and routine maintenance patches have been backported
@@ -70,7 +102,6 @@ Some specific notes for MediaWiki 1.47 upgrades are below:
   https://www.mediawiki.org/wiki/Parsoid/So_you_want_your_extension_to_work_with_Parsoid
   Features like $wgAllowExternalImages, $wgEnableImageWhitelist and
   $wgAllowExternalImagesFrom are not yet supported with the new parser.
-* …
 
 For notes on 1.46.x and older releases, see HISTORY.
 
