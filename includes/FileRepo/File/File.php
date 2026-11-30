@@ -22,7 +22,6 @@ use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Media\MediaHandler;
-use MediaWiki\Media\MediaHandlerState;
 use MediaWiki\Media\MediaTransformError;
 use MediaWiki\Media\MediaTransformOutput;
 use MediaWiki\Media\ThumbnailImage;
@@ -77,7 +76,7 @@ use Wikimedia\ObjectCache\WANObjectCache;
  * @stable to extend
  * @ingroup FileAbstraction
  */
-abstract class File implements MediaHandlerState {
+abstract class File implements FileMetadataSource {
 	use ProtectedHookAccessorTrait;
 
 	// Bitfield values akin to the revision deletion constants
@@ -808,12 +807,7 @@ abstract class File implements MediaHandlerState {
 		$this->handlerState[$key] = $value;
 	}
 
-	/**
-	 * Get the unserialized handler-specific metadata
-	 * STUB
-	 * @since 1.37
-	 * @return array
-	 */
+	/** @inheritDoc */
 	public function getMetadataArray(): array {
 		return [];
 	}
@@ -830,13 +824,7 @@ abstract class File implements MediaHandlerState {
 		return $items[$itemName] ?? null;
 	}
 
-	/**
-	 * Get multiple elements of the unserialized handler-specific metadata.
-	 *
-	 * @since 1.37
-	 * @param string[] $itemNames
-	 * @return array
-	 */
+	/** @inheritDoc */
 	public function getMetadataItems( array $itemNames ): array {
 		return array_intersect_key(
 			$this->getMetadataArray(),
@@ -881,37 +869,17 @@ abstract class File implements MediaHandlerState {
 		return 0;
 	}
 
-	/**
-	 * Return the size of the image file, in bytes
-	 * Overridden by LocalFile, UnregisteredLocalFile
-	 * STUB
-	 * @stable to override
-	 * @return int|false
-	 */
+	/** @inheritDoc */
 	public function getSize() {
 		return false;
 	}
 
-	/**
-	 * Returns the MIME type of the file.
-	 * Overridden by LocalFile, UnregisteredLocalFile
-	 * STUB
-	 *
-	 * @stable to override
-	 * @return string
-	 */
+	/** @inheritDoc */
 	public function getMimeType() {
 		return 'unknown/unknown';
 	}
 
-	/**
-	 * Return the type of the media in the file.
-	 * Use the value returned by this function with the MEDIATYPE_xxx constants.
-	 * Overridden by LocalFile,
-	 * STUB
-	 * @stable to override
-	 * @return string
-	 */
+	/** @inheritDoc */
 	public function getMediaType() {
 		return MEDIATYPE_UNKNOWN;
 	}
@@ -1058,14 +1026,7 @@ abstract class File implements MediaHandlerState {
 	public function load( $flags = 0 ) {
 	}
 
-	/**
-	 * Returns true if file exists in the repository.
-	 *
-	 * Overridden by LocalFile to avoid unnecessary stat calls.
-	 *
-	 * @stable to override
-	 * @return bool Whether file exists in the repository.
-	 */
+	/** @inheritDoc */
 	public function exists() {
 		return $this->getPath() && $this->repo->fileExists( $this->path );
 	}
@@ -2272,13 +2233,7 @@ abstract class File implements MediaHandlerState {
 		return $this->getHandler() && $this->handler->isMultiPage( $this );
 	}
 
-	/**
-	 * Returns the number of pages of a multipage document, or false for
-	 * documents which aren't multipage documents
-	 *
-	 * @stable to override
-	 * @return int|false
-	 */
+	/** @inheritDoc */
 	public function pageCount() {
 		if ( $this->pageCount === null ) {
 			if ( $this->getHandler() && $this->handler->isMultiPage( $this ) ) {
@@ -2437,12 +2392,7 @@ abstract class File implements MediaHandlerState {
 		return false;
 	}
 
-	/**
-	 * Get the SHA-1 base 36 hash of the file
-	 *
-	 * @stable to override
-	 * @return string|false
-	 */
+	/** @inheritDoc */
 	public function getSha1() {
 		$this->assertRepoDefined();
 

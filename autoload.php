@@ -1485,6 +1485,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\FileRepo\\FileRepo' => __DIR__ . '/includes/FileRepo/FileRepo.php',
 	'MediaWiki\\FileRepo\\File\\ArchivedFile' => __DIR__ . '/includes/FileRepo/File/ArchivedFile.php',
 	'MediaWiki\\FileRepo\\File\\File' => __DIR__ . '/includes/FileRepo/File/File.php',
+	'MediaWiki\\FileRepo\\File\\FileMetadataSource' => __DIR__ . '/includes/FileRepo/File/FileMetadataSource.php',
 	'MediaWiki\\FileRepo\\File\\FileSelectQueryBuilder' => __DIR__ . '/includes/FileRepo/File/FileSelectQueryBuilder.php',
 	'MediaWiki\\FileRepo\\File\\ForeignAPIFile' => __DIR__ . '/includes/FileRepo/File/ForeignAPIFile.php',
 	'MediaWiki\\FileRepo\\File\\ForeignDBFile' => __DIR__ . '/includes/FileRepo/File/ForeignDBFile.php',
