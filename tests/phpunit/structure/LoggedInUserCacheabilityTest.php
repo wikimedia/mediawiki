@@ -195,6 +195,8 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		unset( $menus['user-menu']['mytalk'] );
 		// From UploadsLink extension (T445752)
 		unset( $menus['user-menu']['uploads'] );
+		// From AdminLinks extension (T445751)
+		unset( $menus['user-menu']['adminlinks'] );
 	}
 
 	private static function unsetLoggedInOnlyItems( Skin $skin, array &$menus ): void {
