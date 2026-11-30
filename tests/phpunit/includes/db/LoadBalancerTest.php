@@ -27,6 +27,22 @@ class LoadBalancerTest extends MediaWikiIntegrationTestCase {
 		global $wgDBserver, $wgDBport, $wgDBname, $wgDBuser, $wgDBpassword, $wgDBtype;
 		global $wgSQLiteDataDir;
 
+		switch ( $wgDBtype ) {
+			case 'mysql':
+				$extension = 'mysqli';
+				break;
+			case 'sqlite':
+				$extension = 'pdo_sqlite';
+				break;
+			case 'postgres':
+				$extension = 'pgsql';
+				break;
+		}
+
+		if ( !extension_loaded( $extension ) ) {
+			$this->markTestSkipped( "The ext-$extension PHP extension is not loaded, so unable to run tests with $wgDBtype" );
+		}
+
 		return [
 			'host' => $wgDBserver,
 			'port' => $wgDBport,
