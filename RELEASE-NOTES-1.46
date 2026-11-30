@@ -5,18 +5,18 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
-== MediaWiki 1.46.4 ==
+== MediaWiki 1.46.5 ==
 
 THIS IS NOT A RELEASE YET
 
-=== Changes since 1.46.3 ===
+=== Changes since 1.46.4 ===
 * Localisation updates.
 
-== MediaWiki 1.46.3 ==
+== MediaWiki 1.46.4 ==
 
 This is a maintenance release of the MediaWiki 1.46 branch.
 
-=== Changes since 1.46.2 ===
+=== Changes since 1.46.3 ===
 * Localisation updates.
 * (T444964) ApiParse: Fix 'mobileformat' skin mode hack.
 * (T444485) Skin: Fix array deconstruction failing when not enough elements.
@@ -36,11 +36,11 @@ This is a maintenance release of the MediaWiki 1.46 branch.
 * (T446340) Upgrade symfony/*.
 * (T445568) PoolCounterRedis: Assign a session ID to each instance.
 
-== MediaWiki 1.46.2 ==
+== MediaWiki 1.46.3 ==
 
 This is a security and maintenance release of the MediaWiki 1.46 branch.
 
-=== Changes since 1.46.1 ===
+=== Changes since 1.46.2 ===
 * Localisation updates.
 * (T415330) LocalFile: Use same timestamp for freshness condition in upgradeRow.
 * (T426832) Fix UserGroupManager::getUserAutopromoteGroups with interwiki users.
