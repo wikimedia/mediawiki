@@ -3048,7 +3048,7 @@ class Language implements Bcp47Code {
 	 * @return bool
 	 */
 	private function isMultibyte( $str ) {
-		return strlen( $str ) !== mb_strlen( $str );
+		return (bool)preg_match( '/[^\x00-\x7F]/', $str );
 	}
 
 	/**
