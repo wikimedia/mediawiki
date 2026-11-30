@@ -148,6 +148,8 @@
 						.css( sideMargin, elementSideMargin )
 						.removeClass( 'hidden' );
 					$interface.css( 'width', 0 );
+					// Give keyboard focus back to the element that opened the interface (T357669)
+					$element.trigger( 'focus' );
 					e.preventDefault();
 				} );
 			if ( options.i18n.noTitle ) {
@@ -184,6 +186,12 @@
 			$interface
 				.css( 'width', interfaceWidth )
 				.css( sideMargin, elementSideMargin );
+			// The element now hidden had the keyboard focus, so move it into the interface (T357669).
+			// Do not let the browser scroll the interface while its width is animated.
+			const buttonYes = $interface.find( '.jquery-confirmable-button-yes' )[ 0 ];
+			if ( buttonYes ) {
+				buttonYes.focus( { preventScroll: true } );
+			}
 		}, 1 );
 	};
 
