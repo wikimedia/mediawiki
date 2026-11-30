@@ -1566,6 +1566,7 @@
 	"listusers-editsonly": "Nëmme Benotzer mat Ännerunge weisen",
 	"listusers-temporarygroupsonly": "Nëmme Benotzer an temporäre Benotzergruppe weisen",
 	"listusers-temporaryaccountsonly": "Nëmmen temporär Konte weisen",
+	"listusers-showhiddenusers": "Verstoppt Benotzer weisen",
 	"listusers-creationsort": "Nom Datum vum Uleeën sortéieren",
 	"listusers-desc": "Vu grouss op kleng sortéieren",
 	"usereditcount": "$1 {{PLURAL:$1|Ännerung|Ännerungen}}",

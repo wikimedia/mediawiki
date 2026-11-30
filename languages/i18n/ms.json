@@ -1725,6 +1725,7 @@
 	"listusers-editsonly": "Hanya papar pengguna yang telah membuat suntingan",
 	"listusers-temporarygroupsonly": "Hanya tunjukkan pengguna dalam kumpulan pengguna sementara",
 	"listusers-temporaryaccountsonly": "Tunjukkan hanya akaun sementara",
+	"listusers-showhiddenusers": "Tunjukkan pengguna tersembunyi",
 	"listusers-creationsort": "Susun mengikut tarikh penciptaan",
 	"listusers-desc": "Susun dalam turutan menurun",
 	"usereditcount": "$1 suntingan",

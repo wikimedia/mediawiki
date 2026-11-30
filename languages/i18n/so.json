@@ -1695,6 +1695,7 @@
 	"listusers-editsonly": "Itus adeegsede yaasha sameeyey bedalka oo kaliya",
 	"listusers-temporarygroupsonly": "Muuji kaliya isticmaalayaasha ku jira kooxaha ku meelgaarka ah",
 	"listusers-temporaryaccountsonly": "Muuji akoonnada ku meel gaarka ah oo keliya",
+	"listusers-showhiddenusers": "Muuji isticmaaleyaasha qarsoon",
 	"listusers-creationsort": "Ka dhig si ah taariikhdii la sameeyey",
 	"listusers-desc": "U kala saar si hoos u socda",
 	"usereditcount": "$1 {{PLURAL:$1|wax ka beddel|wax ka beddello}}",

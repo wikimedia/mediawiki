@@ -42,6 +42,7 @@
 	"apihelp-block-param-autoblock": "Samodejno blokira zadnji uporabljeni IP-naslov in vse nadaljnje IP-naslove, s katerih se uporabnik poskuša prijaviti.",
 	"apihelp-block-param-noemail": "Uporabniku je preprečeno pošiljanje e-pošte prek vikija. (Zahteva pravico <code>blockemail</code>).",
 	"apihelp-block-param-hidename": "Skritje uporabniškega imena v dnevniku blokiranja. (Zahteva pravico <code>hideuser</code>).",
+	"apihelp-block-param-deferred": "Odloži blokairanje, dokler uporabnik naslednjič ne poskusi dejanja, ki ga blokiranje preprečuje. Do takrat se blokiranje ne uveljavi in se le zabeleži v dnevnik odloženih blokiranj (ali v dnevnik ukinitev, če je blokiranje skrito). (Zahteva pravico <code>deferredblock</code> in omogočeno mora biti <var>[[mw:Special:MyLanguage/Manual:$wgEnableMultiBlocks|$wgEnableMultiBlocks]]</var>).",
 	"apihelp-block-param-allowusertalk": "Uporabniku je dovoljeno urejanje lastne pogovorne strani (odvisno od <var>[[mw:Special:MyLanguage/Manual:$wgBlockAllowsUTEdit|$wgBlockAllowsUTEdit]]</var>).",
 	"apihelp-block-param-reblock": "Če je uporabnik že blokiran z enim blokiranjem, prepiše obstoječe blokiranje. Če je uporabnik blokiran več kot enkrat, to ne bo uspelo – namesto tega uporabite parameter <var>id</var>, da določite, katero blokiranje želite prepisati. Ni mogoče uporabiti skupaj z <var>id</var> ali <var>newblock</var>.",
 	"apihelp-block-param-newblock": "Dodajanje novega blokiranja, tudi če je uporabnik že blokiran. Ni mogoče uporabiti skupaj z <var>id</var> ali <var>reblock</var>.",
