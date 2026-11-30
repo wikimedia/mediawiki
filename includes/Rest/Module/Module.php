@@ -461,7 +461,7 @@ abstract class Module {
 			return $this->instantiateAdapter( $spec['adapter'] );
 		}
 
-		/** @var $handler Handler (annotation for PHPStorm) */
+		/** @var Handler $handler (annotation for PHPStorm) */
 		$handler = $this->objectFactory->createObject(
 			$spec,
 			[ 'assertClass' => Handler::class ]
