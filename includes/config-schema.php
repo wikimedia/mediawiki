@@ -491,7 +491,7 @@ return [
 			'AllowSlowParserFunctions' => false,
 			'AllowSchemaUpdates' => true,
 			'MaxArticleSize' => 2048,
-			'MemoryLimit' => '50M',
+			'MemoryLimit' => '150M',
 			'PoolCounterConf' => null,
 			'PoolCountClientConf' => [
 				'servers' => [

@@ -2356,7 +2356,7 @@ config-schema:
         default: 2048
         description: 'Maximum article size in kibibytes'
     MemoryLimit:
-        default: 50M
+        default: 150M
         description: |-
             The minimum amount of memory that MediaWiki "needs"; MediaWiki will try to
             raise PHP's memory limit if it's below this amount.

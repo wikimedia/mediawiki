@@ -3832,7 +3832,7 @@ class MainConfigSchema {
 	 * raise PHP's memory limit if it's below this amount.
 	 */
 	public const MemoryLimit = [
-		'default' => '50M',
+		'default' => '150M',
 	];
 
 	/**

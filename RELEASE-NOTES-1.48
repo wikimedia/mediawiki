@@ -34,6 +34,7 @@ For notes on 1.47.x and older releases, see HISTORY.
   disabled per default, and "internal" modules are hidden (undocumented).
   This can be changed using $wgRestAudienceOverrides.
   All modules are set to "published" in DevelopmentSettings.php.
+* The default value of $wgMemoryLimit has been tripled to 150MB.
 
 ==== New configuration ====
 
