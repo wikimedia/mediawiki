@@ -103,7 +103,7 @@
 		"php-parallel-lint/php-parallel-lint": "1.4.0",
 		"phpunit/phpunit": "9.6.39",
 		"psy/psysh": "^0.12.19",
-		"seld/jsonlint": "1.10.2",
+		"seld/jsonlint": "1.12.1",
 		"wikimedia/alea": "1.0.0",
 		"wikimedia/langconv": "^0.4.2",
 		"wikimedia/testing-access-wrapper": "^3.0.0 || ^4.0.0",
