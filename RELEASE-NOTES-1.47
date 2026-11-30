@@ -317,7 +317,7 @@ For notes on 1.46.x and older releases, see HISTORY.
 * Updated codex, codex-design-tokens and codex-icons
   from v2.5.1 to v2.7.0.
 * Updated composer/semver from 3.4.4 to 3.5.2.
-* Updated guzzlehttp/guzzle from 7.12.3 to 7.15.5.
+* Updated guzzlehttp/guzzle from 7.12.3 to 7.16.5.
 * Updated justinrainbow/json-schema from 5.3.4 to 6.14.0.
 * Updated lcobucci/jwt from 5.6.0 to 5.6.2 and allow 5.7.0 for PHP 8.6 support.
 * Updated mck89/peast from 1.17.5 to 1.18.0.
@@ -332,11 +332,11 @@ For notes on 1.46.x and older releases, see HISTORY.
 * Updated wikimedia/cldr-plural-rule-parser from 3.0.1 to 3.0.2.
 * Updated wikimedia/codex (Codex PHP) from 0.7.1 to 0.8.0.
 * Updated wikimedia/cssjanus from 2.3.0 to 2.3.1.
-* Updated wikimedia/json-codec from 4.0.0 to 5.0.0.
+* Updated wikimedia/json-codec from 4.0.0 to 5.1.0.
 * Updated wikimedia/language-data from 1.1.13 to 1.1.14.
 * Updated wikimedia/minify from 2.10.0 to 2.12.0.
 * Updated wikimedia/object-factory from 6.0.0 to 7.0.0.
-* Updated wikimedia/parsoid from 0.23.0 to 0.24.0.
+* Updated wikimedia/parsoid from 0.23.0 to 0.24.2.
 * Updated wikimedia/shellbox from 4.4.0 to 4.5.2.
 
 ===== Changed development-only external libraries =====
