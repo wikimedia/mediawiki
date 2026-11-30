@@ -22,6 +22,7 @@ use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWikiLangTestCase;
 use PHPUnit\Framework\Constraint\Constraint;
 use ReturnTypeWillChange;
+use stdClass;
 
 abstract class ApiTestCase extends MediaWikiLangTestCase {
 	use MockAuthorityTrait;
@@ -95,6 +96,79 @@ abstract class ApiTestCase extends MediaWikiLangTestCase {
 		ApiBase::clearCacheForTest();
 
 		parent::tearDown();
+	}
+
+	/**
+	 * Do an API request like doApiRequest(), and format the result with the
+	 * JSON printer, as a client receives it. Use this to pin the output of a
+	 * module, together with assertSameJson().
+	 *
+	 * @param array $params Request parameters. format=json is added, and
+	 *   formatversion defaults to 2.
+	 * @param Authority|null $performer See doApiRequest()
+	 * @param string|null $tokenType See doApiRequest(), e.g. 'auto' for
+	 *   modules that need a token
+	 * @return stdClass The decoded JSON
+	 */
+	protected function doFormattedApiRequest(
+		array $params,
+		?Authority $performer = null,
+		?string $tokenType = null
+	): stdClass {
+		[ , , , $main ] = $this->doApiRequest(
+			[ 'format' => 'json' ] + $params + [ 'formatversion' => 2 ],
+			null,
+			true,
+			$performer,
+			$tokenType
+		);
+		/** @var ApiMain $main */
+		$printer = $main->createPrinterByName( 'json' );
+		$printer->execute();
+		$data = json_decode( $printer->getBuffer() );
+
+		// In internal mode, ApiMain doesn't use the printer, so it warns that the
+		// printer's parameter is unused. Real requests don't get that warning.
+		$mainWarnings = $data->warnings->main ?? null;
+		foreach ( [ 'warnings', '*' ] as $key ) {
+			if ( ( $mainWarnings->$key ?? null ) === 'Unrecognized parameter: formatversion.' ) {
+				unset( $data->warnings->main );
+			}
+		}
+		if ( isset( $data->warnings ) && !get_object_vars( $data->warnings ) ) {
+			unset( $data->warnings );
+		}
+		return $data;
+	}
+
+	/**
+	 * Assert that two decoded JSON values are the same, ignoring the order of
+	 * keys in objects, which is not part of the API's output contract. Types
+	 * and the order of list elements are compared.
+	 *
+	 * @param mixed $expected
+	 * @param mixed $actual
+	 * @param string $message
+	 */
+	protected function assertSameJson( $expected, $actual, string $message = '' ): void {
+		$this->assertSame(
+			json_encode( self::sortJsonKeys( $expected ), JSON_PRETTY_PRINT ),
+			json_encode( self::sortJsonKeys( $actual ), JSON_PRETTY_PRINT ),
+			$message
+		);
+	}
+
+	/**
+	 * @param mixed $value Decoded JSON
+	 * @return mixed The same value, with the keys of all objects sorted
+	 */
+	private static function sortJsonKeys( $value ) {
+		if ( $value instanceof stdClass ) {
+			$fields = get_object_vars( $value );
+			ksort( $fields );
+			return (object)array_map( self::sortJsonKeys( ... ), $fields );
+		}
+		return is_array( $value ) ? array_map( self::sortJsonKeys( ... ), $value ) : $value;
 	}
 
 	/**
