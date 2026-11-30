@@ -8,6 +8,9 @@
 		// Use Object.create( null ) instead of {} to get an Object without predefined properties.
 		// This avoids problems if the title is 'hasOwnProperty' or similar. Bug: T342137
 		watchstarsByTitle = Object.create( null ),
+		// One popover per title, shared by all of its watchstars (e.g. the page star and the
+		// Vector sticky header star), so that it can move between them. T439672
+		popoverStatesByTitle = Object.create( null ),
 		// If EnableWatchstarPopover is true or if the url has ?watchstarpopover=1
 		enablePopover = config.EnableWatchstarPopover || mw.util.getParamValue( 'watchstarpopover' ) === '1',
 		mobileView = document.body.classList.contains( 'mw-mf' );
@@ -312,11 +315,15 @@
 					dataExpiryOptions: watchlistWidgets.dataExpiryOptions,
 					preferredExpiry,
 					link: $link[ 0 ],
+					getLinks: () => watchstarsByTitle[ normalizedTitle ].map( ( w ) => w.$link[ 0 ] ),
 					// On mobile the popover is shown as a bottom sheet.
 					useBottomSheet: mobileView
 				} ).mount( wrapper );
 				window.addEventListener( 'WatchlistPopup.loading', () => {
-					updateWatchLinkAttributes( $link, popoverState.action, 'loading' );
+					// The popover may have moved to another watchstar, so mark all of them.
+					watchstarsByTitle[ normalizedTitle ].forEach( ( w ) => {
+						updateWatchLinkAttributes( w.$link, popoverState.action, 'loading' );
+					} );
 				} );
 				window.addEventListener( 'WatchlistPopup.watch', ( event ) => {
 					const watchResponse = event.detail && event.detail.watchResponse ?
@@ -461,11 +468,6 @@
 			notificationId = 'mw-watchstar-WatchlistPopup';
 		}
 
-		const popoverState = {
-			action: null,
-			vueWatchlistPopup: null
-		};
-
 		const mwTitle = mw.Title.newFromText( title );
 		const preferredExpiry = mw.user.options.get( 'watchstar-expiry', 'infinity' );
 
@@ -475,6 +477,11 @@
 
 		const normalizedTitle = mwTitle.getPrefixedDb();
 		watchstarsByTitle[ normalizedTitle ] = watchstarsByTitle[ normalizedTitle ] || [];
+		popoverStatesByTitle[ normalizedTitle ] = popoverStatesByTitle[ normalizedTitle ] || {
+			action: null,
+			vueWatchlistPopup: null
+		};
+		const popoverState = popoverStatesByTitle[ normalizedTitle ];
 
 		$links.each( function () {
 			watchstarsByTitle[ normalizedTitle ].push(

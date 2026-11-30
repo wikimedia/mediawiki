@@ -160,6 +160,8 @@ module.exports = defineComponent( {
 		title: { type: mw.Title, default: null },
 		preferredExpiry: { type: String, default: '' },
 		link: { type: Object, default: () => {} },
+		// Returns every watch link for this title, e.g. the page star and the sticky header star.
+		getLinks: { type: Function, default: () => [] },
 		useBottomSheet: { type: Boolean, default: false }
 	},
 	setup( props ) {
@@ -428,12 +430,12 @@ module.exports = defineComponent( {
 				return;
 			}
 
-			if ( document.activeElement === props.link && e.shiftKey ) {
+			if ( document.activeElement === anchor.value && e.shiftKey ) {
 				// We're on the watchstar and reverse-tabbing, so go to the end of the popover.
 				e.preventDefault();
 				// eslint-disable-next-line no-jquery/no-event-shorthand -- $el is a DOM node, not a jQuery object.
 				( undoButton.value || closeButton.value ).$el.focus();
-			} else if ( document.activeElement === props.link ) {
+			} else if ( document.activeElement === anchor.value ) {
 				// We're on the watchstar, tab to the close button (as the first focusable element).
 				e.preventDefault();
 				// eslint-disable-next-line no-jquery/no-event-shorthand -- $el is a DOM node, not a jQuery object.
@@ -446,7 +448,7 @@ module.exports = defineComponent( {
 			) {
 				// Move focus back to the watch link.
 				e.preventDefault();
-				props.link.focus();
+				anchor.value.focus();
 			}
 		};
 
@@ -524,8 +526,57 @@ module.exports = defineComponent( {
 			} );
 		} );
 
+		/**
+		 * A page can have several watch links for the same title, and only one of
+		 * them is usually visible (e.g. Vector 2022 swaps the page star for the sticky
+		 * header star on scroll). While open, move the popup to a visible link when its
+		 * current anchor stops being visible (T439672).
+		 */
+		let linksObserver = null;
+		const linkIsVisible = new Map();
+
+		const stopObservingLinks = () => {
+			if ( linksObserver ) {
+				linksObserver.disconnect();
+				linksObserver = null;
+			}
+			linkIsVisible.clear();
+		};
+
+		const moveToVisibleLink = () => {
+			if ( linkIsVisible.get( anchor.value ) ) {
+				return;
+			}
+			for ( const [ link, isVisible ] of linkIsVisible ) {
+				if ( isVisible ) {
+					anchor.value = link;
+					placement.value = getPlacementForLink( link );
+					return;
+				}
+			}
+		};
+
+		const startObservingLinks = () => {
+			stopObservingLinks();
+			const links = props.getLinks();
+			// The bottom sheet is not attached to a link.
+			if ( props.useBottomSheet || links.length < 2 || !window.IntersectionObserver ) {
+				return;
+			}
+			linksObserver = new IntersectionObserver( ( entries ) => {
+				for ( const entry of entries ) {
+					// Ratio, not isIntersecting: an element that only touches the viewport
+					// edge (e.g. the hidden sticky header) still counts as intersecting.
+					linkIsVisible.set( entry.target, entry.intersectionRatio > 0 );
+				}
+				moveToVisibleLink();
+			}, { threshold: [ 0, 0.01, 1 ] } );
+			links.forEach( ( link ) => linksObserver.observe( link ) );
+		};
+
 		onBeforeUnmount( () => {
 			clearAutoCloseTimer();
+			stopObservingLinks();
 			$( window ).off( 'keydown.watchlistExpiry' );
 		} );
 
@@ -533,9 +584,11 @@ module.exports = defineComponent( {
 		watch( isOpen, ( newVal ) => {
 			if ( newVal ) {
 				maybeStartAutoCloseTimer();
+				startObservingLinks();
 				$( window ).on( 'keydown.watchlistExpiry', tabKeyListener );
 			} else {
 				clearAutoCloseTimer();
+				stopObservingLinks();
 				isPopoverHovered = false;
 				isPopoverFocused = false;
 				watchResponse.value = {};
