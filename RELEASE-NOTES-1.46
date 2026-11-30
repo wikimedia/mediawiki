@@ -7,7 +7,7 @@ PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
 == MediaWiki 1.46.3 ==
 
-THIS IS NOT A RELEASE YET
+This is a maintenance release of the MediaWiki 1.46 branch.
 
 === Changes since 1.46.2 ===
 * Localisation updates.
