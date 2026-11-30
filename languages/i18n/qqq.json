@@ -2673,6 +2673,8 @@
 	"block-target-placeholder": "Placeholder text for the input specifying the target of a block on [[Special:Block]]",
 	"block-target-ip-tempuser-info": "Information shown when the target is an IP address about how the block affects temporary accounts",
 	"block-pages-placeholder": "Placeholder text for the input specifying the pages the user is blocked from editing on [[Special:Block]]",
+	"block-pages-not-chosen": "Error message shown below the pages field on [[Special:Block]] when text was typed into the field but not chosen from the suggestions, so it would not be part of the block.\n\nParameters:\n* $1 - the text typed into the field",
+	"block-namespaces-not-chosen": "Error message shown below a namespaces field on [[Special:Block]] when text was typed into the field but not chosen from the suggestions, so it would not be part of the block.\n\nParameters:\n* $1 - the text typed into the field",
 	"block-namespaces-placeholder": "Placeholder text for the input specifying the namespaces the user is blocked from editing on [[Special:Block]]",
 	"block-createpage-namespaces-placeholder": "Placeholder text for the input specifying the namespaces the user is blocked from creating pages in on [[Special:Block]]",
 	"block-update": "Button label for the button with which to update a block on [[Special:Block]]",

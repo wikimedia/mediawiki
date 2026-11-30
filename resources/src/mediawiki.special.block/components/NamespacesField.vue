@@ -1,11 +1,15 @@
 <template>
-	<cdx-field>
+	<cdx-field
+		:status="status"
+		:messages="messages"
+	>
 		<template #label>
 			{{ label }}
 		</template>
 		<cdx-multiselect-lookup
 			v-model:input-chips="chips"
 			v-model:selected="selectedNamespaces"
+			:input-value="inputValue"
 			:class="lookupClass"
 			:menu-items="menuItems"
 			:menu-config="menuConfig"
@@ -13,12 +17,13 @@
 			:placeholder="placeholder"
 			@input="onInput"
 			@update:input-chips="onUpdateChips"
+			@update:input-value="$emit( 'update:inputValue', $event )"
 		></cdx-multiselect-lookup>
 	</cdx-field>
 </template>
 
 <script>
-const { computed, defineComponent, ref } = require( 'vue' );
+const { computed, defineComponent, ref, watch } = require( 'vue' );
 const { CdxField, ChipInputItem, CdxMultiselectLookup } = require( '@wikimedia/codex' );
 
 /**
@@ -48,10 +53,41 @@ module.exports = exports = defineComponent( {
 		placeholderMessage: {
 			type: String,
 			required: true
+		},
+		/**
+		 * Text typed into the field that was not chosen from the suggestions.
+		 */
+		inputValue: {
+			type: String,
+			default: undefined
+		},
+		/**
+		 * Whether the form was submitted, to show an error for text in inputValue.
+		 */
+		formSubmitted: {
+			type: Boolean,
+			default: false
 		}
 	},
-	emits: [ 'update:modelValue' ],
+	emits: [ 'update:modelValue', 'update:inputValue' ],
 	setup( props, { emit } ) {
+		const status = ref( 'default' );
+		const messages = ref( {} );
+
+		// Text that was typed but not chosen from the suggestions is not part of the block,
+		// so say so when the form is submitted, instead of dropping it (T442411).
+		watch( () => props.formSubmitted, ( submitted ) => {
+			const text = ( props.inputValue || '' ).trim();
+			if ( submitted && text ) {
+				status.value = 'error';
+				messages.value = { error: mw.message( 'block-namespaces-not-chosen', text ).text() };
+			}
+		} );
+		watch( () => props.inputValue, () => {
+			status.value = 'default';
+			messages.value = {};
+		} );
+
 		const label = computed( () => mw.message( props.labelMessage ).text() );
 		const placeholder = computed( () => mw.message( props.placeholderMessage ).text() );
 		const selectedNamespaces = computed( {
@@ -109,6 +145,8 @@ module.exports = exports = defineComponent( {
 			chips,
 			label,
 			selectedNamespaces,
+			status,
+			messages,
 			menuItems,
 			menuConfig,
 			onInput,

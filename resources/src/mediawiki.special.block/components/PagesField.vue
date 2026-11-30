@@ -1,5 +1,8 @@
 <template>
-	<cdx-field>
+	<cdx-field
+		:status="status"
+		:messages="messages"
+	>
 		<template #label>
 			{{ $i18n( 'ipb-pages-label' ).text() }}
 		</template>
@@ -40,7 +43,7 @@ module.exports = exports = defineComponent( {
 		CdxMultiselectLookup
 	},
 	setup() {
-		const { pages } = storeToRefs( useBlockStore() );
+		const { pages, pagesInput: inputValue, type, formSubmitted } = storeToRefs( useBlockStore() );
 		const selection = ref( pages.value );
 		if ( pages.value.length > MAX_CHIPS ) {
 			pages.value = pages.value.slice( 0, MAX_CHIPS );
@@ -57,8 +60,23 @@ module.exports = exports = defineComponent( {
 			}
 			return mw.msg( 'block-pages-placeholder' );
 		} );
-		const inputValue = ref( '' );
 		const menuItems = ref( [] );
+		const status = ref( 'default' );
+		const messages = ref( {} );
+
+		// Text that was typed but not chosen from the suggestions is not part of the block,
+		// so say so when the form is submitted, instead of dropping it (T442411).
+		watch( formSubmitted, ( submitted ) => {
+			const text = inputValue.value.trim();
+			if ( submitted && text && type.value === 'partial' ) {
+				status.value = 'error';
+				messages.value = { error: mw.message( 'block-pages-not-chosen', text ).text() };
+			}
+		} );
+		watch( inputValue, () => {
+			status.value = 'default';
+			messages.value = {};
+		} );
 		const menuConfig = { visibleItemLimit: 10 };
 
 		/**
@@ -137,6 +155,8 @@ module.exports = exports = defineComponent( {
 			placeholder,
 			selection,
 			inputValue,
+			status,
+			messages,
 			menuItems,
 			menuConfig,
 			onInput,

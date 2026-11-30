@@ -375,9 +375,15 @@ module.exports = exports = defineComponent( {
 			formSubmitted.value = true;
 			blockAdded.value = false;
 
+			// Text left in the pages or namespaces fields would be dropped from the block (T442411).
+			const hasUnchosenText = store.type === 'partial' && [
+				store.pagesInput,
+				store.namespacesInput,
+				store.createPageNamespacesInput
+			].some( ( text ) => text.trim() !== '' );
 			// checkValidity() executes browser form validation, which triggers automatic
 			// validation states on applicable components (e.g. fields with `required` attr).
-			if ( event.target.form.checkValidity() && store.expiry ) {
+			if ( event.target.form.checkValidity() && store.expiry && !hasUnchosenText ) {
 				if ( store.confirmationNeeded ) {
 					confirmationOpen.value = true;
 					return;

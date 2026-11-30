@@ -2387,6 +2387,8 @@
 	"block-target-placeholder": "Username, IP address, or IP range",
 	"block-target-ip-tempuser-info": "All temporary account edits from this IP will be blocked. Temporary account creation from this IP will also be blocked.",
 	"block-pages-placeholder": "Add more pages...",
+	"block-pages-not-chosen": "\"$1\" was not added. Choose the page from the suggestions, or clear the text. A user can only be blocked from pages that exist.",
+	"block-namespaces-not-chosen": "\"$1\" was not added. Choose the namespace from the suggestions, or clear the text.",
 	"block-namespaces-placeholder": "Add more namespaces...",
 	"block-createpage-namespaces-placeholder": "Add more namespaces...",
 	"block-update": "Update block",

@@ -46,6 +46,14 @@ module.exports = exports = defineStore( 'block', () => {
 		.filter( Boolean )
 	);
 	/**
+	 * Text typed into the pages field that was not chosen from the suggestions.
+	 * It is not part of the block, so the form is not submitted while there is
+	 * any (T442411). This is set by the PagesField component.
+	 *
+	 * @type {Ref<string>}
+	 */
+	const pagesInput = ref( '' );
+	/**
 	 * The namespaces to restrict the partial block to.
 	 *
 	 * @type {Ref<number[]>}
@@ -65,6 +73,14 @@ module.exports = exports = defineStore( 'block', () => {
 		.filter( Boolean )
 		.map( Number )
 	);
+	/**
+	 * Text typed into the namespaces fields that was not chosen from the
+	 * suggestions. Like pagesInput, the form is not submitted while there is any.
+	 *
+	 * @type {Ref<string>}
+	 */
+	const namespacesInput = ref( '' );
+	const createPageNamespacesInput = ref( '' );
 	/**
 	 * Actions to apply the partial block to,
 	 * i.e. `ipb-action-create`, `ipb-action-move`, `ipb-action-upload`.
@@ -425,8 +441,11 @@ module.exports = exports = defineStore( 'block', () => {
 		blockId.value = null;
 		type.value = 'sitewide';
 		pages.value = [];
+		pagesInput.value = '';
 		namespaces.value = [];
+		namespacesInput.value = '';
 		createPageNamespaces.value = [];
+		createPageNamespacesInput.value = '';
 		partialOptions.value = [];
 		expiry.value = '';
 		reason.value = '';
@@ -715,8 +734,11 @@ module.exports = exports = defineStore( 'block', () => {
 		expiry,
 		partialOptions,
 		pages,
+		pagesInput,
 		namespaces,
+		namespacesInput,
 		createPageNamespaces,
+		createPageNamespacesInput,
 		reason,
 		createAccount,
 		disableEmail,
