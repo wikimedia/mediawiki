@@ -846,7 +846,7 @@ class PermissionManager {
 	/**
 	 * Return the Block object applicable for the given permission check, if any.
 	 *
-	 * @internal for use by UserAuthority only
+	 * @internal For use by UserAuthority and DeferredBlockMaterializer
 	 *
 	 * @param string $action The action to check
 	 * @param User $user User to check

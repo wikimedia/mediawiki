@@ -4,6 +4,7 @@ namespace MediaWiki\Tests\Actions;
 
 use MediaWiki\Actions\Action;
 use MediaWiki\Block\DatabaseBlock;
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\Block\UserBlockTarget;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\IContextSource;
@@ -14,7 +15,6 @@ use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\Article;
 use MediaWiki\Page\WikiPage;
-use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -243,13 +243,12 @@ class ActionTest extends MediaWikiIntegrationTestCase {
 			'sitewide' => false,
 		] );
 
-		$user->expects( $this->once() )
-			->method( 'getBlock' )
+		$blockMaterializer = $this->createMock( DeferredBlockMaterializer::class );
+		$blockMaterializer->expects( $this->once() )
+			->method( 'getBlockForAction' )
+			->with( 'edit', $user, $page->getTitle(), false )
 			->willReturn( $block );
-
-		$permissionManager = $this->createMock( PermissionManager::class );
-		$permissionManager->method( 'isBlockedFrom' )->willReturn( true );
-		$this->setService( 'PermissionManager', $permissionManager );
+		$this->setService( 'DeferredBlockMaterializer', $blockMaterializer );
 
 		$this->expectException( UserBlockedError::class );
 		TestingAccessWrapper::newFromObject( $action )->checkCanExecute( $user );

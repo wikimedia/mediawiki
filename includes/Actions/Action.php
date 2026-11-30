@@ -295,29 +295,12 @@ abstract class Action implements MessageLocalizer {
 	 */
 	protected function checkCanExecute( User $user ) {
 		$right = $this->getRestriction();
-		$permissionManager = MediaWikiServices::getInstance()->getPermissionManager();
 		if ( $right !== null ) {
-			$permissionManager->throwPermissionErrors( $right, $user, $this->getTitle() );
+			MediaWikiServices::getInstance()->getPermissionManager()
+				->throwPermissionErrors( $right, $user, $this->getTitle() );
 		}
 
-		// If the action requires an unblock, explicitly check the user's block.
-		$checkReplica = !$this->getRequest()->wasPosted();
-		if (
-			$this->requiresUnblock() &&
-			$permissionManager->isBlockedFrom( $user, $this->getTitle(), $checkReplica )
-		) {
-			$block = $user->getBlock();
-			if ( $block ) {
-				throw new UserBlockedError(
-					$block,
-					$user,
-					$this->getLanguage(),
-					$this->getRequest()->getIP()
-				);
-			}
-
-			throw new PermissionsError( $this->getName(), [ 'badaccess-group0' ] );
-		}
+		$this->checkBlock( $user );
 
 		// This should be checked at the end so that the user won't think the
 		// error is only temporary when they also don't have the rights to execute
@@ -325,6 +308,37 @@ abstract class Action implements MessageLocalizer {
 		$readOnlyMode = MediaWikiServices::getInstance()->getReadOnlyMode();
 		if ( $this->requiresWrite() && $readOnlyMode->isReadOnly() ) {
 			throw new ReadOnlyError();
+		}
+	}
+
+	/**
+	 * If the action requires an unblock, check the block of the user.
+	 *
+	 * On a POST request, materialize the deferred blocks that prevent the user
+	 * from editing the page. A GET request does not materialize blocks.
+	 *
+	 * @since 1.48
+	 * @param User $user
+	 * @throws UserBlockedError
+	 */
+	protected function checkBlock( User $user ): void {
+		if ( !$this->requiresUnblock() ) {
+			return;
+		}
+
+		$block = MediaWikiServices::getInstance()->getDeferredBlockMaterializer()->getBlockForAction(
+			'edit',
+			$user,
+			$this->getTitle(),
+			$this->getRequest()->wasPosted()
+		);
+		if ( $block ) {
+			throw new UserBlockedError(
+				$block,
+				$user,
+				$this->getLanguage(),
+				$this->getRequest()->getIP()
+			);
 		}
 	}
 

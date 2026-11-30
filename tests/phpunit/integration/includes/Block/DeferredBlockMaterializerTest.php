@@ -429,4 +429,46 @@ class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
 		$this->assertTrue( $result->isSitewide() );
 		$this->assertTrue( $this->isDeferred( $block ) );
 	}
+
+	/** @dataProvider provideMaterialize */
+	public function testGetBlockForAction( bool $materialize ): void {
+		$block = $this->placePartialBlock( 'Blocked page', true );
+
+		$result = $this->getMaterializer()->getBlockForAction(
+			'edit', $this->target, Title::newFromText( 'Blocked page' ), $materialize
+		);
+		$this->assertSame( $materialize, $result !== null );
+		$this->assertSame( !$materialize, $this->isDeferred( $block ) );
+	}
+
+	public function testGetBlockForActionIgnoresBlockForOtherPage(): void {
+		$deferred = $this->placePartialBlock( 'Blocked page', true );
+		$this->placePartialBlock( 'Other blocked page', false );
+
+		$this->assertNull( $this->getMaterializer()->getBlockForAction(
+			'edit', $this->target, Title::newFromText( 'Test page' ), true
+		) );
+		$this->assertTrue( $this->isDeferred( $deferred ) );
+	}
+
+	public function testGetBlockForActionReturnsOrdinaryBlock(): void {
+		$this->placePartialBlock( 'Blocked page', false );
+
+		$this->assertNotNull( $this->getMaterializer()->getBlockForAction(
+			'edit', $this->target, Title::newFromText( 'Blocked page' ), false
+		) );
+	}
+
+	public function testGetBlockForActionWhenReadOnly(): void {
+		$deferred = $this->placePartialBlock( 'Blocked page', true );
+		$this->placePartialBlock( 'Blocked page', false );
+		$this->overrideConfigValue( MainConfigNames::ReadOnly, 'Testing' );
+
+		$result = $this->getMaterializer()->getBlockForAction(
+			'edit', $this->target, Title::newFromText( 'Blocked page' ), true
+		);
+		$this->assertNotNull( $result );
+		$this->assertCount( 2, $result->toArray() );
+		$this->assertTrue( $this->isDeferred( $deferred ) );
+	}
 }

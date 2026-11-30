@@ -36,6 +36,10 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * prevent. At that point the block materializes: it becomes a normal block, and is
  * logged in the block log (or the suppression log, if the block is hidden).
  *
+ * Code that checks blocks without Authority::authorizeAction() or ::authorizeWrite()
+ * should use getBlockForAction() or getBlockForSitewide(). In read-only mode, deferred
+ * blocks cannot materialize, and these methods include them in the result.
+ *
  * @since 1.48
  */
 class DeferredBlockMaterializer {
@@ -92,7 +96,7 @@ class DeferredBlockMaterializer {
 	 * whether the action is allowed. Nothing happens if the user is not the user of the
 	 * current session, because other users cannot attempt actions in this request.
 	 *
-	 * @internal For use by UserAuthority
+	 * @internal For use by UserAuthority. Other callers should use getBlockForAction().
 	 * @param string $action The action that the user attempts
 	 * @param User $user The user that attempts the action
 	 * @param LinkTarget|PageReference|null $page
@@ -121,6 +125,29 @@ class DeferredBlockMaterializer {
 			$user,
 			static fn ( DatabaseBlock $block ) => $block->isSitewide()
 		);
+	}
+
+	/**
+	 * Get the block that prevents the user from performing the action.
+	 *
+	 * If $materialize is true, first materialize the deferred blocks that prevent the
+	 * action. In read-only mode, these blocks stay deferred, but the result includes them.
+	 *
+	 * @param string $action The action that the user attempts
+	 * @param User $user The user that attempts the action
+	 * @param LinkTarget|PageReference|null $page
+	 * @param bool $materialize Set to true only when the user attempts the action
+	 * @return Block|null All the relevant blocks of the user, or null if no block prevents the action
+	 */
+	public function getBlockForAction( string $action, User $user, $page, bool $materialize ): ?Block {
+		$deferredBlocks = [];
+		$rigor = PermissionManager::RIGOR_FULL;
+		if ( $materialize ) {
+			$deferredBlocks = $this->materializeForAction( $action, $user, $page );
+			$rigor = PermissionManager::RIGOR_SECURE;
+		}
+		$block = $this->permissionManager->getApplicableBlock( $action, $user, $rigor, $page, $user->getRequest() );
+		return $this->mergeDeferredAndOrdinaryBlocks( $deferredBlocks, $block );
 	}
 
 	/**

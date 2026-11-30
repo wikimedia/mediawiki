@@ -16,7 +16,6 @@ use MediaWiki\EditPage\DataStashTrait;
 use MediaWiki\Exception\MWExceptionHandler;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\Exception\ReadOnlyError;
-use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\Html\Html;
 use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\Linker\LinkRenderer;
@@ -138,22 +137,7 @@ class DeleteAction extends FormAction {
 		}
 
 		// Block and read-only checks are unchanged from the parent.
-		$checkReplica = !$this->getRequest()->wasPosted();
-		if (
-			$this->requiresUnblock() &&
-			$permissionManager->isBlockedFrom( $user, $this->getTitle(), $checkReplica )
-		) {
-			$block = $user->getBlock();
-			if ( $block ) {
-				throw new UserBlockedError(
-					$block,
-					$user,
-					$this->getLanguage(),
-					$this->getRequest()->getIP()
-				);
-			}
-			throw new PermissionsError( $this->getName(), [ 'badaccess-group0' ] );
-		}
+		$this->checkBlock( $user );
 
 		$readOnlyMode = MediaWikiServices::getInstance()->getReadOnlyMode();
 		if ( $this->requiresWrite() && $readOnlyMode->isReadOnly() ) {
