@@ -454,13 +454,19 @@ class LinkRenderer {
 	 * @param Title $target Destination to redirect
 	 * @param bool $forceKnown Should the image be shown as a bluelink regardless of existence?
 	 * @param bool $addLinkTag Should a <link> tag be added?
+	 * @param PageReference|null $page The redirect page itself, since 1.48. If the target is
+	 *  the same page, it is shown like a self-link instead of a link that reloads the page.
 	 * @return string Containing HTML with redirect link
 	 */
 	public function makeRedirectHeader(
 		Language $lang, Title $target,
-		bool $forceKnown = false, bool $addLinkTag = false
+		bool $forceKnown = false, bool $addLinkTag = false,
+		?PageReference $page = null
 	) {
-		if ( $forceKnown ) {
+		if ( $page && !$target->hasFragment() && $target->isSamePageAs( $page ) ) {
+			// A redirect to itself (T396336)
+			$link = Linker::makeSelfLinkObj( $target, htmlspecialchars( $target->getFullText() ) );
+		} elseif ( $forceKnown ) {
 			$link = $this->makeKnownLink(
 				$target,
 				$target->getFullText(),

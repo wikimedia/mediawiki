@@ -391,7 +391,8 @@ class WikitextContentHandler extends TextContentHandler {
 						$title->getPageLanguage(), $redir, false,
 						// Add link tag only if we're not using parsoid,
 						// since Parsoid adds one itself.
-						!$parserOptions->getUseParsoid()
+						!$parserOptions->getUseParsoid(),
+						$title
 					)
 				);
 				$parserOutput->addModuleStyles( [ 'mediawiki.action.view.redirectPage' ] );

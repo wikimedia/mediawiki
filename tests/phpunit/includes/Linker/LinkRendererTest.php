@@ -258,6 +258,30 @@ class LinkRendererTest extends MediaWikiLangTestCase {
 		);
 	}
 
+	/**
+	 * @covers \MediaWiki\Linker\LinkRenderer::makeRedirectHeader
+	 */
+	public function testMakeRedirectHeaderSelfRedirect() {
+		$lang = $this->getServiceContainer()->getContentLanguage();
+		$page = Title::makeTitle( NS_MAIN, 'Self redirect' );
+		$linkRenderer = $this->factory->create();
+
+		// T396336: a redirect to the page itself is shown like a self-link
+		$this->assertEquals(
+			'<div class="redirectMsg"><p>Redirect to:</p><ul class="redirectText"><li>' .
+				'<a class="mw-selflink selflink">Self redirect</a></li></ul></div>',
+			$linkRenderer->makeRedirectHeader( $lang, $page, true, false, $page )
+		);
+
+		// A redirect to a section of the same page is still a link
+		$this->assertStringContainsString(
+			'href="/wiki/Self_redirect#Section"',
+			$linkRenderer->makeRedirectHeader(
+				$lang, Title::makeTitle( NS_MAIN, 'Self redirect', 'Section' ), true, false, $page
+			)
+		);
+	}
+
 	public static function provideGetLinkClasses() {
 		yield [
 			new TitleValue( NS_MAIN, 'FooBar' ),
