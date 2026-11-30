@@ -1177,6 +1177,28 @@ class ParserOutputTest extends MediaWikiLangTestCase {
 			[ 'getRevisionUsedSha1Base36' => '' ]
 		];
 
+		// cache expiry and source ------------
+		yield 'only right cache expiry' => [
+			[],
+			[ 'cacheExpiry' => [ 20, 'slot-b' ] ],
+			[ 'getCacheExpiry' => 20, 'getCacheExpirySource' => 'slot-b' ],
+		];
+		yield 'left lower cache expiry wins' => [
+			[ 'cacheExpiry' => [ 10, 'slot-a' ] ],
+			[ 'cacheExpiry' => [ 20, 'slot-b' ] ],
+			[ 'getCacheExpiry' => 10, 'getCacheExpirySource' => 'slot-a' ],
+		];
+		yield 'right lower cache expiry wins' => [
+			[ 'cacheExpiry' => [ 20, 'slot-a' ] ],
+			[ 'cacheExpiry' => [ 10, 'slot-b' ] ],
+			[ 'getCacheExpiry' => 10, 'getCacheExpirySource' => 'slot-b' ],
+		];
+		yield 'equal cache expiry keeps left source' => [
+			[ 'cacheExpiry' => [ 20, 'slot-a' ] ],
+			[ 'cacheExpiry' => [ 20, 'slot-b' ] ],
+			[ 'getCacheExpiry' => 20, 'getCacheExpirySource' => 'slot-a' ],
+		];
+
 		// limit report (recursive max) ------------
 		$a = [
 			'limitReportData' => [
@@ -1278,6 +1300,9 @@ class ParserOutputTest extends MediaWikiLangTestCase {
 		}
 		if ( isset( $spec['cacheTime'] ) ) {
 			$po->setCacheTime( $spec['cacheTime'] );
+		}
+		if ( isset( $spec['cacheExpiry'] ) ) {
+			$po->updateCacheExpiry( ...$spec['cacheExpiry'] );
 		}
 		if ( isset( $spec['revisionTimestamp'] ) ) {
 			$po->setRevisionTimestamp( $spec['revisionTimestamp'] );

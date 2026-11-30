@@ -2703,7 +2703,7 @@ class ParserOutput extends CacheTime implements ContentMetadataCollector {
 			}
 		}
 		if ( $source->mCacheExpiry !== null ) {
-			$this->updateCacheExpiry( $source->mCacheExpiry );
+			$this->updateCacheExpiry( $source->mCacheExpiry, $source->getCacheExpirySource() );
 		}
 
 		foreach ( self::SPECULATIVE_FIELDS as $field ) {
