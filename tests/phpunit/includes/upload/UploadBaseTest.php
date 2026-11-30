@@ -137,6 +137,14 @@ class UploadBaseTest extends MediaWikiIntegrationTestCase {
 	 * @dataProvider provideCheckSvgScriptCallback
 	 */
 	public function testCheckSvgScriptCallback( $svg, $wellFormed, $filterMatch, $message ) {
+		if (
+			version_compare( LIBXML_DOTTED_VERSION, '2.13.0', '>=' ) &&
+			version_compare( LIBXML_DOTTED_VERSION, '2.15.4', '<' )
+		) {
+			$this->markTestSkipped( "SVG files would be rejected with 'uploadinvalidxml' " .
+				"due to buggy libxml2 version (T399990)" );
+		}
+
 		[ $formed, $match ] = $this->upload->checkSvgString( $svg );
 		$this->assertSame( $wellFormed, $formed, $message . " (well-formed)" );
 		$this->assertSame( $filterMatch, $match, $message . " (filter match)" );
@@ -678,6 +686,14 @@ text {
 	 * @dataProvider provideDetectScriptInSvg
 	 */
 	public function testDetectScriptInSvg( $svg, $expected, $message ) {
+		if (
+			version_compare( LIBXML_DOTTED_VERSION, '2.13.0', '>=' ) &&
+			version_compare( LIBXML_DOTTED_VERSION, '2.15.4', '<' )
+		) {
+			$this->markTestSkipped( "SVG files would be rejected with 'uploadinvalidxml' " .
+				"due to buggy libxml2 version (T399990)" );
+		}
+
 		// This only checks some weird cases, most tests are in testCheckSvgScriptCallback() above
 		$result = $this->upload->detectScriptInSvg( $svg, false );
 		$this->assertSame( $expected, $result, $message );

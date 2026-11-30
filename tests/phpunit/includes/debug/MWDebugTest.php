@@ -16,7 +16,11 @@ use Psr\Log\LoggerInterface;
 class MWDebugTest extends MediaWikiIntegrationTestCase {
 
 	protected function setUp(): void {
-		$this->overrideConfigValue( MainConfigNames::DevelopmentWarnings, false );
+		$this->overrideConfigValues( [
+			MainConfigNames::DevelopmentWarnings => false,
+			// Make LegacyLogger forward messages to MWDebug, even without $wgDebugLogFile
+			MainConfigNames::DebugToolbar => true,
+		] );
 
 		parent::setUp();
 		/** Clear log before each test */

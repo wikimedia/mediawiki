@@ -379,6 +379,7 @@ class SpecialVersion extends SpecialPage {
 			'[https://www.mediawiki.org/ MediaWiki]' => self::getVersionLinked(),
 			'[https://php.net/ PHP]' => PHP_VERSION . " (" . PHP_SAPI . ")",
 			'[https://icu.unicode.org/ ICU]' => INTL_ICU_VERSION,
+			'[https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home libxml2]' => LIBXML_DOTTED_VERSION,
 			$dbr->getSoftwareLink() => $dbr->getServerInfo(),
 		];
 
