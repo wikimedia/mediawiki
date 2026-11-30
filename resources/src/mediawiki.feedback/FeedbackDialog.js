@@ -200,7 +200,11 @@ FeedbackDialog.prototype.getSetupProcess = function ( data ) {
 FeedbackDialog.prototype.getReadyProcess = function ( data ) {
 	return FeedbackDialog.super.prototype.getReadyProcess.call( this, data )
 		.next( () => {
-			this.feedbackSubjectInput.focus();
+			if ( this.feedbackSubjectInput.getValue() ) {
+				this.feedbackMessageInput.focus();
+			} else {
+				this.feedbackSubjectInput.focus();
+			}
 		} );
 };
 
