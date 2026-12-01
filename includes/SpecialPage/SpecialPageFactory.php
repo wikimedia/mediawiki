@@ -1266,6 +1266,7 @@ class SpecialPageFactory {
 				'UserNamePrefixSearch',
 				'RenameUserFactory',
 				'FormatterFactory',
+				'DeferredBlockMaterializer',
 			]
 		],
 		'Revisiondelete' => [

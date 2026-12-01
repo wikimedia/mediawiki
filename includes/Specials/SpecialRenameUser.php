@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Specials;
 
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\CommentStore\CommentStore;
 use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\Html\Html;
@@ -39,6 +40,7 @@ class SpecialRenameUser extends SpecialPage {
 		private readonly UserNamePrefixSearch $userNamePrefixSearch,
 		private readonly RenameUserFactory $renameUserFactory,
 		FormatterFactory $formatterFactory,
+		private readonly DeferredBlockMaterializer $deferredBlockMaterializer,
 	) {
 		parent::__construct( 'Renameuser' );
 
@@ -68,8 +70,9 @@ class SpecialRenameUser extends SpecialPage {
 		$this->checkReadOnly();
 
 		$performer = $this->getUser();
+		$request = $this->getRequest();
 
-		$block = $performer->getBlock();
+		$block = $this->deferredBlockMaterializer->getBlockForSitewide( $performer, $request->wasPosted() );
 		if ( $block ) {
 			throw new UserBlockedError( $block );
 		}
@@ -78,8 +81,6 @@ class SpecialRenameUser extends SpecialPage {
 		$out->addWikiMsg( 'renameuser-summary' );
 
 		$this->useTransactionalTimeLimit();
-
-		$request = $this->getRequest();
 
 		// This works as "/" is not valid in usernames
 		$userNames = $par !== null ? explode( '/', $par, 2 ) : [];
