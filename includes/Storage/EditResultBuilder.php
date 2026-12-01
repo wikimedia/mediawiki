@@ -7,6 +7,7 @@
 namespace MediaWiki\Storage;
 
 use MediaWiki\Config\ServiceOptions;
+use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\RevisionStore;
@@ -80,6 +81,9 @@ class EditResultBuilder {
 			);
 		}
 
+		// Check that the allegedly reverted/restored edits belong to the edited page
+		$this->validateRevertedRevisions();
+
 		// If we don't know the original revision ID, but know which one was undone, try to find out
 		$this->guessOriginalRevisionId();
 
@@ -152,6 +156,35 @@ class EditResultBuilder {
 				// Can't find the oldest reverted revision.
 				// Oh well, just mark the one we know was undone.
 				$this->oldestRevertedRevId = $this->newestRevertedRevId;
+			}
+		}
+	}
+
+	/**
+	 * Check that the revisions set by markAsRevert() actually belong to the page being edited. (T436399)
+	 * If they don't, clear them.
+	 */
+	private function validateRevertedRevisions() {
+		$ids = array_filter( [ $this->newestRevertedRevId, $this->oldestRevertedRevId, $this->revertAfterRevId ] );
+		foreach ( $ids as $id ) {
+			$rev = $this->revisionStore->getRevisionById( $id );
+			if ( !$rev || !$rev->getPage()->isSamePageAs( $this->revisionRecord->getPage() ) ) {
+				LoggerFactory::getInstance( 'editpage' )->warning(
+					'Revisions marked as reverted or restored did not belong to the edited page "{page}"',
+					[
+						'page' => (string)$this->revisionRecord->getPage(),
+						'rev_newestRevertedRevId' => $this->newestRevertedRevId,
+						'rev_oldestRevertedRevId' => $this->oldestRevertedRevId,
+						'rev_revertAfterRevId' => $this->revertAfterRevId,
+					]
+				);
+
+				$this->revertMethod = null;
+				$this->newestRevertedRevId = null;
+				$this->oldestRevertedRevId = null;
+				$this->revertAfterRevId = null;
+
+				break;
 			}
 		}
 	}
