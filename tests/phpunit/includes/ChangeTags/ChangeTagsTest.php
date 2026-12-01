@@ -19,6 +19,7 @@ use MediaWiki\Page\PageReference;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Tests\ExpectCallbackTrait;
+use MediaWiki\Tests\Integration\Block\DeferredBlockTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityValue;
@@ -32,8 +33,9 @@ use Wikimedia\Rdbms\Platform\ISQLPlatform;
  */
 class ChangeTagsTest extends MediaWikiIntegrationTestCase {
 
-	use RestrictedTagTestTrait;
+	use DeferredBlockTestTrait;
 	use MockAuthorityTrait;
+	use RestrictedTagTestTrait;
 	use ExpectCallbackTrait;
 
 	private ChangeTagsStore $changeTags;
@@ -1551,4 +1553,32 @@ class ChangeTagsTest extends MediaWikiIntegrationTestCase {
 			: $this->mockRegisteredAuthorityWithPermissions( $authorityRights );
 	}
 
+	public static function provideTagManagementActions(): array {
+		return [
+			'create' => [ 'create' ],
+			'delete' => [ 'delete' ],
+			'activate' => [ 'activate' ],
+			'deactivate' => [ 'deactivate' ],
+		];
+	}
+
+	/** @dataProvider provideTagManagementActions */
+	public function testTagManagementWithChecksMaterializesSitewideDeferredBlock( string $action ): void {
+		$this->enableDeferredBlocks();
+		$this->setGroupPermissions( 'user', 'managechangetags', true );
+		$this->setGroupPermissions( 'user', 'deletechangetags', true );
+		$performer = $this->getTestUser()->getUser();
+		RequestContext::getMain()->setUser( $performer );
+		$block = $this->placeTestDeferredBlock( $performer, $this->getTestSysop()->getUser() );
+
+		// The "can" method only checks, so the block stays deferred
+		$canMethod = 'can' . ucfirst( $action ) . 'Tag';
+		ChangeTags::$canMethod( 'test-tag', $performer );
+		$this->assertTrue( $this->isDeferred( $block ) );
+
+		$withChecksMethod = $action . 'TagWithChecks';
+		$status = ChangeTags::$withChecksMethod( 'test-tag', 'reason', $performer, true );
+		$this->assertStatusError( 'tags-manage-blocked', $status );
+		$this->assertFalse( $this->isDeferred( $block ) );
+	}
 }
