@@ -1,5 +1,6 @@
 <?php
 
+use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Config\Config;
 use MediaWiki\Config\ConfigFactory;
 use MediaWiki\Config\HashConfig;
@@ -34,6 +35,7 @@ use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Request\WebRequest;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Revision\SlotRecord;
 use MediaWiki\RevisionDelete\RevisionDeleter;
 use MediaWiki\SiteStats\SiteStatsInit;
 use MediaWiki\Storage\PageUpdateStatus;
@@ -42,6 +44,7 @@ use MediaWiki\Tests\Unit\DummyServicesTrait;
 use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
+use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityValue;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
@@ -2555,37 +2558,48 @@ abstract class MediaWikiIntegrationTestCase extends PHPUnit\Framework\TestCase {
 	 *
 	 * @param string|PageIdentity|LinkTarget|WikiPage $page the page to edit
 	 * @param string|Content $content the new content of the page
-	 * @param string $summary Optional summary string for the revision
-	 * @param int $defaultNs Optional namespace id
-	 * @param Authority|null $performer If null, static::getTestUser()->getAuthority() is used.
-	 * @return PageUpdateStatus Object as returned by WikiPage::doUserEditContent()
+	 * @param string|CommentStoreComment $summary Optional summary string for the revision
+	 * @param ?int $defaultNs Optional namespace ID (only used if $page is a string)
+	 * @param UserIdentity|Authority|null $performer If null, static::getTestUser() is used.
+	 *     This method does not check permissions, so prefer passing a UserIdentity.
+	 * @return PageUpdateStatus
 	 */
 	protected function editPage(
 		$page,
 		$content,
 		$summary = '',
 		$defaultNs = NS_MAIN,
-		?Authority $performer = null
+		UserIdentity|Authority|null $performer = null
 	) {
 		if ( !self::needsDB() ) {
 			throw new LogicException( 'When testing with pages, the test must use @group Database.' );
 		}
 
-		$services = $this->getServiceContainer();
-		$page = $this->makeWikiPage( $page, $defaultNs );
-		$title = $page->getTitle();
-
-		if ( is_string( $content ) ) {
-			$content = $services->getContentHandlerFactory()
-				->getContentHandler( $title->getContentModel() )
-				->unserializeContent( $content );
+		// Handle some incorrect calls with a warning, because this method used to accept all kinds of mistakes
+		if ( !$summary instanceof CommentStoreComment && !is_string( $summary ) ) {
+			$this->addWarning( 'editPage(): Unexpected type for $summary: ' . get_debug_type( $summary ) .
+				'. Did you forget some parameters?' );
+			$summary = (string)$summary;
+		}
+		if ( $defaultNs !== null && !is_int( $defaultNs ) ) {
+			$this->addWarning( 'editPage(): Unexpected type for $defaultNs: ' . get_debug_type( $defaultNs ) .
+				'. Did you forget some parameters?' );
+			$defaultNs = NS_MAIN;
 		}
 
-		return $page->doUserEditContent(
-			$content,
-			$performer ?? static::getTestUser()->getAuthority(),
-			$summary
-		);
+		$wikiPage = $this->makeWikiPage( $page, $defaultNs );
+
+		if ( !$performer instanceof UserIdentity && $performer instanceof Authority ) {
+			$performer = $performer->getUser();
+		}
+		if ( is_string( $content ) ) {
+			$content = ContentHandler::makeContent( $content, $wikiPage->getTitle() );
+		}
+
+		$updater = $wikiPage->newPageUpdater( $performer ?? static::getTestUser()->getUserIdentity() );
+		$updater->setContent( SlotRecord::MAIN, $content );
+		$updater->saveRevision( $summary );
+		return $updater->getStatus();
 	}
 
 	/**

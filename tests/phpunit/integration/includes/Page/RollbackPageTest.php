@@ -382,13 +382,15 @@ class RollbackPageTest extends MediaWikiIntegrationTestCase {
 		$admin = $this->getTestSysop()->getUser();
 		$user1 = $this->getTestUser()->getUser();
 
-		[
-			'revision-one' => $rev1,
-			'revision-two' => $rev2,
-		] = $this->prepareForRollback( $admin, $user1, $page );
+		$status = $page->doUserEditContent( new WikitextContent( "one" ), $admin, "" );
+		$this->assertStatusGood( $status, 'edit 1 success' );
+		$rev1 = $status->getNewRevision();
 
-		$text = "one\n\ntwo\n\nthree";
-		$status = $this->editPage( $page, $text, "adding section three", NS_MAIN, $user1 );
+		$status = $page->doUserEditContent( new WikitextContent( "two" ), $user1, "" );
+		$this->assertStatusGood( $status, 'edit 2 success' );
+		$rev2 = $status->getNewRevision();
+
+		$status = $page->doUserEditContent( new WikitextContent( "three" ), $user1, "" );
 		$this->assertStatusGood( $status, 'edit 3 success' );
 		$rev3 = $status->getNewRevision();
 

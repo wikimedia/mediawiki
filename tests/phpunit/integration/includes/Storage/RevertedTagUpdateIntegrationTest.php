@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Tests\Storage;
 
+use MediaWiki\Content\ContentHandler;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\MainConfigNames;
@@ -34,13 +35,11 @@ class RevertedTagUpdateIntegrationTest extends MediaWikiIntegrationTestCase {
 
 		// Make a manual revert to revision with content '0'
 		// The user HAS the 'autopatrol' right
-		$revertRevId = $this->editPage(
-			$page,
-			'0',
-			'',
-			NS_MAIN,
-			$this->getTestSysop()->getUser()
-		)->value['revision-record']->getId();
+		$revertRevId = $page->doUserEditContent(
+			ContentHandler::makeContent( '0', $page->getTitle() ),
+			$this->getTestSysop()->getUser(),
+			''
+		)->getNewRevision()->getId();
 		$revertedRevs = array_slice( $revisionIds, 1 );
 
 		DeferredUpdates::doUpdates();
@@ -69,13 +68,11 @@ class RevertedTagUpdateIntegrationTest extends MediaWikiIntegrationTestCase {
 
 		// Make a manual revert to revision with content '0'
 		// The user DOES NOT have the 'autopatrol' right
-		$revertRevId = $this->editPage(
-			$page,
-			'0',
-			'',
-			NS_MAIN,
-			$this->getTestUser()->getUser()
-		)->value['revision-record']->getId();
+		$revertRevId = $page->doUserEditContent(
+			ContentHandler::makeContent( '0', $page->getTitle() ),
+			$this->getTestUser()->getUser(),
+			''
+		)->getNewRevision()->getId();
 		$revertedRevs = array_slice( $revisionIds, 1 );
 
 		DeferredUpdates::doUpdates();
@@ -120,13 +117,11 @@ class RevertedTagUpdateIntegrationTest extends MediaWikiIntegrationTestCase {
 
 		// Make a manual revert to revision with content '0'
 		// The user DOES NOT have the 'autopatrol' right
-		$revertId1 = $this->editPage(
-			$page,
-			'0',
-			'',
-			NS_MAIN,
-			$this->getTestUser()->getUser()
-		)->value['revision-record']->getId();
+		$revertId1 = $page->doUserEditContent(
+			ContentHandler::makeContent( '0', $page->getTitle() ),
+			$this->getTestUser()->getUser(),
+			''
+		)->getNewRevision()->getId();
 		$revertedRevs = array_slice( $revisionIds, 1 );
 
 		DeferredUpdates::doUpdates();
@@ -138,13 +133,11 @@ class RevertedTagUpdateIntegrationTest extends MediaWikiIntegrationTestCase {
 		$this->verifyNoRevertedTags( $revertedRevs );
 
 		// now a sysop reverts the revert made by a regular user
-		$revertId2 = $this->editPage(
-			$page,
-			'5',
-			'',
-			NS_MAIN,
-			$this->getTestSysop()->getUser()
-		)->value['revision-record']->getId();
+		$revertId2 = $page->doUserEditContent(
+			ContentHandler::makeContent( '5', $page->getTitle() ),
+			$this->getTestSysop()->getUser(),
+			''
+		)->getNewRevision()->getId();
 		DeferredUpdates::doUpdates();
 		$this->runJobs( [], [
 			'type' => 'revertedTagUpdate'
@@ -241,13 +234,11 @@ class RevertedTagUpdateIntegrationTest extends MediaWikiIntegrationTestCase {
 
 		// Make a manual revert to revision with content '0'
 		// The user HAS the 'autopatrol' right, but that should be vetoed by the hook
-		$revertRevId = $this->editPage(
-			$page,
-			'0',
-			'',
-			NS_MAIN,
-			$this->getTestSysop()->getUser()
-		)->value['revision-record']->getId();
+		$revertRevId = $page->doUserEditContent(
+			ContentHandler::makeContent( '0', $page->getTitle() ),
+			$this->getTestSysop()->getUser(),
+			''
+		)->getNewRevision()->getId();
 		$revertedRevs = array_slice( $revisionIds, 1 );
 
 		DeferredUpdates::doUpdates();
