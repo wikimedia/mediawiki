@@ -732,13 +732,13 @@ class DatabaseMySQL extends Database {
 		// We need to parse the port or socket path out of $realServer
 		$port = null;
 		$socket = null;
-		$hostAndPort = IPUtils::splitHostAndPort( $server );
+		$hostAndPort = $server !== null ? IPUtils::splitHostAndPort( $server ) : null;
 		if ( $hostAndPort ) {
 			$realServer = $hostAndPort[0];
 			if ( $hostAndPort[1] ) {
 				$port = $hostAndPort[1];
 			}
-		} elseif ( substr_count( $server, ':/' ) == 1 ) {
+		} elseif ( $server !== null && substr_count( $server, ':/' ) == 1 ) {
 			// If we have a colon slash instead of a colon and a port number
 			// after the ip or hostname, assume it's the Unix domain socket path
 			[ $realServer, $socket ] = explode( ':', $server, 2 );
