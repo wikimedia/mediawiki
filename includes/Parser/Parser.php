@@ -1881,12 +1881,10 @@ class Parser implements MessageLocalizer {
 	 */
 	private function handleHeadings( string $text ): string {
 		for ( $i = 6; $i >= 1; --$i ) {
-			$h = str_repeat( '=', $i );
 			// Trim non-newline whitespace from headings
-			// Using \s* will break for: "==\n===\n" and parse as <h2>=</h2>
-			$text = preg_replace(
-				"/^(?:$h)[ \\t]*(.+?)[ \\t]*(?:$h)\\s*$/m",
-				"<h$i data-mw-wikitext>\\1</h$i>",
+			$text = preg_replace_callback(
+				'/^={' . $i . '}(.+)={' . $i . '}\s*$/m',
+				static fn ( $m ) => "<h$i data-mw-wikitext>" . trim( $m[1] ) . "</h$i>",
 				$text
 			);
 		}
