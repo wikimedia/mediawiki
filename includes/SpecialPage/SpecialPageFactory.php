@@ -670,6 +670,7 @@ class SpecialPageFactory {
 				'UserGroupAssignmentService',
 				'MultiFormatUserIdentityLookup',
 				'FormatterFactory',
+				'DeferredBlockMaterializer',
 			]
 		],
 		'EditWatchlist' => [

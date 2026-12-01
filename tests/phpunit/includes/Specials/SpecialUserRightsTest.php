@@ -3,11 +3,13 @@ namespace MediaWiki\Tests\Specials;
 
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\RequestContext;
+use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Request\WebResponse;
 use MediaWiki\Site\HashSiteStore;
 use MediaWiki\Site\MediaWikiSite;
+use MediaWiki\Tests\Integration\Block\DeferredBlockTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\User\User;
@@ -24,14 +26,16 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
 use Wikimedia\Timestamp\TimestampFormat as TS;
 
 /**
+ * @group Blocking
  * @group Database
  * @covers \MediaWiki\Specials\SpecialUserRights
  * @covers \MediaWiki\SpecialPage\UserGroupsSpecialPage
  */
 class SpecialUserRightsTest extends SpecialPageTestBase {
 
-	use TempUserTestTrait;
+	use DeferredBlockTestTrait;
 	use MockAuthorityTrait;
+	use TempUserTestTrait;
 
 	/**
 	 * @inheritDoc
@@ -716,5 +720,48 @@ class SpecialUserRightsTest extends SpecialPageTestBase {
 		);
 		$this->assertNull( $input,
 			'No input fields should be present in the view mode, apart from the user select form' );
+	}
+
+	/** @dataProvider provideSaveBotGroupAsBlockedUser */
+	public function testSaveBotGroupAsBlockedUser( bool $deferred ): void {
+		$this->enableDeferredBlocks();
+		// A user without the "userrights" right can change some groups
+		$this->overrideConfigValue( MainConfigNames::AddGroups, [ 'user' => [ 'bot' ] ] );
+		$target = $this->getMutableTestUser()->getUser();
+		$performer = $this->getTestUser()->getUser();
+		$block = $deferred
+			? $this->placeTestDeferredBlock( $performer, $this->getTestSysop()->getUser() )
+			: $this->placeTestBlock( $performer, $this->getTestSysop()->getUser() );
+		RequestContext::getMain()->setUser( $performer );
+		$request = new FauxRequest(
+			[
+				'saveusergroups' => true,
+				'conflictcheck-originalgroups' => '',
+				'wpGroup-bot' => true,
+				'wpExpiry-bot' => 'infinity',
+				'wpEditToken' => $performer->getEditToken( $target->getName() ),
+			],
+			true
+		);
+
+		try {
+			$this->executeSpecialPage( $target->getName(), $request, 'qqx', $performer );
+			$this->fail( 'Expected UserBlockedError' );
+		} catch ( UserBlockedError ) {
+		}
+		$this->assertSame(
+			[],
+			$this->getServiceContainer()->getUserGroupManager()->getUserGroups( $target )
+		);
+		if ( $deferred ) {
+			$this->assertFalse( $this->isDeferred( $block ) );
+		}
+	}
+
+	public static function provideSaveBotGroupAsBlockedUser(): array {
+		return [
+			'Deferred block' => [ true ],
+			'Ordinary block' => [ false ],
+		];
 	}
 }

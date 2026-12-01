@@ -6,6 +6,7 @@
 
 namespace MediaWiki\Specials;
 
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\Html\Html;
@@ -56,6 +57,7 @@ class SpecialUserRights extends UserGroupsSpecialPage {
 		private readonly UserGroupAssignmentService $userGroupAssignmentService,
 		private readonly MultiFormatUserIdentityLookup $multiFormatUserIdentityLookup,
 		private readonly FormatterFactory $formatterFactory,
+		private readonly DeferredBlockMaterializer $deferredBlockMaterializer,
 	) {
 		parent::__construct( 'Userrights' );
 	}
@@ -131,8 +133,8 @@ class SpecialUserRights extends UserGroupsSpecialPage {
 			 * allow them to change any user rights.
 			 */
 			if ( !$this->getAuthority()->isAllowed( 'userrights' ) ) {
-				$block = $user->getBlock();
-				if ( $block && $block->isSitewide() ) {
+				$block = $this->deferredBlockMaterializer->getBlockForSitewide( $user, true );
+				if ( $block ) {
 					throw new UserBlockedError(
 						$block,
 						$user,
