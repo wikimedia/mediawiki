@@ -10,6 +10,7 @@
 namespace MediaWiki\Media;
 
 use MediaWiki\FileRepo\File\File;
+use MediaWiki\FileRepo\File\FileMetadataSource;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\PoolCounter\PoolCounterWorkViaCallback;
@@ -266,11 +267,11 @@ class DjVuHandler extends ImageHandler {
 	/**
 	 * Get metadata, unserializing it if necessary.
 	 *
-	 * @param File $file The DjVu file in question
+	 * @param FileMetadataSource $file The DjVu file in question
 	 * @param bool $gettext
 	 * @return string|false|array metadata
 	 */
-	private function getMetadataInternal( File $file, bool $gettext ) {
+	private function getMetadataInternal( FileMetadataSource $file, bool $gettext ) {
 		$itemNames = [ 'error', '_error', 'data' ];
 		if ( $gettext ) {
 			$itemNames[] = 'text';
@@ -288,7 +289,7 @@ class DjVuHandler extends ImageHandler {
 
 	/**
 	 * Cache a document tree for the DjVu metadata
-	 * @param File $image
+	 * @param FileMetadataSource $image
 	 * @param bool $gettext DOCUMENT (Default: false)
 	 * @return false|array
 	 */
@@ -350,7 +351,12 @@ class DjVuHandler extends ImageHandler {
 
 	/** @inheritDoc */
 	public function pageCount( File $image ) {
-		$info = $this->getDimensionInfo( $image );
+		return $this->getPageCount( $image );
+	}
+
+	/** @inheritDoc */
+	public function getPageCount( FileMetadataSource $file ) {
+		$info = $this->getDimensionInfo( $file );
 
 		return $info ? $info['pageCount'] : false;
 	}
@@ -368,7 +374,7 @@ class DjVuHandler extends ImageHandler {
 	}
 
 	/** @return array|false */
-	protected function getDimensionInfo( File $file ) {
+	protected function getDimensionInfo( FileMetadataSource $file ) {
 		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
 		return $cache->getWithSetCallback(
 			$cache->makeKey( 'file-djvu', 'dimensions', self::CACHE_VERSION, $file->getSha1() ),

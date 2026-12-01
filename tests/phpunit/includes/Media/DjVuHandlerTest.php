@@ -55,7 +55,7 @@ class DjVuHandlerTest extends MediaWikiMediaTestCase {
 		$file = $this->dataFile( 'LoremIpsum.djvu', 'image/x.djvu' );
 		$this->assertEquals(
 			5,
-			$this->handler->pageCount( $file ),
+			$this->handler->getPageCount( $file ),
 			'Test file LoremIpsum.djvu should be detected as containing 5 pages'
 		);
 	}

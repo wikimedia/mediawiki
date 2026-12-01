@@ -398,6 +398,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   GitInfo::getMediaWikiVersion() instead.
 * The jquery.spinner module has been deprecated. Use the Codex
   ProgressIndicator component instead.
+* MediaHandler::pageCount() has been deprecated.
+  Use MediaHandler::getPageCount() instead. T406888.
 * …
 
 === Other changes in 1.48 ===

@@ -2237,7 +2237,7 @@ abstract class File implements FileMetadataSource {
 	public function pageCount() {
 		if ( $this->pageCount === null ) {
 			if ( $this->getHandler() && $this->handler->isMultiPage( $this ) ) {
-				$this->pageCount = $this->handler->pageCount( $this );
+				$this->pageCount = $this->handler->getPageCount( $this );
 			} else {
 				$this->pageCount = false;
 			}

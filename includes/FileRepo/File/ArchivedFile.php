@@ -632,8 +632,7 @@ class ArchivedFile implements FileMetadataSource {
 			// @FIXME: callers expect File objects
 			// @phan-suppress-next-line PhanTypeMismatchArgument
 			if ( $this->getHandler() && $this->handler->isMultiPage( $this ) ) {
-				// @phan-suppress-next-line PhanTypeMismatchArgument
-				$this->pageCount = $this->handler->pageCount( $this );
+				$this->pageCount = $this->handler->getPageCount( $this );
 			} else {
 				$this->pageCount = false;
 			}

@@ -28,7 +28,7 @@ class MockDjVuHandler extends DjVuHandler {
 		$width = $params['width'];
 		$height = $params['height'];
 		$page = $params['page'];
-		if ( $page > $this->pageCount( $image ) ) {
+		if ( $page > $this->getPageCount( $image ) ) {
 			return new MediaTransformError(
 				'thumbnail_error',
 				$width,

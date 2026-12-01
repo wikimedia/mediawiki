@@ -9,6 +9,7 @@ namespace MediaWiki\Media;
 use InvalidArgumentException;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\FileRepo\File\File;
+use MediaWiki\FileRepo\File\FileMetadataSource;
 use MediaWiki\FileRepo\File\LocalFile;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Language\Language;
@@ -160,7 +161,7 @@ abstract class MediaHandler {
 	 *
 	 * @param MediaHandlerState $state An object for saving process-local state.
 	 *   This is normally a File object which will be passed back to other
-	 *   MediaHandler methods like pageCount(), if they are called in the same
+	 *   MediaHandler methods like getPageCount(), if they are called in the same
 	 *   request. The handler can use this object to save its state.
 	 * @param string $path The filename
 	 * @return array|null Null to fall back to getImageSize(), or an array with
@@ -575,12 +576,27 @@ abstract class MediaHandler {
 	 * Page count for a multi-page document, false if unsupported or unknown
 	 *
 	 * @stable to override
+	 * @deprecated since 1.48, use $this->getPageCount() instead.
 	 *
 	 * @param File $file
 	 * @return int|false
 	 */
 	public function pageCount( File $file ) {
 		return false;
+	}
+
+	/**
+	 * Get the page count of a multi-page file.
+	 *
+	 * @stable to override
+	 * @since 1.48
+	 * @param FileMetadataSource $file
+	 * @return int|false The page count, or false if it can't be determined or is not applicable.
+	 */
+	public function getPageCount( FileMetadataSource $file ) {
+		// This still uses the deprecated pageCount method
+		// so that it supports extensions that have not yet been updated.
+		return $file instanceof File ? $this->pageCount( $file ) : false;
 	}
 
 	/**
