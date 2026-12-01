@@ -67,7 +67,7 @@
 		"wikimedia/ip-utils": "6.0.1",
 		"wikimedia/json-codec": "5.1.0",
 		"wikimedia/language-data": "1.1.14",
-		"wikimedia/less.php": "5.5.1",
+		"wikimedia/less.php": "5.5.2",
 		"wikimedia/minify": "2.12.0",
 		"wikimedia/normalized-exception": "2.1.1",
 		"wikimedia/object-factory": "7.0.0",
