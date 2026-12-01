@@ -63,10 +63,7 @@ class DjVuHandler extends ImageHandler {
 		return $file->getSize() > static::EXPENSIVE_SIZE_LIMIT;
 	}
 
-	/**
-	 * @param File $file
-	 * @return bool
-	 */
+	/** @inheritDoc */
 	public function isMultiPage( $file ) {
 		return true;
 	}

@@ -400,6 +400,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   ProgressIndicator component instead.
 * MediaHandler::pageCount() has been deprecated.
   Use MediaHandler::getPageCount() instead. T406888.
+* MediaHandler::isMultiPage() now accepts a more general FileMetadataSource
+  object rather than a File. T406888.
 * …
 
 === Other changes in 1.48 ===

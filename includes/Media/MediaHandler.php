@@ -564,8 +564,9 @@ abstract class MediaHandler {
 	 * True if the type has multi-page capabilities
 	 *
 	 * @stable to override
+	 * @since 1.48 $file changed from File to FileMetadataSource.
 	 *
-	 * @param File $file
+	 * @param FileMetadataSource $file
 	 * @return bool
 	 */
 	public function isMultiPage( $file ) {
