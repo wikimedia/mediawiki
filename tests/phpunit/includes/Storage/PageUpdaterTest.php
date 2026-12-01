@@ -1711,10 +1711,7 @@ class PageUpdaterTest extends MediaWikiIntegrationTestCase {
 
 		$summary = CommentStoreComment::newUnsavedComment( 'Just a test' );
 		$rev = $updater->saveRevision( $summary, EDIT_UPDATE );
-
-		if ( !$rev ) {
-			$this->fail( $updater->getStatus()->getWikiText() );
-		}
+		$this->assertStatusGood( $updater->getStatus() );
 
 		$expected = strval( $callback( $rev ) );
 

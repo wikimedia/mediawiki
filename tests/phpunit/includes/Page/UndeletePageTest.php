@@ -69,9 +69,7 @@ class UndeletePageTest extends MediaWikiIntegrationTestCase {
 			->setContent( SlotRecord::MAIN, $content );
 
 		$revisionRecord = $updater->saveRevision( CommentStoreComment::newUnsavedComment( "testing" ) );
-		if ( !$updater->wasSuccessful() ) {
-			$this->fail( $updater->getStatus()->getWikiText() );
-		}
+		$this->assertStatusGood( $updater->getStatus() );
 
 		// Run jobs that were enqueued by page creation now, since they might expect the page to exist.
 		$this->runJobs( [ 'minJobs' => 0 ] );

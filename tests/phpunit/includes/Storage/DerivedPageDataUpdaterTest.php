@@ -134,9 +134,7 @@ class DerivedPageDataUpdaterTest extends MediaWikiIntegrationTestCase {
 		}
 
 		$rev = $updater->saveRevision( $comment );
-		if ( !$updater->wasSuccessful() ) {
-			$this->fail( $updater->getStatus()->getWikiText() );
-		}
+		$this->assertStatusGood( $updater->getStatus() );
 
 		$this->getDerivedPageDataUpdater( $page ); // flush cached instance after.
 		$this->runJobs( [ 'minJobs' => 0 ] ); // flush pending updates

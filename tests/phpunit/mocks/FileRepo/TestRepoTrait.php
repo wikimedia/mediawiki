@@ -11,7 +11,6 @@ use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use MediaWikiTestCaseTrait;
-use PHPUnit\Framework\Assert;
 use Wikimedia\FileBackend\FileBackend;
 use Wikimedia\FileBackend\FSFileBackend;
 
@@ -228,9 +227,7 @@ trait TestRepoTrait {
 		$file = $repo->newFile( $name );
 		$status = $file->upload( $path, 'test import', 'test image' );
 
-		if ( !$status->isOK() ) {
-			Assert::fail( "Error recording file $name: " . $status->getWikiText() );
-		}
+		$this->assertStatusGood( $status, "Error recording file $name" );
 
 		return $file;
 	}
@@ -255,19 +252,13 @@ trait TestRepoTrait {
 			$status = $backend->prepare(
 				[ 'op' => 'prepare', 'dir' => $dir ]
 			);
-
-			if ( !$status->isOK() ) {
-				Assert::fail( "Error copying file $src to $dst: " . $status );
-			}
+			$this->assertStatusGood( $status, "Error copying file $src to $dst" );
 		}
 
 		$status = $backend->store(
 			[ 'op' => 'store', 'src' => $src, 'dst' => $dst, ],
 		);
-
-		if ( !$status->isOK() ) {
-			Assert::fail( "Error copying file $src to $dst: " . $status );
-		}
+		$this->assertStatusGood( $status, "Error copying file $src to $dst" );
 	}
 
 	/**

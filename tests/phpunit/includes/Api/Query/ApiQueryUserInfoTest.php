@@ -82,9 +82,7 @@ class ApiQueryUserInfoTest extends ApiTestCase {
 			'',
 			[ 'isCreateAccountBlocked' => true ]
 		)->placeBlock();
-		if ( !$status->isGood() ) {
-			$this->fail( $status->getWikiText( false, false, 'en' ) );
-		}
+		$this->assertStatusGood( $status );
 		$apiResult = $this->doApiRequest( $params, null, false, $user );
 		$this->assertArrayHasKey( 'query', $apiResult[0] );
 		$this->assertArrayHasKey( 'userinfo', $apiResult[0]['query'] );

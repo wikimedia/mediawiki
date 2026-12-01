@@ -47,9 +47,7 @@ class ApiQueryUserContribsTest extends ApiTestCase {
 					NS_MAIN,
 					$user
 				);
-				if ( !$status->isOK() ) {
-					$this->fail( 'Failed to edit: ' . $status->getWikiText( false, false, 'en' ) );
-				}
+				$this->assertStatusGood( $status );
 			}
 		}
 	}

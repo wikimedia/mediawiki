@@ -105,9 +105,7 @@ class WikiPageDbTest extends MediaWikiLangTestCase {
 		}
 
 		$updater->saveRevision( CommentStoreComment::newUnsavedComment( "testing" ) );
-		if ( !$updater->wasSuccessful() ) {
-			$this->fail( $updater->getStatus()->getWikiText() );
-		}
+		$this->assertStatusGood( $updater->getStatus() );
 
 		return $page;
 	}

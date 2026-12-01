@@ -38,9 +38,7 @@ class ApiComparePagesTest extends ApiTestCase {
 			NS_MAIN,
 			$performer
 		);
-		if ( !$status->isOK() ) {
-			$this->fail( 'Failed to create ' . $page->getTitle()->getPrefixedText() . ': ' . $status->getWikiText( false, false, 'en' ) );
-		}
+		$this->assertStatusGood( $status, 'Failed to create ' . $page->getTitle()->getPrefixedText() );
 		return $status->getNewRevision()->getId();
 	}
 
