@@ -295,7 +295,8 @@
 				}
 			}
 
-			ajaxOptions.headers = ajaxOptions.headers || {};
+			// Copy to avoid mutating headers shared with this.defaults.ajax
+			ajaxOptions.headers = Object.assign( {}, ajaxOptions.headers );
 			const lowercaseHeaders = Object.keys( ajaxOptions.headers || {} ).map( ( k ) => k.toLowerCase() );
 			if ( !lowercaseHeaders.includes( 'api-user-agent' ) ) {
 				ajaxOptions.headers[ 'Api-User-Agent' ] = this.defaults.userAgent;

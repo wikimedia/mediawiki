@@ -68,6 +68,22 @@ QUnit.module( 'mediawiki.api', ( hooks ) => {
 		);
 	} );
 
+	QUnit.test( 'Overlong GET converted to POST does not leak headers into later requests (T446766)', async function ( assert ) {
+		const api = new mw.Api( { ajax: { headers: { 'Api-User-Agent': 'Example/1.0' } } } );
+		this.sandbox.stub( mw.log, 'warn' );
+
+		this.server.respond( [ 200, { 'Content-Type': 'application/json' }, '[]' ] );
+
+		await api.get( { action: 'query', titles: 'x'.repeat( 8000 ) } );
+		await api.post( { action: 'edit' } );
+
+		const [ first, second ] = this.server.requests;
+		assert.strictEqual( first.method, 'POST', 'Long GET converted to POST' );
+		assert.strictEqual( first.requestHeaders[ 'Promise-Non-Write-API-Action' ], 'true', 'Header sent on converted request' );
+		assert.strictEqual( first.requestHeaders[ 'Api-User-Agent' ], 'Example/1.0', 'Custom header kept' );
+		assert.strictEqual( second.requestHeaders[ 'Promise-Non-Write-API-Action' ], undefined, 'Header not sent on later request' );
+	} );
+
 	QUnit.test( 'API error errorformat=bc', async function ( assert ) {
 		const api = new mw.Api();
 
