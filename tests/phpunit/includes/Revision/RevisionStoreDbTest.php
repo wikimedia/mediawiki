@@ -677,11 +677,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetRcIdIfUnpatrolled_returnsRecentChangesId() {
 		$page = $this->getTestPage();
-		$status = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestUser()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, __METHOD__, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -717,11 +713,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testGetRevisionById() {
 		$page = $this->getTestPage();
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -735,11 +727,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testGetRevisionById_crossWiki_withPage() {
 		$page = $this->getTestPage();
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 		$revId = $revRecord->getId();
 
@@ -763,11 +751,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testGetRevisionById_crossWiki() {
 		$page = $this->getTestPage();
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 		$revId = $revRecord->getId();
 		$pageId = $revRecord->getPageId();
@@ -794,12 +778,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetRevisionById_undefinedContentModel() {
 		$page = $this->getTestPage();
-		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$mockContentHandlerFactory = $this->getDummyContentHandlerFactory();
@@ -851,11 +830,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$page = $this->getTestPage();
 		$title = $getTitle( $this );
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -949,11 +924,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$page = $this->getTestPage();
 		$content = new WikitextContent( __METHOD__ );
 		$comment = __METHOD__;
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			$comment
-		);
+		$status = $this->editPage( $page, $content, $comment );
 		$revRecord = $status->getNewRevision();
 		$dbDomain = 'some_foreign_wiki';
 		$this->executeWithForeignStore(
@@ -976,11 +947,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testGetRevisionByPageId() {
 		$page = $this->getTestPage();
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -1009,11 +976,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$title = $getTitle( $this );
 		MWTimestamp::setFakeTime( '20110401090001' );
 		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, $content, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -1086,11 +1049,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRowAndSlots_getQueryInfo() {
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'o-ö';
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__ . 'a'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$info = $store->getQueryInfo();
@@ -1120,11 +1079,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRow_getQueryInfo() {
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'a-ä';
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__ . 'a'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$info = $store->getQueryInfo();
@@ -1145,11 +1100,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRow_anonEdit() {
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'a-ä';
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__ . 'a'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$storeRecord = $store->newRevisionFromRow(
@@ -1165,11 +1116,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( MainConfigNames::LegacyEncoding, 'windows-1252' );
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'a-ä';
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__ . 'a'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$storeRecord = $store->newRevisionFromRow(
@@ -1184,11 +1131,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRow_userEdit() {
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'b-ä';
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestUser()->getUser(),
-			__METHOD__ . 'b'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$storeRecord = $store->newRevisionFromRow(
@@ -1203,11 +1146,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	private function buildRevisionStore( string $text, PageIdentity $pageIdentity ) {
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $pageIdentity );
-		$orig = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$orig = $this->editPage( $page, $text )->getNewRevision();
 		$this->deletePage( $page );
 
 		$res = $store->newArchiveSelectQueryBuilder( $this->getDb() )
@@ -1311,11 +1250,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$title = Title::newFromText( __METHOD__ );
 		$text = __METHOD__ . '-bä';
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$orig = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$orig = $this->editPage( $page, $text )->getNewRevision();
 		$this->deletePage( $page );
 
 		$res = $store->newArchiveSelectQueryBuilder( $this->getDb() )
@@ -1338,11 +1273,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$title = Title::newFromText( __METHOD__ );
 		$text = __METHOD__ . '-bä';
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$orig = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$orig = $this->editPage( $page, $text )->getNewRevision();
 		$this->deletePage( $page );
 
 		$res = $store->newArchiveSelectQueryBuilder( $this->getDb() )
@@ -1557,14 +1488,12 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$store = $this->getServiceContainer()->getRevisionStore();
 
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $pageIdentity );
-		$user = $this->getTestSysop()->getUser();
-		$page->doUserEditContent( new WikitextContent( "First" ), $user, __METHOD__ . '-first' );
-		$orig = $page->doUserEditContent( new WikitextContent( "Foo" ), $user, __METHOD__ )
-			->getNewRevision();
+		$this->editPage( $page, 'First' );
+		$orig = $this->editPage( $page, 'Foo' )->getNewRevision();
 		$this->deletePage( $page );
 
 		// re-create page, so we can later load revisions for it
-		$page->doUserEditContent( new WikitextContent( 'Two' ), $user, __METHOD__ );
+		$this->editPage( $page, 'Two' );
 		$pageRecord = $page->toPageRecord();
 
 		$db = $this->getDb();
@@ -1608,16 +1537,8 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetParentLengths() {
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( __METHOD__ ) );
-		$revRecordOne = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
-		$revRecordTwo = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ . '2' ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecordOne = $this->editPage( $page, __METHOD__ )->getNewRevision();
+		$revRecordTwo = $this->editPage( $page, __METHOD__ . '2' )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$this->assertSame(
@@ -1639,16 +1560,8 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetPreviousRevision() {
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( __METHOD__ ) );
-		$revRecordOne = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
-		$revRecordTwo = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ . '2' ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecordOne = $this->editPage( $page, __METHOD__ )->getNewRevision();
+		$revRecordTwo = $this->editPage( $page, __METHOD__ . '2' )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$this->assertNull(
@@ -1666,16 +1579,8 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetNextRevision() {
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( __METHOD__ ) );
-		$revRecordOne = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
-		$revRecordTwo = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ . '2' ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecordOne = $this->editPage( $page, __METHOD__ )->getNewRevision();
+		$revRecordTwo = $this->editPage( $page, __METHOD__ . '2' )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$this->assertSame(
@@ -1727,11 +1632,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetTimestampFromId_found() {
 		$page = $this->getTestPage();
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, __METHOD__ )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$result = $store->getTimestampFromId( $revRecord->getId() );
@@ -1741,11 +1642,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetTimestampFromId_notFound() {
 		$page = $this->getTestPage();
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, __METHOD__ )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$result = $store->getTimestampFromId( $revRecord->getId() + 1 );
@@ -1756,18 +1653,17 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testCountRevisionsByPageId() {
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( __METHOD__ ) );
-		$user = $this->getTestSysop()->getUser();
 
 		$this->assertSame(
 			0,
 			$store->countRevisionsByPageId( $this->getDb(), $page->getId() )
 		);
-		$page->doUserEditContent( new WikitextContent( 'a' ), $user, 'a' );
+		$this->editPage( $page, 'a' );
 		$this->assertSame(
 			1,
 			$store->countRevisionsByPageId( $this->getDb(), $page->getId() )
 		);
-		$page->doUserEditContent( new WikitextContent( 'b' ), $user, 'b' );
+		$this->editPage( $page, 'b' );
 		$this->assertSame(
 			2,
 			$store->countRevisionsByPageId( $this->getDb(), $page->getId() )
@@ -1777,18 +1673,17 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testCountRevisionsByTitle() {
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( __METHOD__ ) );
-		$user = $this->getTestSysop()->getUser();
 
 		$this->assertSame(
 			0,
 			$store->countRevisionsByTitle( $this->getDb(), $page->getTitle() )
 		);
-		$page->doUserEditContent( new WikitextContent( 'a' ), $user, 'a' );
+		$this->editPage( $page, 'a' );
 		$this->assertSame(
 			1,
 			$store->countRevisionsByTitle( $this->getDb(), $page->getTitle() )
 		);
-		$page->doUserEditContent( new WikitextContent( 'b' ), $user, 'b' );
+		$this->editPage( $page, 'b' );
 		$this->assertSame(
 			2,
 			$store->countRevisionsByTitle( $this->getDb(), $page->getTitle() )
@@ -1798,11 +1693,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testUserWasLastToEdit_false() {
 		$sysop = $this->getTestSysop()->getUser();
 		$page = $this->getTestPage();
-		$page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$this->getTestUser()->getUser(), // not the $sysop
-			__METHOD__
-		);
+		$this->editPage( $page, __METHOD__ );
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$result = $store->userWasLastToEdit(
@@ -1818,11 +1709,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$startTime = wfTimestampNow();
 		$sysop = $this->getTestSysop()->getUser();
 		$page = $this->getTestPage();
-		$page->doUserEditContent(
-			new WikitextContent( __METHOD__ ),
-			$sysop,
-			__METHOD__
-		);
+		$this->editPage( $page, __METHOD__, performer: $sysop );
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$result = $store->userWasLastToEdit(
@@ -1839,11 +1726,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	 */
 	public function testGetKnownCurrentRevision( $getPageIdentity ) {
 		$page = $this->getTestPage();
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( __METHOD__ . 'b' ),
-			$this->getTestUser()->getUser(),
-			__METHOD__ . 'b'
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, __METHOD__ . 'b' )->getNewRevision();
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$storeRecord = $store->getKnownLatestRevision(
 			$getPageIdentity( $this ),
@@ -1961,10 +1844,10 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRow_userNameChange() {
 		$page = $this->getTestPage();
 		$text = __METHOD__;
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getMutableTestUser()->getUser(),
-			__METHOD__
+		$revRecord = $this->editPage(
+			$page,
+			$text,
+			performer: $this->getMutableTestUser()->getUser()
 		)->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
@@ -2013,11 +1896,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionFromRow_revDelete() {
 		$page = $this->getTestPage();
 		$text = __METHOD__;
-		$revRecord = $page->doUserEditContent(
-			new WikitextContent( $text ),
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		)->getNewRevision();
+		$revRecord = $this->editPage( $page, $text )->getNewRevision();
 
 		$store = $this->getServiceContainer()->getRevisionStore();
 		$storeRecord = $store->newRevisionFromRow(
@@ -2333,17 +2212,8 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 		$text2 = __METHOD__ . '-bö';
 		$page2 = $otherPageTitle ? $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title2 ) : $page1;
 
-		$sysop = $this->getTestSysop()->getUser();
-		$revRecord1 = $page1->doUserEditContent(
-			new WikitextContent( $text1 ),
-			$sysop,
-			__METHOD__
-		)->getNewRevision();
-		$revRecord2 = $page2->doUserEditContent(
-			new WikitextContent( $text2 ),
-			$sysop,
-			__METHOD__
-		)->getNewRevision();
+		$revRecord1 = $this->editPage( $page1, $text1 )->getNewRevision();
+		$revRecord2 = $this->editPage( $page2, $text2 )->getNewRevision();
 		$this->deletePage( $page1 );
 
 		if ( $page2 !== $page1 ) {
@@ -3001,11 +2871,7 @@ class RevisionStoreDbTest extends MediaWikiIntegrationTestCase {
 	public function testNewRevisionsFromBatch_error() {
 		$page = $this->getTestPage();
 		$text = __METHOD__ . 'b-ä';
-		$revRecord1 = $page->doUserEditContent(
-			new WikitextContent( $text . '1' ),
-			$this->getTestUser()->getUser(),
-			__METHOD__ . 'b'
-		)->getNewRevision();
+		$revRecord1 = $this->editPage( $page, $text . '1' )->getNewRevision();
 
 		$invalidRow = $this->revisionRecordToRow( $revRecord1 );
 		$invalidRow->rev_id = 100500;

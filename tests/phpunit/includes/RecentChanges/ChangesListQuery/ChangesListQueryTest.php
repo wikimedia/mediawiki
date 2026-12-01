@@ -1484,13 +1484,7 @@ class ChangesListQueryTest extends \MediaWikiIntegrationTestCase {
 
 	private function editAndTagRecentChange( array $tags ): int {
 		$services = $this->getServiceContainer();
-		$rev = $services->getPageUpdaterFactory()
-			->newPageUpdater(
-				$services->getTitleFactory()->newFromTextThrow( 'Restricted tag test' ),
-				$this->getTestUser()->getUser()
-			)
-			->setContent( SlotRecord::MAIN, new WikitextContent( (string)self::$content++ ) )
-			->saveRevision( '' );
+		$rev = $this->editPage( 'Restricted tag test', (string)self::$content++ )->getNewRevision();
 		$rcId = (int)$this->getDb()->newSelectQueryBuilder()
 			->select( 'rc_id' )
 			->from( 'recentchanges' )

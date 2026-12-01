@@ -1708,7 +1708,7 @@ abstract class MediaWikiIntegrationTestCase extends PHPUnit\Framework\TestCase {
 		$user ??= static::getTestSysop()->getUser();
 		$editSummary = __METHOD__ . ': Sample page for unit test.';
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $titleObject );
-		$status = $page->doUserEditContent( ContentHandler::makeContent( $text, $titleObject ), $user, $editSummary );
+		$status = $this->editPage( $page, $text, $editSummary, performer: $user );
 		if ( !$status->isOK() ) {
 			$this->fail( $status->getWikiText() );
 		}

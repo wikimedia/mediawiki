@@ -74,22 +74,22 @@ class ApiQueryRecentChangesIntegrationTest extends ApiTestCase {
 
 	private function doAnonPageEdit( LinkTarget $target, $summary ) {
 		$this->disableAutoCreateTempUser();
-		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromLinkTarget( $target );
-		$page->doUserEditContent(
-			$page->getContentHandler()->unserializeContent( __CLASS__ ),
-			$this->getServiceContainer()->getUserFactory()->newAnonymous(),
-			$summary
+		$this->editPage(
+			$target,
+			__CLASS__,
+			$summary,
+			performer: $this->getServiceContainer()->getUserFactory()->newAnonymous()
 		);
 	}
 
 	private function doTempPageEdit( LinkTarget $target, $summary ) {
 		// Set up temp user config
 		$this->enableAutoCreateTempUser();
-		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromLinkTarget( $target );
-		$page->doUserEditContent(
-			$page->getContentHandler()->unserializeContent( __CLASS__ ),
-			$this->mockTempUltimateAuthority(),
-			$summary
+		$this->editPage(
+			$target,
+			__CLASS__,
+			$summary,
+			performer: $this->mockTempUltimateAuthority()
 		);
 	}
 

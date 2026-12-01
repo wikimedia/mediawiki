@@ -2,7 +2,6 @@
 
 namespace MediaWiki\Tests\EditPage;
 
-use MediaWiki\Content\ContentHandler;
 use MediaWiki\Content\TextContent;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\EditPage\EditPage;
@@ -97,8 +96,7 @@ class EditPageConstraintsTest extends MediaWikiLangTestCase {
 		$user ??= $this->getTestUser()->getUser();
 
 		if ( $baseText !== null ) {
-			$content = ContentHandler::makeContent( $baseText, $title );
-			$page->doUserEditContent( $content, $user, "base text for test" );
+			$this->editPage( $page, $baseText, performer: $user );
 
 			// Set the latest timestamp back a while
 			$dbw = $this->getDb();

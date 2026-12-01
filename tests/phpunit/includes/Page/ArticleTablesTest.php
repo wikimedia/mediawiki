@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Title\Title;
 
 /**
@@ -25,23 +24,14 @@ class ArticleTablesTest extends MediaWikiLangTestCase {
 		$this->setContentLang( 'es' );
 		$this->setUserLang( 'fr' );
 
-		$page->doUserEditContent(
-			new WikitextContent( '{{:{{int:history}}}}' ),
-			$user,
-			'Test code for T16404'
-		);
+		$this->editPage( $page, '{{:{{int:history}}}}' );
 		$templates1 = $title->getTemplateLinksFrom();
 
 		$this->setUserLang( 'de' );
 		$page = $wikiPageFactory->newFromTitle( $title ); // In order to force the re-rendering of the same wikitext
 
 		// We need an edit, a purge is not enough to regenerate the tables
-		$page->doUserEditContent(
-			new WikitextContent( '{{:{{int:history}}}}' ),
-			$user,
-			'Test code for T16404',
-			EDIT_UPDATE
-		);
+		$this->editPage( $page, '{{:{{int:history}}}}' );
 		$templates2 = $title->getTemplateLinksFrom();
 
 		/**

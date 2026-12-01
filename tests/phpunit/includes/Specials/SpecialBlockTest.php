@@ -8,7 +8,6 @@ use MediaWiki\Block\Restriction\ActionRestriction;
 use MediaWiki\Block\Restriction\CreatePageNamespaceRestriction;
 use MediaWiki\Block\Restriction\NamespaceRestriction;
 use MediaWiki\Block\Restriction\PageRestriction;
-use MediaWiki\Content\ContentHandler;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
@@ -959,11 +958,7 @@ class SpecialBlockTest extends SpecialPageTestBase {
 		$performer = $this->mockRegisteredUltimateAuthority();
 		$userToBlock = $this->getTestUser()->getUser();
 		$pageSaturn = $this->getExistingTestPage( 'Saturn' );
-		$pageSaturn->doUserEditContent(
-			ContentHandler::makeContent( 'content', $pageSaturn->getTitle() ),
-			$userToBlock,
-			'summary'
-		);
+		$this->editPage( $pageSaturn, 'content' );
 
 		$context = new DerivativeContext( RequestContext::getMain() );
 		$context->setAuthority( $performer );

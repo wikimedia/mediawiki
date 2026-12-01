@@ -2,7 +2,6 @@
 
 namespace MediaWiki\Tests\Api\Query;
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Tests\Api\ApiTestCase;
 use MediaWiki\Tests\ChangeTags\RestrictedTagTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
@@ -29,11 +28,7 @@ class ApiQueryDeletedrevsTest extends ApiTestCase {
 		$this->setGroupPermissions( 'sysop', 'deleterevision', true );
 
 		$page = $this->getNonexistingTestPage( 'TestPage' );
-		$page->doUserEditContent(
-			new WikitextContent( 'Test content for SHA1 test' ),
-			$this->user,
-			'Test edit'
-		);
+		$this->editPage( $page, 'Test content for SHA1 test' );
 
 		$this->testTitle = $page->getTitle();
 

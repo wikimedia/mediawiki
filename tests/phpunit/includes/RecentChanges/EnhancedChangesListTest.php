@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
 use MediaWiki\RecentChanges\ChangesListQuery\WatchlistLabelCondition;
@@ -399,23 +398,14 @@ class EnhancedChangesListTest extends MediaWikiLangTestCase {
 	 * @return RecentChange
 	 */
 	private function getCategorizationChange( $timestamp, $thisId, $lastId ) {
-		$wikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::makeTitle( NS_MAIN, 'Testpage' ) );
-		$wikiPage->doUserEditContent(
-			new WikitextContent( 'Some random text' ),
-			$this->getTestSysop()->getUser(),
-			'page created'
-		);
+		$this->editPage( Title::makeTitle( NS_MAIN, 'Testpage' ), 'Some random text' );
 
-		$wikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::makeTitle( NS_CATEGORY, 'Foo' ) );
-		$wikiPage->doUserEditContent(
-			new WikitextContent( 'Some random text' ),
-			$this->getTestSysop()->getUser(),
-			'category page created'
-		);
+		$status = $this->editPage( Title::makeTitle( NS_CATEGORY, 'Foo' ), 'Some random text' );
+		$pageId = $status->getNewRevision()->getPageId();
 
 		$user = $this->getMutableTestUser()->getUser();
 		$recentChange = $this->testRecentChangesHelper->makeCategorizationRecentChange(
-			$user, 'Category:Foo', $wikiPage->getId(), $thisId, $lastId, $timestamp
+			$user, 'Category:Foo', $pageId, $thisId, $lastId, $timestamp
 		);
 
 		return $recentChange;

@@ -4,14 +4,11 @@ namespace MediaWiki\Tests\Api\Query;
 
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiQueryRevisions;
-use MediaWiki\CommentStore\CommentStoreComment;
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Permissions\UltimateAuthority;
 use MediaWiki\Request\FauxRequest;
-use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Tests\Api\ApiTestCase;
 use MediaWiki\Tests\ChangeTags\RestrictedTagTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
@@ -36,10 +33,7 @@ class ApiQueryRevisionsTest extends ApiTestCase {
 	public function testContentComesWithContentModelAndFormat() {
 		$pageName = 'Help:' . __METHOD__;
 		$page = $this->getExistingTestPage( $pageName );
-		$user = $this->getTestUser()->getUser();
-		$page->newPageUpdater( $user )
-			->setContent( SlotRecord::MAIN, new WikitextContent( 'Some text' ) )
-			->saveRevision( CommentStoreComment::newUnsavedComment( 'inserting content' ) );
+		$this->editPage( $page, 'Some text' );
 
 		$apiResult = $this->doApiRequest( [
 			'action' => 'query',
@@ -98,11 +92,8 @@ class ApiQueryRevisionsTest extends ApiTestCase {
 	public function testResolvesPrevNextInDiffto() {
 		$pageName = 'Help:' . __METHOD__;
 		$page = $this->getExistingTestPage( $pageName );
-		$user = $this->getTestUser()->getUser();
 
-		$revRecord = $page->newPageUpdater( $user )
-			->setContent( SlotRecord::MAIN, new WikitextContent( 'Some text' ) )
-			->saveRevision( CommentStoreComment::newUnsavedComment( 'inserting more content' ) );
+		$revRecord = $this->editPage( $page, 'Some text' )->getNewRevision();
 
 		[ $rvDiffToPrev ] = $this->doApiRequest( [
 			'action' => 'query',
@@ -152,9 +143,7 @@ class ApiQueryRevisionsTest extends ApiTestCase {
 	public function testDifftoRevisionOnUnreadablePageIsNotDiffed() {
 		$readablePage = $this->getExistingTestPage( 'Help:' . __METHOD__ . '/Readable' );
 		$restrictedPage = $this->getExistingTestPage( 'Help:' . __METHOD__ . '/Restricted' );
-		$restrictedRev = $restrictedPage->newPageUpdater( $this->getTestUser()->getUser() )
-			->setContent( SlotRecord::MAIN, new WikitextContent( 'RestrictedSecretText' ) )
-			->saveRevision( CommentStoreComment::newUnsavedComment( 'inserting restricted content' ) );
+		$restrictedRev = $this->editPage( $restrictedPage, 'RestrictedSecretText' )->getNewRevision();
 		$params = [
 			'action' => 'query',
 			'prop' => 'revisions',
@@ -201,10 +190,7 @@ class ApiQueryRevisionsTest extends ApiTestCase {
 	) {
 		$pageName = 'Help:' . __METHOD__;
 		$page = $this->getExistingTestPage( $pageName );
-		$user = $this->getTestUser()->getUser();
-		$revRecord = $page->newPageUpdater( $user )
-			->setContent( SlotRecord::MAIN, new WikitextContent( $pageContent ) )
-			->saveRevision( CommentStoreComment::newUnsavedComment( 'inserting content' ) );
+		$revRecord = $this->editPage( $page, $pageContent )->getNewRevision();
 
 		[ $response ] = $this->doApiRequest( [
 			'action' => 'query',

@@ -1,9 +1,7 @@
 <?php
 
-use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\Content;
 use MediaWiki\Content\ContentHandler;
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
@@ -56,21 +54,13 @@ class ArticleViewTest extends MediaWikiIntegrationTestCase {
 
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
 
-		$user = $this->getTestUser()->getUser();
-
 		// Make sure all revision have different timestamps all the time,
 		// to make timestamp asserts below deterministic.
 		$time = time() - 86400;
 		MWTimestamp::setFakeTime( $time );
 
 		foreach ( $revisionContents as $key => $cont ) {
-			if ( is_string( $cont ) ) {
-				$cont = new WikitextContent( $cont );
-			}
-
-			$rev = $page->newPageUpdater( $user )
-				->setContent( SlotRecord::MAIN, $cont )
-				->saveRevision( CommentStoreComment::newUnsavedComment( 'Rev ' . $key ) );
+			$rev = $this->editPage( $page, $cont, 'Rev ' . $key )->getNewRevision();
 
 			$revisions[ $key ] = $rev;
 			MWTimestamp::setFakeTime( ++$time );

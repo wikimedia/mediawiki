@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Deferred\LinksUpdate\LinksTable;
 use MediaWiki\Deferred\LinksUpdate\LinksTableGroup;
 use MediaWiki\Deferred\LinksUpdate\LinksUpdate;
@@ -364,11 +363,7 @@ class LinksUpdateTest extends MediaWikiLangTestCase {
 
 		$title = Title::newFromText( 'Testing' );
 		$wikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$wikiPage->doUserEditContent(
-			new WikitextContent( '[[Category:Foo]]' ),
-			$this->getTestSysop()->getUser(),
-			'added category'
-		);
+		$this->editPage( $wikiPage, '[[Category:Foo]]' );
 		$this->runAllRelatedJobs();
 
 		$this->assertRecentChangeByCategorization(
@@ -376,11 +371,7 @@ class LinksUpdateTest extends MediaWikiLangTestCase {
 			[ [ 'Foo', '[[:Testing]] added to category' ] ]
 		);
 
-		$wikiPage->doUserEditContent(
-			new WikitextContent( '[[Category:Bar]]' ),
-			$this->getTestSysop()->getUser(),
-			'replaced category'
-		);
+		$this->editPage( $wikiPage, '[[Category:Bar]]' );
 		$this->runAllRelatedJobs();
 
 		$this->assertRecentChangeByCategorization(
@@ -406,19 +397,11 @@ class LinksUpdateTest extends MediaWikiLangTestCase {
 		$templatePage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $templateTitle );
 
 		$wikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( 'Testing' ) );
-		$wikiPage->doUserEditContent(
-			new WikitextContent( '{{TestingTemplate}}' ),
-			$this->getTestSysop()->getUser(),
-			'added template'
-		);
+		$this->editPage( $wikiPage, '{{TestingTemplate}}' );
 		$this->runAllRelatedJobs();
 
 		$otherWikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( Title::newFromText( 'Some_other_page' ) );
-		$otherWikiPage->doUserEditContent(
-			new WikitextContent( '{{TestingTemplate}}' ),
-			$this->getTestSysop()->getUser(),
-			'added template'
-		);
+		$this->editPage( $otherWikiPage, '{{TestingTemplate}}' );
 		$this->runAllRelatedJobs();
 
 		$this->assertRecentChangeByCategorization(
@@ -426,11 +409,7 @@ class LinksUpdateTest extends MediaWikiLangTestCase {
 			[]
 		);
 
-		$templatePage->doUserEditContent(
-			new WikitextContent( '[[Category:Baz]]' ),
-			$this->getTestSysop()->getUser(),
-			'added category'
-		);
+		$this->editPage( $templatePage, '[[Category:Baz]]' );
 		$this->runAllRelatedJobs();
 
 		$this->assertRecentChangeByCategorization(

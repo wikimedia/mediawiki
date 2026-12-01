@@ -2,10 +2,7 @@
 
 namespace MediaWiki\Tests\EditPage;
 
-use MediaWiki\CommentStore\CommentStoreComment;
-use MediaWiki\Content\ContentHandler;
 use MediaWiki\Content\TextContent;
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\EditPage\EditPage;
@@ -18,7 +15,6 @@ use MediaWiki\Page\WikiPage;
 use MediaWiki\PageEdit\PageEditStatus;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Storage\EditResult;
 use MediaWiki\Tests\Mocks\Content\DummyContentHandlerForTesting;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
@@ -150,8 +146,7 @@ class EditPageTest extends MediaWikiLangTestCase {
 		$page = $wikiPageFactory->newFromTitle( $title );
 
 		if ( $baseText !== null ) {
-			$content = ContentHandler::makeContent( $baseText, $title );
-			$page->doUserEditContent( $content, $user, "base text for test" );
+			$this->editPage( $page, $baseText, performer: $user );
 			$this->forceRevisionDate( $page, '20120101000000' );
 
 			$page->clear();
@@ -985,9 +980,7 @@ hello
 		$title = Title::newFromText( __METHOD__ . ( $pageExists ? '.existing' : '.new' ) );
 		if ( $pageExists ) {
 			$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-			$updater = $page->newPageUpdater( $this->getTestUser()->getUser() );
-			$updater->setContent( SlotRecord::MAIN, new WikitextContent( 'inserting content' ) );
-			$updater->saveRevision( CommentStoreComment::newUnsavedComment( '' ) );
+			$this->editPage( $page, 'inserting content' );
 			$this->getServiceContainer()->getWatchlistManager()
 				->setWatch( (bool)$existingExpiry, $user, $title, $existingExpiry );
 		}
@@ -1185,7 +1178,7 @@ hello
 		$title = Title::newFromText( __METHOD__, $this->getDefaultWikitextNS() );
 
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$page->doUserEditContent( ContentHandler::makeContent( 'base', $title ), $user, 'base text for test' );
+		$this->editPage( $page, 'base' );
 
 		$labelA = $this->createWatchlistLabel( $user, 'sync-a' );
 		$labelB = $this->createWatchlistLabel( $user, 'sync-b' );
@@ -1237,7 +1230,7 @@ hello
 		$title = Title::newFromText( __METHOD__, $this->getDefaultWikitextNS() );
 
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$page->doUserEditContent( ContentHandler::makeContent( 'base', $title ), $user, 'base text for test' );
+		$this->editPage( $page, 'base' );
 
 		$labelA = $this->createWatchlistLabel( $user, 'sync-a' );
 		$labelB = $this->createWatchlistLabel( $user, 'sync-b' );

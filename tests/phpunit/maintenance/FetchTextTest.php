@@ -3,7 +3,6 @@
 namespace MediaWiki\Tests\Maintenance;
 
 use FetchText;
-use MediaWiki\Content\ContentHandler;
 use MediaWiki\Page\WikiPage;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
@@ -47,11 +46,7 @@ class FetchTextTest extends MediaWikiIntegrationTestCase {
 	 * @return string
 	 */
 	private function addRevision( $page, $text, $summary ) {
-		$status = $page->doUserEditContent(
-			ContentHandler::makeContent( $text, $page->getTitle() ),
-			$this->getTestSysop()->getUser(),
-			$summary
-		);
+		$status = $this->editPage( $page, $text, $summary );
 
 		if ( $status->isGood() ) {
 			$revision = $status->getNewRevision();

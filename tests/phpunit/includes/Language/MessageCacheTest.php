@@ -2,7 +2,6 @@
 
 namespace MediaWiki\Tests\Language;
 
-use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\ContentHandler;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Import\WikiRevision;
@@ -77,12 +76,12 @@ class MessageCacheTest extends MediaWikiLangTestCase {
 
 		$title = Title::makeTitle( NS_MEDIAWIKI, $title );
 		$wikiPage = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
-		$content = ContentHandler::makeContent( $content, $title );
-		$summary = CommentStoreComment::newUnsavedComment( "$lang translation test case" );
 
-		$newRevision = $wikiPage->newPageUpdater( $this->getTestSysop()->getUser() )
-			->setContent( SlotRecord::MAIN, $content )
-			->saveRevision( $summary );
+		$newRevision = $this->editPage(
+			$wikiPage,
+			$content,
+			performer: $this->getTestSysop()->getUser()
+		)->getNewRevision();
 
 		$this->assertNotNull( $newRevision, 'Create page ' . $title->getPrefixedDBkey() );
 

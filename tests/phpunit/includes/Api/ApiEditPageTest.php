@@ -192,11 +192,7 @@ class ApiEditPageTest extends ApiTestCase {
 		$page = $wikiPageFactory->newFromTitle( $title );
 		$text = "==section 1==\ncontent 1\n==section 2==\ncontent2";
 		// Preload the page with some text
-		$page->doUserEditContent(
-			$page->getContentHandler()->unserializeContent( $text ),
-			$this->getTestSysop()->getAuthority(),
-			'summary'
-		);
+		$this->editPage( $page, $text );
 
 		[ $re ] = $this->doApiRequestWithToken( [
 			'action' => 'edit',

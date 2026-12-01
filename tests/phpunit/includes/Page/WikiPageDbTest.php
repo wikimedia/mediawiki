@@ -1145,9 +1145,7 @@ more stuff
 				$user = new User;
 			}
 
-			$content = ContentHandler::makeContent( $edit[0], $page->getTitle(), $page->getContentModel() );
-
-			$page->doUserEditContent( $content, $user, "test edit $c", $c < 2 ? EDIT_NEW : 0 );
+			$this->editPage( $page, $edit[0], performer: $user );
 
 			$c++;
 		}

@@ -2,7 +2,6 @@
 
 namespace MediaWiki\Tests\Page;
 
-use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\Content;
 use MediaWiki\Content\JavaScriptContent;
 use MediaWiki\Content\WikitextContent;
@@ -65,15 +64,7 @@ class DeletePageTest extends MediaWikiIntegrationTestCase {
 		$title = Title::newFromText( $titleText, $ns );
 		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $title );
 
-		$user = $this->getTestUser()->getUserIdentity();
-
-		$updater = $page->newPageUpdater( $user )
-			->setContent( SlotRecord::MAIN, $content );
-
-		$updater->saveRevision( CommentStoreComment::newUnsavedComment( "testing" ) );
-		if ( !$updater->wasSuccessful() ) {
-			$this->fail( $updater->getStatus()->getWikiText() );
-		}
+		$this->assertStatusGood( $this->editPage( $page, $content ) );
 		DeferredUpdates::doUpdates();
 
 		return $page;

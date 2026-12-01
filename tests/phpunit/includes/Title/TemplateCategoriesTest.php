@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\Title\Title;
 
 /**
@@ -21,15 +20,9 @@ class TemplateCategoriesTest extends MediaWikiIntegrationTestCase {
 	public function testTemplateCategories() {
 		$user = $this->getTestUser()->getUser();
 		$this->overrideUserPermissions( $user, [ 'createpage', 'edit', 'purge', 'delete' ] );
-		$wikiPageFactory = $this->getServiceContainer()->getWikiPageFactory();
 
 		$title = Title::makeTitle( NS_MAIN, "Categorized from template" );
-		$page = $wikiPageFactory->newFromTitle( $title );
-		$page->doUserEditContent(
-			new WikitextContent( '{{Categorising template}}' ),
-			$user,
-			'Create a page with a template'
-		);
+		$this->editPage( $title, '{{Categorising template}}' );
 
 		$this->assertEquals(
 			[],
@@ -38,12 +31,8 @@ class TemplateCategoriesTest extends MediaWikiIntegrationTestCase {
 		);
 
 		// Create template
-		$template = $wikiPageFactory->newFromTitle( Title::makeTitle( NS_TEMPLATE, 'Categorising template' ) );
-		$template->doUserEditContent(
-			new WikitextContent( '[[Category:Solved bugs]]' ),
-			$user,
-			'Add a category through a template'
-		);
+		$template = Title::makeTitle( NS_TEMPLATE, 'Categorising template' );
+		$this->editPage( $template, '[[Category:Solved bugs]]' );
 
 		$this->runJobs( [ 'minJobs' => 1 ], [ 'type' => 'refreshLinks' ] );
 
@@ -55,11 +44,7 @@ class TemplateCategoriesTest extends MediaWikiIntegrationTestCase {
 		);
 
 		// Edit the template
-		$template->doUserEditContent(
-			new WikitextContent( '[[Category:Solved bugs 2]]' ),
-			$user,
-			'Change the category added by the template'
-		);
+		$this->editPage( $template, '[[Category:Solved bugs 2]]' );
 
 		$this->runJobs( [ 'minJobs' => 1 ], [ 'type' => 'refreshLinks' ] );
 

@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\WikitextContent;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageIdentityValue;
@@ -395,12 +394,7 @@ class RecentChangeStoreTest extends MediaWikiIntegrationTestCase {
 	 */
 	public function testGetRecentChange() {
 		$page = $this->getExistingTestPage();
-		$content = new WikitextContent( __METHOD__ );
-		$status = $page->doUserEditContent(
-			$content,
-			$this->getTestSysop()->getUser(),
-			__METHOD__
-		);
+		$status = $this->editPage( $page, __METHOD__ );
 		$revRecord = $status->getNewRevision();
 
 		$revisionStore = $this->getServiceContainer()->getRevisionStore();
