@@ -56,7 +56,8 @@
 			"아라",
 			"Aca",
 			"Hijerovit",
-			"SaldırganSincap"
+			"SaldırganSincap",
+			"Dragoniez"
 		]
 	},
 	"sunday": "nedjelja",
@@ -2979,6 +2980,7 @@
 	"hebrew-calendar-m11-gen": "ava",
 	"hebrew-calendar-m12-gen": "elula",
 	"signature": "[[{{ns:user}}:$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
+	"signature-temp": "[[{{#special:Contributions}}/$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
 	"duplicate-defaultsort": "'''Upozorenje:''' Razvrstavanje po \"$2\" poništava ranije razvrstavanje po \"$1\".",
 	"duplicate-displaytitle": "<strong>Upozorenje:</strong> Pokaži naslov »$2« poništava prethodni naslov za pokazivanje »$1«.",
 	"restricted-displaytitle": "<strong>Upozorenje:</strong> Naslov za pokazivanje »$1« zanemaren je jer nije jednak stvarnom naslovu stranice.",

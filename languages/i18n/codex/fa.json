@@ -5,10 +5,11 @@
 			"Jeeputer",
 			"Mohammad ebz",
 			"LordProfo",
-			"Kamrani.exe"
+			"Kamrani.exe",
+			"LProfo"
 		]
 	},
-	"cdx-chip-input-chip-added": "تراشهٔ $1 اضافه شد.",
+	"cdx-chip-input-chip-added": "تراشهٔ $1 افزوده شد.",
 	"cdx-chip-input-chip-removed": "تراشهٔ $1 حذف شد.",
 	"cdx-input-chip-aria-description": "Enter را برای ویرایش یا Delete را برای حذف بفشارید.",
 	"cdx-dialog-close-button-label": "بستن",

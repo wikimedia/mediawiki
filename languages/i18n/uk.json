@@ -104,7 +104,8 @@
 			"MonX94",
 			"Repakr",
 			"Flomik",
-			"Ouclie"
+			"Ouclie",
+			"Mitte27"
 		]
 	},
 	"sunday": "неділя",
@@ -238,7 +239,7 @@
 	"toolbox": "Інструменти",
 	"cactions": "Більше",
 	"tool-link-userrights": "Змінити групи {{GENDER:$1|користувача|користувачки}}",
-	"tool-link-userrights-readonly": "Перегляд груп {{GENDER:$1|користувача|користувачки}}",
+	"tool-link-userrights-readonly": "Групи {{GENDER:$1|користувача|користувачки}}",
 	"tool-link-emailuser": "Лист {{GENDER:$1|користувачеві|користувачці}}",
 	"imagepage": "Переглянути сторінку файлу",
 	"mediawikipage": "Переглянути сторінку повідомлення",
@@ -2281,7 +2282,7 @@
 	"removedwatchtext-short": "Сторінка «$1» була видалена із вашого списку спостереження.",
 	"watch": "Спостерігати",
 	"watchthispage": "Спостерігати за цією сторінкою",
-	"unwatch": "Скас. спостереження",
+	"unwatch": "Не спостерігати",
 	"unwatchthispage": "Скасувати спостереження",
 	"notanarticle": "Не стаття",
 	"notvisiblerev": "Версія була вилучена",
