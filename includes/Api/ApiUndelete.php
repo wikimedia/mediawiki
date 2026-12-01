@@ -17,7 +17,6 @@ use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\Watchlist\WatchedItemStoreInterface;
 use MediaWiki\Watchlist\WatchlistManager;
 use Wikimedia\ParamValidator\ParamValidator;
-use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\Timestamp\TimestampFormat as TS;
 
 /**
@@ -53,10 +52,7 @@ class ApiUndelete extends ApiBase {
 		$params = $this->extractRequestParams();
 
 		$user = $this->getUser();
-		$block = $user->getBlock( IDBAccessObject::READ_LATEST );
-		if ( $block && $block->isSitewide() ) {
-			$this->dieBlocked( $block );
-		}
+		$this->dieIfBlocked();
 
 		$titleObj = Title::newFromText( $params['title'] );
 		if ( !$titleObj || $titleObj->isExternal() ) {

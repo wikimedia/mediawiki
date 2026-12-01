@@ -4,10 +4,13 @@ namespace MediaWiki\Tests\Api;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
+use MediaWiki\Api\ApiUsageException;
+use MediaWiki\Block\Restriction\PageRestriction;
 use MediaWiki\FileRepo\LocalRepo;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Permissions\Authority;
+use MediaWiki\Tests\Integration\Block\DeferredBlockTestTrait;
 use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;
 use MockHttpTrait;
@@ -23,6 +26,7 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
  * @covers \MediaWiki\Api\ApiUpload
  */
 class ApiUploadTest extends ApiUploadTestCase {
+	use DeferredBlockTestTrait;
 	use MockHttpTrait;
 
 	private ?Authority $uploader = null;
@@ -950,5 +954,48 @@ class ApiUploadTest extends ApiUploadTestCase {
 		$this->assertArrayHasKey( 'warnings', $result );
 		$warnings = array_column( $result['warnings'], 'code' );
 		$this->assertContains( 'upload-autotextwithstash', $warnings );
+	}
+
+	private function doDeferredBlockUpload( string $fileName ): array {
+		$this->fakeUploadFile( 'file', $fileName, 'image/jpeg', $this->filePath( 'yuv420.jpg' ) );
+		[ $result ] = $this->doApiRequestWithToken( [
+			'action' => 'upload',
+			'filename' => $fileName,
+			'file' => 'dummy content',
+			'comment' => 'dummy comment',
+		], null, $this->uploader );
+		return $result;
+	}
+
+	public function testUploadMaterializesSitewideDeferredBlock() {
+		$this->enableDeferredBlocks();
+		$block = $this->placeTestDeferredBlock(
+			$this->getTestUser()->getUser(),
+			$this->getTestSysop()->getUser()
+		);
+
+		try {
+			$this->doDeferredBlockUpload( 'DeferredBlockSitewide.jpg' );
+			$this->fail( 'Expected ApiUsageException' );
+		} catch ( ApiUsageException $e ) {
+			$this->assertApiErrorCode( 'blocked', $e );
+		}
+		$this->assertFalse( $this->isDeferred( $block ) );
+	}
+
+	public function testUploadDoesNotMaterializePartialDeferredBlock() {
+		$this->enableDeferredBlocks();
+		$page = $this->getExistingTestPage( 'ApiUploadTest deferred block page' );
+		$block = $this->placeTestDeferredBlock(
+			$this->getTestUser()->getUser(),
+			$this->getTestSysop()->getUser(),
+			[ 'isPartial' => true ],
+			[ new PageRestriction( 0, $page->getId() ) ]
+		);
+
+		$result = $this->doDeferredBlockUpload( 'DeferredBlockPartial.jpg' );
+
+		$this->assertSame( 'Success', $result['upload']['result'] );
+		$this->assertTrue( $this->isDeferred( $block ) );
 	}
 }

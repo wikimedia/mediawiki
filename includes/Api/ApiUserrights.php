@@ -25,7 +25,6 @@ use MediaWiki\Watchlist\WatchlistManager;
 use MediaWiki\WikiMap\WikiMap;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\ExpiryDef;
-use Wikimedia\Rdbms\IDBAccessObject;
 
 /**
  * @ingroup API
@@ -59,15 +58,10 @@ class ApiUserrights extends ApiBase {
 	}
 
 	public function execute() {
-		$pUser = $this->getUser();
-
 		// Deny if the user is blocked and doesn't have the full 'userrights' permission.
 		// This matches what Special:UserRights does for the web UI.
 		if ( !$this->getAuthority()->isAllowed( 'userrights' ) ) {
-			$block = $pUser->getBlock( IDBAccessObject::READ_LATEST );
-			if ( $block && $block->isSitewide() ) {
-				$this->dieBlocked( $block );
-			}
+			$this->dieIfBlocked();
 		}
 
 		$params = $this->extractRequestParams();

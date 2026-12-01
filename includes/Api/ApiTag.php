@@ -39,16 +39,12 @@ class ApiTag extends ApiBase {
 
 	public function execute() {
 		$params = $this->extractRequestParams();
-		$user = $this->getUser();
 
 		// make sure the user is allowed
 		$this->checkUserRightsAny( 'changetags' );
 
 		// Fail early if the user is sitewide blocked.
-		$block = $user->getBlock();
-		if ( $block && $block->isSitewide() ) {
-			$this->dieBlocked( $block );
-		}
+		$this->dieIfBlocked();
 
 		// Check if user can add tags
 		if ( $params['tags'] ) {
@@ -91,7 +87,6 @@ class ApiTag extends ApiBase {
 	}
 
 	protected function processIndividual( string $type, array $params, int $id ): array {
-		$user = $this->getUser();
 		$idResult = [ $type => $id ];
 
 		// validate the ID
@@ -99,33 +94,28 @@ class ApiTag extends ApiBase {
 		switch ( $type ) {
 			case 'rcid':
 				$valid = $this->recentChangeLookup->getRecentChangeById( $id );
-				// TODO: replace use of PermissionManager
-				if ( $valid && $this->getPermissionManager()->isBlockedFrom( $user, $valid->getTitle() ) ) {
+				$block = $valid ? $this->getUserBlock( 'edit', $valid->getTitle() ) : null;
+				if ( $block ) {
 					$idResult['status'] = 'error';
 					// @phan-suppress-next-line PhanTypeMismatchArgument
 					$idResult += $this->getErrorFormatter()->formatMessage( ApiMessage::create(
 						'apierror-blocked',
 						'blocked',
-						// @phan-suppress-next-line PhanTypeMismatchArgumentNullable Block is checked and not null
-						[ 'blockinfo' => $this->getBlockDetails( $user->getBlock() ) ]
+						[ 'blockinfo' => $this->getBlockDetails( $block ) ]
 					) );
 					return $idResult;
 				}
 				break;
 			case 'revid':
 				$valid = $this->revisionStore->getRevisionById( $id );
-				// TODO: replace use of PermissionManager
-				if (
-					$valid &&
-					$this->getPermissionManager()->isBlockedFrom( $user, $valid->getPageAsLinkTarget() )
-				) {
+				$block = $valid ? $this->getUserBlock( 'edit', $valid->getPageAsLinkTarget() ) : null;
+				if ( $block ) {
 					$idResult['status'] = 'error';
 					// @phan-suppress-next-line PhanTypeMismatchArgument
 					$idResult += $this->getErrorFormatter()->formatMessage( ApiMessage::create(
 							'apierror-blocked',
 							'blocked',
-							// @phan-suppress-next-line PhanTypeMismatchArgumentNullable Block is checked and not null
-							[ 'blockinfo' => $this->getBlockDetails( $user->getBlock() ) ]
+							[ 'blockinfo' => $this->getBlockDetails( $block ) ]
 					) );
 					return $idResult;
 				}

@@ -15,10 +15,12 @@ use MediaWiki\Block\Block;
 use MediaWiki\Context\ContextSource;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Language\RawMessage;
+use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\Page\PageIdentity;
+use MediaWiki\Page\PageReference;
 use MediaWiki\Page\WikiPage;
 use MediaWiki\ParamValidator\TypeDef\NamespaceDef;
 use MediaWiki\Permissions\PermissionManager;
@@ -1519,6 +1521,44 @@ abstract class ApiBase extends ContextSource {
 		);
 
 		$this->dieWithError( $msg );
+	}
+
+	/**
+	 * Get the block that prevents the user from using this module.
+	 *
+	 * If the module is in write mode and requires POST, this materializes the
+	 * deferred blocks that prevent the action. In read-only mode, these blocks
+	 * stay deferred, but the result includes them.
+	 *
+	 * @since 1.48
+	 * @param string|null $action The action. If null, get only a sitewide block.
+	 * @param LinkTarget|PageReference|null $page The page of the action. If null,
+	 *   get a block that prevents the action on any page.
+	 * @return Block|null
+	 */
+	protected function getUserBlock( ?string $action = null, $page = null ): ?Block {
+		$blockMaterializer = MediaWikiServices::getInstance()->getDeferredBlockMaterializer();
+		$materialize = $this->isWriteMode() && $this->mustBePosted();
+		return $action !== null
+			? $blockMaterializer->getBlockForAction( $action, $this->getUser(), $page, $materialize )
+			: $blockMaterializer->getBlockForSitewide( $this->getUser(), $materialize );
+	}
+
+	/**
+	 * Throw an ApiUsageException if a block prevents the user from using this module.
+	 *
+	 * @since 1.48
+	 * @see getUserBlock()
+	 * @param string|null $action The action. If null, check only for a sitewide block.
+	 * @param LinkTarget|PageReference|null $page The page of the action. If null,
+	 *   check for a block that prevents the action on any page.
+	 * @throws ApiUsageException if the user is blocked
+	 */
+	protected function dieIfBlocked( ?string $action = null, $page = null ): void {
+		$block = $this->getUserBlock( $action, $page );
+		if ( $block ) {
+			$this->dieBlocked( $block );
+		}
 	}
 
 	/**

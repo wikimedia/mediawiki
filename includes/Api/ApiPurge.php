@@ -38,10 +38,7 @@ class ApiPurge extends ApiBase {
 		$authority = $this->getAuthority();
 
 		// Fail early if the user is sitewide blocked.
-		$block = $authority->getBlock();
-		if ( $block && $block->isSitewide() ) {
-			$this->dieBlocked( $block );
-		}
+		$this->dieIfBlocked();
 
 		$params = $this->extractRequestParams();
 

@@ -28,7 +28,6 @@ class ApiRevisionDelete extends ApiBase {
 		$this->useTransactionalTimeLimit();
 
 		$params = $this->extractRequestParams();
-		$user = $this->getUser();
 		$this->checkUserRightsAny( RevisionDeleter::getRestriction( $params['type'] ) );
 
 		if ( !$params['ids'] ) {
@@ -84,11 +83,7 @@ class ApiRevisionDelete extends ApiBase {
 			$this->dieWithError( [ 'apierror-revdel-needtarget' ], 'needtarget' );
 		}
 
-		// TODO: replace use of PermissionManager
-		if ( $this->getPermissionManager()->isBlockedFrom( $user, $targetObj ) ) {
-			// @phan-suppress-next-line PhanTypeMismatchArgumentNullable Block is checked and not null
-			$this->dieBlocked( $user->getBlock() );
-		}
+		$this->dieIfBlocked( 'edit', $targetObj );
 
 		$list = RevisionDeleter::createList(
 			$params['type'], $this->getContext(), $targetObj, $params['ids']
