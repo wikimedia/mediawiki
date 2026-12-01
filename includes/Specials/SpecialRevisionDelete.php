@@ -6,6 +6,7 @@
 
 namespace MediaWiki\Specials;
 
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\CommentStore\CommentStore;
 use MediaWiki\Exception\ErrorPageError;
 use MediaWiki\Exception\PermissionsError;
@@ -112,6 +113,7 @@ class SpecialRevisionDelete extends UnlistedSpecialPage {
 	public function __construct(
 		private readonly PermissionManager $permissionManager,
 		private readonly RepoGroup $repoGroup,
+		private readonly DeferredBlockMaterializer $deferredBlockMaterializer,
 	) {
 		parent::__construct( 'Revisiondelete' );
 	}
@@ -189,17 +191,15 @@ class SpecialRevisionDelete extends UnlistedSpecialPage {
 		}
 
 		// Check blocks
-		$checkReplica = !$this->submitClicked;
-		if (
-			$this->permissionManager->isBlockedFrom(
-				$user,
-				$this->targetObj,
-				$checkReplica
-			)
-		) {
+		$block = $this->deferredBlockMaterializer->getBlockForAction(
+			'edit',
+			$user,
+			$this->targetObj,
+			$this->submitClicked
+		);
+		if ( $block ) {
 			throw new UserBlockedError(
-				// @phan-suppress-next-line PhanTypeMismatchArgumentNullable Block is checked and not null
-				$user->getBlock(),
+				$block,
 				$user,
 				$this->getLanguage(),
 				$request->getIP()

@@ -1272,6 +1272,7 @@ class SpecialPageFactory {
 			'services' => [
 				'PermissionManager',
 				'RepoGroup',
+				'DeferredBlockMaterializer',
 			],
 		],
 		'RunJobs' => [
