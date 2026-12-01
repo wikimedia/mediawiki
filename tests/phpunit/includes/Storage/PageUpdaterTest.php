@@ -36,6 +36,7 @@ use MediaWiki\User\User;
 use MediaWiki\User\UserIdentity;
 use MediaWikiIntegrationTestCase;
 use PHPUnit\Framework\Assert;
+use TestLogger;
 
 /**
  * @covers \MediaWiki\Storage\PageUpdater
@@ -991,6 +992,34 @@ class PageUpdaterTest extends MediaWikiIntegrationTestCase {
 			->from( 'change_tag' )
 			->where( [ 'ct_rev_id' => $newRevId ] )
 			->assertFieldValue( FormatJson::encode( $editResult ) );
+	}
+
+	public function testUndoWithEditsFromAnotherPage() {
+		$revA1 = $this->editPage( 'Page A', 'Content A1' )->getNewRevision();
+
+		$revB1 = $this->editPage( 'Page B', 'Content B1' )->getNewRevision();
+		$revB2 = $this->editPage( 'Page B', 'Content B2' )->getNewRevision();
+
+		$logger = new TestLogger( true );
+		$this->setLogger( 'editpage', $logger );
+
+		// Attempt an undo, passing revisions from the wrong page
+		$updater = ( new WikiPage( $revA1->getPage() ) )->newPageUpdater( $this->getTestSysop()->getUserIdentity() )
+			->setContent( SlotRecord::MAIN, $revB1->getContent( SlotRecord::MAIN ) )
+			->markAsRevert( EditResult::REVERT_UNDO, $revB2->getId(), $revB1->getId() );
+		$updater->saveRevision( '' );
+
+		$editResult = $updater->getEditResult();
+		$this->assertNotNull( $editResult );
+		$this->assertFalse( $editResult->isRevert(), 'Revisions from the wrong page were ignored, edit was not marked as a revert' );
+		$this->assertFalse( $editResult->getOriginalRevisionId() );
+		$this->assertNull( $editResult->getOldestRevertedRevisionId() );
+		$this->assertNull( $editResult->getNewestRevertedRevisionId() );
+
+		$this->assertContains(
+			[ 'warning', 'Revisions marked as reverted or restored did not belong to the edited page "{page}"' ],
+			$logger->getBuffer()
+		);
 	}
 
 	/**
