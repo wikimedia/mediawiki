@@ -2131,6 +2131,7 @@
 	"block-removal-reason-placeholder": "Upišite razlog",
 	"block-removal-confirm-yes": "Ukloni blokiranje",
 	"block-removal-confirm-no": "Odustani",
+	"block-removed": "Blokada je uklonjena.",
 	"unblockip": "Deblokiraj suradnika",
 	"unblockiptext": "Ovaj se obrazac koristi za vraćanje prava na pisanje prethodno blokiranoj IP adresi.",
 	"ipusubmit": "Ukloni ovaj blok",

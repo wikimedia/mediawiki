@@ -1760,6 +1760,7 @@
 	"listusers-editsonly": "Zobrazit pouze uživatele s editacemi",
 	"listusers-temporarygroupsonly": "Zobrazit pouze uživatele v dočasných uživatelských skupinách",
 	"listusers-temporaryaccountsonly": "Zobrazit pouze dočasné účty",
+	"listusers-showhiddenusers": "Zobrazit skryté uživatele",
 	"listusers-creationsort": "Seřadit podle data registrace",
 	"listusers-desc": "Řadit sestupně",
 	"usereditcount": "$1 {{PLURAL:$1|editace|editace|editací}}",

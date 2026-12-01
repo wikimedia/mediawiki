@@ -1719,6 +1719,7 @@
 	"listusers-editsonly": "Прикажи само корисници кои уредувале",
 	"listusers-temporarygroupsonly": "Прикажи само корисници во привремени кориснички групи",
 	"listusers-temporaryaccountsonly": "Прикажи само привремени сметки",
+	"listusers-showhiddenusers": "Прикажувај скриени корисници",
 	"listusers-creationsort": "Подреди по датум на создавање",
 	"listusers-desc": "Подреди по надолен редослед",
 	"usereditcount": "$1 {{PLURAL:$1|уредување|уредувања}}",
