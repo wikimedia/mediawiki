@@ -11,7 +11,6 @@ class WebInstallerOutputTest extends MediaWikiIntegrationTestCase {
 	 * @covers \MediaWiki\Installer\WebInstallerOutput::getCSS
 	 */
 	public function testGetCSS() {
-		$_SERVER['DOCUMENT_ROOT'] = __DIR__ . '../../../';
 		$installer = $this->createMock( WebInstaller::class );
 		$installer->request = new FauxRequest();
 		$out = new WebInstallerOutput( $installer );
