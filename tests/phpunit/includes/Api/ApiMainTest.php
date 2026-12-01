@@ -372,6 +372,9 @@ class ApiMainTest extends ApiTestCase {
 
 		$return += [
 			'getModuleName' => $moduleName,
+			'getModulePath' => $moduleName,
+			'getMain' => $api,
+			'getRequest' => $req,
 			'execute' => null,
 		];
 
@@ -453,12 +456,6 @@ class ApiMainTest extends ApiTestCase {
 
 		$this->overrideConfigValue( MainConfigNames::CacheEpoch, '20030516000000' );
 
-		$mock = $this->createMock( ApiBase::class );
-		$mock->method( 'getModuleName' )->willReturn( 'testmodule' );
-		$mock->method( 'getConditionalRequestData' )
-			->willReturn( wfTimestamp( TS::MW, $now - 3600 ) );
-		$mock->expects( $this->never() )->method( 'execute' );
-
 		$req = new FauxRequest( [
 			'action' => 'testmodule',
 		] );
@@ -466,6 +463,14 @@ class ApiMainTest extends ApiTestCase {
 		$req->setRequestURL( "http://localhost" );
 
 		$api = new ApiMain( $req );
+
+		$mock = $this->createMock( ApiBase::class );
+		$mock->method( 'getModuleName' )->willReturn( 'testmodule' );
+		$mock->method( 'getMain' )->willReturn( $api );
+		$mock->method( 'getRequest' )->willReturn( $req );
+		$mock->method( 'getConditionalRequestData' )
+			->willReturn( wfTimestamp( TS::MW, $now - 3600 ) );
+		$mock->expects( $this->never() )->method( 'execute' );
 		$api->getModuleManager()->addModule( 'testmodule', 'action', [
 			'class' => get_class( $mock ),
 			'factory' => static function () use ( $mock ) {
@@ -1425,6 +1430,47 @@ class ApiMainTest extends ApiTestCase {
 		$stats = $helper->consumeAllFormatted();
 		$this->assertArrayContainsSubstring( 'api_executeTiming_seconds', $stats );
 		$this->assertArrayContainsSubstring( 'module:test', $stats );
+	}
+
+	public static function provideUnifiedMetrics() {
+		yield 'success' => [ null, 'status:200' ];
+		yield 'error' => [ 'error1', 'status:error1' ];
+	}
+
+	/**
+	 * @dataProvider provideUnifiedMetrics
+	 */
+	public function testUnifiedMetricsUseExecutedModule( ?string $errorCode, string $expectedStatus ) {
+		$helper = new UnitTestingHelper();
+		$this->setService( 'StatsFactory', $helper->getStatsFactory() );
+		// Extension handlers may call methods that the mocked module does not implement
+		$this->clearHook( 'APIAfterExecute' );
+
+		$api = null;
+		$execute = static function () use ( $errorCode, &$api ) {
+			if ( $errorCode !== null ) {
+				throw new ApiUsageException(
+					$api,
+					StatusValue::newFatal( new ApiRawMessage( 'An error', $errorCode ) )
+				);
+			}
+		};
+		$api = $this->newApiMain( 'test', [ 'execute' => $execute ], false );
+
+		ob_start();
+		try {
+			$api->execute();
+		} finally {
+			ob_end_clean();
+		}
+
+		$hits = array_values( array_filter(
+			$helper->consumeAllFormatted(),
+			static fn ( $line ) => str_starts_with( $line, 'mediawiki.action_api_modules_hit_total:' )
+		) );
+		$this->assertCount( 1, $hits );
+		$this->assertStringContainsString( 'api_endpoint:test,path:test,', $hits[0] );
+		$this->assertStringContainsString( $expectedStatus, $hits[0] );
 	}
 
 	public static function provideErrorReporting() {

@@ -959,7 +959,9 @@ class ApiMain extends ApiBase {
 
 			if ( !$this->mModule || $this->mModule->getModuleName() !== 'query' ) {
 				// Skip query module metrics; we will record them in the query module itself.
-				$this->recordUnifiedMetrics();
+				// Record on the executed module, so the metric is labelled with its name
+				// rather than with "main".
+				( $this->mModule ?? $this )->recordUnifiedMetrics();
 			}
 		} catch ( Throwable $e ) {
 			// If executeAction threw before the time was set, reset it
@@ -1054,7 +1056,9 @@ class ApiMain extends ApiBase {
 		// Unified metrics
 		if ( !$this->mModule || $this->mModule->getModuleName() !== 'query' ) {
 			// Skip query module metrics; we will record them in the query module itself.
-			$this->recordUnifiedMetrics(
+			// Record on the module that failed, if there is one, so the metric is labelled
+			// with its name rather than with "main".
+			( $this->mModule ?? $this )->recordUnifiedMetrics(
 				[
 					'status' => implode( '_', $errCodes ), // Failure codes
 				]
