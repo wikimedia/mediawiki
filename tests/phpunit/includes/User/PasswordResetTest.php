@@ -4,11 +4,15 @@ use MediaWiki\Auth\AuthManager;
 use MediaWiki\Auth\TemporaryPasswordAuthenticationRequest;
 use MediaWiki\Block\CompositeBlock;
 use MediaWiki\Block\DatabaseBlock;
+use MediaWiki\Block\DeferredBlockMaterializer;
+use MediaWiki\Block\Restriction\PageRestriction;
 use MediaWiki\Block\SystemBlock;
 use MediaWiki\Config\ServiceOptions;
+use MediaWiki\Context\RequestContext;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Status\Status;
+use MediaWiki\Tests\Integration\Block\DeferredBlockTestTrait;
 use MediaWiki\User\Options\StaticUserOptionsLookup;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\PasswordReset;
@@ -26,6 +30,7 @@ use Psr\Log\NullLogger;
  * @group Database
  */
 class PasswordResetTest extends MediaWikiIntegrationTestCase {
+	use DeferredBlockTestTrait;
 
 	private const VALID_IP = '1.2.3.4';
 	private const VALID_EMAIL = 'foo@bar.baz';
@@ -55,7 +60,8 @@ class PasswordResetTest extends MediaWikiIntegrationTestCase {
 			$this->createNoOpMock( UserIdentityLookup::class ),
 			$this->createNoOpMock( UserFactory::class ),
 			$this->createNoOpMock( UserNameUtils::class ),
-			$this->createNoOpMock( UserOptionsLookup::class )
+			$this->createNoOpMock( UserOptionsLookup::class ),
+			$this->createNoOpMock( DeferredBlockMaterializer::class )
 		);
 
 		$this->assertSame( $isAllowed, $passwordReset->isAllowed( $user )->isGood() );
@@ -251,7 +257,8 @@ class PasswordResetTest extends MediaWikiIntegrationTestCase {
 				$userIdentityLookup,
 				$userFactory,
 				$this->getDummyUserNameUtils(),
-				$userOptionsLookup
+				$userOptionsLookup,
+				$this->createMock( DeferredBlockMaterializer::class )
 			] )
 			->getMock();
 		$passwordReset->method( 'getUsersByEmail' )->with( $email )
@@ -623,6 +630,44 @@ class PasswordResetTest extends MediaWikiIntegrationTestCase {
 			'User4' => $user4,
 			'BadUser' => $badUser,
 			'Nonexistent user' => $nonexistUser,
+		];
+	}
+
+	/** @dataProvider provideExecuteWithDeferredBlock */
+	public function testExecuteWithDeferredBlock( bool $appliesToPasswordReset ): void {
+		$this->enableDeferredBlocks();
+		$this->overrideConfigValues( [
+			MainConfigNames::EnableEmail => true,
+			MainConfigNames::PasswordResetRoutes => [ 'username' => true ],
+		] );
+		$performer = $this->getTestUser()->getUser();
+		RequestContext::getMain()->setUser( $performer );
+		// A partial block can also stop account creation, and so password resets
+		$block = $this->placeTestDeferredBlock(
+			$performer,
+			$this->getTestSysop()->getUser(),
+			[ 'isPartial' => true, 'isCreateAccountBlocked' => $appliesToPasswordReset ],
+			[ new PageRestriction( 0, $this->getExistingTestPage()->getId() ) ]
+		);
+		$passwordReset = $this->getServiceContainer()->getPasswordReset();
+
+		$this->assertStatusGood( $passwordReset->isAllowed( $performer ) );
+		$this->assertTrue( $this->isDeferred( $block ) );
+
+		$status = $passwordReset->execute( $performer, $performer->getName() );
+		if ( $appliesToPasswordReset ) {
+			$this->assertStatusError( 'blocked-mailpassword', $status );
+			$this->assertFalse( $this->isDeferred( $block ) );
+		} else {
+			$this->assertFalse( $status->hasMessage( 'blocked-mailpassword' ) );
+			$this->assertTrue( $this->isDeferred( $block ) );
+		}
+	}
+
+	public static function provideExecuteWithDeferredBlock(): array {
+		return [
+			'Applies to password reset' => [ true ],
+			'Does not apply to password reset' => [ false ],
 		];
 	}
 }

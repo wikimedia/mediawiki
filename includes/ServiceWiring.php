@@ -2132,7 +2132,8 @@ return [
 			$services->getUserIdentityLookup(),
 			$services->getUserFactory(),
 			$services->getUserNameUtils(),
-			$services->getUserOptionsLookup()
+			$services->getUserOptionsLookup(),
+			$services->getDeferredBlockMaterializer()
 		);
 	},
 

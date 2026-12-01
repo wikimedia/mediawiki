@@ -10,6 +10,8 @@ use Iterator;
 use LogicException;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Auth\TemporaryPasswordAuthenticationRequest;
+use MediaWiki\Block\DatabaseBlock;
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\SendPasswordResetEmailUpdate;
@@ -63,6 +65,7 @@ class PasswordReset implements LoggerAwareInterface {
 		private readonly UserFactory $userFactory,
 		private readonly UserNameUtils $userNameUtils,
 		private readonly UserOptionsLookup $userOptionsLookup,
+		private readonly DeferredBlockMaterializer $deferredBlockMaterializer,
 	) {
 		$config->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 
@@ -153,6 +156,10 @@ class PasswordReset implements LoggerAwareInterface {
 			throw new LogicException(
 				'User ' . $performingUser->getName() . ' is not allowed to reset passwords'
 			);
+		}
+
+		if ( $this->materializeDeferredBlocks( $performingUser ) ) {
+			return StatusValue::newFatal( 'blocked-mailpassword' );
 		}
 
 		// Check against the rate limiter. If the $wgRateLimit is reached, we want to pretend
@@ -312,6 +319,22 @@ class PasswordReset implements LoggerAwareInterface {
 			->fetchUserIdentities();
 	}
 
+	/**
+	 * Materialize the deferred blocks that stop the user from resetting passwords.
+	 *
+	 * @param User $user The user that resets the password
+	 * @return bool True if a block materialized
+	 */
+	private function materializeDeferredBlocks( User $user ): bool {
+		$materializedBlocks = $this->deferredBlockMaterializer->materializeMatching(
+			$user,
+			static fn ( DatabaseBlock $block ) => $block->appliesToPasswordReset(),
+		);
+		if ( $materializedBlocks ) {
+			$this->permissionCache->clear( [ $user->getName() ] );
+		}
+		return $materializedBlocks !== [];
+	}
 }
 
 /** @deprecated class alias since 1.41 */

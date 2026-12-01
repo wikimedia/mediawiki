@@ -40,6 +40,10 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  * should use getBlockForAction() or getBlockForSitewide(). In read-only mode, deferred
  * blocks cannot materialize, and these methods include them in the result.
  *
+ * If none getBlockFor*() method matches the desired usecase, call materializeMatching(),
+ * specifying the conditions under which the blocks should apply. Then, combine the
+ * returned value with other blocks that the performer can have.
+ *
  * @since 1.48
  */
 class DeferredBlockMaterializer {
@@ -72,6 +76,11 @@ class DeferredBlockMaterializer {
 	 * @return DatabaseBlock[]
 	 */
 	public function getDeferredBlocks( UserIdentity $user ): array {
+		if ( !$user->isRegistered() ) {
+			// Short-circuit, deferred blocks apply only to registered users
+			return [];
+		}
+
 		$cacheKey = $user->getId();
 		if ( !isset( $this->deferredBlockCache[$cacheKey] ) ) {
 			$blocks = $this->blockStore->newListFromTarget(
@@ -202,6 +211,10 @@ class DeferredBlockMaterializer {
 	}
 
 	/**
+	 * Materialize the deferred blocks of the passed user that match the passed condition.
+	 *
+	 * The passed user has to be the session user, otherwise nothing happens.
+	 *
 	 * @param UserIdentity $user
 	 * @param callable(DatabaseBlock):bool $filter Return true to materialize the block
 	 * @return DatabaseBlock[] The deferred blocks that prevent the action and
@@ -209,7 +222,7 @@ class DeferredBlockMaterializer {
 	 *   (DatabaseBlock::isDeferred() is true), and the caller should treat them as
 	 *   active for this attempt. Empty array if there are no such blocks.
 	 */
-	private function materializeMatching( UserIdentity $user, callable $filter ): array {
+	public function materializeMatching( UserIdentity $user, callable $filter ): array {
 		$sessionUser = RequestContext::getMain()->getUser();
 		if (
 			!$sessionUser->isSafeToLoad()
