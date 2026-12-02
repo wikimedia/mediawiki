@@ -2338,6 +2338,12 @@ return [
 		$config = $services->getMainConfig();
 
 		$maxage = $config->get( MainConfigNames::ResourceLoaderMaxage );
+
+		// Apply realpath to support ".." e.g. `$wgExtensionDirectory = __DIR__ . '/../extensions'`
+		// in LocalSettings. For performance reasons, remoteBasePaths must be pre-resolved.
+		$extDir = realpath( $config->get( MainConfigNames::ExtensionDirectory ) )
+			?: $config->get( MainConfigNames::ExtensionDirectory );
+
 		$rl = new ResourceLoader(
 			$config,
 			LoggerFactory::getInstance( 'resourceloader' ),
@@ -2347,8 +2353,7 @@ return [
 				'maxageVersioned' => $maxage['versioned'] ?? null,
 				'maxageUnversioned' => $maxage['unversioned'] ?? null,
 				'remoteBasePaths' => [
-					$config->get( MainConfigNames::ExtensionDirectory ) =>
-						$config->get( MainConfigNames::ExtensionAssetsPath ),
+					$extDir => $config->get( MainConfigNames::ExtensionAssetsPath ),
 					MW_INSTALL_PATH => $config->get( MainConfigNames::ResourceBasePath ),
 				],
 			]
