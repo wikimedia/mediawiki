@@ -92,7 +92,6 @@ class GIFHandlerTest extends MediaWikiMediaTestCase {
 				GIFHandler::METADATA_GOOD
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -153,7 +152,6 @@ class GIFHandlerTest extends MediaWikiMediaTestCase {
 
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

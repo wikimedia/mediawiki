@@ -1075,7 +1075,6 @@ class ApiComparePagesTest extends ApiTestCase {
 			],
 			// @todo Add a test for using 'tosection-foo' without 'totext-foo' (can't do it with main)
 		];
-		// phpcs:enable
 	}
 
 	/**

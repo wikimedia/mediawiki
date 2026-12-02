@@ -101,7 +101,6 @@ class CssContentTest extends TextContentTest {
 			# Wrong domain
 			[ null, "/* #REDIRECT */@import url(//example.com/w/index.php?title=Gadget:FooBaz.css&action=raw&ctype=text/css);" ],
 		];
-		// phpcs:enable
 	}
 
 	public static function provideEquals() {

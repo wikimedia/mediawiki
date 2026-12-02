@@ -51,7 +51,6 @@ class LayeredParameterizedPasswordTest extends PasswordTestCase {
 				'testPassword123'
 			],
 		];
-		// phpcs:enable
 	}
 
 	public function testLargeLayeredPartialUpdate() {

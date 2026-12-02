@@ -134,7 +134,7 @@ class ExtensionsProvider extends Task {
 		// @phpcs:ignore Generic.Files.LineLength.TooLong
 		// @phan-suppress-next-line PhanUndeclaredVariable,PhanCoalescingAlwaysNull $wgHooks is defined by MainConfigSchema
 		$hooksWeWant = $wgHooks['LoadExtensionSchemaUpdates'] ?? [];
-		// @phpcs:enable MediaWiki.VariableAnalysis.MisleadingGlobalNames.Misleading$wgHooks
+		// @phpcs:enable
 		return $hooksWeWant;
 	}
 

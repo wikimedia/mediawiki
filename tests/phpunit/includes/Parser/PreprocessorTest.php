@@ -138,7 +138,6 @@ class PreprocessorTest extends MediaWikiIntegrationTestCase {
 			[ "{{Foo|} Bar=}}", "<root><template><title>Foo</title><part><name>} Bar</name>=<value></value></part></template></root>" ],
 			/* [ file_get_contents( __DIR__ . '/QuoteQuran.txt' ], file_get_contents( __DIR__ . '/QuoteQuranExpanded.txt' ) ], */
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -199,7 +198,6 @@ class PreprocessorTest extends MediaWikiIntegrationTestCase {
 			[ "Fundraising" ], # https://tl.wiktionary.org/w/index.php?title=MediaWiki:Sitenotice&oldid=5716 GFDL + CC BY-SA, copied there by Sky Harbor.
 			[ "NestedTemplates" ], # T29936
 		];
-		// phpcs:enable
 	}
 
 	/**

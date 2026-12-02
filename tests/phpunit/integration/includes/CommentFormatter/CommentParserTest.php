@@ -308,7 +308,6 @@ class CommentParserTest extends \MediaWikiIntegrationTestCase {
 				'[[interwiki:Present]] [[Present]]'
 			]
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -396,7 +395,6 @@ class CommentParserTest extends \MediaWikiIntegrationTestCase {
 				'foowiki',
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

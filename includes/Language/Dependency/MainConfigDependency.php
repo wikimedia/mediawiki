@@ -44,10 +44,10 @@ class MainConfigDependency extends CacheDependency {
 
 		if ( $this->getConfig()->get( $this->name ) != $this->value ) {
 			// @ silences "var_export does not handle circular references";
-			// phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
+			// phpcs:ignore Generic.PHP.NoSilencedErrors
 			$old = @var_export( $this->value, true );
+			// phpcs:ignore Generic.PHP.NoSilencedErrors
 			$new = @var_export( $this->getConfig()->get( $this->name ), true );
-			// phpcs:enable Generic.PHP.NoSilencedErrors.Discouraged
 			if ( is_callable( $callback ) ) {
 				$callback( "Configuration value {$this->name} changed from {$old} to {$new}" );
 			}

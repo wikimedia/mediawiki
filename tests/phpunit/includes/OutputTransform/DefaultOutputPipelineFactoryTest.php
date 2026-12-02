@@ -150,6 +150,5 @@ EOF
 				TestUtils::TEST_MULTI_STAGE, TestUtils::TEST_MULTI_STAGE_POST_PIPELINE
 			]
 		];
-		// phpcs:enable
 	}
 }

@@ -1822,7 +1822,6 @@ class LanguageIntegrationTest extends LanguageClassesTestCase {
 				)
 			]
 		];
-		// phpcs:enable
 	}
 
 	/**

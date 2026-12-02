@@ -301,7 +301,6 @@ class ContentSecurityPolicyTest extends MediaWikiIntegrationTestCase {
 				"script-src 'unsafe-eval' blob: 'self' 'unsafe-inline' sister-site.somewhere.com *.wikipedia.org; default-src * data: blob:; style-src * data: blob: 'unsafe-inline'; object-src 'self' https://example.com/f%3Bd; report-uri /w/api.php?action=cspreport&format=json&reportonly=1; report-to " . self::$CSPReportToReportOnlyEndpointName,
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

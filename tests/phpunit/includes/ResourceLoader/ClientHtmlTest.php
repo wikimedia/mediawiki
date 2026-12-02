@@ -121,7 +121,6 @@ class ClientHtmlTest extends TestCase {
 			. '<link rel="stylesheet" href="/w/load.php?lang=nl&amp;modules=test.styles.deprecated%2Cpure&amp;only=styles">' . "\n"
 			. '<style>.private{}</style>' . "\n"
 			. '<script async="" src="/w/load.php?lang=nl&amp;modules=startup&amp;only=scripts&amp;raw=1"></script>';
-		// phpcs:enable
 		$expected = self::expandVariables( $expected );
 
 		$this->assertSame( $expected, (string)$client->getHeadHtml() );
@@ -137,7 +136,6 @@ class ClientHtmlTest extends TestCase {
 		);
 		$expected = '<script>document.documentElement.className="client-js";</script>' . "\n"
 			. '<script async="" src="/w/load.php?lang=nl&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;safemode=1"></script>';
-		// phpcs:enable
 
 		$this->assertSame( $expected, (string)$client->getHeadHtml() );
 	}
@@ -158,7 +156,6 @@ class ClientHtmlTest extends TestCase {
 		$expected = '<script>(RLQ=window.RLQ||[]).push(function(){'
 			. 'mw.log.warn("This page is using the deprecated ResourceLoader module \"test.styles.deprecated\".\nDeprecation message.");'
 			. '});</script>';
-		// phpcs:enable
 
 		$this->assertSame( $expected, (string)$client->getBodyHtml() );
 	}
@@ -278,7 +275,6 @@ class ClientHtmlTest extends TestCase {
 					. '<link rel="stylesheet" href="/w/load.php?lang=nl&amp;modules=test.ordering.e&amp;only=styles">'
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

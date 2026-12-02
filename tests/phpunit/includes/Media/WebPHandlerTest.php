@@ -68,7 +68,6 @@ class WebPHandlerTest extends MediaWikiMediaTestCase {
 			[ 'RIFF1234WEBPVP8                     ', false ],
 			[ 'RIFF1234WEBPVP8L                    ', false ],
 		];
-		// phpcs:enable
 	}
 
 	/**

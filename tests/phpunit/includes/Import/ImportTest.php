@@ -77,7 +77,6 @@ EOF
 				'TestImportPage'
 			]
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -161,7 +160,6 @@ EOF
 				null
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -219,7 +217,6 @@ EOF
 				]
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -287,7 +284,6 @@ EOF
 </mediawiki>
 EOF
 		);
-		// phpcs:enable
 
 		$services = $this->getServiceContainer();
 		$importer = $services->getWikiImporterFactory()->getWikiImporter( $source, $this->getTestSysop()->getAuthority() );
