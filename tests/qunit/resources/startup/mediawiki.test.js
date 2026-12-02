@@ -90,6 +90,18 @@
 			assert.false( goodbye.exists(), 'Non-existing message' );
 		} );
 
+		QUnit.test( 'isDisabled()', ( assert ) => {
+			mw.messages.set( {
+				'disabled-empty': '',
+				'disabled-dash': '-'
+			} );
+
+			assert.false( mw.message( 'hello' ).isDisabled(), 'Existing, non-disabled message' );
+			assert.true( mw.message( 'disabled-empty' ).isDisabled(), 'Message set to empty string' );
+			assert.true( mw.message( 'disabled-dash' ).isDisabled(), 'Message set to "-"' );
+			assert.true( mw.message( 'non-existing-message' ).isDisabled(), 'Non-existing message' );
+		} );
+
 		QUnit.test( 'toString() non-existing', ( assert ) => {
 			mw.config.set( 'wgUserLanguage', 'en' );
 			const obj = mw.message( 'good<>bye' );
