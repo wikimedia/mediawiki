@@ -67,6 +67,17 @@ abstract class MediaWikiUnitTestCase extends TestCase {
 	];
 
 	/**
+	 * @stable to call
+	 * @param string|null $name
+	 * @param array $data
+	 * @param string $dataName
+	 */
+	public function __construct( $name = null, array $data = [], $dataName = '' ) {
+		self::assertNotDataProviderInstance( $name );
+		parent::__construct( $name, $data, $dataName );
+	}
+
+	/**
 	 * The annotation causes this to be called immediately before setUpBeforeClass()
 	 * @beforeClass
 	 */

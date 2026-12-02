@@ -11,6 +11,7 @@ use MediaWiki\Tests\Unit\FakeQqxMessageLocalizer;
 use PHPUnit\Framework\Constraint\Constraint;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Util\Annotation\DocBlock;
 use Psr\Container\ContainerInterface;
 use SebastianBergmann\Comparator\ComparisonFailure;
 use Wikimedia\ObjectFactory\ObjectFactory;
@@ -33,6 +34,26 @@ trait MediaWikiTestCaseTrait {
 
 	/** @var array */
 	private $actualDeprecations = [];
+
+	/**
+	 * Fail a non-static data provider (T332865).
+	 *
+	 * PHPUnit 9 makes a new instance without a name to call a non-static data provider.
+	 * FIXME: Remove this when we use PHPUnit 10, which reports these providers itself (T328919).
+	 *
+	 * @param string|null $name
+	 */
+	private static function assertNotDataProviderInstance( ?string $name ): void {
+		// PHPUnit also makes a test without a data provider without a name, so examine the caller.
+		if ( $name !== null ) {
+			return;
+		}
+		foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 8 ) as $frame ) {
+			if ( ( $frame['class'] ?? null ) === DocBlock::class ) {
+				throw new LogicException( static::class . ': PHPUnit data providers must be static (T332865)' );
+			}
+		}
+	}
 
 	/**
 	 * Returns a PHPUnit constraint that matches (with `===`) anything other than a fixed set of values.

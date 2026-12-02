@@ -240,6 +240,7 @@ abstract class MediaWikiIntegrationTestCase extends PHPUnit\Framework\TestCase {
 	 * @param string $dataName
 	 */
 	public function __construct( $name = null, array $data = [], $dataName = '' ) {
+		self::assertNotDataProviderInstance( $name );
 		parent::__construct( $name, $data, $dataName );
 
 		$this->backupGlobals = false;
