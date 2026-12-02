@@ -1339,8 +1339,12 @@ class RevisionStore implements RevisionFactory, RevisionLookup, LoggerAwareInter
 	 * @return SlotRecord[]
 	 */
 	private function loadSlotRecords( $revId, $queryFlags, PageIdentity $page ) {
-		// TODO: Find a way to add NS_MODULE from Scribunto here
-		if ( $page->getNamespace() !== NS_TEMPLATE ) {
+		// Optimization: For the Parser, cache transcludes from NS_TEMPLATE and NS_MODULE
+		// to reduce DB queries. These are high access, low cardinality, and unbatched.
+		// See also LinkCache::usePersistentCache.
+		$useRevSlotCache = $page->getNamespace() === NS_TEMPLATE
+			|| ( defined( 'NS_MODULE' ) && $page->getNamespace() === NS_MODULE );
+		if ( !$useRevSlotCache ) {
 			$res = $this->loadSlotRecordsFromDb( $revId, $queryFlags, $page );
 			return $this->constructSlotRecords( $revId, $res, $queryFlags, $page );
 		}
