@@ -68,6 +68,18 @@ function Message( map, key, parameters ) {
 
 Message.prototype = /** @lends mw.Message.prototype */ {
 	/**
+	 * Check whether a message exists.
+	 *
+	 * Keep this in sync with Message::isDisabled() in PHP.
+	 *
+	 * @return {boolean}
+	 */
+	isDisabled: function () {
+		const message = this.map.get( this.key );
+		return message === null || message === '' || message === '-';
+	},
+
+	/**
 	 * Get parsed contents of the message.
 	 *
 	 * The default parser does simple $N replacements and nothing else.

@@ -245,7 +245,7 @@
 		} else if ( restrictions.length === 1 && restrictions[ 0 ].level === 'autoconfirmed' ) {
 			msg = mw.message( 'template-semiprotected' );
 		}
-		if ( !msg || !msg.exists() || msg.plain() === '' || msg.plain() === '-' ) {
+		if ( !msg || msg.isDisabled() ) {
 			// By default wrap protection levels in parentheses
 			msg = mw.message( 'parentheses' );
 		}
