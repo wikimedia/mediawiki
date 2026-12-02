@@ -81,7 +81,7 @@ class MainSlotRoleHandlerTest extends MediaWikiUnitTestCase {
 		$this->assertSame( $expected, $handler->getDefaultModel( $title ) );
 	}
 
-	public function provideContentModels() {
+	public static function provideContentModels() {
 		return [
 			[ NS_MAIN, 'Article', CONTENT_MODEL_WIKITEXT ],
 			[ 100, 'Other page', CONTENT_MODEL_TEXT ],
