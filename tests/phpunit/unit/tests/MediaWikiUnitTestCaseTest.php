@@ -251,7 +251,7 @@ class MediaWikiUnitTestCaseTest extends MediaWikiUnitTestCase {
 		$this->assertSame( $expectedHtml, $foundHtml );
 	}
 
-	public function provideHTMLAssertionHelperTrait() {
+	public static function provideHTMLAssertionHelperTrait() {
 		return [
 			'no selector in HTML' => [
 				'html' => '<div><p>Test</p></div>',
