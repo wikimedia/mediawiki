@@ -56,7 +56,8 @@
 			"Zeljko.filipin",
 			"Сербијана",
 			"לערי ריינהארט",
-			"아라"
+			"아라",
+			"Dragoniez"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|Kategorija|Kategorije|Kategorija}}",
@@ -2132,6 +2133,7 @@
 	"block-removal-reason-placeholder": "Upišite razlog",
 	"block-removal-confirm-yes": "Ukloni blokiranje",
 	"block-removal-confirm-no": "Odustani",
+	"block-removed": "Blokada je uklonjena.",
 	"unblockip": "Deblokiraj suradnika",
 	"unblockiptext": "Ovaj se obrazac koristi za vraćanje prava na pisanje prethodno blokiranoj IP adresi.",
 	"ipusubmit": "Ukloni ovaj blok",
@@ -2247,6 +2249,7 @@
 	"movepagetext-noredirectfixer": "Pomoću donjeg obrasca preimenovat ćete stranicu i premjestiti sve stare izmjene na novo ime. \nPod starim će naslovom ostati stranica koja automatski preusmjerava na novi naslov. \nBudite sigurni da ste provjerili [[Special:DoubleRedirects|dvostruka]] ili [[Special:BrokenRedirects|nevaljana preusmjeravanja]]. \nVi ste odgovorni za to da poveznice i dalje povezuju tamo gdje treba.\n\nImajte na umu da stranica <strong>neće</strong> biti premještena ako već postoji stranica s novim naslovom, osim ako se radi o stranici za preusmjeravanje koja nema nikakvih starih izmjena. \nTo znači da stranicu možete preimenovati u prethodno ime ako ste pogriješili te da ne možete pisati preko postojeće stranice. \n\n<strong>Napomena:</strong>\nOvo može biti drastična i neočekivana promjena kad su u pitanju popularne stranice; \nbudite sigurni da razumijete posljedice ove radnje prije nastavka.",
 	"movepagetalktext": "Ako kvačicom označite ovu kućicu, pripadajuća stranica za razgovor bit će automatski premještena na novo ime, osim ako tamo već postoji stranica za razgovor koja nije prazna.\n\nU tom ćete slučaju morati ručno premjestiti ili spojiti stranice, ako to želite.",
 	"moveuserpage-warning": "'''Upozorenje:''' Premještate suradničku stranicu. Imajte na umu da će stranica biti premještena, ali suradnik ''neće'' biti preimenovan.",
+	"moveusersubpage-warning": "<strong>Upozorenje:</strong> Premještate suradničku podstranicu. Ako objavljujete novi članak, obavezno u padajućem izborniku »{{int:newtitle}}« promijenite »{{ns:User}}« u »{{int:blanknamespace}}«.",
 	"movecategorypage-warning": "<strong>Upozorenje:</strong> Premjestit ćete stranicu kategorije. Imajte u vidu da će premještena biti samo ona, a stranice u staroj kategoriji <em>neće</em> biti prekategorizirane u novu kategoriju.",
 	"movenologintext": "Ako želite premjestiti stranicu morate biti [[Special:UserLogin|prijavljeni]].",
 	"movenotallowed": "Nemate pravo premještanja stranica.",
@@ -2718,6 +2721,7 @@
 	"watchlisttools-labels": "Upravljanje oznakama",
 	"watchlisttools-raw": "Uređivanje popisa praćenja",
 	"signature": "[[{{ns:user}}:$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
+	"signature-temp": "[[{{#special:Contributions}}/$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
 	"duplicate-defaultsort": "'''Upozorenje:''' Razvrstavanje po \"$2\" poništava ranije razvrstavanje po \"$1\".",
 	"duplicate-displaytitle": "<strong>Upozorenje:</strong> Pokaži naslov »$2« poništava prethodni naslov za pokazivanje »$1«.",
 	"restricted-displaytitle": "<strong>Upozorenje:</strong> Naslov za pokazivanje »$1« zanemaren je jer nije jednak stvarnom naslovu stranice.",

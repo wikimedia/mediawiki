@@ -14,7 +14,8 @@
 			"Tobi 406",
 			"Umherirrender",
 			"Vogone",
-			"XenonX3"
+			"XenonX3",
+			"IWL04"
 		]
 	},
 	"userrights": "Benutzerrechte",
@@ -255,7 +256,7 @@
 	"action-viewmyprivateinfo": "deine privaten Informationen einzusehen",
 	"action-editmyprivateinfo": "{{#FORMAL:deine|Ihre}} privaten Informationen zu bearbeiten",
 	"action-editcontentmodel": "das Inhaltsmodell einer Seite zu bearbeiten",
-	"action-createwithcontentmodel": "ein Seite mit einem Nicht-Standard-Inhaltsmodell zu erstellen",
+	"action-createwithcontentmodel": "eine Seite mit einem Nicht-Standard-Inhaltsmodell zu erstellen",
 	"action-managechangetags": "Markierungen zu erstellen und zu (de)aktivieren",
 	"action-applychangetags": "Markierungen zusammen mit {{#FORMAL:deinen|Ihren}} Änderungen anzuwenden",
 	"action-changetags": "beliebige Markierungen zu einzelnen Versionen und Logbucheinträgen hinzuzufügen und zu entfernen",

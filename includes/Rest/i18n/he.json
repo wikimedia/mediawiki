@@ -381,10 +381,5 @@
 	"rest-openapispec-genericerrorresponse-property-desc-reqId": "מזהה הבקשה. קיים רק עבור שגיאות שרת; יש לכלול אותו בעת דיווח השגיאה.",
 	"rest-openapispec-genericerrorresponse-property-desc-exception": "פרטים מובנים של החריג שגרם לשגיאה. קיימים רק כאשר הוויקי מוגדר להציג פרטי חריג.",
 	"rest-openapispec-genericerrorresponse-property-desc-errorCode": "קוד קריא על־ידי מכונה שמזהה את השגיאה. קיים רק עבור שגיאות מקומיות.",
-	"rest-openapispec-genericerrorresponse-property-desc-tracing": "מידע אבחוני על הבקשה, שימושי בעת דיווח על השגיאה. מכיל תמיד את \"module\", ויכול להכיל את \"request_id\"‏, \"method\"‏, \"uri\" ו־\"url\". תוכן העצם אינו חלק מחוזה ה־API ועשוי להשתנות בכל עת.",
-	"rest-item-single-value": "הפרמטר \"$1\" מזהה פריט יחיד, ואסור שיכיל את התו \"|\" או את התו U+001F.",
-	"rest-item-not-found": "הפריט המבוקש ($1) אינו קיים.",
-	"rest-item-invalid": "הפריט המבוקש ($1) אינו תקין.",
-	"rest-item-unavailable": "הפריט המבוקש ($1) אינו זמין.",
-	"rest-item-multiple-results": "נקודת הקצה מצאה יותר מפריט אחד עבור הבקשה. זוהי שגיאת תצורה בשרת."
+	"rest-openapispec-genericerrorresponse-property-desc-tracing": "מידע אבחוני על הבקשה, שימושי בעת דיווח על השגיאה. מכיל תמיד את \"module\", ויכול להכיל את \"request_id\"‏, \"method\"‏, \"uri\" ו־\"url\". תוכן העצם אינו חלק מחוזה ה־API ועשוי להשתנות בכל עת."
 }

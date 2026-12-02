@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Arystanbek"
+			"Arystanbek",
+			"Wikuiser"
 		]
 	},
 	"exif-imagewidth": "Ені",
@@ -117,7 +118,7 @@
 	"exif-gpsdatestamp": "GPS күн-айы",
 	"exif-gpsdifferential": "GPS сараланған дұрыстау",
 	"exif-jpegfilecomment": "JPEG файл пікірі",
-	"exif-keywords": "Пернетақталар",
+	"exif-keywords": "Кілтсөздер",
 	"exif-worldregioncreated": "Бұл суретте Әлем аймақтары түсірілген",
 	"exif-countrycreated": "Бұл суретте мемлекет түсірілген",
 	"exif-countrycodecreated": "Бұл суретте мемлекет коды түсірілген",
@@ -154,7 +155,7 @@
 	"exif-lens": "Линза қолданылған",
 	"exif-serialnumber": "Фотоаппараттың сериал нөмері",
 	"exif-cameraownername": "Фотоаппараттың иесі",
-	"exif-label": "Деңгей",
+	"exif-label": "Заттаңбасы",
 	"exif-datetimemetadata": "Метадеректерді соңғы рет түрлендірген мерзімі",
 	"exif-nickname": "Суреттің бейресми атауы",
 	"exif-rating": "Рейтинг (бесеуден)",
