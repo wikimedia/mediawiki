@@ -161,7 +161,7 @@ abstract class FormSpecialPage extends SpecialPage {
 	 * @param HTMLForm|null $form
 	 * @suppress PhanCommentParamWithoutRealParam Many implementations don't have $form
 	 * @return bool|string|array|Status As documented for HTMLForm::trySubmit.
-	 * @phpcs:enable MediaWiki.Commenting.FunctionComment.ExtraParamComment
+	 * @phpcs:enable
 	 */
 	abstract public function onSubmit( array $data /* HTMLForm $form = null */ );
 

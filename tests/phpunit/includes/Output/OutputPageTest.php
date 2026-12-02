@@ -61,7 +61,6 @@ class OutputPageTest extends MediaWikiIntegrationTestCase {
 
 	private const RSS_TEST_LINK = '<link rel="alternate" type="application/rss+xml" title="&quot;Test&quot; RSS feed" href="fake-link">';
 	private const ATOM_TEST_LINK = '<link rel="alternate" type="application/atom+xml" title="&quot;Test&quot; Atom feed" href="fake-link">';
-	// phpcs:enable
 
 	// Ensure that we don't affect the global ResourceLoader state.
 	protected function setUp(): void {
@@ -2811,7 +2810,6 @@ class OutputPageTest extends MediaWikiIntegrationTestCase {
 					. "});</script>"
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**
@@ -2892,7 +2890,6 @@ class OutputPageTest extends MediaWikiIntegrationTestCase {
 				'<link rel="stylesheet" href="/w/load.php?lang=en&amp;modules=user.styles&amp;only=styles&amp;version=94mvi">',
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

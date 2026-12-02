@@ -160,7 +160,6 @@ class SVGReaderTest extends \MediaWikiIntegrationTestCase {
         <ns5:type xmlns:ns5="http://purl.org/dc/elements/1.1/" rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
       </ns4:Work>
     </rdf:RDF>';
-		// phpcs:enable
 
 		$metadata = str_replace( "\r", '', $metadata ); // Windows compat
 		return [

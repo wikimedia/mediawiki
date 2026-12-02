@@ -97,7 +97,6 @@ class PNGHandlerTest extends MediaWikiMediaTestCase {
 				PNGHandler::METADATA_GOOD
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**

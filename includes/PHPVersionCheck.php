@@ -135,7 +135,7 @@ class PHPVersionCheck {
 			for details of which versions are compatible with prior versions of PHP.
 		</p>
 HTML;
-			// phpcs:enable Generic.Files.LineLength
+			// phpcs:enable
 			$this->triggerError(
 				$web,
 				$cliText
@@ -166,7 +166,7 @@ HTML;
 		for installing external libraries</a> on MediaWiki.org.
 		</p>
 HTML;
-			// phpcs:enable Generic.Files.LineLength
+			// phpcs:enable
 
 			$this->triggerError( $web, $cliText );
 		}

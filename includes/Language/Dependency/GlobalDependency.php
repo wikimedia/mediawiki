@@ -39,10 +39,10 @@ class GlobalDependency extends CacheDependency {
 		if ( $GLOBALS[$this->name] != $this->value ) {
 			if ( is_callable( $callback ) ) {
 				// @ silences "var_export does not handle circular references";
-				// phpcs:disable Generic.PHP.NoSilencedErrors.Discouraged
+				// phpcs:ignore Generic.PHP.NoSilencedErrors
 				$old = @var_export( $this->value, true );
+				// phpcs:ignore Generic.PHP.NoSilencedErrors
 				$new = @var_export( $GLOBALS[$this->name], true );
-				// phpcs:enable Generic.PHP.NoSilencedErrors.Discouraged
 				$callback( "Value of global {$this->name} changed from {$old} to {$new}" );
 			}
 			return true;

@@ -124,7 +124,6 @@ class EnumDefTest extends TypeDefTestCase {
 						'Values in PARAM_DEPRECATED_VALUES has bad type for "c": bool',
 						'Values in PARAM_DEPRECATED_VALUES has bad type for "f": string',
 						'Values in PARAM_DEPRECATED_VALUES has bad type for "g": ' . \stdClass::class,
-						// phpcs:enable
 						'PARAM_DEPRECATED_VALUES contains "x", which is not one of the enumerated values',
 					],
 					'allowedKeys' => [ 'Y', EnumDef::PARAM_DEPRECATED_VALUES, EnumDef::PARAM_INTERNAL_VALUES ],

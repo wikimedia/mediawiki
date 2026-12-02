@@ -621,7 +621,6 @@ text {
 			],
 
 		];
-		// phpcs:enable
 	}
 
 	/**

@@ -213,7 +213,6 @@ class SkinModuleTest extends ResourceLoaderTestCase {
 				],
 			],
 		];
-		// phpcs:enable
 	}
 
 	/**
