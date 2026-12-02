@@ -5,6 +5,19 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
+== MediaWiki 1.47.1 ==
+
+THIS IS NOT A RELEASE YET
+
+=== Changes since 1.47.0 ===
+* Localisation updates.
+* (T192727) User: Don't invalidate bot passwords on email change.
+* (T446667) Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* Rdbms: Handle null server in DatabaseMySQL::mysqlConnect().
+* (T446763) Do not use HttpHeader in PHPVersionCheck.
+
 == MediaWiki 1.47.0 ==
 
 === Changes since MediaWiki 1.47.0-rc.1 ===
