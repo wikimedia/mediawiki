@@ -384,6 +384,7 @@
 	"createacct-loggedin": "تاسې له پخوا څخه د {{GENDER:$1|$1}} په نوم ننوتلي ياست.",
 	"createacct-loggedin-continue-as": "{{GENDER:$1|$1}} په توگه دوام ورکړئ",
 	"createacct-loggedin-heading": "بل گڼون جوړول",
+	"createacct-ipblocked-text": "په {{SITENAME}} کې له دې وېب پتې څخه د گڼون پرجوړولو بنديز لگېدلی دی. دا په {{SITENAME}} کې د مخونو پر لوستلو او يا له مخکې څخه شته گڼون ته پر ننوتلو هېڅ اغېز نه پرېباسي.",
 	"createacct-ipblocked-details": "ډېری خلکو چې دا پيغام کتلی هېڅ ناسم کار يې نه دی کړی.\nد دې بنديز او د هغې د لرې کولو لپاره د لارښوونې د غوښتنې لپاره [$1 نور مالومات ترلاسه کړئ].",
 	"createacct-permerror-login": "بل گڼون ته ننوځئ",
 	"createacct-permerror-return": "له گڼون پرته دوام ورکړئ",

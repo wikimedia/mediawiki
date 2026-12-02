@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Pavanaja",
+			"Srf123",
 			"VASANTH S.N.",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
@@ -40,6 +41,7 @@
 	"config-optional-continue": "ನನ್ನಲ್ಲಿ ಹೆಚ್ಚಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
 	"config-license": "ಕೃತಿಸ್ವಾಮ್ಯ ಮತ್ತು ಪರವಾನಗಿ:",
 	"config-extensions": "ವಿಸ್ತರಣೆಗಳು",
+	"config-install-step-done": "ಮುಗಿಯಿತು",
 	"config-install-step-failed": "ವಿಫಲವಾಗಿದೆ",
 	"config-help": "ಸಹಾಯ",
 	"mainpagetext": "<strong>ಮೀಡಿಯಾವಿಕಿಯನ್ನು ಅಳವಡಿಸಲಾಗಿದೆ.</strong>",
