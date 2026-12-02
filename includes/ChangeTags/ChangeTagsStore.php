@@ -705,12 +705,17 @@ class ChangeTagsStore {
 
 	/**
 	 * Determine whether the given {@link Authority} may view the provided tag.
+	 * A user blocked sitewide may not view any restricted tags.
 	 *
 	 * @since 1.47
 	 */
 	public function canViewTag( string $tag, Authority $performer ): bool {
 		if ( !$this->isRestrictedTag( $tag ) ) {
 			return true;
+		}
+
+		if ( $performer->getBlock()?->isSitewide() ) {
+			return false;
 		}
 
 		$rights = $this->getRestrictedTagRights()[$tag] ?? [];

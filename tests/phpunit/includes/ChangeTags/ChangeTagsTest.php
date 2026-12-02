@@ -641,7 +641,12 @@ class ChangeTagsTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/** @dataProvider provideCanViewTag */
-	public function testCanViewTag( array $authorityRights, string $tag, bool $expectedReturnValue ): void {
+	public function testCanViewTag(
+		array $authorityRights,
+		string $tag,
+		bool $isBlocked,
+		bool $expectedReturnValue
+	): void {
 		$this->setRestrictedTags( [
 			'mw-private-hook-defined-tag' => [ 'suppress' ],
 			'mw-private-config-defined-tag' => [ 'patrol' ],
@@ -651,37 +656,77 @@ class ChangeTagsTest extends MediaWikiIntegrationTestCase {
 		] );
 		$changeTags = $this->getServiceContainer()->getChangeTagsStore();
 
-		$authority = $this->mockRegisteredAuthorityWithPermissions( $authorityRights );
+		if ( $isBlocked ) {
+			$block = $this->createMock( Block::class );
+			$block->method( 'isSitewide' )
+				->willReturn( true );
+			$authority = $this->mockUserAuthorityWithBlock(
+				$this->getTestUser()->getUserIdentity(),
+				$block,
+				$authorityRights
+			);
+		} else {
+			$authority = $this->mockRegisteredAuthorityWithPermissions( $authorityRights );
+		}
+
 		$this->assertSame( $expectedReturnValue, $changeTags->canViewTag( $tag, $authority ) );
 	}
 
 	public static function provideCanViewTag(): array {
 		return [
-			'Tag is not restricted' => [ 'authorityRights' => [], 'tag' => 'test-tag', 'expectedReturnValue' => true ],
+			'Tag is not restricted' => [
+				'authorityRights' => [],
+				'tag' => 'test-tag',
+				'isBlocked' => false,
+				'expectedReturnValue' => true,
+			],
 			'User has necessary right to view hook defined restricted tag' => [
 				'authorityRights' => [ 'suppress' ],
 				'tag' => 'mw-private-hook-defined-tag',
+				'isBlocked' => false,
 				'expectedReturnValue' => true,
 			],
 			'User has necessary right to view config defined restricted tag' => [
 				'authorityRights' => [ 'delete' ],
 				'tag' => 'mw-private-config-defined-tag',
+				'isBlocked' => false,
 				'expectedReturnValue' => true,
 			],
 			'Config overrides hook restrictions on conflict' => [
 				'authorityRights' => [ 'patrol' ],
 				'tag' => 'mw-private-config-defined-tag',
+				'isBlocked' => false,
 				'expectedReturnValue' => false,
 			],
 			'User lacks necessary right to view hook defined restricted tag' => [
 				'authorityRights' => [ 'patrol', 'delete' ],
 				'tag' => 'mw-private-hook-defined-tag',
+				'isBlocked' => false,
 				'expectedReturnValue' => false,
 			],
 			'Restricted tag absent from the map is visible to no-one' => [
 				'authorityRights' => [ 'suppress', 'patrol', 'delete' ],
 				'tag' => 'mw-private-undefined-tag',
+				'isBlocked' => false,
 				'expectedReturnValue' => false,
+			],
+			'User has necessary right to view hook defined restricted tag but is blocked' => [
+				'authorityRights' => [ 'suppress' ],
+				'tag' => 'mw-private-hook-defined-tag',
+				'isBlocked' => true,
+				'expectedReturnValue' => false,
+			],
+			'User has necessary right to view config defined restricted tag but is blocked' => [
+				'authorityRights' => [ 'delete' ],
+				'tag' => 'mw-private-config-defined-tag',
+				'isBlocked' => true,
+				'expectedReturnValue' => false,
+			],
+			'User is blocked but tag is not restricted' => [
+				'authorityRights' => [],
+				'tag' => 'test-tag',
+				'isBlocked' => true,
+				'expectedReturnValue' => true,
 			],
 		];
 	}
