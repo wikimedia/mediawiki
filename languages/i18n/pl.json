@@ -480,7 +480,7 @@
 	"userlogin-reauth-banner-editsitejscss-undelete": "<strong>Zamierzasz przywrócić stronę zawierającą kod JavaScript lub CSS używany wszędzie na stronie. Wpłynie to na wszystkie osoby odwiedzające tę wiki.</strong>",
 	"userlogin-reauth-banner-edituserjscss": "<strong>Publikujesz kod JavaScript lub CSS użytkownika</strong><br>\nPotwierdź, że to naprawdę Ty, aby kontynuować.",
 	"userlogin-reauth-banner-ChangeEmail": "<strong>Zamierzasz zmienić swój adres e-mail</strong><br>\nPotwierdź, że to naprawdę Ty, aby kontynuować.",
-	"userlogin-reauth-banner-generic": "<strong>Zamierzasz wykonać następującą potencjalnie niebezpiczną akcję: $1</strong><br>\nPotwierdź, że to naprawdę Ty, aby kontynuować.",
+	"userlogin-reauth-banner-generic": "<strong>Zamierzasz wykonać następującą potencjalnie niebezpieczną akcję: $1</strong><br>\nPotwierdź, że to naprawdę Ty, aby kontynuować.",
 	"userlogin-createanother": "Załóż nowe konto",
 	"createacct-loggedin": "Zalogowano już jako {{GENDER:$1|$1}}.",
 	"createacct-loggedin-continue-as": "Kontynuuj jako {{GENDER:$1|$1}}",
