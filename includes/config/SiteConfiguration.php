@@ -508,6 +508,10 @@ class SiteConfiguration {
 	 * @return array [ string|null $site, string|null $languageCode ]
 	 */
 	public function siteFromDB( $wiki ) {
+		if ( !in_array( $wiki, $this->getLocalDatabases(), true ) ) {
+			return [ null, null ];
+		}
+
 		// Allow override
 		$def = $this->getWikiParams( $wiki );
 		if ( $def['suffix'] !== null && $def['lang'] !== null ) {
