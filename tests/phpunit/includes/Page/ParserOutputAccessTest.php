@@ -70,7 +70,9 @@ class ParserOutputAccessTest extends ParserCacheTestBase {
 		return $html;
 	}
 
-	private function assertContainsHtml( $needle, $actual, $msg = '', $postproc = true ) {
+	private function assertContainsHtml(
+		string $needle, $actual, string $msg = '', bool $postproc = true
+	) {
 		$this->assertNotNull( $actual );
 
 		if ( $actual instanceof StatusValue ) {
@@ -1747,8 +1749,8 @@ class ParserOutputAccessTest extends ParserCacheTestBase {
 		$parserOptions1->setOption( 'includeDebugInfo', false );
 		$parserOptions1->enablePostproc();
 		$status = $access->getParserOutput( $page, $parserOptions1, $firstRev );
-		$this->assertContainsHtml( 'First', $status, false );
-		$this->assertContainsHtml( '<div class="mw-heading mw-heading2"><h2 id="First">First</h2><span class="mw-editsection">', $status, false );
+		$this->assertContainsHtml( 'First', $status, '', false );
+		$this->assertContainsHtml( '<div class="mw-heading mw-heading2"><h2 id="First">First</h2><span class="mw-editsection">', $status, '', false );
 		$this->assertNotEmpty( $calls );
 		$postproc = $calls[0];
 		$this->assertNotEquals( $notPostproc, $postproc, "Should use different caches" );
