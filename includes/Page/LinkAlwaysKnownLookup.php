@@ -151,7 +151,7 @@ class LinkAlwaysKnownLookup {
 			// The compute method writes back to the cache
 			$this->computeIsAlwaysKnownBatch( [ $page ] );
 
-			if ( ++$this->individualLookupsInRequest >= self::MAX_INDIVIDUAL_LOOKUPS_PER_REQ ) {
+			if ( ++$this->individualLookupsInRequest % self::MAX_INDIVIDUAL_LOOKUPS_PER_REQ === 0 ) {
 				$this->logger->warning(
 					__METHOD__ . ' was used more than {limit} times (value: {value}), use batching',
 					[

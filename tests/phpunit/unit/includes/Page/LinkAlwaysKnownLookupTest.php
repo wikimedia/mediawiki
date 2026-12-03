@@ -289,4 +289,13 @@ class LinkAlwaysKnownLookupTest extends MediaWikiUnitTestCase {
 
 		$lookup->isAlwaysKnown( $this->makeLink( NS_MAIN, 'Trigger' ) );
 	}
+
+	public function testWarnsOncePerMaxIndividualLookups(): void {
+		$lookup = $this->newLookup();
+		$this->logger->expects( $this->exactly( 2 ) )->method( 'warning' );
+
+		for ( $i = 0; $i < 149; $i++ ) {
+			$lookup->isAlwaysKnown( $this->makeLink( NS_MAIN, "Link_$i" ) );
+		}
+	}
 }
