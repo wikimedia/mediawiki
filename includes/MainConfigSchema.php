@@ -433,6 +433,13 @@ class MainConfigSchema {
 	/**
 	 * The URL path of the skins directory.
 	 *
+	 * This exists primarily to support developer setups that clone skin repos
+	 * outside the MediaWiki install path. This requires:
+	 *
+	 * 1. set $wgStyleDirectory
+	 * 2. expose this on your webserver if not already
+	 * 3. set $wgStylePath
+	 *
 	 * Defaults to "{$wgResourceBasePath}/skins".
 	 *
 	 * @since 1.3
