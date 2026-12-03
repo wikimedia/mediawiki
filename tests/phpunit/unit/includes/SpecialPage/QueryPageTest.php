@@ -100,6 +100,38 @@ class QueryPageTest extends MediaWikiUnitTestCase {
 		$this->assertCount( 1, $result );
 	}
 
+	public function testPassesThroughExtraFields() {
+		$testData = [
+			[
+				'qc_type' => 'TestQueryPage',
+				'qc_namespace' => 0,
+				'qc_title' => 'From',
+				'qc_value' => 42,
+				'qc_to_namespace' => 0,
+				'qc_to_title' => 'To',
+				'not_prefixed' => 'ignored',
+			]
+		];
+		$this->mockHttpRequest( json_encode( $testData ) );
+
+		$reflection = new ReflectionClass( $this->queryPage );
+		$method = $reflection->getMethod( 'reallyDoQueryExternal' );
+
+		$result = $method->invokeArgs( $this->queryPage, [ 10, 0 ] );
+
+		$this->assertEquals(
+			(object)[
+				'type' => 'TestQueryPage',
+				'namespace' => 0,
+				'title' => 'From',
+				'value' => 42,
+				'to_namespace' => 0,
+				'to_title' => 'To',
+			],
+			$result->fetchObject()
+		);
+	}
+
 	public function testHandlesEmptyResponse() {
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'Empty response' );
