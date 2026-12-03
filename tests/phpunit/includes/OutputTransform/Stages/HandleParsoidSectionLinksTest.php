@@ -111,7 +111,7 @@ class HandleParsoidSectionLinksTest extends OutputTransformStageTestBase {
 				'anchor' => '',
 			],
 		] );
-		$input = '<section id="a"><h2 id="foo">Foo</h2>Bar</section>';
+		$input = '<section id="a"><h2 id="foo" data-mw-wikitext="">Foo</h2>Bar</section>';
 
 		$expected = '<section id="a" aria-labelledby="foo"><div class="mw-heading mw-heading-1"><h2 id="foo">Foo</h2></div>Bar</section>';
 		$pOpts = ParserOptions::newFromAnon();
@@ -139,7 +139,7 @@ class HandleParsoidSectionLinksTest extends OutputTransformStageTestBase {
 		];
 
 		// Test that an existing heading <div> wrapper is reused (T357826)
-		$input = '<section id="a"><div class="mw-heading mw-heading2" id="b">prefix<h2 id="foo">Foo</h2>suffix</div>Bar</section>';
+		$input = '<section id="a"><div class="mw-heading mw-heading2" id="b">prefix<h2 id="foo" data-mw-wikitext="">Foo</h2>suffix</div>Bar</section>';
 		$expected = '<section id="a" aria-labelledby="foo"><div class="mw-heading mw-heading2" id="b">prefix<h2 id="foo">Foo</h2>!<a id="c">edit</a>!suffix</div>Bar</section>';
 		$pOpts = ParserOptions::newFromAnon();
 		yield 'Output with existing div: with links' => [
@@ -159,7 +159,7 @@ class HandleParsoidSectionLinksTest extends OutputTransformStageTestBase {
 		];
 
 		// Empty string isn't a valid id
-		$input = '<section id="a"><h2 id="">Foo</h2>Bar</section>';
+		$input = '<section id="a"><h2 id="" data-mw-wikitext="">Foo</h2>Bar</section>';
 		$expected = '<section id="a"><h2 id="">Foo</h2>Bar</section>';
 		$pOpts = ParserOptions::newFromAnon();
 		yield 'Heading with empty id is skipped' => [

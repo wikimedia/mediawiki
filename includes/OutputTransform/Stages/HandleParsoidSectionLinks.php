@@ -19,7 +19,6 @@ use Wikimedia\Parsoid\DOM\Node;
 use Wikimedia\Parsoid\Utils\DOMCompat;
 use Wikimedia\Parsoid\Utils\DOMTraverser;
 use Wikimedia\Parsoid\Utils\DOMUtils;
-use Wikimedia\Parsoid\Utils\WTUtils;
 
 /**
  * Add anchors and other heading formatting, and replace the section link placeholders.
@@ -38,20 +37,6 @@ class HandleParsoidSectionLinks extends ContentDOMTransformStage {
 	public function shouldRun( ParserOutput $po, ParserOptions $popts, array $options = [] ): bool {
 		// Only run this stage if it is parsoid content
 		return $po->getContentHolder()->isParsoidContent();
-	}
-
-	/**
-	 * Check if the heading has attributes that can only be added using HTML syntax.
-	 *
-	 * In the Parsoid default future, we might prefer only checking for stx=html.
-	 */
-	private static function isHtmlHeading( Element $h ): bool {
-		if ( $h->hasAttribute( 'data-mw-wikitext' ) ) {
-			return false;
-		}
-		// FIXME(T100856): stx info probably shouldn't be in data-parsoid
-		// but keep these here until the parser cache turns over.
-		return WTUtils::isLiteralHTMLNode( $h );
 	}
 
 	public function transformDOM(
@@ -107,7 +92,8 @@ class HandleParsoidSectionLinks extends ContentDOMTransformStage {
 			if ( $id === null ) {
 				return true;
 			}
-			if ( self::isHtmlHeading( $node ) ) {
+			$isHtmlHeading = !$node->hasAttribute( 'data-mw-wikitext' );
+			if ( $isHtmlHeading ) {
 				// This is a <h#> tag with attributes added using HTML syntax.
 				// Mark it with a class to make them easier to distinguish (T68637).
 				DOMCompat::getClassList( $node )->add( 'mw-html-heading' );
