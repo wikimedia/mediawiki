@@ -83,6 +83,7 @@ class CommentParserTest extends \MediaWikiIntegrationTestCase {
 			],
 		];
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'foowiki' ];
 		$this->setMwGlobals( 'wgConf', $conf );
 		$this->overrideConfigValues( [
 			MainConfigNames::Script => '/w/index.php',
@@ -304,6 +305,7 @@ class CommentParserTest extends \MediaWikiIntegrationTestCase {
 			],
 		];
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'foowiki' ];
 
 		$this->setMwGlobals( 'wgConf', $conf );
 		$this->overrideConfigValues( [
@@ -394,6 +396,7 @@ class CommentParserTest extends \MediaWikiIntegrationTestCase {
 			],
 		];
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'foowiki' ];
 		$this->setMwGlobals( 'wgConf', $conf );
 		$this->overrideConfigValues( [
 			MainConfigNames::Script => '/w/index.php',

@@ -582,6 +582,11 @@ class SiteConfiguration {
 			wfDeprecated( __METHOD__ . ' with non-string $wiki', '1.44' );
 		}
 		$wiki = (string)$wiki;
+
+		if ( !in_array( $wiki, $this->getLocalDatabases(), true ) ) {
+			return [ null, null ];
+		}
+
 		// Allow override
 		$def = $this->getWikiParams( $wiki );
 		if ( $def['suffix'] !== null && $def['lang'] !== null ) {
