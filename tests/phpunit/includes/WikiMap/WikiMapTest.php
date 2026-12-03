@@ -48,6 +48,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 			],
 		];
 		$wgConf->suffixes = [ 'wiki' ];
+		$wgConf->wikis = [ 'enwiki', 'ruwiki', 'nopathwiki' ];
 		$this->overrideConfigValues( [
 			MainConfigNames::LocalDatabases => [ 'enwiki', 'ruwiki', 'nopathwiki' ],
 		] );
@@ -101,6 +102,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 	public function testGetWiki_withGlobalsDifferentFromWgConf() {
 		global $wgConf;
 		$wgConf->suffixes = [ 'wiki' ];
+		$wgConf->wikis = [ 'enwiki', 'thiswiki' ];
 		$wgConf->settings = [
 			'wgServer' => [
 				'enwiki' => 'http://en.differ.test',

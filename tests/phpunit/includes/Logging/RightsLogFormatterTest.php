@@ -410,6 +410,7 @@ class RightsLogFormatterTest extends LogFormatterTestCase {
 			'wgArticlePath' => [ 'foowiki' => '/foo/$1' ],
 		];
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'foowiki' ];
 		$this->setMwGlobals( 'wgConf', $conf );
 
 		$row = $this->expandDatabaseRow( [
