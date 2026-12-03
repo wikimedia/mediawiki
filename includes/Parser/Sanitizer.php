@@ -1298,14 +1298,24 @@ class Sanitizer {
 		}
 	}
 
-	private static function hexCharReference( string $codepoint ): ?string {
-		$point = hexdec( $codepoint );
-		// hexdec() might return a float if the string is too long
-		if ( is_int( $point ) && self::validateCodepoint( $point ) ) {
-			return sprintf( '&#x%x;', $point );
-		} else {
+	/**
+	 * Parse a hexadecimal character reference string into a codepoint integer,
+	 * or return null if it exceeds the valid Unicode range (> U+10FFFF).
+	 */
+	private static function parseHexCodepoint( string $hex ): ?int {
+		$trimmed = ltrim( $hex, '0' );
+		if ( strlen( $trimmed ) > 6 ) {
 			return null;
 		}
+		return intval( $trimmed, 16 );
+	}
+
+	private static function hexCharReference( string $codepoint ): ?string {
+		$point = self::parseHexCodepoint( $codepoint );
+		if ( $point !== null && self::validateCodepoint( $point ) ) {
+			return sprintf( '&#x%x;', $point );
+		}
+		return null;
 	}
 
 	/**
@@ -1368,9 +1378,8 @@ class Sanitizer {
 			// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
 			return self::decodeChar( @intval( $matches[2] ) );
 		} elseif ( isset( $matches[3] ) ) {
-			$point = hexdec( $matches[3] );
-			// hexdec() might return a float if the string is too long
-			if ( !is_int( $point ) ) {
+			$point = self::parseHexCodepoint( $matches[3] );
+			if ( $point === null ) {
 				// Invalid character reference.
 				return \UtfNormal\Constants::UTF8_REPLACEMENT;
 			}
