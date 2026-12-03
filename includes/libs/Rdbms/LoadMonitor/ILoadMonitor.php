@@ -45,6 +45,9 @@ interface ILoadMonitor {
 	/**
 	 * Perform load ratio adjustment before deciding which server to use
 	 *
+	 * A server that is up and has a positive weight keeps a positive weight,
+	 * so it can still be used when all other servers are lagged or down.
+	 *
 	 * @param array<int,int|float> &$weightByServer Map of (server index => weight)
 	 */
 	public function scaleLoads( array &$weightByServer );
