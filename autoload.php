@@ -251,6 +251,7 @@ $wgAutoloadLocalClasses = [
 	'CleanupImages' => __DIR__ . '/maintenance/cleanupImages.php',
 	'CleanupInvalidDbKeys' => __DIR__ . '/maintenance/cleanupInvalidDbKeys.php',
 	'CleanupPageLang' => __DIR__ . '/maintenance/cleanupPageLang.php',
+	'CleanupPhantomFileRevisions' => __DIR__ . '/maintenance/cleanupPhantomFileRevisions.php',
 	'CleanupPreferences' => __DIR__ . '/maintenance/cleanupPreferences.php',
 	'CleanupSpam' => __DIR__ . '/maintenance/cleanupSpam.php',
 	'CleanupUploadStash' => __DIR__ . '/maintenance/cleanupUploadStash.php',
