@@ -799,6 +799,8 @@ abstract class Database implements Stringable, IDatabaseForOwner, IMaintainableD
 				'db.system' => $this->getType(),
 				'server.address' => $this->getServerName(),
 				'db.collection.name' => $writeTableName, # nulls filtered out
+				'org.wikimedia.db.cluster' => $this->getLBInfo( self::LB_CLUSTER_NAME ),
+				'org.wikimedia.db.role' => $this->replicationReporter->getTopologyRole(),
 			] );
 		}
 

@@ -31,7 +31,14 @@ use Wikimedia\Rdbms\Replication\ReplicationReporter;
 use Wikimedia\Rdbms\ServerInfo;
 use Wikimedia\Rdbms\TransactionManager;
 use Wikimedia\RequestTimeout\CriticalSectionScope;
+use Wikimedia\Telemetry\Clock;
+use Wikimedia\Telemetry\ExporterInterface;
 use Wikimedia\Telemetry\NoopTracer;
+use Wikimedia\Telemetry\ProbabilisticSampler;
+use Wikimedia\Telemetry\SpanContext;
+use Wikimedia\Telemetry\Tracer;
+use Wikimedia\Telemetry\TracerState;
+use Wikimedia\Telemetry\W3CTraceContextPropagator;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -835,6 +842,55 @@ class DatabaseTest extends TestCase {
 
 		$db->query( "SELECT 1", __METHOD__ );
 		$this->assertTrue( true, "No exception on next query" );
+	}
+
+	public static function provideQuerySpanClusterAndRoleAttributes() {
+		yield 'connection from a load balancer' => [
+			[
+				'lbInfo' => [ IDatabase::LB_CLUSTER_NAME => 's1' ],
+				'topologyRole' => IDatabase::ROLE_STREAMING_REPLICA,
+			],
+			's1',
+			IDatabase::ROLE_STREAMING_REPLICA,
+		];
+		yield 'connection without a load balancer' => [ [], null, null ];
+	}
+
+	/**
+	 * @dataProvider provideQuerySpanClusterAndRoleAttributes
+	 */
+	public function testQuerySpanClusterAndRoleAttributes(
+		array $dbOptions,
+		?string $expectedCluster,
+		?string $expectedRole
+	) {
+		$tracerState = new TracerState();
+		$tracer = new Tracer(
+			new Clock(),
+			new ProbabilisticSampler( 100 ),
+			$this->createMock( ExporterInterface::class ),
+			$tracerState,
+			new W3CTraceContextPropagator()
+		);
+		$rootSpan = $tracer->createRootSpan( 'root' )->start()->activate();
+
+		$db = new DatabaseTestHelper( __METHOD__, [ 'tracer' => $tracer ] + $dbOptions );
+		$db->query( 'SELECT 1', __METHOD__ );
+
+		$querySpans = array_values( array_filter(
+			$tracerState->getSpanContexts(),
+			static fn ( SpanContext $context ) => str_starts_with( $context->jsonSerialize()['name'], 'Database ' )
+		) );
+		$this->assertCount( 1, $querySpans );
+
+		$spanAttributes = [];
+		foreach ( $querySpans[0]->jsonSerialize()['attributes'] as $attribute ) {
+			$spanAttributes[$attribute['key']] = $attribute['value']['stringValue'] ?? null;
+		}
+		$this->assertSame( $expectedCluster, $spanAttributes['org.wikimedia.db.cluster'] ?? null );
+		$this->assertSame( $expectedRole, $spanAttributes['org.wikimedia.db.role'] ?? null );
+
+		$rootSpan->end();
 	}
 
 	public function testExpr() {

@@ -1048,7 +1048,10 @@ class LoadBalancer implements ILoadBalancerForOwner {
 				'logger' => $this->logger,
 				'errorLogger' => $this->errorLogger,
 				'trxProfiler' => $this->trxProfiler,
-				'lbInfo' => [ self::INFO_SERVER_INDEX => $i ] + $lbInfo
+				'lbInfo' => [
+					self::INFO_SERVER_INDEX => $i,
+					IDatabase::LB_CLUSTER_NAME => $this->clusterName,
+				] + $lbInfo
 			] ),
 			Database::NEW_UNCONNECTED
 		);

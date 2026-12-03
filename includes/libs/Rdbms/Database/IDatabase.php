@@ -85,6 +85,15 @@ interface IDatabase extends IReadableDatabase {
 	 */
 	public const LB_READ_ONLY_REASON = 'readOnlyReason';
 	/**
+	 * Field for getLBInfo()/setLBInfo(); name of the cluster (e.g. section) of the server
+	 *
+	 * The owner of the connection sets this field. This is a LoadBalancer, or a
+	 * SqlBagOStuff that uses a list of servers.
+	 *
+	 * @since 1.48
+	 */
+	public const LB_CLUSTER_NAME = 'clusterName';
+	/**
 	 * Alias to LB_TRX_ROUND_FNAME
 	 * @deprecated Since 1.44
 	 */

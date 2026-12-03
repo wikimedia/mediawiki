@@ -1668,6 +1668,7 @@ class SqlBagOStuff extends MediumSpecificBagOStuff {
 	private function getConnectionFromServerInfo( $shardIndex, array $server ) {
 		if ( !isset( $this->conns[$shardIndex] ) ) {
 			$server['logger'] = $this->logger;
+			$server['lbInfo'][IDatabase::LB_CLUSTER_NAME] = $this->serverTags[$shardIndex];
 			// Always use autocommit mode, even if DBO_TRX is configured
 			$server['flags'] ??= 0;
 			$server['flags'] &= ~( IDatabase::DBO_TRX | IDatabase::DBO_DEFAULT );

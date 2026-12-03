@@ -9,6 +9,7 @@ use Wikimedia\Rdbms\Database;
 use Wikimedia\Rdbms\DatabaseDomain;
 use Wikimedia\Rdbms\DBConnRef;
 use Wikimedia\Rdbms\DBReadOnlyRoleError;
+use Wikimedia\Rdbms\IDatabase;
 use Wikimedia\Rdbms\IMaintainableDatabase;
 use Wikimedia\Rdbms\LoadBalancer;
 use Wikimedia\Rdbms\LoadMonitorNull;
@@ -725,6 +726,12 @@ class LoadBalancerTest extends MediaWikiIntegrationTestCase {
 			'clusterName' => 'xx'
 		] );
 		$this->assertSame( 'xx', $lb1->getClusterName() );
+		$this->assertSame(
+			'xx',
+			$lb1->getConnection( DB_PRIMARY )->getLBInfo( IDatabase::LB_CLUSTER_NAME ),
+			'Connections know the cluster name of their load balancer'
+		);
+		$lb1->closeAll( __METHOD__ );
 
 		$lb2 = new LoadBalancer( [
 			'servers' => [ $this->makeServerConfig() ],
@@ -734,6 +741,12 @@ class LoadBalancerTest extends MediaWikiIntegrationTestCase {
 			'clusterName' => null
 		] );
 		$this->assertSame( 'testhost', $lb2->getClusterName() );
+		$this->assertSame(
+			'testhost',
+			$lb2->getConnection( DB_PRIMARY )->getLBInfo( IDatabase::LB_CLUSTER_NAME ),
+			'Connections know the fallback cluster name of their load balancer'
+		);
+		$lb2->closeAll( __METHOD__ );
 	}
 
 	public function testShuffleSharding() {
