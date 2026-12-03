@@ -301,12 +301,12 @@ class ApiQueryImageInfo extends ApiQueryBase {
 	/**
 	 * From parameters, construct a 'scale' array
 	 * @param array $params Parameters passed to api.
-	 * @return array|null Key-val array of 'width' and 'height', or null
+	 * @return array{width?: int, height?: int}|null Key-val array of 'width' and 'height', or null
 	 */
 	public function getScale( $params ) {
-		if ( $params['urlwidth'] != -1 ) {
+		if ( $params['urlwidth'] > 0 ) {
 			return [ 'width' => $params['urlwidth'], 'height' => $params['urlheight'] ];
-		} elseif ( $params['urlheight'] != -1 ) {
+		} elseif ( $params['urlheight'] > 0 ) {
 			// Height is specified but width isn't
 			// Don't set $scale['width']; this signals mergeThumbParams() to fill it with the image's width
 			return [ 'height' => $params['urlheight'] ];
@@ -323,7 +323,7 @@ class ApiQueryImageInfo extends ApiQueryBase {
 	 * We do this later than getScale, since we need the image
 	 * to know which handler, since handlers can make their own parameters.
 	 * @param File $image Image that params are for.
-	 * @param array|null $thumbParams Thumbnail parameters from getScale
+	 * @param array{width?: int, height?: int}|null $thumbParams Thumbnail parameters from getScale
 	 * @param string $otherParams String of otherParams (iiurlparam).
 	 * @return array|null Array of parameters for transform.
 	 */
@@ -821,6 +821,14 @@ class ApiQueryImageInfo extends ApiQueryBase {
 
 	/** @inheritDoc */
 	public function getAllowedParams() {
+		$thumbnailSteps = $this->getConfig()->get( MainConfigNames::ThumbnailSteps );
+		if ( $thumbnailSteps ) {
+			$maxWidth = max( $thumbnailSteps );
+		} else {
+			$imageLimits = $this->getConfig()->get( MainConfigNames::ImageLimits );
+			$maxWidth = max( array_column( $imageLimits, 0 ) );
+		}
+
 		return [
 			'prop' => [
 				ParamValidator::PARAM_ISMULTI => true,
@@ -844,6 +852,8 @@ class ApiQueryImageInfo extends ApiQueryBase {
 			'urlwidth' => [
 				ParamValidator::PARAM_TYPE => 'integer',
 				ParamValidator::PARAM_DEFAULT => -1,
+				IntegerDef::PARAM_MIN => -1,
+				IntegerDef::PARAM_MAX => $maxWidth,
 				ApiBase::PARAM_HELP_MSG => [
 					'apihelp-query+imageinfo-param-urlwidth',
 					self::TRANSFORM_LIMIT,
@@ -851,7 +861,8 @@ class ApiQueryImageInfo extends ApiQueryBase {
 			],
 			'urlheight' => [
 				ParamValidator::PARAM_TYPE => 'integer',
-				ParamValidator::PARAM_DEFAULT => -1
+				ParamValidator::PARAM_DEFAULT => -1,
+				IntegerDef::PARAM_MIN => -1,
 			],
 			'metadataversion' => [
 				ParamValidator::PARAM_TYPE => 'string',
