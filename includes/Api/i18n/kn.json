@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Kamalaksha",
+			"Srf123",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
 	},
@@ -10,6 +11,7 @@
 	"apihelp-block-param-nocreate": "ಖಾತೆ ರಚನೆ ತಡೆಹಿಡಿಯಿರಿ.",
 	"apihelp-edit-param-sectiontitle": "<var>$1section=new</var> ಬಳಸುವಾಗ ಹೊಸ ವಿಭಾಗದ ತಲೆಬರಹ.",
 	"apihelp-edit-param-minor": "ಇದನ್ನು ಚುಟುಕಾದ ಸಂಪಾದನೆಯೆಂದು ಗುರುತಿಸು",
+	"apihelp-feedcontributions-param-newonly": "ಪುಟಗಳ ರಚನೆಯ ಸಂಪಾದನೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ.",
 	"apihelp-feedcontributions-param-hideminor": "ಚುಟುಕು ಸಂಪಾದನೆಗಳನ್ನು ಅಡಗಿಸು.",
 	"apihelp-feedcontributions-param-showsizediff": "ಆವೃತ್ತಿಗಳ ನಡುವಿನ ಗಾತ್ರದ ಅಂತರವನ್ನು ತೋರಿಸು.",
 	"apihelp-feedrecentchanges-param-hideminor": "ಚುಟುಕು ಬದಲಾವಣೆಗಳನ್ನು ಅಡಗಿಸು.",
@@ -23,5 +25,7 @@
 	"apihelp-login-param-password": "ಪ್ರವೇಶಪದ.",
 	"apihelp-login-example-login": "ಲಾಗ್ ಇನ್.",
 	"apihelp-move-param-noredirect": "ಪುನರ್ನಿರ್ದೇಶನವನ್ನು ರಚಿಸಬೇಡ.",
-	"apihelp-query+watchlist-paramvalue-type-external": "ಬಾಹ್ಯ ಬದಲಾವಣೆಗಳು"
+	"apihelp-query+watchlist-paramvalue-type-external": "ಬಾಹ್ಯ ಬದಲಾವಣೆಗಳು",
+	"apihelp-query+watchlist-paramvalue-type-new": "ಪುಟ ರಚನೆಗಳು.",
+	"apierror-assertbotfailed": "ನಿಮಗೆ <code>bot</code> ಹಕ್ಕಿಲ್ಲ, ಆದ್ದರಿಂದ ಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಿಲ್ಲ."
 }

@@ -148,7 +148,7 @@
 	"rest-param-desc-html-input-language": "HTML 输入转换语言",
 	"rest-param-desc-html-output-stash": "HTML 输出渲染器存储",
 	"rest-param-desc-html-output-flavor": "HTML 输出渲染器风格",
-	"rest-param-desc-page-content-title": "页面标题。要设置标题格式，请将空格替换为下划线，然后对结果进行 URL 编码（例如：Steller%27s_jay）。在 API 沙箱中，请将空格替换为下划线，但不要进行 URL 编码（例如：Steller's_jay）。",
+	"rest-param-desc-page-content-title": "页面标题。要设置标题格式，请将空格替换为下划线，然后对结果进行 URL 编码（例如：Steller%27s_jay）。在 API 沙箱中，请将空格替换为下划线，但不要进行 URL 编码（例如：Steller's_jay）。要改用页面 ID，请在文本前加上 URL 编码的“#”字符（例如：%2312345）。",
 	"rest-param-desc-page-content-redirect": "指定是否应跟踪重定向，例如跟踪常用页面别名或页面已移动的情况。默认值为 `true`。",
 	"rest-param-desc-source": "采用 content_model 属性指定格式的页面内容",
 	"rest-param-desc-comment": "编辑页面的原因。要允许服务器填写评论，请使用“comment: null”。",
