@@ -216,7 +216,10 @@ class BitmapHandler extends TransformationalImageHandler {
 
 				// We optimize the output, but -optimize is broken,
 				// use optimizeTransparency instead (T13822). Version >= IM 6.3.5
-				$animation_post = [ '-fuzz', '5%', '-layers', 'optimizeTransparency' ];
+				// But only for gif - T447068
+				$animation_post = $params['mimeType'] === 'image/gif'
+					? [ '-fuzz', '5%', '-layers', 'optimizeTransparency' ]
+					: [];
 			}
 			if ( $params['mimeType'] === 'image/gif' &&
 				$params['interlace'] && !$this->isAnimatedImage( $image )
