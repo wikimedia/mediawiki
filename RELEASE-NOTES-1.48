@@ -50,6 +50,11 @@ For notes on 1.47.x and older releases, see HISTORY.
 * $wgWatchUserPageOnAccountCreation controls whether newly created accounts
   watch their own user page and user talk page. Defaults to true (the previous
   behavior).
+* (T431093) Added $wgSiteLookup, which provides a list of connected wikis to
+  FileImporter and Wikibase, for example when populating the interface for
+  editing site links.  System administrators can provide a SiteLookup directly,
+  for example a HashSiteStore for small wiki farms with a static list of sites,
+  or a factory object with the information needed to start a service.
 * (T398151) Added $wgLogParamsMigrationStage, which controls whether new
   log entries store their parameters (log_params) as JSON (SCHEMA_COMPAT_NEW)
   or as serialized PHP (SCHEMA_COMPAT_OLD, the default and previous behavior).
@@ -348,6 +353,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   warnings. Use RecentChangeLookup::getRecentChangeByRevision() instead.
 * RevisionStore::getRcIdIfUnpatrolled() has been deprecated without a
   direct replacement
+* The sites and site_identifiers tables have been deprecated and will be removed
+  in the next version of MediaWiki.  Use $wgSiteLookup instead.
 * MediaWiki\Linker\LinkTarget has been moved to MediaWiki\Title\LinkTarget.
   The old name is kept as a deprecated alias.
 * SpecialVersion::getVersion() has been deprecated. Use

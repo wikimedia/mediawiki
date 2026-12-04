@@ -2652,9 +2652,11 @@ return [
 
 		if ( $siteLookupConfig === [] ) {
 			return $services->getSiteStore();
+		} elseif ( $siteLookupConfig instanceof SiteLookup ) {
+			return $siteLookupConfig;
+		} else {
+			return $services->getObjectFactory()->createObject( $siteLookupConfig );
 		}
-
-		return $services->getObjectFactory()->createObject( $siteLookupConfig );
 	},
 
 	'SiteSanitizer' => static function ( MediaWikiServices $services ): SiteSanitizer {
