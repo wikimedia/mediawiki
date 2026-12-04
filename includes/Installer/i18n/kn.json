@@ -3,7 +3,8 @@
 		"authors": [
 			"Pavanaja",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"config-title": "ಮೀಡಿಯಾವಿಕಿ ಆವೃತ್ತಿ $1 ರ ಅನುಸ್ಥಾಪನೆ",
@@ -40,6 +41,7 @@
 	"config-optional-continue": "ನನ್ನಲ್ಲಿ ಹೆಚ್ಚಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.",
 	"config-license": "ಕೃತಿಸ್ವಾಮ್ಯ ಮತ್ತು ಪರವಾನಗಿ:",
 	"config-extensions": "ವಿಸ್ತರಣೆಗಳು",
+	"config-install-step-done": "ಮುಗಿಯಿತು",
 	"config-install-step-failed": "ವಿಫಲವಾಗಿದೆ",
 	"config-help": "ಸಹಾಯ",
 	"mainpagetext": "<strong>ಮೀಡಿಯಾವಿಕಿಯನ್ನು ಅಳವಡಿಸಲಾಗಿದೆ.</strong>",

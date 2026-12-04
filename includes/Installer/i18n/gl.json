@@ -307,7 +307,7 @@
 	"config-nofile": "Non se puido atopar o ficheiro \"$1\". Se cadra, foi borrado.",
 	"config-extension-link": "Sabía que o seu wiki soporta [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Extensions extensións]?\n\nPode explorar as [https://www.mediawiki.org/wiki/Special:MyLanguage/Category:Extensions_by_category extensións por categoría].",
 	"config-skins-screenshots": "$1 (capturas de pantalla: $2)",
-	"config-extensions-requires": "$1 (require $2)",
+	"config-extensions-requires": "$1 (necesita $2)",
 	"config-screenshot": "captura de pantalla",
 	"config-extension-not-found": "Non se poido atopar o ficheiro de rexistro para a extensión \"$1\"",
 	"config-extension-dependency": "Produciuse un erro de dependencias mentres se instalaba a extensión \"$1\": $2",
