@@ -210,6 +210,24 @@ class EnhancedChangesListTest extends MediaWikiLangTestCase {
 		$this->assertCount( 1, $matches[0] );
 	}
 
+	public function testGroupedLineShowsNumberOfWatchingUsersWithTooltip(): void {
+		$enhancedChangesList = $this->newEnhancedChangesList();
+		$enhancedChangesList->beginRecentChangesList();
+
+		$recentChange1 = $this->getEditChange( '20131103092153', 'Cat' );
+		$recentChange1->numberofWatchingusers = 3;
+		$enhancedChangesList->recentChangesLine( $recentChange1, false );
+
+		$recentChange2 = $this->getEditChange( '20131103092253', 'Cat' );
+		$recentChange2->numberofWatchingusers = 3;
+		$enhancedChangesList->recentChangesLine( $recentChange2, false );
+
+		$html = $enhancedChangesList->endRecentChangesList();
+
+		$this->assertMatchesRegularExpression( '/<abbr class="mw-changeslist-watching-users" title="[^"]+">\[3\]<\/abbr>/', $html );
+		$this->assertStringNotContainsString( '&lt;abbr', $html );
+	}
+
 	public function testGroupedLineDoesNotShowLabelsWhenDisabled(): void {
 		$this->overrideConfigValue( MainConfigNames::EnableWatchlistLabels, false );
 

@@ -162,6 +162,11 @@ class OldChangesListTest extends MediaWikiLangTestCase {
 
 		$line = $oldChangesList->recentChangesLine( $recentChange, false, 1 );
 		$this->assertMatchesRegularExpression( "/(number-of-watching-users-for-recent-changes: 100)/", $line );
+		$this->assertStringContainsString(
+			'<abbr class="mw-changeslist-watching-users" title="(rc-watching-users-tooltip: 100)">' .
+				'(number-of-watching-users-for-recent-changes: 100)</abbr>',
+			$line
+		);
 	}
 
 	public function testRecentChangesLine_watchlistCssClass() {

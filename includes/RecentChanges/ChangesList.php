@@ -859,8 +859,15 @@ class ChangesList extends ContextSource {
 				$this->getLanguage()->getCode()
 			),
 			function () use ( $count ) {
-				return $this->msg( 'number-of-watching-users-for-recent-changes' )
-					->numParams( $count )->escaped();
+				return Html::element(
+					'abbr',
+					[
+						'class' => 'mw-changeslist-watching-users',
+						'title' => $this->msg( 'rc-watching-users-tooltip' )->numParams( $count )->text(),
+					],
+					$this->msg( 'number-of-watching-users-for-recent-changes' )
+						->numParams( $count )->text()
+				);
 			}
 		);
 	}

@@ -1234,6 +1234,7 @@
 	"unpatrolledletter": "!",
 	"rc-change-size": "$1",
 	"rc-change-size-new": "$1 {{PLURAL:$1|byte|bytes}} after change",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|user is|users are}} watching this page",
 	"newsectionsummary": "/* $1 */ new section",
 	"rc-old-title": "originally created as \"$1\"",
 	"recentchangeslinked": "Related changes",

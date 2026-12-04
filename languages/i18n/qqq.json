@@ -1519,6 +1519,7 @@
 	"unpatrolledletter": "{{optional}}\n\nUsed in {{msg-mw|Recentchanges-label-legend}}, meaning \"unpatrolled\".\n\n{{Rc single letters}}",
 	"rc-change-size": "{{optional}}\nDoes not work under $wgMiserMode ([[mwr:48986|r48986]]).\n\nParameters:\n* $1 - size of diff",
 	"rc-change-size-new": "Tooltip when hovering a change list diff size. Parameters:\n* $1 - the resulting new size (in bytes)",
+	"rc-watching-users-tooltip": "Tooltip when hovering the number of users watching a page, shown in square brackets in recent changes and the watchlist when $wgRCShowWatchingUsers is enabled.\n\nParameters:\n* $1 - number of users who are watching the page\n\nSee also:\n* {{msg-mw|number-of-watching-users-for-recent-changes}}",
 	"newsectionsummary": "Default summary when adding a new section to a page. Parameters:\n* $1 - section title",
 	"rc-old-title": "Text that shows the original title of a page, $1 is the original title text",
 	"recentchangeslinked": "{{doc-special|RecentChangesLinked}}\nSee also:\n* {{msg-mw|Recentchangeslinked}}\n* {{msg-mw|Accesskey-t-recentchangeslinked}}\n* {{msg-mw|Tooltip-t-recentchangeslinked}}",
