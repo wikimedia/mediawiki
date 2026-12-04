@@ -6,8 +6,8 @@
 	position: absolute;
 	top: 0;
 	right: 0;
-	height: 100%;
-	width: 100%;
+	width: @size-full;
+	height: @size-full;
 	/* Avoid horizontal scrollbar on fade in and on fade out */
 	overflow: hidden;
 	pointer-events: none;
@@ -26,12 +26,11 @@
 .mw-notification-area {
 	top: 0;
 	right: 0;
-	/* Padding on all sides so drop shadows aren't cut by overflow: hidden */
-	padding: 1em;
 	width: 20em;
+	/* Padding on all sides so drop shadows aren't cut by overflow: hidden */
+	padding: @spacing-100;
 	line-height: 1.35;
 	// Original value from 13y ago was `10000`. Keep it that way to avoid conflicts.
-
 	z-index: ( @z-index-top + 1 );
 }
 
@@ -63,7 +62,7 @@
 }
 
 .mw-notification-title {
-	font-weight: bold;
+	font-weight: @font-weight-bold;
 }
 
 .mw-notification.mw-notification-type-warn {
