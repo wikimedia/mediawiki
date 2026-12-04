@@ -94,7 +94,9 @@
 		top: auto;
 		bottom: 0;
 		left: 0;
-		width: auto;
+		box-sizing: @box-sizing-base;
+		width: @size-full;
+		max-height: @size-half;
 	}
 
 	// Override the `top` that skins set for the layout mode.
@@ -103,7 +105,16 @@
 	}
 
 	.mw-notification {
+		box-sizing: @box-sizing-base;
+		width: 80%;
+		margin: 0 10% @spacing-125;
+		padding: @spacing-75 @spacing-100;
+		text-align: center;
 		transform: translateY( @transition-offset-notification );
+
+		&-content {
+			font-size: @font-size-small;
+		}
 	}
 
 	.mw-notification-visible {
