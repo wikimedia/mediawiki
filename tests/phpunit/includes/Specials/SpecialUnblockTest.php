@@ -234,7 +234,104 @@ class SpecialUnblockTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( 'mw-input-wpName', $html );
 	}
 
-	private function placeBlock( UserIdentity $target, array $options ): void {
+	public static function provideUnblockDeferredBlockById(): array {
+		return [
+			'Normal deferred block' => [ [] ],
+			'Hidden deferred block' => [ [ 'isHideBlock' => true ] ],
+			'Deferred block hiding the user' => [ [ 'isHideUser' => true ] ],
+		];
+	}
+
+	/**
+	 * Regression test for T446856.
+	 *
+	 * @dataProvider provideUnblockDeferredBlockById
+	 */
+	public function testUnblockDeferredBlockById( array $blockOptions ) {
+		$this->overrideConfigValue( MainConfigNames::EnableMultiBlocks, true );
+		$this->setGroupPermissions( 'sysop', 'deferredblock', true );
+		$target = $this->getTestUser()->getUserIdentity();
+		$block = $this->placeBlock( $target, [ 'isDeferred' => true ] + $blockOptions );
+		$performer = $this->getTestUser( [ 'sysop', 'suppress' ] )->getUser();
+
+		[ $getHtml, ] = $this->executeSpecialPage( "#{$block->getId()}", null, 'qqx', $performer );
+		$this->assertStringContainsString( '(unblock-deferred-notice)', $getHtml );
+		$this->assertStringContainsString( 'mw-input-wpName', $getHtml );
+
+		$request = new FauxRequest( [
+			'wpTarget' => "#{$block->getId()}",
+			'wpReason' => 'Some reason',
+		], true );
+		[ $html, ] = $this->executeSpecialPage( 'NonexistentUser', $request, 'qqx', $performer );
+
+		$this->assertStringContainsString( "(unblocked-id: &#35;{$block->getId()})", $html );
+		$this->assertNull(
+			$this->getServiceContainer()->getDatabaseBlockStore()->newFromID(
+				$block->getId(), true, false, true
+			)
+		);
+	}
+
+	public function testUnblockDeferredBlockByIdAlongsideOtherBlock() {
+		$this->overrideConfigValue( MainConfigNames::EnableMultiBlocks, true );
+		$this->setGroupPermissions( 'sysop', 'deferredblock', true );
+		$target = $this->getTestUser()->getUserIdentity();
+		$normalBlock = $this->placeBlock( $target, [] );
+		$deferredBlock = $this->placeBlock( $target, [ 'isDeferred' => true ] );
+
+		$request = new FauxRequest( [
+			'wpTarget' => "#{$deferredBlock->getId()}",
+			'wpReason' => 'Some reason',
+		], true );
+		[ $html, ] = $this->executeSpecialPage(
+			'NonexistentUser', $request, 'qqx', $this->getTestSysop()->getUser()
+		);
+
+		$blockStore = $this->getServiceContainer()->getDatabaseBlockStore();
+		$this->assertStringContainsString( "(unblocked-id: &#35;{$deferredBlock->getId()})", $html );
+		$this->assertNull( $blockStore->newFromID( $deferredBlock->getId(), true, false, true ) );
+		$this->assertNotNull( $blockStore->newFromID( $normalBlock->getId(), true ) );
+	}
+
+	public static function provideDeferredBlockByIdWithoutPermission(): array {
+		return [
+			'Without deferredblock right' => [ [], false, true ],
+			'Hidden deferred block without hideuser right' => [ [ 'isHideBlock' => true ], true, false ],
+		];
+	}
+
+	/** @dataProvider provideDeferredBlockByIdWithoutPermission */
+	public function testDeferredBlockByIdWithoutPermission(
+		array $blockOptions,
+		bool $canSeeDeferred,
+		bool $canHideUser
+	) {
+		$this->overrideConfigValue( MainConfigNames::EnableMultiBlocks, true );
+		$this->setGroupPermissions( 'sysop', 'deferredblock', $canSeeDeferred );
+		$this->setGroupPermissions( 'sysop', 'hideuser', $canHideUser );
+		$target = $this->getTestUser()->getUserIdentity();
+		$block = $this->placeBlock( $target, [ 'isDeferred' => true ] + $blockOptions );
+		$performer = $this->getTestSysop()->getUser();
+
+		[ $getHtml, ] = $this->executeSpecialPage( "#{$block->getId()}", null, 'qqx', $performer );
+		$this->assertStringNotContainsString( 'unblock-deferred-notice', $getHtml );
+		$this->assertStringNotContainsString( 'mw-input-wpName', $getHtml );
+
+		$request = new FauxRequest( [
+			'wpTarget' => "#{$block->getId()}",
+			'wpReason' => 'Some reason',
+		], true );
+		[ $postHtml, ] = $this->executeSpecialPage( 'NonexistentUser', $request, 'qqx', $performer );
+
+		$this->assertStringContainsString( 'ipb_cant_unblock', $postHtml );
+		$this->assertNotNull(
+			$this->getServiceContainer()->getDatabaseBlockStore()->newFromID(
+				$block->getId(), true, false, true
+			)
+		);
+	}
+
+	private function placeBlock( UserIdentity $target, array $options ): DatabaseBlock {
 		$status = $this->getServiceContainer()->getBlockUserFactory()->newBlockUser(
 			$target,
 			new UltimateAuthority( $this->getTestUser( [ 'sysop' ] )->getUser() ),
@@ -243,5 +340,6 @@ class SpecialUnblockTest extends SpecialPageTestBase {
 			$options
 		)->placeBlock( BlockUser::CONFLICT_NEW );
 		$this->assertStatusGood( $status );
+		return $status->getValue();
 	}
 }

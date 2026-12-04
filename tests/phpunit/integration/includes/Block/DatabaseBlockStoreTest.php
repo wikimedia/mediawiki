@@ -314,6 +314,7 @@ class DatabaseBlockStoreTest extends MediaWikiIntegrationTestCase {
 		// Deferred blocks are excluded by default
 		$this->assertNull( $blockStore->newFromID( $block->getId() ) );
 		$this->assertSame( [], $blockStore->newListFromTarget( $target ) );
+		$this->assertSame( [], $blockStore->newListFromTarget( "#{$block->getId()}" ) );
 		$this->assertSame( [], $blockStore->newListFromConds( [ 'bl_id' => $block->getId() ] ) );
 
 		$loadedBlock = $blockStore->newFromID( $block->getId(), false, false, true );
@@ -323,6 +324,17 @@ class DatabaseBlockStoreTest extends MediaWikiIntegrationTestCase {
 		$this->assertCount(
 			1,
 			$blockStore->newListFromTarget( $target, null, false, DatabaseBlockStore::AUTO_ALL, true )
+		);
+		$idTargetBlocks = $blockStore->newListFromTarget(
+			"#{$block->getId()}", null, false, DatabaseBlockStore::AUTO_SPECIFIED, true
+		);
+		$this->assertCount( 1, $idTargetBlocks );
+		$this->assertSame( $block->getId(), $idTargetBlocks[0]->getId() );
+		$this->assertSame(
+			[],
+			$blockStore->newListFromTarget(
+				"#{$block->getId()}", null, false, DatabaseBlockStore::AUTO_NONE, true
+			)
 		);
 
 		$this->assertTrue( $blockStore->materializeDeferredBlock( $loadedBlock ) );

@@ -75,13 +75,20 @@ class UnblockUserTest extends MediaWikiIntegrationTestCase {
 
 	public static function provideUnblockDeferredBlock(): array {
 		return [
-			'Deferred block' => [ [], 'deferredblock' ],
-			'Hidden deferred block' => [ [ 'hideBlock' => true ], 'suppress' ],
+			'Deferred block' => [ [], 'deferredblock', false ],
+			'Hidden deferred block' => [ [ 'hideBlock' => true ], 'suppress', false ],
+			'Deferred block by ID' => [ [], 'deferredblock', true ],
+			'Hidden deferred block by ID' => [ [ 'hideBlock' => true ], 'suppress', true ],
+			'Deferred block hiding the user by ID' => [ [ 'hideName' => true ], 'suppress', true ],
 		];
 	}
 
 	/** @dataProvider provideUnblockDeferredBlock */
-	public function testUnblockDeferredBlock( array $blockParams, string $expectedLogType ): void {
+	public function testUnblockDeferredBlock(
+		array $blockParams,
+		string $expectedLogType,
+		bool $byId
+	): void {
 		$performer = $this->getTestUser( [ 'sysop', 'suppress' ] )->getUser();
 		$block = $this->blockStore->insertBlockWithParams( [
 			'targetUser' => $this->user,
@@ -89,8 +96,9 @@ class UnblockUserTest extends MediaWikiIntegrationTestCase {
 			'deferred' => true,
 		] + $blockParams );
 
+		$target = $byId ? "#{$block->getId()}" : $this->user;
 		$status = $this->unblockUserFactory->newUnblockUser(
-			$this->user,
+			$target,
 			$performer,
 			'test'
 		)->unblock();
@@ -106,18 +114,32 @@ class UnblockUserTest extends MediaWikiIntegrationTestCase {
 			->assertResultSet( [ [ $expectedLogType, 'unblock' ] ] );
 	}
 
-	public function testUnblockDeferredBlockWithoutPermission(): void {
-		$this->blockStore->insertBlockWithParams( [
+	public static function provideUnblockDeferredBlockWithoutPermission(): array {
+		return [
+			'Target user without deferredblock' => [ [], [ 'deferredblock' ], false ],
+			'ID without deferredblock' => [ [], [ 'deferredblock' ], true ],
+			'Hidden deferred block by ID without hideuser' => [ [ 'hideBlock' => true ], [ 'hideuser' ], true ],
+		];
+	}
+
+	/** @dataProvider provideUnblockDeferredBlockWithoutPermission */
+	public function testUnblockDeferredBlockWithoutPermission(
+		array $blockParams,
+		array $missingPermissions,
+		bool $byId
+	): void {
+		$block = $this->blockStore->insertBlockWithParams( [
 			'targetUser' => $this->user,
 			'by' => $this->getTestSysop()->getUser(),
 			'deferred' => true,
-		] );
+		] + $blockParams );
 		$status = $this->unblockUserFactory->newUnblockUser(
-			$this->user,
-			$this->mockRegisteredAuthorityWithoutPermissions( [ 'deferredblock' ] ),
+			$byId ? "#{$block->getId()}" : $this->user,
+			$this->mockRegisteredAuthorityWithoutPermissions( $missingPermissions ),
 			'test'
 		)->unblock();
 		$this->assertStatusError( 'ipb_cant_unblock', $status );
+		$this->assertNotNull( $this->blockStore->newFromID( $block->getId(), true, false, true ) );
 	}
 
 	public function testRemoveDeferredBlockWithoutPermission(): void {

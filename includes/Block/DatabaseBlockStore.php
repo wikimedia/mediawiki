@@ -553,7 +553,12 @@ class DatabaseBlockStore {
 			if ( $auto === self::AUTO_NONE ) {
 				return [];
 			}
-			$block = $this->newFromID( $specificTarget->getId() );
+			$block = $this->newFromID(
+				$specificTarget->getId(),
+				$fromPrimary,
+				false,
+				$includeDeferred
+			);
 			return $block ? [ $block ] : [];
 		} elseif ( $specificTarget === null && $vagueTarget === null ) {
 			// We're not going to find anything useful here
