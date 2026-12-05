@@ -134,7 +134,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 ==== New external libraries ====
 
-* Added report-uri/dbsc-php at 0.2.1.
+* Added report-uri/dbsc-php at 0.2.2.
 * …
 
 ===== New development-only external libraries =====
