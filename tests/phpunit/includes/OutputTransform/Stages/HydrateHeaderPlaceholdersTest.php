@@ -43,6 +43,11 @@ class HydrateHeaderPlaceholdersTest extends OutputTransformStageTestBase {
 		];
 	}
 
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
+	}
+
 	public static function provideTransform(): iterable {
 		$text = "<h1><mw:slotheader>Header&amp;1</mw:slotheader></h1><h2><mw:slotheader>Header 2</mw:slotheader></h2>";
 		$expectedText = "<h1>Header&1</h1><h2>Header 2</h2>";

@@ -42,6 +42,11 @@ class HandleParsoidSectionLinksTest extends OutputTransformStageTestBase {
 		yield [ new ParserOutput(), ParserOptions::newFromAnon(), [] ];
 	}
 
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
+	}
+
 	private static function newParserOutput(
 		?string $rawText = null,
 		?ParserOptions $parserOptions = null,

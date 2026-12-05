@@ -38,6 +38,11 @@ class DeduplicateStylesDOMTest extends OutputTransformStageTestBase {
 		] );
 	}
 
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
+	}
+
 	public static function provideTransform(): iterable {
 		$testCases = [
 			'legacy parser output' => [

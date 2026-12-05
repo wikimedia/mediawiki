@@ -18,8 +18,6 @@ abstract class OutputTransformStageTestBase extends MediaWikiIntegrationTestCase
 
 	abstract public static function provideShouldRun(): iterable;
 
-	abstract public static function provideShouldNotRun(): iterable;
-
 	abstract public static function provideTransform(): iterable;
 
 	/**
@@ -42,14 +40,6 @@ abstract class OutputTransformStageTestBase extends MediaWikiIntegrationTestCase
 
 		// Prevent extensions from interfering with the output
 		$this->clearHook( 'SkinEditSectionLinks' );
-	}
-
-	/**
-	 * @dataProvider provideShouldNotRun
-	 */
-	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $parserOptions, array $options ) {
-		$stage = $this->createStage();
-		$this->assertFalse( $stage->shouldRun( $parserOutput, $parserOptions, $options ) );
 	}
 
 	/**
