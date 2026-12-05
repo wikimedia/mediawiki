@@ -91,7 +91,7 @@
 	"require-dev": {
 		"brianium/paratest": ">= 6.0.0",
 		"composer/spdx-licenses": "1.6.0",
-		"doctrine/dbal": "4.5.0",
+		"doctrine/dbal": "4.6.0",
 		"doctrine/sql-formatter": "1.5.4",
 		"ergebnis/phpunit-slow-test-detector": "2.26.0",
 		"ext-simplexml": "*",

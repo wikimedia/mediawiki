@@ -161,7 +161,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 ===== Changed development-only external libraries =====
 
-* Updated doctrine/dbal from 3.10.6 to 4.5.0.
+* Updated doctrine/dbal from 3.10.6 to 4.6.0.
 * Updated eslint-config-wikimedia from 0.32.5 to 0.33.1.
 * Updated grunt-eslint from 24.3.0 to 26.0.0.
 * Updated phpunit/phpunit from 9.6.38 to 9.6.39.
