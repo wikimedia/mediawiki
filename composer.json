@@ -106,7 +106,7 @@
 		"php-parallel-lint/php-parallel-lint": "1.4.0",
 		"phpunit/phpunit": "9.6.39",
 		"psy/psysh": "^0.12.19",
-		"seld/jsonlint": "1.12.1",
+		"seld/jsonlint": "1.12.2",
 		"wikimedia/alea": "1.0.1",
 		"wikimedia/testing-access-wrapper": "4.0.0",
 		"wmde/hamcrest-html-matchers": "^1.0.0"

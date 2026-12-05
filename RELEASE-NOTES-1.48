@@ -169,6 +169,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * Updated grunt-eslint from 24.3.0 to 26.0.0.
 * Updated mediawiki/mediawiki-codesniffer from 52.0.1 to 52.0.2.
 * Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* Updated seld/jsonlint from 1.12.1 to 1.12.2.
 * …
 
 ==== Removed external libraries ====
