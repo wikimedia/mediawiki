@@ -650,6 +650,19 @@ class SpecialVersionTest extends SpecialPageTestBase {
 		);
 	}
 
+	public function testViewLicenseSubpageIndentsLicenseSections(): void {
+		[ $html ] = $this->executeSpecialPage( 'license' );
+
+		$this->assertStringContainsString(
+			'<dd><b>a)</b> You must cause the modified files to carry prominent notices</dd>',
+			$html
+		);
+		$this->assertStringContainsString(
+			'<dd>Gnomovision version 69, Copyright (C) year name of author</dd>',
+			$html
+		);
+	}
+
 	/** @dataProvider provideViewLicenseSubpageForComponent */
 	public function testViewLicenseSubpageForComponent( string $componentName, bool $licenseFileExists ): void {
 		$testExtensionDir = $this->getNewTempDirectory();
