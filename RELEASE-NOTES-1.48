@@ -154,6 +154,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * Updated monolog/monolog from 3.12.0 to 3.13.0.
 * Updated OOUI from v0.54.2 to v0.54.3
 * Updated symfony/polyfill-php86 from 1.43.0 to 1.44.1.
+* Updated symfony/yaml from 7.4.24 to 7.4.25.
 * Updated vue and vue-compiler-dom from 3.5.17 to 3.5.45.
 * Updated wikimedia/css-sanitizer from 6.2.1 to 6.2.3.
 * Updated wikimedia/ip-utils from 6.0.1 to 6.0.3.
