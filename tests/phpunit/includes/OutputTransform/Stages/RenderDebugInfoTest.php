@@ -37,6 +37,11 @@ class RenderDebugInfoTest extends OutputTransformStageTestBase {
 		];
 	}
 
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
+	}
+
 	/**
 	 * TODO this only covers the addition of the report, not the content of the report itself. Expanding this
 	 * test may be a good idea.

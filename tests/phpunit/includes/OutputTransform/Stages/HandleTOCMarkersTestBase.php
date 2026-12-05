@@ -11,7 +11,7 @@ use MediaWiki\Skin\Skin;
 use MediaWiki\Tests\OutputTransform\OutputTransformStageTestBase;
 use MediaWiki\Tests\OutputTransform\TestUtils;
 
-abstract class HandleTOCMarkersTestCommon extends OutputTransformStageTestBase {
+abstract class HandleTOCMarkersTestBase extends OutputTransformStageTestBase {
 	public function setUp(): void {
 		$mock = $this->createMock( MessageCache::class );
 		// This tests the fact that & is correctly and not doubly-escaped in the output
@@ -39,6 +39,11 @@ abstract class HandleTOCMarkersTestCommon extends OutputTransformStageTestBase {
 		return [
 			[ new ParserOutput(), ParserOptions::newFromAnon(), [ 'allowTOC' => true, 'injectTOC' => false ] ]
 		];
+	}
+
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
 	}
 
 	public function parentTestTransform( ParserOutput $parserOutput, ?ParserOptions $parserOptions, array $options,

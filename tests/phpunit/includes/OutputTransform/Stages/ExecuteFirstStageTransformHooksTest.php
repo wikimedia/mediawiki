@@ -60,10 +60,6 @@ class ExecuteFirstStageTransformHooksTest extends OutputTransformStageTestBase {
 		];
 	}
 
-	public static function provideShouldNotRun(): array {
-		return [];
-	}
-
 	public static function provideTransform(): array {
 		$popts = ParserOptions::newFromAnon();
 		$popts->setIsPreview( true );

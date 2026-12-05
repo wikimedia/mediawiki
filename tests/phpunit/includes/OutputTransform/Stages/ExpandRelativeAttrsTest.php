@@ -46,8 +46,12 @@ class ExpandRelativeAttrsTest extends OutputTransformStageTestBase {
 	public static function provideShouldNotRun(): array {
 		return [
 			[ new ParserOutput(), ParserOptions::newFromAnon(), [] ],
-			[ new ParserOutput(), ParserOptions::newFromAnon(), [] ],
 		];
+	}
+
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
 	}
 
 	public static function provideTransform(): Generator {

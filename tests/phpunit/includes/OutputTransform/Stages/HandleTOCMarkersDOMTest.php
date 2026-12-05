@@ -13,7 +13,7 @@ use Psr\Log\NullLogger;
 /**
  * @covers \MediaWiki\OutputTransform\Stages\HandleTOCMarkersDOM
  */
-class HandleTOCMarkersDOMTest extends HandleTOCMarkersTestCommon {
+class HandleTOCMarkersDOMTest extends HandleTOCMarkersTestBase {
 
 	public function createStage(): OutputTransformStage {
 		return new HandleTOCMarkersDOM(

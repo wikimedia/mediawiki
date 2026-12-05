@@ -33,6 +33,11 @@ class AddRedirectHeaderTest extends OutputTransformStageTestBase {
 		return [ [ new ParserOutput(), ParserOptions::newFromAnon(), [] ] ];
 	}
 
+	/** @dataProvider provideShouldNotRun */
+	public function testShouldNotRun( ParserOutput $parserOutput, ParserOptions $popts, array $options ) {
+		$this->assertFalse( $this->createStage()->shouldRun( $parserOutput, $popts, $options ) );
+	}
+
 	public static function provideTransform(): array {
 		$text = "<h1>header</h1>\n<p>hello world</p>";
 		$redirect = '<div class="redirectMsg">REDIRECT</div>';
