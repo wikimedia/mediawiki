@@ -825,12 +825,64 @@ QUnit.module( 'mediawiki.util', QUnit.newMwEnvironment( {
 		'^',
 		'$'
 	], ( assert, str ) => {
-		assert.propEqual(
+		const flagsList = [ '', 'u' ];
+		if ( 'unicodeSets' in RegExp.prototype ) {
+			flagsList.push( 'v' );
+		}
+		for ( const flags of flagsList ) {
+			const mode = flags || 'default';
+			assert.propEqual(
+				str.match( new RegExp( mw.util.escapeRegExp( str ), flags ) ),
+				[ str ],
+				'confirm correct escaping by being able to match itself (' + mode + ')'
+			);
+		}
+	} );
 
-			str.match( new RegExp( mw.util.escapeRegExp( str ) ) ),
-			[ str ],
-			'confirm correct escaping by being able to match itself'
+	QUnit.test( 'escapeRegExp [hyphen]', ( assert ) => {
+		assert.strictEqual(
+			mw.util.escapeRegExp( '-' ),
+			'\\x2d',
+			'hyphen is escaped as \\x2d (lowercase, like RegExp.escape)'
 		);
+		assert.strictEqual(
+			mw.util.escapeRegExp( '\\-' ),
+			'\\\\\\x2d',
+			'hyphen preceded by a literal backslash is still escaped'
+		);
+		assert.strictEqual(
+			mw.util.escapeRegExp( 'a--b-c' ),
+			'a\\x2d\\x2db\\x2dc',
+			'all hyphens are escaped, consecutive or not'
+		);
+
+		const flagsList = [ '', 'u' ];
+		if ( 'unicodeSets' in RegExp.prototype ) {
+			flagsList.push( 'v' );
+		}
+		for ( const flags of flagsList ) {
+			// An unescaped hyphen would turn this into the range [a-z]
+			const re = new RegExp( '[' + mw.util.escapeRegExp( 'a-z' ) + ']', flags );
+			const mode = flags || 'default';
+			assert.true( re.test( '-' ), 'matches "-" in character class (' + mode + ')' );
+			assert.true( re.test( 'a' ), 'matches "a" in character class (' + mode + ')' );
+			assert.true( re.test( 'z' ), 'matches "z" in character class (' + mode + ')' );
+			assert.false( re.test( 'b' ), 'hyphen does not form a range (' + mode + ')' );
+		}
+	} );
+
+	QUnit.test( 'escapeRegExp [unicode mode and surrogate pairs]', ( assert ) => {
+		const flagsList = [ 'u' ];
+		if ( 'unicodeSets' in RegExp.prototype ) {
+			flagsList.push( 'v' );
+		}
+		const sample = 'foo-bar[1]+(a*b)?^$|\\{c}.😀-👍';
+		for ( const flags of flagsList ) {
+			assert.true(
+				new RegExp( '^' + mw.util.escapeRegExp( sample ) + '$', flags ).test( sample ),
+				'matches surrogate pairs and metacharacters under /' + flags
+			);
+		}
 	} );
 
 	QUnit.test( 'debounce(Function, timeout)', async function ( assert ) {

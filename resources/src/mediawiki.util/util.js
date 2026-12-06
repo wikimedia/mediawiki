@@ -1191,13 +1191,15 @@ const util = {
 	 *
 	 *     \ { } ( ) | . ? * + - ^ $ [ ]
 	 *
+	 * `-` is escaped as `\x2d` for compatibility with `/u` and `/v` regexes.
+	 *
 	 * @since 1.26; moved to mw.util in 1.34
 	 * @param {string} str String to escape
 	 * @return {string} Escaped string
 	 */
 	escapeRegExp( str ) {
-		// eslint-disable-next-line no-useless-escape
-		return str.replace( /([\\{}()|.?*+\-^$\[\]])/g, '\\$1' );
+		// Escape backslashes before '-' so the backslash in '\x2d' is not escaped.
+		return str.replace( /([\\{}()|.?*+^$[\]])/g, '\\$1' ).replace( /-/g, '\\x2d' );
 	},
 
 	/**
