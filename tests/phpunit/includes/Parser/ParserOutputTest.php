@@ -1332,6 +1332,36 @@ class ParserOutputTest extends MediaWikiLangTestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Parser\ParserOutput::collectMetadata
+	 * @covers \MediaWiki\Parser\ParserOutput::addImage
+	 */
+	public function testCollectMetadataSkipsInvalidImage() {
+		$source = new ParserOutput();
+		$source->addImage( '' );
+		$source->addImage( ' Invalid.jpg', false, false );
+		$source->addImage( "Invalid\nImage.jpg" );
+		$source->addImage( '0' );
+		$source->addImage( new TitleValue( NS_FILE, 'Valid.jpg' ), '20200101000000', 'ABCD' );
+		$target = new ParserOutput();
+
+		$source->collectMetadata( $target );
+
+		$this->assertEquals(
+			[
+				[
+					'link' => new TitleValue( NS_FILE, '0' ),
+				],
+				[
+					'time' => '20200101000000',
+					'sha1' => 'ABCD',
+					'link' => new TitleValue( NS_FILE, 'Valid.jpg' ),
+				],
+			],
+			$target->getLinkList( ParserOutputLinkTypes::MEDIA )
+		);
+	}
+
+	/**
 	 * @covers \MediaWiki\Parser\ParserOutput::mergeInternalMetaDataFrom
 	 * @covers \MediaWiki\Parser\ParserOutput::getTimes
 	 * @covers \MediaWiki\Parser\ParserOutput::resetParseStartTime
