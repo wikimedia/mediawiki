@@ -27,6 +27,9 @@
 	 * @param {string} body Message body, as wikitext. Signature code will automatically be added unless the message already contains the string ~~~.
 	 * @param {Object} [options] Message options:
 	 * @param {string} [options.tags] [Change tags](https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Tags) to add to the message's revision, pipe-separated.
+	 * @param {string} [options.summary] Edit summary. By default the subject is used, so the
+	 *  summary stays empty when the subject is empty, for example when the body brings its
+	 *  own heading.
 	 */
 	WikitextMessagePoster.prototype.post = function ( subject, body, options ) {
 		options = options || {};
@@ -40,6 +43,11 @@
 		const additionalParams = { redirect: true };
 		if ( options.tags !== undefined ) {
 			additionalParams.tags = options.tags;
+		}
+		if ( options.summary !== undefined ) {
+			additionalParams.summary = options.summary;
+			// Without a section title, the API would use the summary as the heading
+			additionalParams.sectiontitle = subject;
 		}
 		return this.api.newSection(
 			this.title,
