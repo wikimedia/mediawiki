@@ -1449,6 +1449,9 @@ class ParserOutput extends CacheTime implements ContentMetadataCollector {
 		if ( $name instanceof ParsoidLinkTarget ) {
 			$name = $name->getDBkey();
 		}
+		if ( $name === '' ) {
+			return;
+		}
 		$this->mImages[$name] = 1;
 		if ( $timestamp !== null && $sha1 !== null ) {
 			$this->mFileSearchOptions[$name] = [ 'time' => $timestamp, 'sha1' => $sha1 ];
@@ -2856,8 +2859,10 @@ class ParserOutput extends CacheTime implements ContentMetadataCollector {
 		foreach ( $this->mImages as $name => $ignore ) {
 			// Numeric titles come out of mImages as ints.
 			$lt = TitleValue::tryNew( NS_FILE, (string)$name );
-			$props = $this->mFileSearchOptions[$name] ?? [];
-			$metadata->addImage( $lt, $props['time'] ?? null, $props['sha1'] ?? null );
+			if ( $lt !== null ) {
+				$props = $this->mFileSearchOptions[$name] ?? [];
+				$metadata->addImage( $lt, $props['time'] ?? null, $props['sha1'] ?? null );
+			}
 		}
 
 		foreach ( $this->mLanguageLinkMap as $lang => $title ) {
