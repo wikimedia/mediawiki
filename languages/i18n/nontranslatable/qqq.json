@@ -184,7 +184,6 @@
 	"mainpage-title": "{{notranslate}} Display title for the main page for anonymous users and temporary accounts.",
 	"mainpage-title-loggedin": "{{notranslate}} Display title for the main page for logged in users. Optional parameters:\n* - $1 username of current user",
 	"mergehistory-redirect-text": "{{ignored}}The text that's added to a redirected page when that redirect is created as part of a history merge.",
-	"mergehistory-warning-redirect-not-created": "Used as warning message in [[Special:MergeHistory]] API.",
 	"metadata-langitem-default": "{{optional}}\nSimilar to \"metadata-langitem\" but for the case where a multilingual property has a default specified that does not specify what language the default is in. $1 is the value of the property.",
 	"modifiedarticleprotection": "{{MW legacy IRC logentry}}\n\nText describing an action. $1 is a page title.",
 	"mostcategories-summary": "{{doc-specialpagesummary|mostcategories}}",
