@@ -165,6 +165,7 @@ return [
 			'tests/qunit/resources/mediawiki.jqueryMsg.test.js',
 			'tests/qunit/resources/mediawiki.language.test.js',
 			'tests/qunit/resources/mediawiki.messagePoster/factory.test.js',
+			'tests/qunit/resources/mediawiki.messagePoster/WikitextMessagePoster.test.js',
 			'tests/qunit/resources/mediawiki.pager.codex/limitSelectors.test.js',
 			'tests/qunit/resources/mediawiki.rcfilters/dm.FilterItem.test.js',
 			'tests/qunit/resources/mediawiki.rcfilters/dm.FiltersViewModel.test.js',
