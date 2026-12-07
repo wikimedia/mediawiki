@@ -16,6 +16,8 @@ class WebAppManifestHandlerTest extends MediaWikiIntegrationTestCase {
 		parent::setUp();
 
 		$this->overrideConfigValues( [
+			// Set the REST path explicitly (T447536).
+			MainConfigNames::RestPath => '/rest.php',
 			MainConfigNames::Sitename => 'Test Wiki',
 			MainConfigNames::AppleTouchIcon => '/apple-touch-icon.png',
 			MainConfigNames::WebAppManifest => [],
