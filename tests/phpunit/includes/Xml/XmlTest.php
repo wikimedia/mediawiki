@@ -72,6 +72,25 @@ class XmlTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
+	public static function provideElementClean() {
+		yield 'element attributes with null bytes' => [
+			"<element input=\"a \xef\xbf\xbd null attribute\" int=\"10\">a \xef\xbf\xbd null content</element>",
+			'element',
+			[ 'input' => "a \x00 null attribute", 'int' => 10 ],
+			"a \x00 null content",
+		];
+	}
+
+	/**
+	 * @dataProvider provideElementClean
+	 */
+	public function testElementClean( string $expect, string $element, $attribs, $content ) {
+		$this->assertEquals(
+			$expect,
+			Xml::elementClean( $element, $attribs, $content )
+		);
+	}
+
 	public function testOpenElement() {
 		$this->assertEquals(
 			'<element k="v">',
