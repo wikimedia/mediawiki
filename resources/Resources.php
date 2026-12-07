@@ -3067,13 +3067,6 @@ return [
 			],
 		],
 	],
-	'mediawiki.ui.icon' => [
-		'deprecated' => '[1.41] Please use Codex. See migration guidelines: ' .
-			'https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI',
-		'skinStyles' => [
-			'default' => 'resources/src/mediawiki.ui.icon/icons-2.less',
-		],
-	],
 
 	'mediawiki.widgets' => [
 		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.widgets',

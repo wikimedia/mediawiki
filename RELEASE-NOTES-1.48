@@ -323,6 +323,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * (T332865) Tests that extend MediaWikiUnitTestCase or
   MediaWikiIntegrationTestCase now fail if they use a non-static PHPUnit data
   provider. Make the data provider a static method.
+* The mediawiki.ui.icon module, deprecated in 1.41 and unused, was removed.
 * …
 
 === Deprecations in 1.48 ===
