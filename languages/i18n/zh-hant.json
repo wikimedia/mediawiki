@@ -1380,6 +1380,7 @@
 	"newpageletter": "新",
 	"boteditletter": "機",
 	"rc-change-size-new": "變更後為$1位元組",
+	"rc-watching-users-tooltip": "$1{{PLURAL:$1|個使用者}}正在監視此頁面",
 	"newsectionsummary": "/* $1 */ 新章節",
 	"rc-old-title": "最初建立的名稱為「$1」",
 	"recentchangeslinked": "相關變更",

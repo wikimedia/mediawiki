@@ -1259,6 +1259,7 @@
 	"newpageletter": "B",
 	"boteditletter": "b",
 	"rc-change-size-new": "$1 bait selepas perubahan",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|pengguna}} sedang memantau laman ini",
 	"newsectionsummary": "/* $1 */ bahagian baru",
 	"rc-old-title": "asalnya diwujudkan sebagai \"$1\"",
 	"recentchangeslinked": "Perubahan berkaitan",

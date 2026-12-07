@@ -179,7 +179,7 @@
 	"config-admin-box": "حساب مدیر",
 	"config-admin-name": "نام کاربری شما:",
 	"config-admin-password": "گذرواژه:",
-	"config-admin-password-confirm": "رمز عبور را دوباره وارد کنید:",
+	"config-admin-password-confirm": "گذرواژه را دوباره وارد کنید:",
 	"config-admin-help": "نام کاربری مورد علاقهٔ خود را اینجا وارد کنید، برای مثال \" جو بلاگز \".\nاین نامی است که شما برای ورود به ویکی استفاده خواهید‌کرد.",
 	"config-admin-name-blank": "یک نام کاربری مدیر وارد کنید.",
 	"config-admin-name-invalid": "نام کاربری تعیین شدهٔ \"<nowiki>$1</nowiki>\" نامعتبر است.\nیک نام کاربری دیگر تعیین کنید.",

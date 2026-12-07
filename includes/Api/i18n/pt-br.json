@@ -1666,7 +1666,7 @@
 	"api-help-param-multi-separate": "Valores separados com <kbd>|</kbd> ou [[Special:ApiHelp/main#main/datatypes|alternativas]].",
 	"api-help-param-multi-all": "Para especificar todos os valores, use <kbd>$1</kbd>.",
 	"api-help-param-default-empty": "Padrão: <span class=\"apihelp-empty\">(vazio)</span>",
-	"api-help-param-token": "Um token \"$1\" token recuperado de [[Special:ApiHelp/query+tokens|action=query&meta=tokens]]",
+	"api-help-param-token": "Um token \"$1\" recuperado de [[Special:ApiHelp/query+tokens|action=query&meta=tokens]]",
 	"api-help-param-token-webui": "Para compatibilidade, o token usado na interface web também é aceito.",
 	"api-help-param-disabled-in-miser-mode": "Desabilitado devido a [[mw:Special:MyLanguage/Manual:$wgMiserMode|miser mode]].",
 	"api-help-param-limited-in-miser-mode": "<strong>Nota:</strong> Devido ao [[mw:Special:MyLanguage/Manual:$wgMiserMode|miser mode]], usar isso pode resultar em menos de <var>$1limit</var> resultados antes de continuar; em casos extremos, nenhum resultado pode ser retornado.",

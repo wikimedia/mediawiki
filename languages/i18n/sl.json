@@ -1244,6 +1244,7 @@
 	"newpageletter": "N",
 	"boteditletter": "b",
 	"rc-change-size-new": "po spremembi: $1 {{PLURAL:$1|bajt|bajta|bajti|bajtov}}",
+	"rc-watching-users-tooltip": "To stran {{PLURAL:$1|opazuje $1 uporabnik|opazujeta $1 uporabnika|opazujejo $1 uporabniki|opazuje $1 uporabnikov}}",
 	"newsectionsummary": "/* $1 */ nov razdelek",
 	"rc-old-title": "prvotno ustvarjeno kot »$1«",
 	"recentchangeslinked": "Spremembe povezanih strani",

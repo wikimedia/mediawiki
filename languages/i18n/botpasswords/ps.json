@@ -14,6 +14,7 @@
 	"botpasswords-createnew": "نوی پټ‌نوم جوړول",
 	"botpasswords-editexisting": "يو شته روباټ پټنوم سمول",
 	"botpasswords-label-needsreset": "(د پټنوم بيارغونې ته اړتيا ده)",
+	"botpasswords-reset-instructions": "د روباټ پټنوم بيااوڼنې لپاره: په لاندې اړوند ننوتنې کليک وکړئ، \"$1\" وگورئ او \"$2\" کېکاږئ. د نورو مالوماتو لپاره [[mw:Manual:Bot_passwords|لاسوند]] وگورئ.",
 	"botpasswords-label-appid": "روباټ نوم:",
 	"botpasswords-label-create": "جوړول",
 	"botpasswords-label-update": "وسمهالول",

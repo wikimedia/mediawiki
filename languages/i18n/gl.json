@@ -1257,6 +1257,7 @@
 	"newpageletter": "N",
 	"boteditletter": "b",
 	"rc-change-size-new": "$1 {{PLURAL:$1|byte|bytes}} despois da modificación",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|usuario está|usuarios están}} a vixiar esta páxina",
 	"newsectionsummary": "Nova sección: /* $1 */",
 	"rc-old-title": "creada orixinalmente como «$1»",
 	"recentchangeslinked": "Cambios relacionados",

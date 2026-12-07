@@ -1230,6 +1230,7 @@
 	"newpageletter": "C",
 	"boteditletter": "b",
 	"rc-change-size-new": "$1 {{PLURAL:$1|byte|bytes}} isbedel ka dib",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|isticmaale ayaa|isticmaaleyaasha ayaa}} la socda boggan",
 	"newsectionsummary": "/* $1 */ qayb cusub",
 	"rc-old-title": "Markii hore waxaa loo abuuray \"$1\"",
 	"recentchangeslinked": "Isbedelada la'xiriira",

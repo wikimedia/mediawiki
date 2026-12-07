@@ -1152,6 +1152,7 @@
 	"newpageletter": "N",
 	"boteditletter": "B",
 	"rc-change-size-new": "$1 {{PLURAL:$1|Byte}} no der Ännerung",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|Benotzer huet|Benotzer hunn}} dës Säit op hirer Iwwerwaachungslëscht",
 	"newsectionsummary": "Neien Abschnitt /* $1 */",
 	"rc-old-title": "original als \"$1\" ugeluecht",
 	"recentchangeslinked": "Ännerungen op verlinkt Säiten",

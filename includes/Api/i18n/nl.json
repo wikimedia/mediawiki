@@ -1725,7 +1725,7 @@
 	"api-help-param-multi-separate": "Scheid waarden met <kbd>|</kbd> of een [[Special:ApiHelp/main#main/datatypes|alternatief]].",
 	"api-help-param-multi-all": "Gebruik <kbd>$1</kbd> om alle waarden op te geven.",
 	"api-help-param-default-empty": "Standaard: <span class=\"apihelp-empty\">(leeg)</span>",
-	"api-help-param-token": "Een token “$1” dat is verkregen uit [[Special:ApiHelp/query+tokens|action=query&meta=tokens]]",
+	"api-help-param-token": "Een “$1”-token dat is verkregen uit [[Special:ApiHelp/query+tokens|action=query&meta=tokens]]",
 	"api-help-param-token-webui": "Voor compatibiliteit wordt ook het token geaccepteerd dat in de webinterface wordt gebruikt.",
 	"api-help-param-disabled-in-miser-mode": "Uitgeschakeld vanwege de [[mw:Special:MyLanguage/Manual:$wgMiserMode|besparingsmodus]].",
 	"api-help-param-limited-in-miser-mode": "<strong>Let op:</strong> Vanwege de [[mw:Special:MyLanguage/Manual:$wgMiserMode|besparingsmodus]] kan het gebruik hiervan leiden tot minder dan <var>$1limit</var> resultaten voordat er wordt doorgegaan; in extreme gevallen kunnen er nul resultaten worden geretourneerd.",

@@ -1357,6 +1357,7 @@
 	"newpageletter": "N",
 	"boteditletter": "B",
 	"rc-change-size-new": "$1 {{PLURAL:$1|Byte|Bytes}} nach der Änderung",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|Benutzer beobachtet|Benutzer beobachten}} diese Seite",
 	"newsectionsummary": "Neuer Abschnitt /* $1 */",
 	"rc-old-title": "ursprünglich erstellt als „$1“",
 	"recentchangeslinked": "Änderungen an verlinkten Seiten",
