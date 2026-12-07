@@ -1728,7 +1728,7 @@ class ApiEditPageTest extends ApiTestCase {
 	}
 
 	public function testProhibitedChangeContentModelExisting() {
-		$name = $this->getExistingTestPage( 'Help:' . ucfirst( __FUNCTION__ ) );
+		$page = $this->getExistingTestPage( 'Help:' . ucfirst( __FUNCTION__ ) );
 
 		$this->expectApiErrorCode( 'cantchangecontentmodel' );
 
@@ -1739,7 +1739,7 @@ class ApiEditPageTest extends ApiTestCase {
 
 		$this->doApiRequestWithToken( [
 			'action' => 'edit',
-			'title' => $name,
+			'title' => $page->getTitle()->getPrefixedText(),
 			'text' => 'Some text',
 			'contentmodel' => 'json',
 		] );
