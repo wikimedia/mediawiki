@@ -10,7 +10,6 @@
 namespace MediaWiki\SpecialPage;
 
 use BadMethodCallException;
-use MediaWiki\Block\Block;
 use MediaWiki\Block\DatabaseBlockStore;
 use MediaWiki\Html\Html;
 use MediaWiki\HTMLForm\Field\HTMLMultiSelectField;
@@ -699,7 +698,13 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 
 		# Block links
 		if ( $this->permissionManager->userHasRight( $sp->getUser(), 'block' ) ) {
-			if ( $target->getBlock() && $target->getBlock()->getType() != Block::TYPE_AUTO ) {
+			// Only a block on this wiki can be changed or removed here, so ignore
+			// blocks from elsewhere, such as global blocks (T373127). Look only for
+			// a block on exactly this target, not on IP ranges or autoblocks.
+			$localBlock = $this->blockStore->newFromTarget(
+				$target, null, false, DatabaseBlockStore::AUTO_NONE
+			);
+			if ( $localBlock ) {
 				if ( $this->getConfig()->get( MainConfigNames::UseCodexSpecialBlock ) ) {
 					$tools['block'] = $linkRenderer->makeKnownLink( # Manage block link
 						SpecialPage::getTitleFor( 'Block', $username ),
