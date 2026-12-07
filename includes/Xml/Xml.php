@@ -82,7 +82,11 @@ class Xml {
 	 */
 	public static function elementClean( $element, $attribs = [], $contents = '' ) {
 		if ( $attribs ) {
-			$attribs = array_map( Validator::cleanUp( ... ), $attribs );
+			foreach ( $attribs as &$attrib ) {
+				if ( is_string( $attrib ) ) {
+					$attrib = Validator::cleanUp( $attrib );
+				}
+			}
 		}
 		if ( $contents ) {
 			$contents =
