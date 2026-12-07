@@ -207,8 +207,15 @@ class ParsoidLanguageConverter extends OutputTransformStage {
 				$titleLang = $this->languageFactory->getLanguage(
 					$po->getLanguage() ?? $targetLanguage
 				);
+				// The page language is not always a variant. For example,
+				// it is the base language when content conversion is
+				// disabled. Give convertSplitTitle() a valid variant (T444639).
+				$titleVariant = $toVariant?->getCode() ?? $converter->validateVariant(
+					$titleLang->getCode(),
+					fallbackToDefault: true,
+				);
 				[ $nsText, $nsSeparator, $mainText ] = $converter->convertSplitTitle(
-					$title, $titleLang->getCode()
+					$title, $titleVariant
 				);
 				$titleText = Parser::formatPageTitle( $nsText, $nsSeparator, $mainText, $titleLang );
 			}
