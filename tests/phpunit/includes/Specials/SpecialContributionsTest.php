@@ -4,6 +4,7 @@ namespace MediaWiki\Tests\Specials;
 use MediaWiki\Block\BlockUser;
 use MediaWiki\Block\DatabaseBlockStore;
 use MediaWiki\Block\Restriction\NamespaceRestriction;
+use MediaWiki\Block\SystemBlock;
 use MediaWiki\Content\TextContent;
 use MediaWiki\Import\WikiRevision;
 use MediaWiki\MainConfigNames;
@@ -111,6 +112,11 @@ class SpecialContributionsTest extends SpecialPageTestBase {
 			)
 			->placeBlock();
 		$this->assertStatusGood( $blockStatus, 'Block was not placed' );
+
+		$status = $this->getServiceContainer()->getBlockUserFactory()
+			->newBlockUser( '10.0.0.0/24', self::$admin, 'infinity' )
+			->placeBlock();
+		$this->assertStatusGood( $status, 'Failed to place IP range block' );
 	}
 
 	public function testExecuteForZeroUser() {
@@ -391,6 +397,81 @@ class SpecialContributionsTest extends SpecialPageTestBase {
 			'Invalid prefix' => [ '/', 0 ],
 			'Valid prefix' => [ 'U', 1 ],
 		];
+	}
+
+	/**
+	 * A block from outside this wiki, such as a global block, can't be changed or
+	 * removed here, so the plain block link is shown (T373127).
+	 *
+	 * @dataProvider provideUseCodexSpecialBlock
+	 */
+	public function testBlockLinksIgnoreNonLocalBlock( bool $useCodex ) {
+		$this->overrideConfigValue( MainConfigNames::UseCodexSpecialBlock, $useCodex );
+		$targetName = self::$topUser->getName();
+		$blockTargetFactory = $this->getServiceContainer()->getBlockTargetFactory();
+		$this->setTemporaryHook(
+			'GetUserBlock',
+			static function ( $user, $ip, &$block ) use ( $targetName, $blockTargetFactory ) {
+				if ( $user->getName() === $targetName ) {
+					$block = new SystemBlock( [
+						'target' => $blockTargetFactory->newFromUser( $user ),
+						'systemBlock' => 'test-global-block',
+					] );
+				}
+			}
+		);
+
+		[ $html ] = $this->executeSpecialPage( $targetName, null, 'qqx', self::$admin, true );
+
+		$this->assertStringContainsString( 'class="mw-contributions-link-block"', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-change-block', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-unblock', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-manage-block', $html );
+	}
+
+	/**
+	 * @dataProvider provideUseCodexSpecialBlock
+	 */
+	public function testBlockLinksForLocalBlock( bool $useCodex ) {
+		$this->overrideConfigValue( MainConfigNames::UseCodexSpecialBlock, $useCodex );
+		$blockedUser = $this->getTestUser( 'T373127' )->getUser();
+		$status = $this->getServiceContainer()->getBlockUserFactory()
+			->newBlockUser( $blockedUser, self::$admin, 'infinity' )
+			->placeBlock();
+		$this->assertStatusGood( $status, 'Failed to place block' );
+
+		[ $html ] = $this->executeSpecialPage( $blockedUser->getName(), null, 'qqx', self::$admin, true );
+
+		$this->assertStringNotContainsString( 'class="mw-contributions-link-block"', $html );
+		if ( $useCodex ) {
+			$this->assertStringContainsString( 'mw-contributions-link-manage-block', $html );
+		} else {
+			$this->assertStringContainsString( 'mw-contributions-link-change-block', $html );
+			$this->assertStringContainsString( 'mw-contributions-link-unblock', $html );
+		}
+	}
+
+	/**
+	 * A block on an IP range is not a block on an IP inside it, and Special:Block would
+	 * not load it for that IP, so the plain block link is shown. The range
+	 * 10.0.0.0/24 is blocked in addDBDataOnce().
+	 *
+	 * @dataProvider provideUseCodexSpecialBlock
+	 */
+	public function testBlockLinksIgnoreRangeBlockForIP( bool $useCodex ) {
+		$this->overrideConfigValue( MainConfigNames::UseCodexSpecialBlock, $useCodex );
+
+		[ $html ] = $this->executeSpecialPage( '10.0.0.1', null, 'qqx', self::$admin, true );
+
+		$this->assertStringContainsString( 'class="mw-contributions-link-block"', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-change-block', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-unblock', $html );
+		$this->assertStringNotContainsString( 'mw-contributions-link-manage-block', $html );
+	}
+
+	public static function provideUseCodexSpecialBlock() {
+		yield 'Codex Special:Block' => [ true ];
+		yield 'old Special:Block' => [ false ];
 	}
 
 	public function testIncludesSitewideBlockClass() {
