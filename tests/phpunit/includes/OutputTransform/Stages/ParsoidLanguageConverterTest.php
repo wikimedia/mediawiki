@@ -10,6 +10,7 @@ use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
 use Psr\Log\NullLogger;
 use Wikimedia\Bcp47Code\Bcp47CodeValue;
+use Wikimedia\HtmlArmor\HtmlArmor;
 use Wikimedia\Parsoid\Core\HtmlPageBundle;
 use Wikimedia\Parsoid\ParserTests\TestUtils;
 
@@ -59,6 +60,40 @@ class ParsoidLanguageConverterTest extends MediaWikiIntegrationTestCase {
 		self::assertEquals( $expected, TestUtils::stripParsoidIds( $resBody ) );
 		self::assertEquals( $expectedFragment ?? $expected, TestUtils::stripParsoidIds( $resFragment ) );
 		self::assertEquals( $expectedFragment ?? $expected, TestUtils::stripParsoidIds( $fooFragment ) );
+	}
+
+	/**
+	 * Title conversion must use a valid variant when content conversion
+	 * is disabled (T444639).
+	 *
+	 * @dataProvider provideTitleConversionWithoutContentConversion
+	 */
+	public function testTitleConversionWithoutContentConversion(
+		?string $variantCode, string $expectedMainText
+	) {
+		$languageFactory = $this->getServiceContainer()->getLanguageFactory();
+		$conv = $this->createStage();
+		$po = $this->getServiceContainer()->getPageBundleParserOutputConverter()
+			->parserOutputFromPageBundle( new HtmlPageBundle( '<p>Foo</p>' ), isParsoidContent: true );
+		$po->setTitle( Title::newFromText( 'Test page' ) );
+		$popts = ParserOptions::newFromAnon();
+		$popts->setTargetLanguage( $languageFactory->getLanguage( 'sh' ) );
+		if ( $variantCode !== null ) {
+			$popts->setVariant( $languageFactory->getLanguage( $variantCode ) );
+		}
+		$popts->disableContentConversion();
+		$opts = [];
+		$po->setFromParserOptions( $popts );
+		$transf = $conv->transform( $po, $popts, $opts );
+		self::assertSame( '<p>Foo</p>', TestUtils::stripParsoidIds( $transf->getContentHolderText() ) );
+		$titleParts = $transf->getDisplayTitleParts();
+		self::assertNotNull( $titleParts );
+		self::assertSame( $expectedMainText, HtmlArmor::getHtml( $titleParts[2] ) );
+	}
+
+	public static function provideTitleConversionWithoutContentConversion() {
+		yield 'Requested variant' => [ 'sh-cyrl', 'Тест паге' ];
+		yield 'No variant' => [ null, 'Test page' ];
 	}
 
 	public static function provideDocsToConvert() {
