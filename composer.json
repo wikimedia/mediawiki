@@ -118,7 +118,8 @@
 		"symfony/polyfill-intl-normalizer": "1.17.1",
 		"symfony/polyfill-mbstring": "1.99",
 		"symfony/polyfill-php80": "1.99",
-		"symfony/polyfill-php81": "1.99"
+		"symfony/polyfill-php81": "1.99",
+		"gr4vy/gr4vy-php": "0.27"
 	},
 	"suggest": {
 		"ext-apcu": "Faster web responses overall.",
@@ -219,6 +220,9 @@
 		"maintenance": "@php maintenance/run.php"
 	},
 	"config": {
+		"platform": {
+			"php": "8.4.27"
+		},
 		"optimize-autoloader": true,
 		"prepend-autoloader": false,
 		"allow-plugins": {
