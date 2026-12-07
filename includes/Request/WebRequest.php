@@ -425,8 +425,8 @@ class WebRequest {
 	/**
 	 * Recursively normalizes UTF-8 strings in the given array.
 	 *
-	 * @param string|array $data
-	 * @return array|string Cleaned-up version of the given
+	 * @param scalar|array $data
+	 * @return array|scalar Cleaned-up version of the given
 	 * @internal
 	 */
 	public function normalizeUnicode( $data ) {
@@ -434,7 +434,7 @@ class WebRequest {
 			foreach ( $data as $key => $val ) {
 				$data[$key] = $this->normalizeUnicode( $val );
 			}
-		} else {
+		} elseif ( is_string( $data ) ) {
 			$contLang = MediaWikiServices::getInstance()->getContentLanguage();
 			$data = $contLang->normalize( $data );
 		}

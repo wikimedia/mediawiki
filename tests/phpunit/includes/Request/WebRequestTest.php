@@ -233,10 +233,13 @@ class WebRequestTest extends MediaWikiIntegrationTestCase {
 		// Assert that WebRequest normalises GPC data using UtfNormal\Validator
 		$input = "a \x00 null";
 		$normal = "a \xef\xbf\xbd null";
-		$req = $this->mockWebRequest( [ 'x' => $input, 'y' => [ $input, $input ] ] );
+		$intInput = 10;
+		$req = $this->mockWebRequest( [ 'x' => $input, 'y' => [ $input, $input ], 'int' => $intInput ] );
 		$this->assertSame( $normal, $req->getVal( 'x' ) );
 		$this->assertNotSame( $input, $req->getVal( 'x' ) );
 		$this->assertSame( [ $normal, $normal ], $req->getArray( 'y' ) );
+		// Test skipping the normalize, stringified by getVal
+		$this->assertSame( (string)$intInput, $req->getVal( 'int' ) );
 	}
 
 	public function testGetVal() {
