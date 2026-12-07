@@ -1257,7 +1257,7 @@ class EditPage implements IEditObject {
 		if ( $this->incompleteForm ) {
 			# If the form is incomplete, force to preview.
 			wfDebug( __METHOD__ . ": Form data appears to be incomplete" );
-			wfDebug( "POST DATA: " . var_export( $request->getPostValues(), true ) );
+			wfDebug( "POST DATA arguments: " . implode( ',', array_keys( $request->getPostValues() ) ) );
 			$this->preview = true;
 		} else {
 			$this->preview = $request->getCheck( 'wpPreview' );
