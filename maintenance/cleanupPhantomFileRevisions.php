@@ -36,8 +36,8 @@ class CleanupPhantomFileRevisions extends Maintenance {
 		$this->addDescription(
 			'Make filerevision match image/oldimage by removing phantom rows (T439616)' );
 		$this->addOption( 'dry-run', 'Only report what would be changed' );
-		$this->addOption( 'start', 'fr_id to start scanning from', false, true );
-		$this->addOption( 'end', 'fr_id to stop scanning at', false, true );
+		$this->addOption( 'start', 'file_id to start scanning from', false, true );
+		$this->addOption( 'end', 'file_id to stop scanning at', false, true );
 		$this->setBatchSize( 500 );
 	}
 
@@ -57,28 +57,23 @@ class CleanupPhantomFileRevisions extends Maintenance {
 
 		do {
 			$qb = $dbw->newSelectQueryBuilder()
-				->select( [ 'fr_id', 'fr_file' ] )
-				->from( 'filerevision' )
-				->where( $dbw->expr( 'fr_id', '>=', $start ) )
-				->orderBy( 'fr_id', SelectQueryBuilder::SORT_ASC )
+				->select( 'file_id' )
+				->from( 'file' )
+				->where( [ 'file_deleted' => 0, $dbw->expr( 'file_id', '>=', $start ) ] )
+				->orderBy( 'file_id', SelectQueryBuilder::SORT_ASC )
 				->limit( $batchSize )
 				->caller( __METHOD__ );
 			if ( $end !== null ) {
-				$qb->andWhere( $dbw->expr( 'fr_id', '<=', (int)$end ) );
+				$qb->andWhere( $dbw->expr( 'file_id', '<=', (int)$end ) );
 			}
-			$res = $qb->fetchResultSet();
-			if ( !$res->numRows() ) {
+			$fileIds = array_map( 'intval', $qb->fetchFieldValues() );
+			if ( !$fileIds ) {
 				break;
 			}
+			$start = end( $fileIds ) + 1;
+			$this->output( "Checking file_id up to " . ( $start - 1 ) . "\n" );
 
-			$fileIds = [];
-			foreach ( $res as $row ) {
-				$fileIds[(int)$row->fr_file] = true;
-				$start = (int)$row->fr_id + 1;
-			}
-			$this->output( "Checking fr_id up to " . ( $start - 1 ) . "\n" );
-
-			foreach ( array_keys( $fileIds ) as $fileId ) {
+			foreach ( $fileIds as $fileId ) {
 				$changes = $this->handleFile( $dbw, $fileId, $dryRun );
 				if ( $changes ) {
 					$totals['files']++;
@@ -88,7 +83,7 @@ class CleanupPhantomFileRevisions extends Maintenance {
 				}
 			}
 			$this->waitForReplication();
-		} while ( $res->numRows() === $batchSize );
+		} while ( count( $fileIds ) === $batchSize );
 
 		$verb = $dryRun ? 'Would fix' : 'Fixed';
 		$this->output( "$verb {$totals['files']} files: {$totals['deleted']} rows deleted, " .
