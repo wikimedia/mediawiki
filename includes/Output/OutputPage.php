@@ -3806,9 +3806,11 @@ class OutputPage extends ContextSource {
 		$lookupService = $services->getUserOptionsLookup();
 		$user = $this->getUser();
 		$thumbnailIndex = $lookupService->getOption( $user, 'thumbsize' );
-		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? 250;
-		$thumbValue = $thumbnailSize === 250 ? 'standard' : (
-			$thumbnailSize < 250 ? 'small' : 'large'
+		$defaultIndex = $lookupService->getDefaultOption( 'thumbsize' );
+		$defaultThumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$defaultIndex] ?? 250;
+		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? $defaultThumbnailSize;
+		$thumbValue = $thumbnailSize === $defaultThumbnailSize ? 'standard' : (
+			$thumbnailSize < $defaultThumbnailSize ? 'small' : 'large'
 		);
 
 		// Combine the classes from different sources, and convert to a string, which is needed below
