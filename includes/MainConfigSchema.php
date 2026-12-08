@@ -1949,9 +1949,9 @@ class MainConfigSchema {
 	];
 
 	/**
-	 * Filesize limit for allowing SVGs to render natively by the browser agent
+	 * Filesize limit (in bytes) for allowing SVGs to render natively by the browser agent
 	 *
-	 * Default is 50kB.
+	 * Default is 50 KiB.
 	 *
 	 * @since 1.41
 	 */
