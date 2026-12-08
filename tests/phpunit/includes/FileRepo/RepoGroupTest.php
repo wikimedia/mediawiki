@@ -1,7 +1,13 @@
 <?php
 
+use MediaWiki\FileRepo\File\File;
+use MediaWiki\FileRepo\FileRepo;
 use MediaWiki\FileRepo\ForeignAPIRepo;
+use MediaWiki\FileRepo\LocalRepo;
+use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\MainConfigNames;
+use Wikimedia\ObjectCache\WANObjectCache;
+use Wikimedia\TestingAccessWrapper;
 
 /**
  * @covers \MediaWiki\FileRepo\RepoGroup
@@ -34,6 +40,31 @@ class RepoGroupTest extends MediaWikiIntegrationTestCase {
 			[ $fakeCallback, 'callback' ], [ [] ] );
 	}
 
+	public function testFindFilesKeepsNumericKeysWithForeignRepos() {
+		$localFile = $this->createMock( File::class );
+		$foreignFile = $this->createMock( File::class );
+		$localRepo = $this->createMock( LocalRepo::class );
+		$localRepo->method( 'findFiles' )->willReturn( [ '123' => $localFile ] );
+		$foreignRepo = $this->createMock( FileRepo::class );
+		$foreignRepo->method( 'findFiles' )->willReturn( [ '456' => $foreignFile ] );
+
+		$repoGroup = new RepoGroup(
+			[],
+			[],
+			WANObjectCache::newEmpty(),
+			$this->getServiceContainer()->getMimeAnalyzer()
+		);
+		$wrapper = TestingAccessWrapper::newFromObject( $repoGroup );
+		$wrapper->localRepo = $localRepo;
+		$wrapper->foreignRepos = [ $foreignRepo ];
+		$wrapper->reposInitialised = true;
+
+		$this->assertSame(
+			[ '123' => $localFile, '456' => $foreignFile ],
+			$repoGroup->findFiles( [ '123', '456' ] )
+		);
+	}
+
 	private function setUpForeignRepo() {
 		global $wgUploadDirectory;
 		$this->overrideConfigValue( MainConfigNames::ForeignFileRepos, [ [
@@ -49,7 +80,6 @@ class RepoGroupTest extends MediaWikiIntegrationTestCase {
 		] ] );
 	}
 }
-use MediaWiki\FileRepo\FileRepo;
 
 /**
  * Quick helper class to use as a mock callback for RepoGroup::forEachForeignRepo.
