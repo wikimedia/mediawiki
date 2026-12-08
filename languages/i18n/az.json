@@ -1269,6 +1269,7 @@
 	"newpageletter": "Y",
 	"boteditletter": "b",
 	"rc-change-size-new": "Dəyişiklikdən sonrakı ölçü: $1 bayt",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|istifadəçi}} bu səhifəni izləyir",
 	"newsectionsummary": "/* $1 */ yeni bölmə",
 	"rc-old-title": "əvvəlcə \"$1\" olaraq yaradılıb",
 	"recentchangeslinked": "Əlaqəli redaktələr",

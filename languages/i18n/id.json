@@ -1626,7 +1626,7 @@
 	"filehist-user": "Pengguna",
 	"filehist-dimensions": "Dimensi",
 	"filehist-comment": "Komentar",
-	"filehist-missing": "Berkas tidak ditemukan",
+	"filehist-missing": "tidak ada berkas",
 	"imagelinks": "Penggunaan berkas",
 	"linkstoimage": "{{PLURAL:$1|Halaman|$1 halaman}} berikut menggunakan berkas ini:",
 	"linkstoimage-more": "Lebih dari $1 {{PLURAL:$1|halaman|halaman}} menggunakan berkas ini.\nDaftar berikut menampilkan {{PLURAL:$1|halaman dengan pranala langsung|$1 halaman dengan pranala langsung}} ke berkas ini.\nJuga tersedia [[Special:WhatLinksHere/$2|daftar lengkapnya]].",

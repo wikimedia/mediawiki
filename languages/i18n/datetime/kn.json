@@ -66,6 +66,8 @@
 	"period-am": "ಪೂರ್ವಾಹ್ನ",
 	"period-pm": "ಅಪರಾಹ್ನ",
 	"days": "{{PLURAL:$1|$1 ದಿನ|$1 ದಿನಗಳು}}",
+	"hours": "{{PLURAL:$1|$1 ಗಂಟೆ|$1 ಗಂಟೆಗಳು}}",
+	"minutes": "{{PLURAL:$1|$1 ನಿಮಿಷ|$1 ನಿಮಿಷಗಳು}}",
 	"ago": "$1 ಮುಂಚೆ",
 	"duration-millennia": "$1 {{PLURAL:$1|ಸಹಸ್ರಮಾನ|ಸಹಸ್ರಮಾನಗಳು}}",
 	"duration-centuries": "$1 {{PLURAL:$1|ಶತಮಾನ|ಶತಮಾನಗಳು}}",

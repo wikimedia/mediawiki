@@ -361,7 +361,7 @@
 	"apihelp-opensearch-param-namespace": "النطاقات للبحث، يتم التجاهل إذا بدأ <var>$1search</var> ببادئة نطاق صالحة.",
 	"apihelp-opensearch-param-suggest": "لم يعد مستخدما.",
 	"apihelp-opensearch-param-redirects": "كيفية التعامل مع عمليات إعادة التوجيه:",
-	"apihelp-opensearch-paramvalue-redirects-return": "إرجاع إعادة التوجيه نفسها.",
+	"apihelp-opensearch-paramvalue-redirects-return": "إرجاع التحويلة نفسها.",
 	"apihelp-opensearch-paramvalue-redirects-resolve": "أعد الصفحة المستهدفة. قد تظهر نتائج أقل من الحد الأقصى $1 .",
 	"apihelp-opensearch-param-redirects-append": "لأسباب تاريخية، يكون الإعداد الافتراضي هو \"return\" لتنسيق $1 =json و\"resolve\" للتنسيقات الأخرى.",
 	"apihelp-opensearch-param-format": "شكل الإخراج.",

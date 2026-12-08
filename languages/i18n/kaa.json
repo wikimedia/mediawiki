@@ -1096,6 +1096,7 @@
 	"listusers": "Paydalanıwshı dizimi",
 	"listusers-editsonly": "Tek ózgeris kirgizgen paydalanıwshılardı kórsetiw",
 	"listusers-temporarygroupsonly": "Tek waqtınshalıq paydalanıwshılar toparlarındaǵı paydalanıwshılardı kórsetiw",
+	"listusers-temporaryaccountsonly": "Tek waqıtsha akkauntlardı kórsetiw",
 	"listusers-creationsort": "Jaratılǵan sánesine kóre saralaw",
 	"listusers-desc": "Kemeytiw tártibinde saralaw",
 	"usereditcount": "$1 {{PLURAL:$1|ózgeris}}",
