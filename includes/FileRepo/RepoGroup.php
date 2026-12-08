@@ -200,7 +200,8 @@ class RepoGroup {
 		foreach ( $this->foreignRepos as $repo ) {
 			// Remove found files from $items
 			$items = array_diff_key( $items, $images );
-			$images = array_merge( $images, $repo->findFiles( $items, $flags ) );
+			// Avoid array_merge(), it renumbers numeric DB keys such as "123"
+			$images += $repo->findFiles( $items, $flags );
 		}
 
 		return $images;
