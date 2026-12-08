@@ -424,6 +424,33 @@ abstract class ExtensionJsonTestBase extends MediaWikiIntegrationTestCase {
 		}
 	}
 
+	/** @dataProvider provideRestModuleHandlers */
+	public function testRestModuleHandlers( array $handlerSpecification ) {
+		$objectFactory = MediaWikiServices::getInstance()->getObjectFactory();
+		$restHandler = $objectFactory->createObject( $handlerSpecification );
+		$this->assertInstanceOf( Handler::class, $restHandler );
+		$this->assertNoUnusedArguments( $handlerSpecification );
+	}
+
+	public static function provideRestModuleHandlers(): iterable {
+		$extensionDir = dirname( static::$extensionJsonPath );
+		foreach ( self::getExtensionJson()['RestModuleFiles'] ?? [] as $file ) {
+			$module = json_decode(
+				file_get_contents( "$extensionDir/$file" ),
+				true,
+				512,
+				JSON_THROW_ON_ERROR
+			);
+			foreach ( $module['paths'] ?? [] as $path => $operations ) {
+				foreach ( $operations as $method => $operation ) {
+					if ( isset( $operation['handler'] ) ) {
+						yield "$file $method $path" => [ $operation['handler'] ];
+					}
+				}
+			}
+		}
+	}
+
 	/** @dataProvider provideServicesLists */
 	public function testServicesSorted( array $services ): void {
 		if ( $this->serviceNamePrefix === null ) {
@@ -497,6 +524,10 @@ abstract class ExtensionJsonTestBase extends MediaWikiIntegrationTestCase {
 
 		foreach ( self::provideRestRoutes() as $index => $restRoute ) {
 			yield "RestRoutes/$index" => $restRoute;
+		}
+
+		foreach ( self::provideRestModuleHandlers() as $name => [ $handlerSpecification ] ) {
+			yield "RestModuleFiles/$name" => $handlerSpecification;
 		}
 	}
 
