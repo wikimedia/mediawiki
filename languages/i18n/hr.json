@@ -290,7 +290,7 @@
 	"nstab-category": "Kategorija",
 	"mainpage-nstab": "Glavna stranica",
 	"nosuchaction": "Nema takve naredbe",
-	"nosuchactiontext": "Navedeni URL označava nepostojeću naredbu.\nMožda se pogrešno upisali URL ili slijedili pogrešnu poveznicu.\nOvo također može ukazivati na grešku u softveru kojeg koristi {{SITENAME}}.",
+	"nosuchactiontext": "Naredba navedena u URL-u nije valjana.\nMožda ste pogrešno upisali URL ili ste slijedili pogrešnu poveznicu.\nOvo bi također moglo ukazivati na grešku u softveru koji koristi {{SITENAME}}.",
 	"nosuchspecialpage": "Posebna stranica ne postoji",
 	"nospecialpagetext": "<strong>Takva posebna stranica ne postoji.</strong>\n\nZa popis svih posebnih stranica posjetite [[Special:SpecialPages|ovdje]].",
 	"error": "Pogreška",

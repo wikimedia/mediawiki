@@ -2045,7 +2045,7 @@
 	"protectedtitles-submit": "Показувати заголовки",
 	"listusers": "Список користувачів",
 	"listusers-editsonly": "Показати лише користувачів, які зробили принаймні одне редагування",
-	"listusers-temporarygroupsonly": "Показувати лише користувачів із тимчасових груп",
+	"listusers-temporarygroupsonly": "Показати лише користувачів із тимчасових груп",
 	"listusers-creationsort": "Сортувати за датою створення",
 	"listusers-desc": "Сортувати за спадним порядком",
 	"usereditcount": "$1 {{PLURAL:$1|редагування|редагування|редагувань}}",

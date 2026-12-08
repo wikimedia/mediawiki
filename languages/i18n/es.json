@@ -280,7 +280,9 @@
 			"Walteronthehill",
 			"Nah omy",
 			"AugusTuber",
-			"A.jalate"
+			"A.jalate",
+			"Belankt294842",
+			"Tino Matzar"
 		]
 	},
 	"sunday": "domingo",
@@ -501,10 +503,10 @@
 	"sort-initial": "Orden inicial",
 	"sort-rowspan-error": "Esta página contiene una tabla con un atributo de rowspan que abarca más filas que la tabla realmente tiene. Puedes arreglar esto al editar la página.",
 	"nstab-main": "Página",
-	"nstab-user": "Página {{GENDER:$1|del usuario|de la usuaria}}",
-	"nstab-media": "Multimedia",
+	"nstab-user": "Nombre de {{GENDER:$1|usuario|usuaria}}",
+	"nstab-media": "Meta Página",
 	"nstab-special": "Página especial",
-	"nstab-project": "Página del proyecto",
+	"nstab-project": "Páginas del proyecto",
 	"nstab-image": "Archivo",
 	"nstab-mediawiki": "Mensaje",
 	"nstab-template": "Plantilla",

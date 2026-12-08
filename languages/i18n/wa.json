@@ -10,7 +10,8 @@
 			"Srtxg",
 			"Urhixidur",
 			"לערי ריינהארט",
-			"아라"
+			"아라",
+			"Sanderpel713"
 		]
 	},
 	"sunday": "dimegne",
@@ -245,6 +246,7 @@
 	"perfcached": "Les dnêyes ki shuvèt c' est ene copeye e muchete, et ça s' pout ki ça n' soeye nén ttafwaitmint a djoû. Li muchete a-st on macsimom {{PLURAL:$1|d' on rzultat|di $1 rizultats}}.",
 	"perfcachedts": "Les dnêyes ki shuvèt c' est ene copeye e muchete, ey elle ont stî metowes a djoû pol dierin côp li $1. Li muchete a-st on macsimom {{PLURAL:$4|d' on rzultat|di $4 rizultats}}.",
 	"viewsource": "Vey côde sourdant",
+	"skin-action-viewsource": "Vey l’ côde sourdant",
 	"viewsource-title": "Côde sourdant di «$1»",
 	"viewsourcetext": "Vos ploz rwaitî et rcopyî li contnou di cisse pådje ci.",
 	"viewyourtext": "Vos ploz rwaitî et rcopyî li contnou d' <strong>vosse ovraedje</strong> so cisse pådje ci.",

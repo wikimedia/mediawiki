@@ -123,7 +123,8 @@
 			"SZX",
 			"زيزو كي كي عبدالعزيز سعيد",
 			"Kopmil",
-			"Nintendofan885"
+			"Nintendofan885",
+			"Micharalo"
 		]
 	},
 	"sunday": "الأحد",
@@ -2090,8 +2091,8 @@
 	"nopagetitle": "لا توجد صفحة هدف كهذه",
 	"nopagetext": "صفحة الهدف التي حددتها غير موجودة.",
 	"badrevision": "نص هذه المراجعة مفقود أو تالف.",
-	"pager-newer-n": "{{PLURAL:$1|أحدث 1|أحدث $1}}",
-	"pager-older-n": "{{PLURAL:$1|أقدم 1|أقدم $1}}",
+	"pager-newer-n": "{{PLURAL:$1|1 أحدث|$1 أحدث}}",
+	"pager-older-n": "{{PLURAL:$1|1 أقدم|$1 أقدم}}",
 	"suppress": "أوفرسايت",
 	"querypage-disabled": "عُطلت هذه الصفحة الخاصة لأسباب متعلقة بالأداء.",
 	"apihelp": "مساعدة API",
