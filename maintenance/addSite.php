@@ -14,6 +14,7 @@ use MediaWiki\Site\MediaWikiSite;
  * so you should reload your webserver and other long-running MediaWiki
  * PHP processes after running this script.
  *
+ * @deprecated since 1.48
  * @since 1.29
  *
  * @license GPL-2.0-or-later

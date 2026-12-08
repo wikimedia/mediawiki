@@ -18,6 +18,7 @@ use Wikimedia\RequestTimeout\TimeoutException;
  *
  * For the expected format of the input, see docs/sitelist.md and docs/sitelist-1.1.xsd.
  *
+ * @deprecated since 1.48
  * @since 1.25
  * @ingroup Site
  * @author Daniel Kinzler
