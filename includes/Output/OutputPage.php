@@ -3827,9 +3827,11 @@ class OutputPage extends ContextSource {
 		$skinHtmlAttribs = $sk->getHtmlElementAttributes();
 
 		$thumbnailIndex = $lookupService->getOption( $user, 'thumbsize' );
-		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? 250;
-		$thumbValue = $thumbnailSize === 250 ? 'standard' : (
-			$thumbnailSize < 250 ? 'small' : 'large'
+		$defaultIndex = $lookupService->getDefaultOption( 'thumbsize' );
+		$defaultThumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$defaultIndex] ?? 250;
+		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? $defaultThumbnailSize;
+		$thumbValue = $thumbnailSize === $defaultThumbnailSize ? 'standard' : (
+			$thumbnailSize < $defaultThumbnailSize ? 'small' : 'large'
 		);
 
 		$underlineClass = match ( $lookupService->getIntOption( $user, 'underline', 2 ) ) {
