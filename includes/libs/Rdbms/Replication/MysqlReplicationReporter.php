@@ -75,7 +75,12 @@ class MysqlReplicationReporter extends ReplicationReporter {
 	 * @param IDatabase $conn To make queries
 	 * @return int|false Second of lag
 	 */
-	protected function getLagFromSlaveStatus( IDatabase $conn ) {
+	private function getLagFromSlaveStatus( IDatabase $conn ) {
+		$key = $this->srvCache->makeGlobalKey( 'mysql-lag', $conn->getServerName() );
+		$approxLag = $this->srvCache->get( $key );
+		if ( $approxLag !== false ) {
+			return $approxLag;
+		}
 		$query = new Query(
 			'SHOW SLAVE STATUS',
 			ISQLPlatform::QUERY_SILENCE_ERRORS | ISQLPlatform::QUERY_IGNORE_DBO_TRX | ISQLPlatform::QUERY_CHANGE_NONE,
@@ -86,13 +91,14 @@ class MysqlReplicationReporter extends ReplicationReporter {
 		$res = $conn->query( $query, __METHOD__ );
 		$row = $res ? $res->fetchObject() : false;
 		// If the server is not replicating, there will be no row
-		if ( $row && strval( $row->Seconds_Behind_Master ) !== '' ) {
-			// https://mariadb.com/kb/en/delayed-replication/
-			// https://dev.mysql.com/doc/refman/5.6/en/replication-delayed.html
-			return intval( $row->Seconds_Behind_Master + ( $row->SQL_Remaining_Delay ?? 0 ) );
+		if ( !$row || strval( $row->Seconds_Behind_Master ) === '' ) {
+			return false;
 		}
-
-		return false;
+		// https://mariadb.com/kb/en/delayed-replication/
+		// https://dev.mysql.com/doc/refman/5.6/en/replication-delayed.html
+		$approxLag = intval( $row->Seconds_Behind_Master + ( $row->SQL_Remaining_Delay ?? 0 ) );
+		$this->srvCache->set( $key, $approxLag, 1 );
+		return $approxLag;
 	}
 
 	/**
@@ -165,25 +171,6 @@ class MysqlReplicationReporter extends ReplicationReporter {
 		$row = $res ? $res->fetchObject() : false;
 
 		return $row ? ( $row->us_ago / 1e6 ) : null;
-	}
-
-	/** @inheritDoc */
-	public function getApproximateLagStatus( IDatabase $conn ) {
-		if ( $this->lagDetectionMethod === 'pt-heartbeat' ) {
-			// Disable caching since this is fast enough and we don't want
-			// to be *too* pessimistic by having both the cache TTL and the
-			// pt-heartbeat interval count as lag in getSessionLagStatus()
-			return parent::getApproximateLagStatus( $conn );
-		}
-
-		$key = $this->srvCache->makeGlobalKey( 'mysql-lag', $conn->getServerName() );
-		$approxLag = $this->srvCache->get( $key );
-		if ( !$approxLag ) {
-			$approxLag = parent::getApproximateLagStatus( $conn );
-			$this->srvCache->set( $key, $approxLag, 1 );
-		}
-
-		return $approxLag;
 	}
 
 	/**
