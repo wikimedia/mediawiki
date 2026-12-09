@@ -656,14 +656,9 @@ return [
 						'resources/lib/pinia/pinia.iife.js' :
 						'resources/lib/pinia/pinia.iife.prod.js';
 					// The file shipped by Pinia does var Pinia = ...;, but doesn't export it
-					// Add module.exports = Pinia; programmatically, and import Vue
-					// Pinia 4 uses ES2022 Object.hasOwn, but our browser baseline is ES2019
-					return 'var Vue=require("vue");' .
-						str_replace(
-							'Object.hasOwn(',
-							'Object.prototype.hasOwnProperty.call(',
-							file_get_contents( MW_INSTALL_PATH . "/$file" )
-						) .
+					// Prepend the Object.hasOwn shim, require Vue, then export Pinia
+					return 'require("../../src/pinia/object-hasOwn-shim.js");var Vue=require("vue");' .
+						file_get_contents( MW_INSTALL_PATH . "/$file" ) .
 						'module.exports=Pinia;';
 				},
 				'versionCallback' => static function ( Context $context, Config $config ) {
@@ -673,6 +668,7 @@ return [
 					return new FilePath( $file );
 				},
 			],
+			'resources/src/pinia/object-hasOwn-shim.js',
 		],
 		'dependencies' => [
 			'vue',
