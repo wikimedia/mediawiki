@@ -2,6 +2,7 @@
 
 use MediaWiki\Config\SiteConfiguration;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Site\HashSiteStore;
 use MediaWiki\Tests\Site\TestSites;
 use MediaWiki\WikiMap\WikiMap;
 use MediaWiki\WikiMap\WikiReference;
@@ -144,7 +145,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 
 	/** @dataProvider provideGetWiki_withSites */
 	public function testGetWiki_withSites( $expected, $wikiId ) {
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 
 		$this->assertEquals( $expected, WikiMap::getWiki( $wikiId ) );
 	}
@@ -164,7 +165,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 	 */
 	public function testGetWikiName( $expected, $wikiId ) {
 		$this->setWgConf();
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 		$this->assertEquals( $expected, WikiMap::getWikiName( $wikiId ) );
 	}
 
@@ -204,7 +205,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 	 */
 	public function testMakeForeignLink( $expected, $wikiId, $page, $text = null ) {
 		$this->setWgConf();
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 		$this->assertEquals(
 			$expected,
 			WikiMap::makeForeignLink( $wikiId, $page, $text )
@@ -247,7 +248,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 	 */
 	public function testForeignUserLink( $expected, $wikiId, $user, $text = null ) {
 		$this->setWgConf();
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 		$this->assertEquals( $expected, WikiMap::foreignUserLink( $wikiId, $user, $text ) );
 	}
 
@@ -275,7 +276,7 @@ class WikiMapTest extends MediaWikiLangTestCase {
 	 */
 	public function testGetForeignURL( $expected, $wikiId, $page, $fragment = null ) {
 		$this->setWgConf();
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 		$this->assertEquals( $expected, WikiMap::getForeignURL( $wikiId, $page, $fragment ) );
 	}
 

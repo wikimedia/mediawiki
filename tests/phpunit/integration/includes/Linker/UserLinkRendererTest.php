@@ -7,6 +7,7 @@ use MediaWiki\DAO\WikiAwareEntity;
 use MediaWiki\Linker\UserLinkRenderer;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Site\HashSiteStore;
 use MediaWiki\Tests\Site\TestSites;
 use MediaWiki\Tests\Unit\FakeQqxMessageLocalizer;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
@@ -59,7 +60,7 @@ class UserLinkRendererTest extends MediaWikiLangTestCase {
 			],
 		] );
 
-		TestSites::insertIntoDb();
+		$this->setService( 'SiteLookup', new HashSiteStore( TestSites::getSites() ) );
 
 		$this->enableAutoCreateTempUser();
 

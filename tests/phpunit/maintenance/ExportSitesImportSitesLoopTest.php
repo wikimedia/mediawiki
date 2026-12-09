@@ -4,18 +4,27 @@ namespace MediaWiki\Tests\Maintenance;
 
 use ExportSites;
 use ImportSites;
+use MediaWiki\Site\DBSiteStore;
 use MediaWiki\Site\MediaWikiSite;
 use MediaWiki\Site\Site;
 
 /**
  * Tests that a XML file exported by {@link ExportSites} can be imported by {@link ImportSites}.
  *
+ * @deprecated since 1.48
  * @covers \ExportSites
  * @covers \ImportSites
  * @group Database
  * @author Dreamy Jazz
  */
 class ExportSitesImportSitesLoopTest extends MaintenanceBaseTestCase {
+
+	public function setUp(): void {
+		$this->setService( 'SiteLookup', new DBSiteStore(
+			$this->getServiceContainer()->getConnectionProvider(),
+			$this->getServiceContainer()->getSiteSanitizer()
+		) );
+	}
 
 	protected function getMaintenanceClass() {
 		// No-op, as the ->maintenance property is not used. We will need to extend MaintenanceBaseTestCase to hide

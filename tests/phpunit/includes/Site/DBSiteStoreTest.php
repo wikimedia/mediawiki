@@ -20,6 +20,13 @@ use MediaWikiIntegrationTestCase;
  */
 class DBSiteStoreTest extends MediaWikiIntegrationTestCase {
 
+	public function setUp(): void {
+		$this->setService( 'SiteLookup', new DBSiteStore(
+			$this->getServiceContainer()->getConnectionProvider(),
+			$this->getServiceContainer()->getSiteSanitizer()
+		) );
+	}
+
 	private function newDBSiteStore(): DBSiteStore {
 		return new DBSiteStore(
 			$this->getServiceContainer()->getConnectionProvider(),
