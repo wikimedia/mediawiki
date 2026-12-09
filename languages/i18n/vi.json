@@ -192,7 +192,7 @@
 	"redirectpagesub": "Trang đổi hướng",
 	"redirectto": "Đổi hướng đến:",
 	"lastmodifiedat": "Trang này được sửa đổi lần cuối vào lúc $2, $1.",
-	"renderedwith-parsoid": "Trang này được trình bày bởi [[mw:Special:MyLanguage/Parsoid|Parsoid]].",
+	"renderedwith-parsoid": "Trang được kết xuẩt bằng [[mw:Special:MyLanguage/Parsoid|Parsoid]].",
 	"viewcount": "Trang này đã được đọc {{PLURAL:$1|một|$1}} lần.",
 	"protectedpage": "Trang bị khóa",
 	"jumpto": "Bước tới:",

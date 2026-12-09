@@ -236,7 +236,8 @@
 			"飞舞回堂前",
 			"魔琴",
 			"아라",
-			"PacmanD"
+			"PacmanD",
+			"Libamidi"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|分类}}",
@@ -375,8 +376,8 @@
 	"privacypage": "Project:隐私政策",
 	"badaccess": "权限错误",
 	"badaccess-group0": "不允许您执行您所请求的操作。",
-	"badaccess-groups": "您请求的操作仅限属于{{PLURAL:$2|该用户组|这些用户组}}的用户执行：$1",
-	"badaccess-groups-disabled": "您请求的操作仅限{{PLURAL:$2|该用户组|以下用户组}}的用户可以使用：$1。虽然您属于$3，但您在{{PLURAL:$4|该用户组|以上用户组}}的身份已被禁用。",
+	"badaccess-groups": "您请求的操作仅限{{PLURAL:$2|此用户组|这些用户组}}执行：$1。",
+	"badaccess-groups-disabled": "您请求的操作仅限{{PLURAL:$2|此用户组|这些用户组}}执行：$1。虽然您属于$3，但您在{{PLURAL:$4|该用户组|以上用户组}}的身份已被禁用。",
 	"badaccess-reauthenticate": "您必须[$2 验证您的身份]才能执行此操作。",
 	"badaccess-cannotreauthenticate": "由于您使用的访问方式无法验证您的身份，目前无法执行此操作。",
 	"versionrequired": "需要$1版本的MediaWiki",
@@ -847,7 +848,7 @@
 	"blocked-notice-logextract-multi": "这位{{GENDER:$1|用户}}目前被封禁了$2{{PLURAL:$2|次}}。以下提供最新生效的封禁日志以供参考：",
 	"blocked-notice-logextract-anon-multi": "这个IP地址目前被封禁了$2{{PLURAL:$2|次}}。以下提供最相关的生效中封禁日志供参考：",
 	"blocked-notice-list-link": "查看封禁列表",
-	"clearyourcache": "<strong>注意：</strong>在发布之后，您可能需要清除浏览器缓存才能看到所作出的更改的影响。\n* <strong>Firefox或Safari：</strong>按住<em>Shift</em>的同时单击<em>刷新</em>，或按<em>Ctrl-F5</em>或<em>Ctrl-R</em>（Mac为<em>⌘-R</em>）\n* <strong>Google Chrome：</strong>按<em>Ctrl-Shift-R</em>（Mac为<em>⌘-Shift-R</em>）\n* <strong>Edge：</strong>按住<em>Ctrl</em>的同时单击<em>刷新</em>，或按<em>Ctrl-F5</em>。",
+	"clearyourcache": "<strong>注意：</strong>在发布之后，您可能需要清除浏览器缓存才能看到作出的更改。\n* <strong>Firefox或Safari：</strong>按住<strong>Shift</strong>的同时单击<strong>刷新</strong>，或者按<strong>Ctrl-F5</strong>或<strong>Ctrl-F5</strong>（Mac为<strong>⌘-R</strong>）\n* <strong>Google Chrome：</strong>按<strong>Ctrl-Shift-R</strong>（Mac为<strong>⌘-Shift-R</strong>）\n* <strong>Edge：</strong>按住<strong>Ctrl</strong>的同时单击<strong>刷新</strong>，或者按<strong>Ctrl-F5</strong>。",
 	"usercssyoucanpreview": "<strong>提示：</strong>在发布前请用“{{int:showpreview}}”按钮来测试您新的CSS。",
 	"userjsonyoucanpreview": "<strong>提示：</strong>在发布前请用“{{int:showpreview}}”按钮来测试您新的JSON。",
 	"userjsyoucanpreview": "<strong>提示：</strong>在发布前请用“{{int:showpreview}}”按钮来测试您新的JavaScript。",

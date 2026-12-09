@@ -3183,6 +3183,7 @@
 	"version-license-not-found": "Δεν βρέθηκαν αναλυτικές πληροφορίες αδειοδότησης για την επέκταση αυτή.",
 	"version-credits-title": "Εύσημα για $1",
 	"version-credits-not-found": "Δεν βρέθηκαν αναλυτικές πληροφορίες ευσήμων για την επέκταση αυτή.",
+	"version-ext-not-found": "Δεν βρέθηκε εγκατεστημένη επέκταση ή εμφάνιση με το όνομα \"$1\". Δείτε [[Special:Version]] για τη λίστα εγκατεστημένου λογισμικού.",
 	"version-credits-contributors": "Συνεισφέροντες",
 	"version-credits-translators": "Μεταφραστές",
 	"version-credits-translators-link": "Μεταφραστές στο translatewiki.net και σε άλλοι",

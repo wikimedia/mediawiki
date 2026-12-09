@@ -267,7 +267,7 @@
 	"new-messages-link-plural": "{{PLURAL:$1|새 메시지|999=새 메시지}}",
 	"new-messages-diff-link-plural": "마지막 {{PLURAL:$1|바뀐 내용}}",
 	"editsection": "편집",
-	"sharesection": "공유하다",
+	"sharesection": "공유",
 	"sharesectionhint": "이 섹션으로 연결되는 공유 링크: $1",
 	"sharesection-clipboard-message": "링크가 클립보드에 복사되었습니다.",
 	"editold": "편집",

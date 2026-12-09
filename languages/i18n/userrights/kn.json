@@ -10,7 +10,8 @@
 			"Omshivaprakash",
 			"Shushruth",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"userrights": "ಬಳಕೆದಾರ ಹಕ್ಕುಗಳು",
@@ -27,7 +28,7 @@
 	"userrights-nodatabase": "ಡೇಟಾಬೇಸ್ $1 ಅಸ್ಥಿತ್ವದಲ್ಲಿಲ್ಲ ಅಥವ ಸ್ಥಳೀಯವಾದುದಲ್ಲ.",
 	"userrights-changeable-col": "ನೀವು ಬದಲಾಯಿಸಬಲ್ಲ ಗುಂಪುಗಳು",
 	"userrights-unchangeable-col": "ನೀವು ಬದಲಾಯಿಸಲಾಗದಂತಹ ಗುಂಪುಗಳು",
-	"userrights-expiry-othertime": "ಇತರ ಸಮಯ:",
+	"userrights-expiry-othertime": "ಇತರ ಅವಧಿ ಮುಕ್ತಾಯ",
 	"group": "ಗುಂಪು:",
 	"group-user": "ಬಳಕೆದಾರರು",
 	"group-autoconfirmed": "ಸ್ವಧೃಡೀಕೃತ ಬಳಕೆದಾರರು",
@@ -83,7 +84,7 @@
 	"grant-group-email": "ಇ-ಅಂಚೆ ಕಳುಹಿಸಿ",
 	"grant-group-other": "ಇನ್ನಿತರ ಚಟುವಟಿಕೆ",
 	"action-read": "ಈ ಪುಟವನ್ನು ಓದಿ",
-	"action-edit": "ಪುಟದ ಸಂಪಾದನೆ",
+	"action-edit": "ಸೂಚನೆಗಳು",
 	"action-createpage": "ಈ ಪುಟವನ್ನು ರಚಿಸಿ",
 	"action-createtalk": "ಈ ಚರ್ಚಾ ಪುಟವನ್ನು ರಚಿಸಿ",
 	"action-createaccount": "ಈ ಬಳಕೆದಾರ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
