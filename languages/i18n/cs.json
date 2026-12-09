@@ -1294,6 +1294,7 @@
 	"newpageletter": "N",
 	"boteditletter": "r",
 	"rc-change-size-new": "$1 {{PLURAL:$1|bajt|bajty|bajtů}} po změně",
+	"rc-watching-users-tooltip": "Tuto stránku {{PLURAL:$1|sleduje $1 uživatel|sledují $1 uživatelé|sleduje $1 uživatelů}}",
 	"newsectionsummary": "nová sekce /* $1 */",
 	"rc-old-title": "původně vytvořena jako „$1“",
 	"recentchangeslinked": "Související změny",

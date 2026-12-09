@@ -1253,6 +1253,7 @@
 	"newpageletter": "N",
 	"boteditletter": "b",
 	"rc-change-size-new": "$1 {{PLURAL:$1|byte}} dopo ła modifega",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|utensa ła tien|utense łe tien}} d’ocio sta pàjina",
 	"newsectionsummary": "/* $1 */ nova sesion",
 	"rc-old-title": "creà in orixane cofà \"$1\"",
 	"recentchangeslinked": "Canbiamenti ligai a sta pajina",

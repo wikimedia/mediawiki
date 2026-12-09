@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Fitoschido",
+			"Qllach",
 			"Ssola",
 			"Toniher",
 			"Vriullop",
@@ -23,7 +24,7 @@
 	"botpasswords-label-delete": "Suprimeix",
 	"botpasswords-label-resetpassword": "Reinicia la contrasenya",
 	"botpasswords-label-grants": "Permisos aplicables:",
-	"botpasswords-help-grants": "Les autoritzacions permeten l'accés a permisos dels que el vostre compte d'usuari ja disposa. El fet d'habilitar una autorització aquí no dóna accés a cap permís que el vostre compte d'usuari no tingués abans. Vegeu la [[Special:ListGrants|llista d'autoritzacions]] per més informació.",
+	"botpasswords-help-grants": "Les autoritzacions permeten l'accés a permisos dels que el vostre compte d'usuari ja disposa. El fet d'habilitar una autorització aquí no dóna accés a cap permís que el vostre compte d'usuari no tingués abans. Vegeu la [[Special:ListGrants|llista d'autoritzacions]] per més informació.\n\nLes autoritzacions arriscades estan marcades, i és difícil abusar-ne quan el bot és segrestat per algú amb intencions malicioses. Les autoritzacions amb risc de vandalisme (<span class=\"mw-grantriskgroup-vandalism\">{{int:grantriskgroup-vandalism}}</span>) es poden utilitzar per causar interrupcions que requereixen molt esforç per netejar. Les autoritzacions amb risc de seguretat (<span class=\"mw-grantriskgroup-security\">{{int:grantriskgroup-security}}</span>) poden causar danys duradors (com ara el robatori de dades privades). Les autoritzacions internes (<span class=\"mw-grantriskgroup-internal\">{{int:grantriskgroup-internal}}</span>) normalment només les utilitza l'operador del lloc. Si us plau, no sol·liciteu autoritzacions arriscades tret que realment les necessiteu.",
 	"botpasswords-label-grants-column": "Concedit",
 	"botpasswords-bad-appid": "El nom del bot «$1» no és vàlid.",
 	"botpasswords-toolong-restrictions": "S'han introduït massa adreces o intervals IP.",
