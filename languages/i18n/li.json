@@ -820,6 +820,7 @@
 	"recentchanges-label-plusminus": "Dees paginagruuedje is verangerdj mit dit aantaal aan bytes",
 	"recentchanges-legend-heading": "<strong>Legenda:</strong>",
 	"recentchanges-legend-newpage": "{{int:recentchanges-label-newpage}}<br />(zuuch ouch [[Special:NewPages|de nuuj pagina's]])",
+	"recentchanges-legend-watchlistexpiry": "Tiedelik gevolgdje pagina",
 	"recentchanges-submit": "Tuin",
 	"rcfilters-tag-remove": "Sjaf '$1' weg",
 	"rcfilters-legend-heading": "<strong>Lies mit aafkórtinge:</strong>",

@@ -1371,7 +1371,7 @@
 	"rcfilters-filter-previousrevision-description": "Все правки, не являющиеся «последней версией».",
 	"rcfilters-filter-excluded": "Исключено",
 	"rcfilters-tag-help": "Подробнее о метке «$1»",
-	"rcfilters-tag-prefix-namespace-inverted": "<strong>not</strong> :$1",
+	"rcfilters-tag-prefix-namespace-inverted": "<strong>не</strong> :$1",
 	"rcfilters-tag-prefix-tags-inverted": "<strong>not</strong> #$1",
 	"rcfilters-exclude-button-off": "Исключить выбранное",
 	"rcfilters-exclude-button-on": "Исключение выбранного",

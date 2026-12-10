@@ -3215,7 +3215,7 @@
 	"signature-temp": "[[{{#special:Contributions}}/$1|$2]] ([[{{ns:user_talk}}:$1|بحث]])",
 	"duplicate-defaultsort": "هشدار: ترتیب پیش‌فرض «$2» ترتیب پیش‌فرض قبلی «$1» را باطل می‌کند.",
 	"categorysort-invalid": "<strong>خطا:</strong> حالت مرتب‌سازی ردهٔ «$1» ناشناخته است.",
-	"duplicate-displaytitle": "<strong>هشدار:</strong> نمایش عنوان \" $2 \"باعث ابطال پیش نمایش عنوان\" $1 \" می‌شود.",
+	"duplicate-displaytitle": "<strong>هشدار:</strong> نمایش عنوان «$2» باعث ابطال پیش نمایش عنوان «$1» می‌شود.",
 	"restricted-displaytitle": "<strong>هشدار:</strong> از آنجایی که عنوان نمایشی «$1» با عنوان اصلی صفحه یکی نبود، نادیده گرفته شد.",
 	"invalid-indicator-name": "<strong>خطا:</strong>ویژگی‌های شاخص‌های وضعیت صفحهٔ <code>name</code> نباید خالی باشند.",
 	"invalid-langconvert-attrs": "<strong>خطا:</strong> خصوصیت‌های <code>from</code> و <code>to</code> در برچسب تبدیل زبان نباید خالی باشد و باید حاوی شناسه‌های BCP 47 برای گونه‌های قابل تبدیلی از یک زبان واحد باشد.",

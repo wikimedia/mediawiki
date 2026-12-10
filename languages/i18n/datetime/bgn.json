@@ -83,7 +83,7 @@
 	"duration-decades": "$1 دههگ",
 	"duration-years": "$1 سال",
 	"duration-weeks": "$1 هپتگ",
-	"duration-days": "$1 روچ",
+	"duration-days": "$1 {{PLURAL:$1|رۆچ|رۆچان}}",
 	"duration-hours": "$1 سائت",
 	"duration-minutes": "$1 دقیقه",
 	"duration-seconds": "$1 ثانیه",

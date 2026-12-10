@@ -1391,6 +1391,7 @@
 	"newpageletter": "新",
 	"boteditletter": "ボ",
 	"rc-change-size-new": "変更後は $1 {{PLURAL:$1|バイト}}",
+	"rc-watching-users-tooltip": "$1 人の{{PLURAL:$1|利用者が}}このページをウォッチしています",
 	"newsectionsummary": "/* $1 */ 新しい節",
 	"rc-old-title": "作成時のページ名は「$1」",
 	"recentchangeslinked": "関連ページの更新状況",
