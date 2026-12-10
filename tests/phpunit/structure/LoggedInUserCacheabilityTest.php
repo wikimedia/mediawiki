@@ -180,12 +180,12 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		// that re-activates shared state for $skin2 can't clobber $skin1's output.
 		$this->activateSkinForOutput( $skin1 );
 		$bodyAttrs1 = $skin1->getOutput()->getBodyAttributes( $skin1 );
-		$html1 = $skinName === 'minerva' ? $skin1->generateHTML() : null;
+		$html1 = $skin1->generateHTML();
 		$skin1Data = $skin1->getTemplateData();
 
 		$this->activateSkinForOutput( $skin2 );
 		$bodyAttrs2 = $skin2->getOutput()->getBodyAttributes( $skin2 );
-		$html2 = $skinName === 'minerva' ? $skin2->generateHTML() : null;
+		$html2 = $skin2->generateHTML();
 		$skin2Data = $skin2->getTemplateData();
 
 		$this->assertSame(
@@ -382,9 +382,16 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		//
 		// T443074
 		//
+		unset( $menus['actions']['unprotect'] );
 		unset( $menus['actions']['protect'] );
 		unset( $menus['actions']['move'] );
 		unset( $menus['actions']['delete'] );
+		//
+		// phab:T443066
+		//
+		unset( $menus['views']['edit'] );
+		unset( $menus['views']['viewsource'] );
+		unset( $menus['associated-pages']['main'] );
 	}
 
 	private static function unsetNotificationItems( Skin $skin, array &$menus ): void {
@@ -435,8 +442,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		// Check template data
 		$loggedinUser = $this->getTestUser()->getUser();
 		$title = $this->getExistingTestPage()->getTitle();
-		$skinLoggedIn = $this->prepareSkin( $skinName, $title, $loggedinUser );
-		$namedSkinData = $skinLoggedIn->getTemplateData();
 		// A mutable (not shared/cached) test user, since it's about to be promoted
 		// to sysop below; getTestUser() with the same (empty) groups as $loggedinUser
 		// would return that same shared immutable fixture instead of a distinct user.
@@ -457,7 +462,8 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		);
 		$status = $this->editPage( $testPage, 'Hello World!', 'Hello World!', $this->getDefaultWikitextNS(), $loggedinUserExtended );
 		$cascade = false; // map to variable to pass by reference.
-		$testPage->doUpdateRestrictions(
+		$wikiPageFactory = $this->getServiceContainer()->getWikiPageFactory();
+		$wikiPageFactory->newFromTitle( $title )->doUpdateRestrictions(
 			[ 'edit' => 'sysop' ],
 			[],
 			$cascade,
@@ -485,8 +491,30 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			$loggedinUserExtended,
 			$title
 		);
+
+		$skinLoggedIn = $this->prepareSkin( $skinName, $title, $loggedinUser );
 		$skinExtendedUserExtended = $this->prepareSkin( $skinName, $title, $loggedinUserExtended );
-		$this->compareSkinOutput( $skinLoggedIn, $skinExtendedUserExtended );
+		$this->compareSkinOutput( $skinLoggedIn, $skinExtendedUserExtended,
+			[
+				//
+				// phab:T443066
+				//
+				'mw-editable'
+			],
+			static function ( $data ) {
+				//
+				// phab:T443066
+				//
+				unset( $data['data-vector-sticky-header'] );
+				//
+				// phab:T443068
+				//
+				unset( $data['data-page-toolbar'] );
+				unset( $data['data-minerva-page-actions'] );
+				unset( $data['data-portlets']['data-views'] );
+				return $data;
+			}
+		);
 	}
 
 	/**
@@ -543,11 +571,14 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		$this->compareSkinOutput(
 			$skinAnon,
 			$skinRegistered,
-			//
-			// phab:T443066
-			//
 			[
+				//
+				// phab:T443066
+				//
 				'mw-editable',
+				//
+				// phab:T444332
+				//
 				'minerva--history-page-action-enabled'
 			],
 			static function ( $data ) {
@@ -612,7 +643,13 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			$skinAnon,
 			$skinTmp,
 			[
+				//
+				// phab:T444332
+				//
 				'minerva--history-page-action-enabled',
+				//
+				// phab:T443066
+				//
 				'mw-editable'
 			],
 			static function ( $data ) use ( $skinName ) {
@@ -643,11 +680,7 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 				unset( $data['data-portlets']['data-user-page'] );
 				unset( $data['data-portlets']['data-notifications'] );
 				return $data;
-			},
-			// Blocked on
-			// T443738
-			// T443066
-			false
+			}
 		);
 	}
 }
