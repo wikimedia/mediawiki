@@ -289,6 +289,40 @@ class RecentChangeStoreTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $isHidden, $rc->getParam( 'hidden-cat' ) );
 	}
 
+	public static function provideCategorizationParamsFormat() {
+		$params = [ 'hidden-cat' => false, 'added' => true ];
+		return [
+			'serialized PHP' => [ SCHEMA_COMPAT_OLD, serialize( $params ) ],
+			'JSON' => [ SCHEMA_COMPAT_NEW, '{"hidden-cat":false,"added":true}' ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideCategorizationParamsFormat
+	 * @covers \MediaWiki\RecentChanges\RecentChangeStore::createCategorizationRecentChange
+	 */
+	public function testCategorizationParamsFormat( int $stage, string $expected ) {
+		$this->overrideConfigValue( MainConfigNames::LogParamsMigrationStage, $stage );
+
+		$rc = $this->recentChangeStore->createCategorizationRecentChange(
+			'0',
+			Title::makeTitle( NS_CATEGORY, 'CategoryPage' ),
+			$this->user,
+			self::USER_COMMENT,
+			$this->title,
+			0,
+			0,
+			false,
+			'',
+			0,
+			true
+		);
+
+		$this->assertSame( $expected, $rc->getAttribute( 'rc_params' ) );
+		$this->assertFalse( $rc->getParam( 'hidden-cat' ) );
+		$this->assertTrue( $rc->getParam( 'added' ) );
+	}
+
 	/**
 	 * @covers \MediaWiki\RecentChanges\RecentChangeStore::getPrimarySources
 	 */

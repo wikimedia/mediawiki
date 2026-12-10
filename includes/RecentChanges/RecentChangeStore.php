@@ -15,6 +15,7 @@ use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Json\FormatJson;
+use MediaWiki\Logging\LogEntryBase;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
@@ -610,7 +611,7 @@ class RecentChangeStore implements RecentChangeFactory, RecentChangeLookup {
 			'rc_logid' => 0,
 			'rc_log_type' => null,
 			'rc_log_action' => '',
-			'rc_params' => serialize( $params )
+			'rc_params' => LogEntryBase::makeParamBlob( $params )
 		] );
 
 		$rc->setExtra( [
