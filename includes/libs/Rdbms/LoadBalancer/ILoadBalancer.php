@@ -409,9 +409,9 @@ interface ILoadBalancer {
 	/**
 	 * Get the name and lag time of the most-lagged replica server
 	 *
-	 * This is useful for maintenance scripts that need to throttle their updates.
-	 * May attempt to open connections to replica DBs on the default DB. If there is
-	 * no lag, the maximum lag will be reported as -1.
+	 * This may inform maintenance scripts or API clients that can throttle or delay their writes.
+	 * This may open connections to replica DBs if lag times are not cached.
+	 * If there is no lag, the maximum lag will be reported as -1.
 	 *
 	 * @return array{0:string,1:float|int|false,2:int} (host, max lag, index of max lagged host)
 	 */

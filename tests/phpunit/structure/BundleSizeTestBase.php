@@ -22,7 +22,6 @@ abstract class BundleSizeTestBase extends MediaWikiIntegrationTestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$db = $this->createMock( IDatabase::class );
-		$db->method( 'getSessionLagStatus' )->willReturn( [ 'lag' => 0, 'since' => 0 ] );
 		$lbFactory = $this->createMock( LBFactory::class );
 		$lbFactory->method( 'getReplicaDatabase' )->willReturn( $db );
 		$this->setService( 'DBLoadBalancerFactory', $lbFactory );

@@ -165,13 +165,6 @@ class ReplicationReporter {
 	}
 
 	/**
-	 * @return array
-	 */
-	public function getSessionLagStatus( IDatabase $conn ) {
-		return $this->getRecordedTransactionLagStatus( $conn ) ?: $this->getApproximateLagStatus( $conn );
-	}
-
-	/**
 	 * Create a log context to pass to PSR-3 logger functions.
 	 *
 	 * @param IDatabase $conn To make queries
