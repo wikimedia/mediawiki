@@ -11,6 +11,16 @@ THIS IS NOT A RELEASE YET
 
 === Changes since 1.46.4 ===
 * Localisation updates.
+* (T446667) Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* (T445253) build: Upgrade a few dev-only libs.
+* HookContainer: Improve callableToString() for Closures.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446342) Upgrading lcobucci/jwt (5.6.0 => 5.6.2) and allow 5.7.0.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T422447) QueryPage: Pass all qc_* fields from external sources.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
 
 == MediaWiki 1.46.4 ==
 
