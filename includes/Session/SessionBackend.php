@@ -863,14 +863,17 @@ final class SessionBackend {
 		// No great way to find out what request SessionBackend is being called for, but it's
 		// rare to have multiple ones which are significantly different, and even rarer for the
 		// first of those not to be the real one.
-		$request = reset( $this->requests );
+		$request = reset( $this->requests ) ?: null;
+		// TODO remove clientip/userAgent in favor of clientIp/ua in the security context
 		LoggerFactory::getInstance( 'session-sampled' )->info( 'Session store: {action} for {reason}', $data + [
 				'id' => $id,
 				'provider' => get_class( $this->getProvider() ),
 				'user' => $user,
-				'clientip' => $request ? $request->getIP() : '<no request data>',
-				'userAgent' => $request ? $request->getHeader( 'user-agent' ) : '<no request data>',
-			] );
+				'clientip' => $request?->getIP() ?? '<no request data>',
+				'userAgent' => $request?->getHeader( 'user-agent' ) ?? '<no request data>',
+			// do not pass the user, it might not be safe to use yet, and we only really care
+			// about the request attributes here
+			] + ( $request?->getSecurityLogContext() ?? [] ) );
 	}
 
 }
