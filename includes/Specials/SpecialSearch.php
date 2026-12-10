@@ -489,6 +489,10 @@ class SpecialSearch extends SpecialPage {
 			$this->thumbnailProvider,
 			$this->userOptionsManager
 		);
+		$mainResultWidget->preloadThumbnails( array_merge(
+			$titleMatches ? $titleMatches->extractResults() : [],
+			$textMatches ? $textMatches->extractResults() : []
+		) );
 
 		$sidebarResultWidget = new InterwikiSearchResultWidget( $this, $linkRenderer );
 		$sidebarResultsWidget = new InterwikiSearchResultSetWidget(

@@ -313,6 +313,70 @@ class SpecialSearchTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
+	public static function provideThumbnailsInOneHookCall() {
+		return [
+			'extra namespaces on' => [ '1', 1 ],
+			'extra namespaces off' => [ '0', 0 ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideThumbnailsInOneHookCall
+	 * @covers \MediaWiki\Specials\SpecialSearch::showResults
+	 * @covers \MediaWiki\Search\SearchWidgets\FullSearchResultWidget
+	 */
+	public function testThumbnailsInOneHookCall( string $extraNamespaces, int $expectedCalls ) {
+		$pageIds = [];
+		$results = [];
+		foreach ( [ 'One', 'Two', 'Three' ] as $name ) {
+			$title = $this->getExistingTestPage( "SpecialSearchTest thumbnail $name" )->getTitle();
+			$pageIds[] = $title->getArticleID();
+			$results[] = SearchResult::newFromTitle( $title );
+		}
+
+		$calls = [];
+		$this->setTemporaryHook( 'SearchResultProvideThumbnail',
+			static function ( array $pageIdentities ) use ( &$calls ) {
+				$calls[] = array_keys( $pageIdentities );
+			}
+		);
+		// SearchVue gets thumbnails in this hook, one result at a time
+		$this->clearHook( 'SpecialSearchResults' );
+
+		$services = $this->getServiceContainer();
+		$search = $this->getMockBuilder( SpecialSearch::class )
+			->setConstructorArgs( [
+				$services->getSearchEngineConfig(),
+				$services->getSearchEngineFactory(),
+				$services->getNamespaceInfo(),
+				$services->getContentHandlerFactory(),
+				$services->getInterwikiLookup(),
+				$services->getReadOnlyMode(),
+				$services->getUserOptionsManager(),
+				$services->getLanguageConverterFactory(),
+				$services->getRepoGroup(),
+				$services->getSearchResultThumbnailProvider(),
+				$services->getTitleMatcher()
+			] )
+			->onlyMethods( [ 'getSearchEngine' ] )
+			->getMock();
+		$search->method( 'getSearchEngine' )
+			->willReturn( $this->mockSearchEngine( new SpecialSearchTestMockResultSet( null, null, $results ) ) );
+
+		$search->getContext()->setRequest(
+			new FauxRequest( [ 'search-thumbnail-extra-namespaces' => $extraNamespaces ] )
+		);
+		$search->getContext()->setTitle( Title::makeTitle( NS_SPECIAL, 'Search' ) );
+		$search->getContext()->setLanguage( 'en' );
+		$search->load();
+		$search->showResults( 'this is a fake search' );
+
+		$this->assertCount( $expectedCalls, $calls );
+		if ( $expectedCalls ) {
+			$this->assertSame( $pageIds, $calls[0] );
+		}
+	}
+
 	public static function provideLimitPreference() {
 		return [
 			[ 20, 20 ],
