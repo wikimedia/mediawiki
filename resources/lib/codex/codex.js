@@ -62,7 +62,7 @@ const stringHelpers = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defin
   regExpEscape,
   splitStringAtMatch
 }, Symbol.toStringTag, { value: "Module" }));
-const m = '<path d="M9.5 1h1L19 17.2V19H1v-1.8zM9 7v6h2V7zm0 8v2h2v-2z"/>', T = '<path d="M18 20H2V0h16zM4 18h10.969l-3.343-4.347a4 4 0 111.565-1.244L16 16.06V2H4zm6-10a2 2 0 100 4 2 2 0 000-4"/>', M1 = '<path d="M18.154 3.837 8 16.8H6.65l-4.8-3.6 1.2-1.6 4.02 3.015 9.517-12.02z"/>', p1 = '<path d="M14.243 7.172 11.413 10l2.828 2.83-1.414 1.413L10 11.415l-2.827 2.827-1.414-1.414L8.585 10 5.757 7.172l1.415-1.414 2.827 2.828 2.83-2.828z"/><path d="M10 1a9 9 0 110 18 9 9 0 010-18m0 2a7 7 0 100 14 7 7 0 000-14"/>', g1 = '<path d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"/>', S1 = '<path d="M5 8h10v1l-5 5-5-5z"/>', E1 = '<path d="M19 6.4v7.199L13.6 19H6.4L1 13.599v-7.2L6.4 1h7.2zM9 14v2h2v-2zm0-9v7h2V5z"/>', N1 = '<path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/>', M0 = '<path d="M15 15H5l3.5-4 2 2L15 8z"/><path d="M19 19H1V1h18zM3 17h14V3H3z"/><circle cx="6.5" cy="6.5" r="1.5"/>', I0 = '<path d="M19 19H1V1h18zm-8.5-6-2-2L5 15h10V8zm-4-8a1.5 1.5 0 100 3 1.5 1.5 0 000-3"/>', M = '<path d="M13 20H7v-2h6zM10 0c1.938 0 3.58.556 4.745 1.644C15.918 2.738 16.5 4.27 16.5 6c0 2.22-1.15 3.732-2.04 4.727-.644.72-.96 1.633-.96 2.662V16h-7v-2.611c0-1.029-.317-1.942-.96-2.662C4.65 9.732 3.5 8.22 3.5 6c0-1.627.593-3.145 1.743-4.255C6.395.634 8.032 0 10 0"/>', q0 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M8 9v2h1v2H8v2h4v-2h-1V9zm1-4v2h2V5z"/>', O2 = '<path d="M6 17H4V3h2zM16.417 4.707 11.124 10l5.293 5.293-1.414 1.414-6-6V9.293l6-6z"/>', N2 = '<path d="M16 17h-2V3h2zm-5-7.707v1.414l-5.993 6-1.414-1.414L8.886 10 3.593 4.707l1.414-1.414z"/>', j2 = '<path d="M14 9.293v1.414l-5.982 6-1.415-1.414L11.896 10 6.603 4.707l1.414-1.414z"/>', z4 = '<path d="M13.417 4.707 8.124 10l5.293 5.293-1.414 1.414-6-6V9.293l6-6z"/>', f4 = '<path d="M8 1a7 7 0 015.605 11.191l5.102 5.102-1.414 1.414-5.102-5.102A7 7 0 118 1m0 2a5 5 0 100 10A5 5 0 008 3"/>', P4 = '<path d="m15 13-5 5-5-5v-1h10zm0-6v1H5V7l5-5z"/>', t3 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M8.823 11.118 6.8 9.6l-1.2 1.6 2.8 2.1h1.1l4.905-5.956-1.561-1.25z"/>', w3 = '<path d="M15 12H5v-1l5-5 5 5z"/>', V5 = m, f5 = T, c6 = M1, t6 = p1, o6 = g1, M6 = S1, y6 = E1, F6 = N1, _6 = M0, o7 = I0, V7 = {
+const m = '<path d="M9.5 1h1L19 17.2V19H1v-1.8zM9 7v6h2V7zm0 8v2h2v-2z"/>', T = '<path d="M18 20H2V0h16zM4 18h10.969l-3.343-4.347a4 4 0 111.565-1.244L16 16.06V2H4zm6-10a2 2 0 100 4 2 2 0 000-4"/>', M1 = '<path d="M18.154 3.837 8 16.8H6.65l-4.8-3.6 1.2-1.6 4.02 3.015 9.517-12.02z"/>', p1 = '<path d="M14.243 7.172 11.413 10l2.828 2.83-1.414 1.413L10 11.415l-2.827 2.827-1.414-1.414L8.585 10 5.757 7.172l1.415-1.414 2.827 2.828 2.83-2.828z"/><path d="M10 1a9 9 0 110 18 9 9 0 010-18m0 2a7 7 0 100 14 7 7 0 000-14"/>', g1 = '<path d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"/>', S1 = '<path d="M5 8h10v1l-5 5-5-5z"/>', E1 = '<path d="M19 6.4v7.199L13.6 19H6.4L1 13.599v-7.2L6.4 1h7.2zM9 14v2h2v-2zm0-9v7h2V5z"/>', N1 = '<path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/>', M0 = '<path d="M15 15H5l3.5-4 2 2L15 8z"/><path d="M19 19H1V1h18zM3 17h14V3H3z"/><circle cx="6.5" cy="6.5" r="1.5"/>', I0 = '<path d="M19 19H1V1h18zm-8.5-6-2-2L5 15h10V8zm-4-8a1.5 1.5 0 100 3 1.5 1.5 0 000-3"/>', M = '<path d="M13 20H7v-2h6zM10 0c1.938 0 3.58.556 4.745 1.644C15.918 2.738 16.5 4.27 16.5 6c0 2.22-1.15 3.732-2.04 4.727-.644.72-.96 1.633-.96 2.662V16h-7v-2.611c0-1.029-.317-1.942-.96-2.662C4.65 9.732 3.5 8.22 3.5 6c0-1.627.593-3.145 1.743-4.255C6.395.634 8.032 0 10 0"/>', q0 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M8 9v2h1v2H8v2h4v-2h-1V9zm1-4v2h2V5z"/>', O2 = '<path d="M6 17H4V3h2zM16.417 4.707 11.124 10l5.293 5.293-1.414 1.414-6-6V9.293l6-6z"/>', N2 = '<path d="M16 17h-2V3h2zm-5-7.707v1.414l-5.993 6-1.414-1.414L8.886 10 3.593 4.707l1.414-1.414z"/>', j2 = '<path d="M14 9.293v1.414l-5.982 6-1.415-1.414L11.896 10 6.603 4.707l1.414-1.414z"/>', z4 = '<path d="M13.417 4.707 8.124 10l5.293 5.293-1.414 1.414-6-6V9.293l6-6z"/>', f4 = '<path d="M8 1a7 7 0 015.605 11.191l5.102 5.102-1.414 1.414-5.102-5.102A7 7 0 118 1m0 2a5 5 0 100 10A5 5 0 008 3"/>', P4 = '<path d="m15 13-5 5-5-5v-1h10zm0-6v1H5V7l5-5z"/>', t3 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M8.823 11.118 6.8 9.6l-1.2 1.6 2.8 2.1h1.1l4.905-5.956-1.561-1.25z"/>', Z3 = '<path d="M15 12H5v-1l5-5 5 5z"/>', V5 = m, f5 = T, c6 = M1, t6 = p1, o6 = g1, M6 = S1, y6 = E1, F6 = N1, _6 = M0, o7 = I0, V7 = {
   langCodeMap: {
     ar: M
   },
@@ -79,7 +79,7 @@ const m = '<path d="M9.5 1h1L19 17.2V19H1v-1.8zM9 7v6h2V7zm0 8v2h2v-2z"/>', T = 
 }, D8 = {
   ltr: z4,
   shouldFlip: true
-}, t9 = f4, H9 = P4, F9 = t3, nc = w3;
+}, t9 = f4, H9 = P4, F9 = t3, nc = Z3;
 function Uc(c, l, o) {
   if (typeof c == "string" || "path" in c)
     return c;
@@ -90,7 +90,7 @@ function Uc(c, l, o) {
   const v = l in c.langCodeMap ? c.langCodeMap[l] : c.default;
   return typeof v == "string" || "path" in v ? v : v.ltr;
 }
-function Zc(c, l) {
+function wc(c, l) {
   if (typeof c == "string")
     return false;
   if ("langCodeMap" in c) {
@@ -226,6 +226,12 @@ const CardThumbnailSizes = [
   "large"
 ];
 const cardThumbnailSizeValidator = makeStringTypeValidator(CardThumbnailSizes);
+const SkeletonShapes = [
+  "line",
+  "rectangle"
+];
+const skeletonShapeValidator = makeStringTypeValidator(SkeletonShapes);
+const SkeletonAnnouncementDelay = 100;
 const AccordionSeparations = [
   "none",
   "minimal",
@@ -240,6 +246,8 @@ const ActiveTabKey = Symbol("CdxActiveTab");
 const AllowArbitraryKey = Symbol("CdxAllowArbitrary");
 const FieldInputIdKey = Symbol("CdxFieldInputId");
 const FieldDescriptionIdKey = Symbol("CdxFieldDescriptionId");
+const FieldHelpTextIdKey = Symbol("CdxFieldHelpTextId");
+const FieldValidationMessageIdKey = Symbol("CdxFieldValidationMessageId");
 const FieldStatusKey = Symbol("CdxFieldStatus");
 const DisabledKey = Symbol("CdxDisabled");
 const NoInvertClass = "".concat(LibraryPrefix, "-no-invert");
@@ -264,7 +272,7 @@ const oppositeSides = {
   "right-end": "left"
 };
 const iconSizeValidator = makeStringTypeValidator(IconSizes);
-const _sfc_main$D = defineComponent({
+const _sfc_main$E = defineComponent({
   name: "CdxIcon",
   props: {
     /** The SVG path or an object containing that path plus other data. */
@@ -324,7 +332,7 @@ const _sfc_main$D = defineComponent({
       return (_a = props.lang) != null ? _a : computedLang.value;
     });
     const rootClasses = computed(() => ({
-      "cdx-icon--flipped": overriddenDir.value === "rtl" && overriddenLang.value !== null && Zc(props.icon, overriddenLang.value),
+      "cdx-icon--flipped": overriddenDir.value === "rtl" && overriddenLang.value !== null && wc(props.icon, overriddenLang.value),
       ["cdx-icon--".concat(props.size)]: true
     }));
     const resolvedIcon = computed(
@@ -350,11 +358,11 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _hoisted_1$z = ["aria-hidden"];
+const _hoisted_1$A = ["aria-hidden"];
 const _hoisted_2$n = { key: 0 };
 const _hoisted_3$f = ["innerHTML"];
 const _hoisted_4$c = ["d"];
-function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$F(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "span",
     {
@@ -383,13 +391,13 @@ function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
           key: 2,
           d: _ctx.iconPath
         }, null, 8, _hoisted_4$c))
-      ], 8, _hoisted_1$z))
+      ], 8, _hoisted_1$A))
     ],
     2
     /* CLASS */
   );
 }
-const CdxIcon = /* @__PURE__ */ _export_sfc(_sfc_main$D, [["render", _sfc_render$E]]);
+const CdxIcon = /* @__PURE__ */ _export_sfc(_sfc_main$E, [["render", _sfc_render$F]]);
 function flattenSlotContents(slotContents) {
   const flattened = [];
   for (const node of slotContents) {
@@ -463,7 +471,7 @@ function useIconOnlyButton(slot, attrs, componentName) {
 const buttonActionValidator = makeStringTypeValidator(ButtonActions);
 const buttonWeightValidator = makeStringTypeValidator(ButtonWeights);
 const buttonSizeValidator$1 = makeStringTypeValidator(ButtonSizes);
-const _sfc_main$C = defineComponent({
+const _sfc_main$D = defineComponent({
   name: "CdxButton",
   props: {
     /**
@@ -526,19 +534,26 @@ const _sfc_main$C = defineComponent({
     }
     function onKeyUp() {
       var _a;
+      if (!isActive.value) {
+        return;
+      }
       setActive(false);
       (_a = button.value) == null ? void 0 : _a.click();
+    }
+    function onBlur() {
+      setActive(false);
     }
     return {
       button,
       rootClasses,
       onClick,
       onKeyDown,
-      onKeyUp
+      onKeyUp,
+      onBlur
     };
   }
 });
-function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     "button",
     {
@@ -546,7 +561,8 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
       class: normalizeClass(["cdx-button", _ctx.rootClasses]),
       onKeydown: _cache[0] || (_cache[0] = withKeys(withModifiers((...args) => _ctx.onKeyDown && _ctx.onKeyDown(...args), ["prevent"]), ["space", "enter"])),
       onKeyup: _cache[1] || (_cache[1] = withKeys((...args) => _ctx.onKeyUp && _ctx.onKeyUp(...args), ["space", "enter"])),
-      onClick: _cache[2] || (_cache[2] = (...args) => _ctx.onClick && _ctx.onClick(...args))
+      onBlur: _cache[2] || (_cache[2] = (...args) => _ctx.onBlur && _ctx.onBlur(...args)),
+      onClick: _cache[3] || (_cache[3] = (...args) => _ctx.onClick && _ctx.onClick(...args))
     },
     [
       renderSlot(_ctx.$slots, "default")
@@ -555,7 +571,7 @@ function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, NEED_HYDRATION */
   );
 }
-const CdxButton = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$D]]);
+const CdxButton = /* @__PURE__ */ _export_sfc(_sfc_main$D, [["render", _sfc_render$E]]);
 function useOptionalModelWrapper(internalValueRef, modelValueRef, emit, eventName) {
   return computed({
     get: () => {
@@ -572,7 +588,7 @@ function useOptionalModelWrapper(internalValueRef, modelValueRef, emit, eventNam
   });
 }
 const separationValidator = makeStringTypeValidator(AccordionSeparations);
-const _sfc_main$B = defineComponent({
+const _sfc_main$C = defineComponent({
   name: "CdxAccordion",
   components: { CdxButton, CdxIcon },
   props: {
@@ -696,10 +712,10 @@ const _sfc_main$B = defineComponent({
     };
   }
 });
-const _hoisted_1$y = ["open"];
+const _hoisted_1$z = ["open"];
 const _hoisted_2$m = { class: "cdx-accordion__header__title" };
 const _hoisted_3$e = { class: "cdx-accordion__header__description" };
-function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createElementBlock("details", {
@@ -746,9 +762,9 @@ function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
     }, [
       renderSlot(_ctx.$slots, "default")
     ])
-  ], 42, _hoisted_1$y);
+  ], 42, _hoisted_1$z);
 }
-const Accordion = /* @__PURE__ */ _export_sfc(_sfc_main$B, [["render", _sfc_render$C]]);
+const Accordion = /* @__PURE__ */ _export_sfc(_sfc_main$C, [["render", _sfc_render$D]]);
 function getButtonLabel(button) {
   if (button.label === void 0) {
     return button.value;
@@ -838,7 +854,7 @@ function useButtonGroupKeyboardNav(buttonsProp) {
     onKeydown
   };
 }
-const _sfc_main$A = defineComponent({
+const _sfc_main$B = defineComponent({
   name: "CdxButtonGroup",
   components: {
     CdxButton,
@@ -890,16 +906,16 @@ const _sfc_main$A = defineComponent({
     };
   }
 });
-const _hoisted_1$x = {
+const _hoisted_1$y = {
   ref: "rootElement",
   class: "cdx-button-group"
 };
-function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createElementBlock(
     "div",
-    _hoisted_1$x,
+    _hoisted_1$y,
     [
       (openBlock(true), createElementBlock(
         Fragment,
@@ -941,8 +957,8 @@ function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
     /* NEED_PATCH */
   );
 }
-const ButtonGroup = /* @__PURE__ */ _export_sfc(_sfc_main$A, [["render", _sfc_render$B]]);
-const _sfc_main$z = defineComponent({
+const ButtonGroup = /* @__PURE__ */ _export_sfc(_sfc_main$B, [["render", _sfc_render$C]]);
+const _sfc_main$A = defineComponent({
   name: "CdxThumbnail",
   components: { CdxIcon },
   props: {
@@ -1000,14 +1016,14 @@ const _sfc_main$z = defineComponent({
     };
   }
 });
-const _hoisted_1$w = { class: "cdx-thumbnail" };
+const _hoisted_1$x = { class: "cdx-thumbnail" };
 const _hoisted_2$l = {
   key: 0,
   class: "cdx-thumbnail__placeholder"
 };
-function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
-  return openBlock(), createElementBlock("span", _hoisted_1$w, [
+  return openBlock(), createElementBlock("span", _hoisted_1$x, [
     !_ctx.thumbnailLoaded ? (openBlock(), createElementBlock("span", _hoisted_2$l, [
       createVNode(_component_cdx_icon, {
         icon: _ctx.placeholderIcon,
@@ -1033,8 +1049,8 @@ function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
     })
   ]);
 }
-const CdxThumbnail = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render$A]]);
-const _sfc_main$y = defineComponent({
+const CdxThumbnail = /* @__PURE__ */ _export_sfc(_sfc_main$A, [["render", _sfc_render$B]]);
+const _sfc_main$z = defineComponent({
   name: "CdxCard",
   components: { CdxIcon, CdxThumbnail },
   props: {
@@ -1141,7 +1157,7 @@ const _sfc_main$y = defineComponent({
     };
   }
 });
-const _hoisted_1$v = {
+const _hoisted_1$w = {
   key: 0,
   class: "cdx-card__text__header-start"
 };
@@ -1162,7 +1178,7 @@ const _hoisted_6$9 = {
   key: 4,
   class: "cdx-card__text__supporting-text"
 };
-function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_thumbnail = resolveComponent("cdx-thumbnail");
   const _component_cdx_icon = resolveComponent("cdx-icon");
   return openBlock(), createBlock(resolveDynamicComponent(_ctx.contentTag), {
@@ -1191,7 +1207,7 @@ function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
           class: normalizeClass(["cdx-card__text", { "cdx-card__text--has-header-end": _ctx.$slots["header-end"] }])
         },
         [
-          _ctx.$slots["header-start"] ? (openBlock(), createElementBlock("span", _hoisted_1$v, [
+          _ctx.$slots["header-start"] ? (openBlock(), createElementBlock("span", _hoisted_1$w, [
             renderSlot(_ctx.$slots, "header-start")
           ])) : createCommentVNode("v-if", true),
           createElementVNode("span", _hoisted_2$k, [
@@ -1223,12 +1239,12 @@ function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
     /* FORWARDED */
   }, 8, ["href", "class"]);
 }
-const Card = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$z]]);
+const Card = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render$A]]);
 function useComputedDisabled(disabledProp) {
   const providedDisabled = inject(DisabledKey, ref(false));
   return computed(() => providedDisabled.value || disabledProp.value);
 }
-function useFieldData(disabledProp, statusProp, idAttr) {
+function useFieldData(disabledProp, statusProp, idAttr, attrs) {
   const computedDisabled = useComputedDisabled(disabledProp);
   const providedStatus = inject(FieldStatusKey, ref("default"));
   const computedStatus = computed(() => {
@@ -1242,10 +1258,22 @@ function useFieldData(disabledProp, statusProp, idAttr) {
     var _a;
     return (_a = providedId == null ? void 0 : providedId.value) != null ? _a : idAttr;
   });
+  const providedDescriptionId = inject(FieldDescriptionIdKey, void 0);
+  const providedHelpTextId = inject(FieldHelpTextIdKey, void 0);
+  const providedValidationMessageId = inject(FieldValidationMessageIdKey, void 0);
+  const computedAriaDescribedby = computed(() => [
+    attrs == null ? void 0 : attrs["aria-describedby"],
+    providedDescriptionId == null ? void 0 : providedDescriptionId.value,
+    providedHelpTextId == null ? void 0 : providedHelpTextId.value,
+    providedValidationMessageId == null ? void 0 : providedValidationMessageId.value
+  ].filter(Boolean).join(" ") || void 0);
+  const computedAriaInvalid = computed(() => computedStatus.value === "error" ? true : attrs == null ? void 0 : attrs["aria-invalid"]);
   return {
     computedDisabled,
     computedStatus,
-    computedInputId
+    computedInputId,
+    computedAriaDescribedby,
+    computedAriaInvalid
   };
 }
 function useSplitAttributes(attrs, internalClasses = computed(() => ({}))) {
@@ -1290,7 +1318,7 @@ function useI18nWithOverride(override, messageKey, defaultValue, params = []) {
   const translatedMessage = useI18n(messageKey, defaultValue, params);
   return computed(() => override.value || translatedMessage.value);
 }
-const _sfc_main$x = defineComponent({
+const _sfc_main$y = defineComponent({
   name: "CdxLabel",
   components: { CdxIcon },
   /**
@@ -1402,7 +1430,7 @@ const _sfc_main$x = defineComponent({
     };
   }
 });
-const _hoisted_1$u = ["for"];
+const _hoisted_1$v = ["for"];
 const _hoisted_2$j = { class: "cdx-label__label__text" };
 const _hoisted_3$c = {
   key: 1,
@@ -1419,7 +1447,7 @@ const _hoisted_8$3 = {
   key: 0,
   class: "cdx-label__description"
 };
-function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   return !_ctx.isLegend ? (openBlock(), createElementBlock(
     "div",
@@ -1448,7 +1476,7 @@ function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
           1
           /* TEXT */
         )) : createCommentVNode("v-if", true)
-      ], 16, _hoisted_1$u),
+      ], 16, _hoisted_1$v),
       _ctx.$slots.description && _ctx.$slots.description().length > 0 ? (openBlock(), createElementBlock("span", {
         key: 0,
         id: _ctx.descriptionId || void 0,
@@ -1492,7 +1520,7 @@ function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
     /* FULL_PROPS */
   ));
 }
-const CdxLabel = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["render", _sfc_render$y]]);
+const CdxLabel = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render$z]]);
 function useLabelChecker(slot, attrs, componentName) {
   useWarnOnce(
     () => useSlotContents(slot).length === 0 && !(attrs == null ? void 0 : attrs["aria-label"]) && !(attrs == null ? void 0 : attrs["aria-labelledby"]),
@@ -1508,7 +1536,7 @@ function useModelWrapper(modelValueRef, emit, eventName) {
   });
 }
 const statusValidator$a = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$w = defineComponent({
+const _sfc_main$x = defineComponent({
   name: "CdxCheckbox",
   components: { CdxLabel },
   props: {
@@ -1622,9 +1650,9 @@ const _sfc_main$w = defineComponent({
     };
   }
 });
-const _hoisted_1$t = { class: "cdx-checkbox__wrapper" };
+const _hoisted_1$u = { class: "cdx-checkbox__wrapper" };
 const _hoisted_2$i = ["id", "aria-describedby", "value", "name", "disabled", ".indeterminate"];
-function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_label = resolveComponent("cdx-label");
   return openBlock(), createElementBlock(
     "div",
@@ -1632,7 +1660,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
       class: normalizeClass(["cdx-checkbox", _ctx.rootClasses])
     },
     [
-      createElementVNode("div", _hoisted_1$t, [
+      createElementVNode("div", _hoisted_1$u, [
         withDirectives(createElementVNode("input", {
           id: _ctx.checkboxId,
           ref: "input",
@@ -1694,7 +1722,7 @@ function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const CdxCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["render", _sfc_render$x]]);
+const CdxCheckbox = /* @__PURE__ */ _export_sfc(_sfc_main$x, [["render", _sfc_render$y]]);
 const sides = ["top", "right", "bottom", "left"];
 const min = Math.min;
 const max = Math.max;
@@ -3576,7 +3604,7 @@ const CdxTooltip = {
     }
   }
 };
-const _sfc_main$v = defineComponent({
+const _sfc_main$w = defineComponent({
   name: "CdxInputChip",
   components: {
     CdxButton,
@@ -3721,12 +3749,12 @@ const _sfc_main$v = defineComponent({
     }
   }
 });
-const _hoisted_1$s = ["tabindex", "aria-description"];
+const _hoisted_1$t = ["tabindex", "aria-description"];
 const _hoisted_2$h = {
   ref: "textElement",
   class: "cdx-input-chip__text"
 };
-function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   const _directive_tooltip = resolveDirective("tooltip");
@@ -3771,13 +3799,13 @@ function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
       _: 1
       /* STABLE */
     }, 8, ["disabled"])
-  ], 42, _hoisted_1$s)), [
+  ], 42, _hoisted_1$t)), [
     [_directive_tooltip, _ctx.tooltipContent]
   ]);
 }
-const CdxInputChip = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$w]]);
+const CdxInputChip = /* @__PURE__ */ _export_sfc(_sfc_main$w, [["render", _sfc_render$x]]);
 const statusValidator$9 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$u = defineComponent({
+const _sfc_main$v = defineComponent({
   name: "CdxChipInput",
   components: {
     CdxInputChip
@@ -3889,7 +3917,12 @@ const _sfc_main$u = defineComponent({
       }
       return "default";
     });
-    const { computedDisabled, computedStatus } = useFieldData(toRef(props, "disabled"), internalStatus);
+    const {
+      computedDisabled,
+      computedStatus,
+      computedAriaDescribedby,
+      computedAriaInvalid
+    } = useFieldData(toRef(props, "disabled"), internalStatus, void 0, attrs);
     const isFocused = ref(false);
     const internalClasses = computed(() => ({
       "cdx-chip-input--has-separate-input": props.separateInput,
@@ -4054,6 +4087,8 @@ const _sfc_main$u = defineComponent({
       rootClasses,
       rootStyle,
       otherAttrs,
+      computedAriaDescribedby,
+      computedAriaInvalid,
       assignChipTemplateRef,
       handleChipClick,
       handleChipRemove,
@@ -4068,25 +4103,25 @@ const _sfc_main$u = defineComponent({
     };
   }
 });
-const _hoisted_1$r = {
+const _hoisted_1$s = {
   ref: "chipsContainer",
   class: "cdx-chip-input__chips",
   role: "listbox",
   "aria-orientation": "horizontal"
 };
-const _hoisted_2$g = ["readonly", "disabled"];
+const _hoisted_2$g = ["readonly", "disabled", "aria-describedby", "aria-invalid"];
 const _hoisted_3$b = {
   key: 0,
   ref: "separateInputWrapper",
   class: "cdx-chip-input__separate-input"
 };
-const _hoisted_4$9 = ["readonly", "disabled"];
+const _hoisted_4$9 = ["readonly", "disabled", "aria-describedby", "aria-invalid"];
 const _hoisted_5$8 = {
   class: "cdx-chip-input__aria-status",
   role: "status",
   "aria-live": "polite"
 };
-function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_input_chip = resolveComponent("cdx-input-chip");
   return openBlock(), createElementBlock(
     "div",
@@ -4100,7 +4135,7 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
     [
       createElementVNode(
         "div",
-        _hoisted_1$r,
+        _hoisted_1$s,
         [
           (openBlock(true), createElementBlock(
             Fragment,
@@ -4144,6 +4179,8 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
             readonly: _ctx.readonly,
             disabled: _ctx.computedDisabled
           }, _ctx.otherAttrs, {
+            "aria-describedby": _ctx.computedAriaDescribedby,
+            "aria-invalid": _ctx.computedAriaInvalid,
             onBlur: _cache[1] || (_cache[1] = (...args) => _ctx.onInputBlur && _ctx.onInputBlur(...args)),
             onFocus: _cache[2] || (_cache[2] = (...args) => _ctx.onInputFocus && _ctx.onInputFocus(...args)),
             onKeydown: _cache[3] || (_cache[3] = (...args) => _ctx.onInputKeydown && _ctx.onInputKeydown(...args))
@@ -4165,6 +4202,8 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
             readonly: _ctx.readonly,
             disabled: _ctx.computedDisabled
           }, _ctx.otherAttrs, {
+            "aria-describedby": _ctx.computedAriaDescribedby,
+            "aria-invalid": _ctx.computedAriaInvalid,
             onBlur: _cache[5] || (_cache[5] = (...args) => _ctx.onInputBlur && _ctx.onInputBlur(...args)),
             onFocus: _cache[6] || (_cache[6] = (...args) => _ctx.onInputFocus && _ctx.onInputFocus(...args)),
             onKeydown: _cache[7] || (_cache[7] = (...args) => _ctx.onInputKeydown && _ctx.onInputKeydown(...args))
@@ -4187,8 +4226,8 @@ function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE, NEED_HYDRATION */
   );
 }
-const CdxChipInput = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$v]]);
-const _sfc_main$t = defineComponent({
+const CdxChipInput = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$w]]);
+const _sfc_main$u = defineComponent({
   name: "CdxSearchResultTitle",
   props: {
     /**
@@ -4215,10 +4254,10 @@ const _sfc_main$t = defineComponent({
     };
   }
 });
-const _hoisted_1$q = { class: "cdx-search-result-title" };
+const _hoisted_1$r = { class: "cdx-search-result-title" };
 const _hoisted_2$f = { class: "cdx-search-result-title__match" };
-function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("span", _hoisted_1$q, [
+function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("span", _hoisted_1$r, [
     createElementVNode("bdi", null, [
       createTextVNode(
         toDisplayString(_ctx.titleChunks[0]),
@@ -4240,8 +4279,8 @@ function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ]);
 }
-const CdxSearchResultTitle = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$u]]);
-const _sfc_main$s = defineComponent({
+const CdxSearchResultTitle = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$v]]);
+const _sfc_main$t = defineComponent({
   name: "CdxMenuItem",
   components: { CdxIcon, CdxThumbnail, CdxSearchResultTitle },
   props: {
@@ -4467,13 +4506,13 @@ const _sfc_main$s = defineComponent({
     };
   }
 });
-const _hoisted_1$p = ["id", "aria-disabled", "aria-selected", "aria-checked"];
+const _hoisted_1$q = ["id", "aria-disabled", "aria-selected", "aria-checked"];
 const _hoisted_2$e = { class: "cdx-menu-item__text" };
 const _hoisted_3$a = ["lang"];
 const _hoisted_4$8 = ["lang"];
 const _hoisted_5$7 = ["lang"];
 const _hoisted_6$7 = ["lang"];
-function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_thumbnail = resolveComponent("cdx-thumbnail");
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_search_result_title = resolveComponent("cdx-search-result-title");
@@ -4528,7 +4567,11 @@ function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
                 Fragment,
                 { key: 2 },
                 [
-                  _cache[4] || (_cache[4] = createTextVNode(toDisplayString(" ") + " ")),
+                  _cache[4] || (_cache[4] = createTextVNode(
+                    toDisplayString(" ") + " ",
+                    -1
+                    /* CACHED */
+                  )),
                   _ctx.highlightQuery ? (openBlock(), createBlock(_component_cdx_search_result_title, {
                     key: 0,
                     title: _ctx.match,
@@ -4555,7 +4598,11 @@ function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
                 Fragment,
                 { key: 3 },
                 [
-                  _cache[5] || (_cache[5] = createTextVNode(toDisplayString(" ") + " ")),
+                  _cache[5] || (_cache[5] = createTextVNode(
+                    toDisplayString(" ") + " ",
+                    -1
+                    /* CACHED */
+                  )),
                   createElementVNode("span", {
                     class: "cdx-menu-item__text__supporting-text",
                     lang: (_e = _ctx.language) == null ? void 0 : _e.supportingText
@@ -4598,10 +4645,10 @@ function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
         /* STABLE */
       }, 16, ["href"]))
     ])
-  ], 42, _hoisted_1$p);
+  ], 42, _hoisted_1$q);
 }
-const CdxMenuItem = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$t]]);
-const _sfc_main$r = defineComponent({
+const CdxMenuItem = /* @__PURE__ */ _export_sfc(_sfc_main$t, [["render", _sfc_render$u]]);
+const _sfc_main$s = defineComponent({
   name: "CdxProgressBar",
   // Disable automatic attribute inheritance so we can control where attrs go
   inheritAttrs: false,
@@ -4683,11 +4730,11 @@ const _sfc_main$r = defineComponent({
     };
   }
 });
-const _hoisted_1$o = ["aria-labelledby", "aria-hidden", "aria-disabled", "aria-valuemin", "aria-valuemax", "aria-valuenow"];
+const _hoisted_1$p = ["aria-labelledby", "aria-hidden", "aria-disabled", "aria-valuemin", "aria-valuemax", "aria-valuenow"];
 const _hoisted_2$d = ["id"];
 const _hoisted_3$9 = { class: "cdx-progress-bar__label cdx-progress-bar__label--start" };
 const _hoisted_4$7 = { class: "cdx-progress-bar__label cdx-progress-bar__label--end" };
-function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock(
     Fragment,
     null,
@@ -4713,7 +4760,7 @@ function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
           2
           /* CLASS */
         )
-      ], 16, _hoisted_1$o),
+      ], 16, _hoisted_1$p),
       _ctx.startLabel || _ctx.endLabel ? (openBlock(), createElementBlock("div", {
         key: 0,
         id: _ctx.labelsId,
@@ -4739,7 +4786,7 @@ function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
     /* STABLE_FRAGMENT */
   );
 }
-const CdxProgressBar = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$s]]);
+const CdxProgressBar = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["render", _sfc_render$t]]);
 function useIntersectionObserver(templateRef, observerOptions) {
   const intersectionRef = ref(false);
   let mounted = false;
@@ -4786,7 +4833,7 @@ function selectedIsArray(selected) {
 function isMenuGroupData(menuEntry) {
   return "items" in menuEntry;
 }
-const _sfc_main$q = defineComponent({
+const _sfc_main$r = defineComponent({
   name: "CdxMenu",
   components: {
     CdxMenuItem,
@@ -5395,9 +5442,18 @@ const _sfc_main$q = defineComponent({
     function getMenuItemIndex(menuItem) {
       return computedMenuItems.value.indexOf(menuItem);
     }
+    function getMenuRoleBindings(menuItem) {
+      const checkable = isMultiselect.value || props.selected !== null;
+      return {
+        role: isMultiselect.value ? "menuitemcheckbox" : checkable ? "menuitemradio" : "menuitem",
+        tabindex: -1,
+        "aria-selected": void 0,
+        "aria-checked": checkable ? String(isItemSelected(menuItem.value)) : void 0
+      };
+    }
     function getMenuItemBindings(menuItem) {
       var _a, _b;
-      return __spreadValues({
+      return __spreadValues(__spreadValues({
         selected: isItemSelected(menuItem.value),
         active: menuItem.value === ((_a = activeMenuItem.value) == null ? void 0 : _a.value),
         highlighted: menuItem.value === ((_b = highlightedMenuItem.value) == null ? void 0 : _b.value),
@@ -5406,7 +5462,7 @@ const _sfc_main$q = defineComponent({
         hideDescriptionOverflow: props.hideDescriptionOverflow,
         searchQuery: props.searchQuery,
         multiselect: isMultiselect.value
-      }, menuItem);
+      }, attrs.role === "menu" ? getMenuRoleBindings(menuItem) : {}), menuItem);
     }
     function getMenuItemHandlers(menuItem) {
       return {
@@ -5570,7 +5626,7 @@ const _sfc_main$q = defineComponent({
     }
   }
 });
-const _hoisted_1$n = ["aria-live", "aria-relevant", "aria-multiselectable"];
+const _hoisted_1$o = ["aria-live", "aria-relevant", "aria-multiselectable"];
 const _hoisted_2$c = {
   key: 0,
   class: "cdx-menu__pending cdx-menu-item"
@@ -5585,7 +5641,7 @@ const _hoisted_5$6 = { class: "cdx-menu__group__meta" };
 const _hoisted_6$6 = { class: "cdx-menu__group__meta__text" };
 const _hoisted_7$2 = ["id"];
 const _hoisted_8$2 = ["id"];
-function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_menu_item = resolveComponent("cdx-menu-item");
   const _component_cdx_progress_bar = resolveComponent("cdx-progress-bar");
@@ -5609,7 +5665,7 @@ function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
           style: _ctx.listBoxStyle,
           "aria-live": _ctx.showPending ? "polite" : void 0,
           "aria-relevant": _ctx.showPending ? _ctx.ariaRelevant : void 0,
-          "aria-multiselectable": _ctx.isMultiselect ? true : void 0
+          "aria-multiselectable": _ctx.isMultiselect && _ctx.$attrs.role !== "menu" ? true : void 0
         }, _ctx.otherAttrs, {
           onMousedown: _cache[0] || (_cache[0] = withModifiers(() => {
           }, ["prevent"]))
@@ -5719,7 +5775,7 @@ function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
             class: "cdx-menu__progress-bar",
             inline: true
           })) : createCommentVNode("v-if", true)
-        ], 16, _hoisted_1$n)
+        ], 16, _hoisted_1$o)
       ],
       6
       /* CLASS, STYLE */
@@ -5728,10 +5784,10 @@ function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
     ])
   ], 8, ["to", "disabled"]);
 }
-const CdxMenu = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$r]]);
+const CdxMenu = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["render", _sfc_render$s]]);
 const textInputTypeValidator = makeStringTypeValidator(TextInputTypes);
 const statusValidator$8 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$p = defineComponent({
+const _sfc_main$q = defineComponent({
   name: "CdxTextInput",
   components: { CdxIcon },
   /**
@@ -5888,13 +5944,15 @@ const _sfc_main$p = defineComponent({
     const {
       computedDisabled,
       computedStatus,
-      computedInputId
+      computedInputId,
+      computedAriaDescribedby,
+      computedAriaInvalid
     } = useFieldData(
       toRef(props, "disabled"),
       toRef(props, "status"),
-      idAttribute
+      idAttribute,
+      attrs
     );
-    const descriptionId = inject(FieldDescriptionIdKey, void 0);
     const wrappedModel = useModelWrapper(toRef(props, "modelValue"), emit);
     const isClearable = computed(
       () => props.clearable && !!wrappedModel.value && !computedDisabled.value
@@ -5958,7 +6016,8 @@ const _sfc_main$p = defineComponent({
     };
     return {
       computedInputId,
-      descriptionId,
+      computedAriaDescribedby,
+      computedAriaInvalid,
       wrappedModel,
       isClearable,
       rootClasses,
@@ -6039,8 +6098,8 @@ const _sfc_main$p = defineComponent({
     }
   }
 });
-const _hoisted_1$m = ["id", "type", "aria-describedby", "disabled"];
-function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$n = ["id", "type", "aria-describedby", "aria-invalid", "disabled"];
+function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   return openBlock(), createElementBlock(
     "div",
@@ -6056,7 +6115,8 @@ function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
         class: ["cdx-text-input__input", _ctx.inputClasses]
       }, _ctx.otherAttrsMinusId, {
         type: _ctx.inputType,
-        "aria-describedby": _ctx.descriptionId,
+        "aria-describedby": _ctx.computedAriaDescribedby,
+        "aria-invalid": _ctx.computedAriaInvalid,
         disabled: _ctx.computedDisabled,
         size: "1",
         onInput: _cache[1] || (_cache[1] = (...args) => _ctx.onInput && _ctx.onInput(...args)),
@@ -6068,7 +6128,7 @@ function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
         onBlur: _cache[7] || (_cache[7] = (...args) => _ctx.onBlur && _ctx.onBlur(...args)),
         onKeydown: _cache[8] || (_cache[8] = (...args) => _ctx.onKeydown && _ctx.onKeydown(...args)),
         onInvalid: _cache[9] || (_cache[9] = (e) => _ctx.onInvalid(e, _ctx.shouldPreventDefault))
-      }), null, 16, _hoisted_1$m), [
+      }), null, 16, _hoisted_1$n), [
         [vModelDynamic, _ctx.wrappedModel]
       ]),
       _ctx.startIcon ? (openBlock(), createBlock(_component_cdx_icon, {
@@ -6094,7 +6154,7 @@ function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const CdxTextInput = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$q]]);
+const CdxTextInput = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["render", _sfc_render$r]]);
 function unwrapElement(element) {
   return element && "$el" in element ? element.$el : element;
 }
@@ -6223,7 +6283,7 @@ function useFloatingMenu(referenceElement, menu, opt) {
   });
 }
 const statusValidator$7 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$o = defineComponent({
+const _sfc_main$p = defineComponent({
   name: "CdxCombobox",
   components: {
     CdxButton,
@@ -6407,11 +6467,11 @@ const _sfc_main$o = defineComponent({
     };
   }
 });
-const _hoisted_1$l = {
+const _hoisted_1$m = {
   ref: "inputWrapper",
   class: "cdx-combobox__input-wrapper"
 };
-function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_text_input = resolveComponent("cdx-text-input");
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
@@ -6425,7 +6485,7 @@ function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     [
       createElementVNode(
         "div",
-        _hoisted_1$l,
+        _hoisted_1$m,
         [
           createVNode(_component_cdx_text_input, mergeProps({
             ref: "input",
@@ -6493,7 +6553,7 @@ function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const Combobox = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$p]]);
+const Combobox = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["render", _sfc_render$q]]);
 function useResizeObserver(templateRef) {
   const currentDimensions = ref(
     { width: void 0, height: void 0 }
@@ -6588,6 +6648,9 @@ function useFocusTrap(options) {
       candidates = candidates.reverse();
     }
     for (const candidate of candidates) {
+      if (candidate === focusTrapStart.value || candidate === focusTrapEnd.value) {
+        continue;
+      }
       candidate.focus({ preventScroll });
       if (document.activeElement === candidate) {
         if (preventScroll) {
@@ -7015,7 +7078,7 @@ const __default__ = defineComponent({
 });
 const __injectCSSVars__ = () => {
   useCssVars((_ctx) => ({
-    "02b496bf": _ctx.fixedHeightRem
+    "v37ef4830": _ctx.fixedHeightRem
   }));
 };
 const __setup__ = __default__.setup;
@@ -7023,7 +7086,7 @@ __default__.setup = __setup__ ? (props, ctx) => {
   __injectCSSVars__();
   return __setup__(props, ctx);
 } : __injectCSSVars__;
-const _hoisted_1$k = ["aria-label", "aria-labelledby"];
+const _hoisted_1$l = ["aria-label", "aria-labelledby"];
 const _hoisted_2$b = {
   key: 0,
   class: "cdx-dialog__header__title-group"
@@ -7047,7 +7110,7 @@ const _hoisted_7$1 = {
   class: "cdx-dialog__footer__actions"
 };
 const _hoisted_8$1 = { ref: "innerTeleportTarget" };
-function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createBlock(Teleport, {
@@ -7206,7 +7269,7 @@ function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
                 2
                 /* CLASS */
               )) : createCommentVNode("v-if", true)
-            ], 16, _hoisted_1$k),
+            ], 16, _hoisted_1$l),
             createElementVNode(
               "div",
               {
@@ -7235,7 +7298,7 @@ function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
     })
   ], 8, ["to", "disabled"]);
 }
-const Dialog = /* @__PURE__ */ _export_sfc(__default__, [["render", _sfc_render$o]]);
+const Dialog = /* @__PURE__ */ _export_sfc(__default__, [["render", _sfc_render$p]]);
 const iconMap$2 = {
   subtle: V7,
   notice: V7,
@@ -7244,7 +7307,7 @@ const iconMap$2 = {
   warning: V5,
   success: F9
 };
-const _sfc_main$n = defineComponent({
+const _sfc_main$o = defineComponent({
   name: "CdxMessage",
   components: { CdxButton, CdxIcon },
   props: {
@@ -7408,9 +7471,9 @@ const _sfc_main$n = defineComponent({
     };
   }
 });
-const _hoisted_1$j = ["aria-live", "role"];
+const _hoisted_1$k = ["aria-live", "role"];
 const _hoisted_2$a = { class: "cdx-message__content" };
-function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createBlock(Transition, {
@@ -7464,15 +7527,15 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
           _: 1
           /* STABLE */
         }, 8, ["aria-label"])) : createCommentVNode("v-if", true)
-      ], 10, _hoisted_1$j)) : createCommentVNode("v-if", true)
+      ], 10, _hoisted_1$k)) : createCommentVNode("v-if", true)
     ]),
     _: 3
     /* FORWARDED */
   }, 8, ["appear", "leave-active-class"]);
 }
-const CdxMessage = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$n]]);
+const CdxMessage = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$o]]);
 const statusValidator$6 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$m = defineComponent({
+const _sfc_main$n = defineComponent({
   name: "CdxField",
   components: { CdxLabel, CdxMessage },
   props: {
@@ -7557,7 +7620,7 @@ const _sfc_main$m = defineComponent({
       default: () => ({})
     }
   },
-  setup(props, { slots }) {
+  setup(props) {
     const { disabled, status, isFieldset } = toRefs(props);
     const computedDisabled = useComputedDisabled(disabled);
     const rootClasses = computed(() => ({
@@ -7565,47 +7628,50 @@ const _sfc_main$m = defineComponent({
       "cdx-field--is-fieldset": isFieldset.value
     }));
     const labelId = useId();
-    const descriptionId = useId();
     const inputId = useId();
-    const computedInputId = computed(() => !isFieldset.value ? inputId : void 0);
-    provide(FieldInputIdKey, computedInputId);
-    const computedDescriptionId = computed(
-      () => !isFieldset.value && slots.description ? descriptionId : void 0
-    );
-    provide(FieldDescriptionIdKey, computedDescriptionId);
-    provide(DisabledKey, computedDisabled);
-    provide(FieldStatusKey, status);
+    const descriptionId = useId();
+    const helpTextId = useId();
+    const validationMessageId = useId();
+    const validationMessageType = computed(() => props.status === "default" ? "notice" : props.status);
     const validationMessage = computed(
       () => props.status !== "default" && props.status in props.messages ? props.messages[props.status] : ""
     );
-    const validationMessageType = computed(() => props.status === "default" ? "notice" : props.status);
+    let fieldsetDescribedby;
+    if (!isFieldset.value) {
+      provide(FieldInputIdKey, computed(() => inputId));
+      provide(FieldDescriptionIdKey, computed(() => descriptionId));
+      provide(FieldHelpTextIdKey, computed(() => helpTextId));
+      provide(FieldValidationMessageIdKey, computed(() => validationMessageId));
+    } else {
+      fieldsetDescribedby = computed(() => [helpTextId, validationMessageId].join(" "));
+    }
+    provide(DisabledKey, computedDisabled);
+    provide(FieldStatusKey, status);
     return {
       rootClasses,
       computedDisabled,
       labelId,
       descriptionId,
       inputId,
+      helpTextId,
+      validationMessageId,
       validationMessage,
-      validationMessageType
+      validationMessageType,
+      fieldsetDescribedby
     };
   }
 });
-const _hoisted_1$i = { class: "cdx-field__control" };
-const _hoisted_2$9 = {
-  key: 0,
-  class: "cdx-field__help-text"
-};
-const _hoisted_3$6 = {
-  key: 1,
-  class: "cdx-field__validation-message"
-};
-function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$j = { class: "cdx-field__control" };
+const _hoisted_2$9 = ["id"];
+const _hoisted_3$6 = ["id"];
+function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_label = resolveComponent("cdx-label");
   const _component_cdx_message = resolveComponent("cdx-message");
   return openBlock(), createBlock(resolveDynamicComponent(_ctx.isFieldset ? "fieldset" : "div"), {
     class: normalizeClass(["cdx-field", _ctx.rootClasses]),
     "aria-disabled": !_ctx.isFieldset && _ctx.computedDisabled ? true : void 0,
-    disabled: _ctx.isFieldset && _ctx.computedDisabled ? true : void 0
+    disabled: _ctx.isFieldset && _ctx.computedDisabled ? true : void 0,
+    "aria-describedby": _ctx.fieldsetDescribedby
   }, {
     default: withCtx(() => [
       createVNode(_component_cdx_label, {
@@ -7633,19 +7699,27 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
           key: "0"
         } : void 0
       ]), 1032, ["id", "icon", "visually-hidden", "optional", "optional-flag", "input-id", "description-id", "disabled", "is-legend"]),
-      createElementVNode("div", _hoisted_1$i, [
+      createElementVNode("div", _hoisted_1$j, [
         renderSlot(_ctx.$slots, "default")
       ]),
-      _ctx.$slots["help-text"] ? (openBlock(), createElementBlock("div", _hoisted_2$9, [
+      _ctx.$slots["help-text"] ? (openBlock(), createElementBlock("div", {
+        key: 0,
+        id: _ctx.helpTextId,
+        class: "cdx-field__help-text"
+      }, [
         renderSlot(_ctx.$slots, "help-text")
-      ])) : createCommentVNode("v-if", true),
-      !_ctx.computedDisabled && _ctx.validationMessage || _ctx.$slots[_ctx.validationMessageType] ? (openBlock(), createElementBlock("div", _hoisted_3$6, [
+      ], 8, _hoisted_2$9)) : createCommentVNode("v-if", true),
+      !_ctx.computedDisabled && _ctx.validationMessage || _ctx.$slots[_ctx.validationMessageType] ? (openBlock(), createElementBlock("div", {
+        key: 1,
+        id: _ctx.validationMessageId,
+        class: "cdx-field__validation-message"
+      }, [
         createVNode(_component_cdx_message, {
           type: _ctx.validationMessageType,
           inline: true
         }, {
           default: withCtx(() => [
-            _ctx.status === "warning" && _ctx.$slots.warning ? renderSlot(_ctx.$slots, "warning", { key: 0 }) : _ctx.status === "error" && _ctx.$slots.error ? renderSlot(_ctx.$slots, "error", { key: 1 }) : _ctx.status === "success" && _ctx.$slots.success ? renderSlot(_ctx.$slots, "success", { key: 2 }) : (openBlock(), createElementBlock(
+            _ctx.status === "warning" && _ctx.$slots.warning ? renderSlot(_ctx.$slots, "warning", {}, void 0, void 0, 0) : _ctx.status === "error" && _ctx.$slots.error ? renderSlot(_ctx.$slots, "error", {}, void 0, void 0, 1) : _ctx.status === "success" && _ctx.$slots.success ? renderSlot(_ctx.$slots, "success", {}, void 0, void 0, 2) : (openBlock(), createElementBlock(
               Fragment,
               { key: 3 },
               [
@@ -7662,14 +7736,14 @@ function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
           _: 3
           /* FORWARDED */
         }, 8, ["type"])
-      ])) : createCommentVNode("v-if", true)
+      ], 8, _hoisted_3$6)) : createCommentVNode("v-if", true)
     ]),
     _: 3
     /* FORWARDED */
-  }, 8, ["class", "aria-disabled", "disabled"]);
+  }, 8, ["class", "aria-disabled", "disabled", "aria-describedby"]);
 }
-const Field = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$m]]);
-const _sfc_main$l = defineComponent({
+const Field = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["render", _sfc_render$n]]);
+const _sfc_main$m = defineComponent({
   name: "CdxImage",
   components: { CdxIcon },
   /**
@@ -7822,8 +7896,8 @@ const _sfc_main$l = defineComponent({
     };
   }
 });
-const _hoisted_1$h = ["src", "alt", "width", "height", "loading"];
-function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$i = ["src", "alt", "width", "height", "loading"];
+function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   return openBlock(), createElementBlock(
     "div",
@@ -7841,7 +7915,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         class: ["cdx-image__image", _ctx.imageClasses],
         onLoad: _cache[0] || (_cache[0] = (...args) => _ctx.handleLoad && _ctx.handleLoad(...args)),
         onError: _cache[1] || (_cache[1] = (...args) => _ctx.handleError && _ctx.handleError(...args))
-      }), null, 16, _hoisted_1$h)) : createCommentVNode("v-if", true),
+      }), null, 16, _hoisted_1$i)) : createCommentVNode("v-if", true),
       !_ctx.src || !_ctx.isLoaded && !_ctx.isBroken ? (openBlock(), createElementBlock(
         "div",
         {
@@ -7863,7 +7937,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const Image$1 = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$l]]);
+const Image$1 = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["render", _sfc_render$m]]);
 const iconMap$1 = {
   subtle: V7,
   notice: V7,
@@ -7872,7 +7946,7 @@ const iconMap$1 = {
   warning: V5,
   success: F9
 };
-const _sfc_main$k = defineComponent({
+const _sfc_main$l = defineComponent({
   name: "CdxInfoChip",
   components: { CdxIcon },
   directives: {
@@ -7927,11 +8001,11 @@ const _sfc_main$k = defineComponent({
     };
   }
 });
-const _hoisted_1$g = {
+const _hoisted_1$h = {
   ref: "textElement",
   class: "cdx-info-chip__text"
 };
-function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _directive_tooltip = resolveDirective("tooltip");
   return withDirectives((openBlock(), createElementBlock(
@@ -7947,7 +8021,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8, ["icon"])) : createCommentVNode("v-if", true),
       createElementVNode(
         "span",
-        _hoisted_1$g,
+        _hoisted_1$h,
         [
           renderSlot(_ctx.$slots, "default")
         ],
@@ -7961,9 +8035,9 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
     [_directive_tooltip, _ctx.tooltipContent]
   ]);
 }
-const InfoChip = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$k]]);
+const InfoChip = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["render", _sfc_render$l]]);
 const statusValidator$5 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$j = defineComponent({
+const _sfc_main$k = defineComponent({
   name: "CdxLookup",
   components: {
     CdxMenu,
@@ -8224,7 +8298,7 @@ const _sfc_main$j = defineComponent({
     }
   }
 });
-function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_text_input = resolveComponent("cdx-text-input");
   const _component_cdx_menu = resolveComponent("cdx-menu");
   return openBlock(), createElementBlock(
@@ -8282,8 +8356,8 @@ function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const Lookup = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$j]]);
-const _sfc_main$i = defineComponent({
+const Lookup = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["render", _sfc_render$k]]);
+const _sfc_main$j = defineComponent({
   name: "CdxMenuButton",
   components: {
     CdxButton,
@@ -8405,37 +8479,166 @@ const _sfc_main$i = defineComponent({
     const { computedDisabled } = useFieldData(toRef(props, "disabled"));
     const { rootClasses, rootStyle, otherAttrs } = useSplitAttributes(attrs);
     let keyboardActionHandled = false;
+    function suppressNextClick() {
+      keyboardActionHandled = true;
+      document.addEventListener("keyup", () => {
+        setTimeout(() => {
+          keyboardActionHandled = false;
+        });
+      }, { once: true, capture: true });
+    }
+    function getButtonElement() {
+      var _a;
+      return (_a = button.value) == null ? void 0 : _a.$el;
+    }
+    function isInMenu(element) {
+      var _a, _b;
+      return !!element && !!((_b = (_a = menu.value) == null ? void 0 : _a.getRootElement()) == null ? void 0 : _b.contains(element));
+    }
+    function focusMenuItem(id) {
+      const tryFocus = () => {
+        const itemElement = document.getElementById(id);
+        itemElement == null ? void 0 : itemElement.focus({ preventScroll: true });
+        return !!itemElement && document.activeElement === itemElement;
+      };
+      if (!tryFocus()) {
+        requestAnimationFrame(() => {
+          if (expanded.value) {
+            tryFocus();
+          }
+        });
+      }
+    }
+    function openAndHighlight(position) {
+      expanded.value = true;
+      nextTick(() => {
+        var _a;
+        const key = position === "first" ? "Home" : "End";
+        (_a = menu.value) == null ? void 0 : _a.delegateKeyNavigation(new KeyboardEvent("keydown", { key }));
+      });
+    }
     function onKeydown(e) {
-      if (!menu.value || computedDisabled.value || props.menuItems.length === 0 || e.key === " ") {
+      if (!menu.value || computedDisabled.value || props.menuItems.length === 0) {
         return;
       }
-      if (e.key === "Enter") {
+      if (e.key === "Enter" || e.key === " ") {
+        if (e.repeat) {
+          e.preventDefault();
+          return;
+        }
         const highlightedItem = menu.value.getHighlightedMenuItem();
         const highlightedViaKeyboard = menu.value.getHighlightedViaKeyboard();
         if (expanded.value && highlightedItem && highlightedViaKeyboard) {
           menu.value.delegateKeyNavigation(e);
+        } else if (expanded.value) {
+          e.preventDefault();
+          expanded.value = false;
         } else {
           e.preventDefault();
-          expanded.value = !expanded.value;
+          suppressNextClick();
+          openAndHighlight("first");
+          return;
         }
-        keyboardActionHandled = true;
+        suppressNextClick();
+        return;
+      }
+      if (!expanded.value && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        openAndHighlight(e.key === "ArrowDown" ? "first" : "last");
         return;
       }
       menu.value.delegateKeyNavigation(e);
+    }
+    function onMenuKeydown(e) {
+      var _a, _b;
+      if (!menu.value) {
+        return;
+      }
+      if (e.key === "Tab") {
+        expanded.value = false;
+        (_a = getButtonElement()) == null ? void 0 : _a.focus();
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && e.repeat) {
+        e.preventDefault();
+        return;
+      }
+      const focusedItem = menu.value.getComputedMenuItems().find((item) => item.id === e.target.id);
+      if (focusedItem && !(menu.value.getHighlightedViaKeyboard() && ((_b = menu.value.getHighlightedMenuItem()) == null ? void 0 : _b.id) === focusedItem.id)) {
+        menu.value.handleMenuItemChange("highlightedViaKeyboard", focusedItem);
+      }
+      menu.value.delegateKeyNavigation(e, { characterNavigation: true });
+      if (e.key === "Enter" && Array.isArray(props.selected) && focusedItem && !focusedItem.disabled) {
+        expanded.value = false;
+      }
+      if ((e.key === "Enter" || e.key === " ") && !expanded.value) {
+        suppressNextClick();
+      }
     }
     function onClick() {
       if (keyboardActionHandled) {
         keyboardActionHandled = false;
         return;
       }
-      expanded.value = !expanded.value;
+      if (expanded.value) {
+        expanded.value = false;
+        return;
+      }
+      expanded.value = true;
+      nextTick(() => {
+        var _a, _b, _c;
+        const targetItem = (_c = (_a = menu.value) == null ? void 0 : _a.getHighlightedMenuItem()) != null ? _c : (_b = menu.value) == null ? void 0 : _b.getComputedMenuItems().find((item) => !item.disabled);
+        if (targetItem) {
+          focusMenuItem(targetItem.id);
+        }
+      });
     }
-    function onBlur() {
-      expanded.value = false;
+    function onBlur(e) {
+      if (!isInMenu(e.relatedTarget)) {
+        expanded.value = false;
+      }
     }
-    watch(expanded, (newVal) => {
-      emit("update:expanded", newVal);
+    function onMenuFocusout(e) {
+      if (!isInMenu(e.relatedTarget) && e.relatedTarget !== getButtonElement()) {
+        expanded.value = false;
+      }
+    }
+    function onDocumentPointerdown(e) {
+      var _a;
+      const target = e.target;
+      if (
+        // The viewport's native scrollbar (T388302).
+        target !== document.documentElement && !((_a = getButtonElement()) == null ? void 0 : _a.contains(target)) && !isInMenu(target)
+      ) {
+        expanded.value = false;
+      }
+    }
+    function removeDocumentPointerdownListener() {
+      document.removeEventListener("pointerdown", onDocumentPointerdown, true);
+    }
+    const highlightedViaKeyboardId = computed(() => {
+      var _a, _b;
+      const item = (_a = menu.value) == null ? void 0 : _a.getHighlightedMenuItem();
+      return item && ((_b = menu.value) == null ? void 0 : _b.getHighlightedViaKeyboard()) ? item.id : void 0;
     });
+    watch(highlightedViaKeyboardId, (id) => {
+      if (id) {
+        focusMenuItem(id);
+      }
+    }, { flush: "post" });
+    watch(expanded, (newVal) => {
+      var _a;
+      emit("update:expanded", newVal);
+      if (newVal) {
+        document.addEventListener("pointerdown", onDocumentPointerdown, true);
+        return;
+      }
+      removeDocumentPointerdownListener();
+      if (isInMenu(document.activeElement)) {
+        (_a = getButtonElement()) == null ? void 0 : _a.focus({ preventScroll: true });
+      }
+    });
+    onUnmounted(removeDocumentPointerdownListener);
     useFloatingMenu(button, menu, {
       useAvailableWidth: true,
       placement: "bottom-start",
@@ -8448,8 +8651,10 @@ const _sfc_main$i = defineComponent({
       menuId,
       modelWrapper,
       onKeydown,
+      onMenuKeydown,
       onClick,
       onBlur,
+      onMenuFocusout,
       button,
       buttonId,
       rootClasses,
@@ -8472,8 +8677,8 @@ const _sfc_main$i = defineComponent({
     }
   }
 });
-const _hoisted_1$f = { class: "cdx-menu-button__menu-wrapper" };
-function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$g = { class: "cdx-menu-button__menu-wrapper" };
+function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_button = resolveComponent("cdx-button");
   const _component_cdx_menu = resolveComponent("cdx-menu");
   return openBlock(), createElementBlock(
@@ -8493,6 +8698,7 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         "aria-haspopup": "menu",
         "aria-controls": _ctx.menuId,
         "aria-expanded": _ctx.expanded,
+        class: { "cdx-button--is-active": _ctx.expanded },
         onClick: _ctx.onClick,
         onBlur: _ctx.onBlur,
         onKeydown: _ctx.onKeydown
@@ -8502,8 +8708,8 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 3
         /* FORWARDED */
-      }, 16, ["id", "disabled", "weight", "action", "aria-controls", "aria-expanded", "onClick", "onBlur", "onKeydown"]),
-      createElementVNode("div", _hoisted_1$f, [
+      }, 16, ["id", "disabled", "weight", "action", "aria-controls", "aria-expanded", "class", "onClick", "onBlur", "onKeydown"]),
+      createElementVNode("div", _hoisted_1$g, [
         createVNode(_component_cdx_menu, mergeProps({
           id: _ctx.menuId,
           ref: "menu",
@@ -8517,6 +8723,8 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
           role: "menu",
           "aria-labelledby": _ctx.buttonId,
           footer: _ctx.footer,
+          onKeydown: _ctx.onMenuKeydown,
+          onFocusout: _ctx.onMenuFocusout,
           onLoadMore: _cache[2] || (_cache[2] = ($event) => _ctx.$emit("load-more"))
         }), {
           default: withCtx(({ menuItem }) => [
@@ -8524,16 +8732,16 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
           ]),
           _: 3
           /* FORWARDED */
-        }, 16, ["id", "selected", "expanded", "menu-items", "aria-labelledby", "footer"])
+        }, 16, ["id", "selected", "expanded", "menu-items", "aria-labelledby", "footer", "onKeydown", "onFocusout"])
       ])
     ],
     6
     /* CLASS, STYLE */
   );
 }
-const MenuButton = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$i]]);
+const MenuButton = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["render", _sfc_render$j]]);
 const statusValidator$4 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$h = defineComponent({
+const _sfc_main$i = defineComponent({
   name: "CdxMultiselectLookup",
   components: {
     CdxChipInput,
@@ -8758,7 +8966,7 @@ const _sfc_main$h = defineComponent({
       emit("blur", event);
     }
     function onKeydown(e) {
-      if (!menu.value || computedDisabled.value || props.menuItems.length === 0 && !showNoResults.value || e.key === " ") {
+      if (!menu.value || computedDisabled.value || props.menuItems.length === 0 && !showNoResults.value || e.key === " " || (e.key === "Home" || e.key === "End") && !e.ctrlKey && !e.metaKey) {
         return;
       }
       menu.value.delegateKeyNavigation(e);
@@ -8823,7 +9031,7 @@ const _sfc_main$h = defineComponent({
     };
   }
 });
-function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_chip_input = resolveComponent("cdx-chip-input");
   const _component_cdx_menu = resolveComponent("cdx-menu");
   return openBlock(), createElementBlock(
@@ -8883,7 +9091,7 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const MultiselectLookup = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h]]);
+const MultiselectLookup = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["render", _sfc_render$i]]);
 const BREAKPOINTS = {
   mobileMax: 639,
   tabletMin: 640,
@@ -8916,7 +9124,7 @@ function useBreakpoint() {
   });
   return match;
 }
-const _sfc_main$g = defineComponent({
+const _sfc_main$h = defineComponent({
   name: "CdxPopover",
   components: { CdxButton, CdxIcon },
   inheritAttrs: false,
@@ -9032,7 +9240,7 @@ const _sfc_main$g = defineComponent({
     },
     /**
      * Whether to hide the backdrop/scrim behind the bottom sheet.
-     * Only applies when useBottomSheet is true and the bottom sheet layout is active.
+     * Only applies when the bottom sheet layout is active.
      */
     hideBackdrop: {
       type: Boolean,
@@ -9057,6 +9265,10 @@ const _sfc_main$g = defineComponent({
   ],
   setup(props, { emit }) {
     const breakpoint = useBreakpoint();
+    useWarnOnce(
+      () => typeof props.useBottomSheet === "boolean",
+      "[CdxPopover]: Boolean values for the \"useBottomSheet\" prop are deprecated. Use 'never', 'responsive' or 'always' instead. Refer to https://doc.wikimedia.org/codex/latest/components/demos/popover.html#props."
+    );
     const isBottomSheet = computed(() => {
       const isResponsive = props.useBottomSheet === true || props.useBottomSheet === "responsive";
       return isResponsive && breakpoint.mobile || props.useBottomSheet === "always";
@@ -9421,7 +9633,7 @@ const _sfc_main$g = defineComponent({
     };
   }
 });
-const _hoisted_1$e = ["role", "aria-modal"];
+const _hoisted_1$f = ["role", "aria-modal"];
 const _hoisted_2$8 = {
   ref: "focusHolder",
   class: "cdx-popover-focus-trap",
@@ -9440,25 +9652,13 @@ const _hoisted_6$4 = {
   key: 1,
   class: "cdx-popover__footer"
 };
-function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createBlock(Teleport, {
     to: _ctx.computedTarget,
     disabled: _ctx.renderInPlace
   }, [
-    _ctx.open ? (openBlock(), createElementBlock(
-      "div",
-      {
-        key: 0,
-        ref: "focusTrapStart",
-        tabindex: "0",
-        onFocus: _cache[0] || (_cache[0] = (...args) => _ctx.focusLast && _ctx.focusLast(...args))
-      },
-      null,
-      544
-      /* NEED_HYDRATION, NEED_PATCH */
-    )) : createCommentVNode("v-if", true),
     createVNode(Transition, {
       name: _ctx.transitionName,
       appear: ""
@@ -9470,8 +9670,8 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
             key: 0,
             ref: "backdrop",
             class: normalizeClass(["cdx-popover__backdrop", _ctx.backdropClassObject]),
-            onMousedown: _cache[4] || (_cache[4] = (...args) => _ctx.onBackdropMouseDown && _ctx.onBackdropMouseDown(...args)),
-            onClick: _cache[5] || (_cache[5] = (...args) => _ctx.onBackdropClick && _ctx.onBackdropClick(...args))
+            onMousedown: _cache[5] || (_cache[5] = (...args) => _ctx.onBackdropMouseDown && _ctx.onBackdropMouseDown(...args)),
+            onClick: _cache[6] || (_cache[6] = (...args) => _ctx.onBackdropClick && _ctx.onBackdropClick(...args))
           },
           [
             createElementVNode("div", mergeProps({
@@ -9481,8 +9681,20 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
               role: _ctx.isBottomSheet ? "dialog" : void 0,
               "aria-modal": _ctx.isBottomSheet ? "true" : void 0
             }, _ctx.$attrs, {
-              onClick: _cache[3] || (_cache[3] = (...args) => _ctx.onPanelClick && _ctx.onPanelClick(...args))
+              onClick: _cache[4] || (_cache[4] = (...args) => _ctx.onPanelClick && _ctx.onPanelClick(...args))
             }), [
+              createElementVNode(
+                "div",
+                {
+                  ref: "focusTrapStart",
+                  class: "cdx-popover-focus-trap",
+                  tabindex: "0",
+                  onFocus: _cache[0] || (_cache[0] = (...args) => _ctx.focusLast && _ctx.focusLast(...args))
+                },
+                null,
+                544
+                /* NEED_HYDRATION, NEED_PATCH */
+              ),
               createElementVNode(
                 "div",
                 _hoisted_2$8,
@@ -9593,8 +9805,20 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                 null,
                 4
                 /* STYLE */
-              )) : createCommentVNode("v-if", true)
-            ], 16, _hoisted_1$e)
+              )) : createCommentVNode("v-if", true),
+              createElementVNode(
+                "div",
+                {
+                  ref: "focusTrapEnd",
+                  class: "cdx-popover-focus-trap",
+                  tabindex: "0",
+                  onFocus: _cache[3] || (_cache[3] = (...args) => _ctx.focusFirst && _ctx.focusFirst(...args))
+                },
+                null,
+                544
+                /* NEED_HYDRATION, NEED_PATCH */
+              )
+            ], 16, _hoisted_1$f)
           ],
           34
           /* CLASS, NEED_HYDRATION */
@@ -9602,23 +9826,11 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 3
       /* FORWARDED */
-    }, 8, ["name"]),
-    _ctx.open ? (openBlock(), createElementBlock(
-      "div",
-      {
-        key: 1,
-        ref: "focusTrapEnd",
-        tabindex: "0",
-        onFocus: _cache[6] || (_cache[6] = (...args) => _ctx.focusFirst && _ctx.focusFirst(...args))
-      },
-      null,
-      544
-      /* NEED_HYDRATION, NEED_PATCH */
-    )) : createCommentVNode("v-if", true)
+    }, 8, ["name"])
   ], 8, ["to", "disabled"]);
 }
-const Popover = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g]]);
-const _sfc_main$f = defineComponent({
+const Popover = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["render", _sfc_render$h]]);
+const _sfc_main$g = defineComponent({
   name: "CdxProgressIndicator",
   components: { CdxLabel },
   /**
@@ -9656,9 +9868,9 @@ const _sfc_main$f = defineComponent({
     };
   }
 });
-const _hoisted_1$d = { class: "cdx-progress-indicator__indicator" };
+const _hoisted_1$e = { class: "cdx-progress-indicator__indicator" };
 const _hoisted_2$7 = ["id"];
-function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
   var _a, _b;
   const _component_cdx_label = resolveComponent("cdx-label");
   return openBlock(), createElementBlock(
@@ -9668,7 +9880,7 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       style: normalizeStyle(_ctx.rootStyle)
     },
     [
-      createElementVNode("span", _hoisted_1$d, [
+      createElementVNode("span", _hoisted_1$e, [
         createElementVNode("progress", mergeProps({
           id: _ctx.progressIndicatorId,
           class: "cdx-progress-indicator__indicator__progress"
@@ -9691,9 +9903,9 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const ProgressIndicator = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
+const ProgressIndicator = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["render", _sfc_render$g]]);
 const statusValidator$3 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$e = defineComponent({
+const _sfc_main$f = defineComponent({
   name: "CdxRadio",
   components: { CdxLabel },
   props: {
@@ -9792,9 +10004,9 @@ const _sfc_main$e = defineComponent({
     };
   }
 });
-const _hoisted_1$c = { class: "cdx-radio__wrapper" };
+const _hoisted_1$d = { class: "cdx-radio__wrapper" };
 const _hoisted_2$6 = ["id", "aria-describedby", "name", "value", "disabled"];
-function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_label = resolveComponent("cdx-label");
   return openBlock(), createElementBlock(
     "div",
@@ -9802,7 +10014,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
       class: normalizeClass(["cdx-radio", _ctx.rootClasses])
     },
     [
-      createElementVNode("div", _hoisted_1$c, [
+      createElementVNode("div", _hoisted_1$d, [
         withDirectives(createElementVNode("input", {
           id: _ctx.radioId,
           ref: "input",
@@ -9863,9 +10075,9 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS */
   );
 }
-const Radio = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
+const Radio = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["render", _sfc_render$f]]);
 const statusValidator$2 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$d = defineComponent({
+const _sfc_main$e = defineComponent({
   name: "CdxSearchInput",
   components: {
     CdxButton,
@@ -10042,8 +10254,8 @@ const _sfc_main$d = defineComponent({
     }
   }
 });
-const _hoisted_1$b = { class: "cdx-search-input__input-wrapper" };
-function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_1$c = { class: "cdx-search-input__input-wrapper" };
+function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_text_input = resolveComponent("cdx-text-input");
   const _component_cdx_button = resolveComponent("cdx-button");
   return openBlock(), createElementBlock(
@@ -10053,7 +10265,7 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
       style: normalizeStyle(_ctx.rootStyle)
     },
     [
-      createElementVNode("div", _hoisted_1$b, [
+      createElementVNode("div", _hoisted_1$c, [
         createVNode(_component_cdx_text_input, mergeProps({
           ref: "textInput",
           modelValue: _ctx.wrappedModel,
@@ -10097,9 +10309,9 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
     /* CLASS, STYLE */
   );
 }
-const CdxSearchInput = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
+const CdxSearchInput = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["render", _sfc_render$e]]);
 const statusValidator$1 = makeStringTypeValidator(ValidationStatusTypes);
-const _sfc_main$c = defineComponent({
+const _sfc_main$d = defineComponent({
   name: "CdxSelect",
   components: {
     CdxIcon,
@@ -10197,18 +10409,20 @@ const _sfc_main$c = defineComponent({
   setup(props, { emit, attrs }) {
     const handle = ref();
     const menu = ref();
-    const descriptionId = inject(FieldDescriptionIdKey, void 0);
     const menuId = useId();
     const expanded = ref(false);
     const handleId = attrs.id || useId();
     const {
       computedDisabled,
       computedStatus,
-      computedInputId: computedHandleId
+      computedInputId,
+      computedAriaDescribedby,
+      computedAriaInvalid
     } = useFieldData(
       toRef(props, "disabled"),
       toRef(props, "status"),
-      handleId
+      handleId,
+      attrs
     );
     const modelWrapper = useModelWrapper(toRef(props, "selected"), emit, "update:selected");
     const selectedMenuItem = computed(
@@ -10276,8 +10490,9 @@ const _sfc_main$c = defineComponent({
     return {
       handle,
       menu,
-      computedHandleId,
-      descriptionId,
+      computedInputId,
+      computedAriaDescribedby,
+      computedAriaInvalid,
       menuId,
       modelWrapper,
       selectedMenuItem,
@@ -10296,10 +10511,10 @@ const _sfc_main$c = defineComponent({
     };
   }
 });
-const _hoisted_1$a = ["aria-disabled"];
-const _hoisted_2$5 = ["id", "aria-controls", "aria-activedescendant", "aria-expanded", "aria-describedby"];
+const _hoisted_1$b = ["aria-disabled"];
+const _hoisted_2$5 = ["id", "aria-controls", "aria-activedescendant", "aria-expanded", "aria-describedby", "aria-invalid"];
 const _hoisted_3$4 = ["name", "value"];
-function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   const _component_cdx_menu = resolveComponent("cdx-menu");
   return openBlock(), createElementBlock("div", {
@@ -10308,7 +10523,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
     "aria-disabled": _ctx.computedDisabled
   }, [
     createElementVNode("div", mergeProps({
-      id: _ctx.computedHandleId,
+      id: _ctx.computedInputId,
       ref: "handle",
       class: "cdx-select-vue__handle"
     }, _ctx.otherAttrsMinusId, {
@@ -10317,7 +10532,8 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
       "aria-controls": _ctx.menuId,
       "aria-activedescendant": _ctx.highlightedId,
       "aria-expanded": _ctx.expanded,
-      "aria-describedby": _ctx.descriptionId,
+      "aria-describedby": _ctx.computedAriaDescribedby,
+      "aria-invalid": _ctx.computedAriaInvalid,
       onClick: _cache[0] || (_cache[0] = (...args) => _ctx.onClick && _ctx.onClick(...args)),
       onBlur: _cache[1] || (_cache[1] = (...args) => _ctx.onBlur && _ctx.onBlur(...args)),
       onKeydown: _cache[2] || (_cache[2] = (...args) => _ctx.onKeydown && _ctx.onKeydown(...args))
@@ -10365,9 +10581,125 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
       name: _ctx.name,
       value: _ctx.selected
     }, null, 8, _hoisted_3$4)) : createCommentVNode("v-if", true)
-  ], 14, _hoisted_1$a);
+  ], 14, _hoisted_1$b);
 }
-const CdxSelect = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
+const CdxSelect = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["render", _sfc_render$d]]);
+const _sfc_main$c = defineComponent({
+  name: "CdxSkeleton",
+  props: {
+    /**
+     * Shape of the skeleton placeholder.
+     *
+     * - `line` - a thin bar suitable for replacing a line of text (default)
+     * - `rectangle` - a tall bar suitable for replacing an image or card thumbnail
+     *
+     * @values 'line', 'rectangle'
+     */
+    shape: {
+      type: String,
+      default: "line",
+      validator: skeletonShapeValidator
+    },
+    /**
+     * Whether to render a visually-hidden `role="status"` announcement for
+     * screen readers.
+     *
+     * Set to `true` on exactly one skeleton per loading region. Leave it unset
+     * on the other skeletons in the group, so that only a single "Loading"
+     * announcement is made.
+     *
+     * The "Loading" text is added after a short delay. If the skeleton is
+     * removed before the delay ends, there is no announcement. This prevents
+     * an announcement for content that loads almost immediately.
+     */
+    announce: {
+      type: Boolean,
+      default: false
+    },
+    /**
+     * Text of the status announcement, for example "Loading search results".
+     *
+     * Only used when `announce` is set. Omit this prop to use the default
+     * value, "Loading".
+     */
+    statusText: {
+      type: String,
+      default: ""
+    }
+  },
+  setup(props) {
+    const labelText = useI18nWithOverride(
+      toRef(props, "statusText"),
+      "cdx-skeleton-label",
+      "Loading"
+    );
+    const rootClasses = computed(() => ({
+      ["cdx-skeleton--".concat(props.shape)]: true
+    }));
+    const showLabel = ref(false);
+    let labelTimeout;
+    function clearLabelTimeout() {
+      if (labelTimeout !== void 0) {
+        clearTimeout(labelTimeout);
+        labelTimeout = void 0;
+      }
+    }
+    function scheduleLabel() {
+      clearLabelTimeout();
+      showLabel.value = false;
+      if (props.announce) {
+        labelTimeout = setTimeout(() => {
+          showLabel.value = true;
+          labelTimeout = void 0;
+        }, SkeletonAnnouncementDelay);
+      }
+    }
+    onMounted(scheduleLabel);
+    watch(toRef(props, "announce"), scheduleLabel);
+    onBeforeUnmount(clearLabelTimeout);
+    return {
+      rootClasses,
+      labelText,
+      showLabel
+    };
+  }
+});
+const _hoisted_1$a = {
+  key: 0,
+  class: "cdx-skeleton__label",
+  role: "status",
+  "aria-live": "polite"
+};
+function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock(
+    "span",
+    {
+      class: normalizeClass(["cdx-skeleton", _ctx.rootClasses])
+    },
+    [
+      _cache[0] || (_cache[0] = createElementVNode(
+        "span",
+        {
+          class: "cdx-skeleton__shimmer",
+          "aria-hidden": "true"
+        },
+        null,
+        -1
+        /* CACHED */
+      )),
+      _ctx.announce ? (openBlock(), createElementBlock(
+        "span",
+        _hoisted_1$a,
+        toDisplayString(_ctx.showLabel ? _ctx.labelText : ""),
+        1
+        /* TEXT */
+      )) : createCommentVNode("v-if", true)
+    ],
+    2
+    /* CLASS */
+  );
+}
+const Skeleton = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["render", _sfc_render$c]]);
 const _sfc_main$b = defineComponent({
   name: "CdxTab",
   /**
@@ -12024,13 +12356,15 @@ const _sfc_main$7 = defineComponent({
     const {
       computedDisabled,
       computedStatus,
-      computedInputId
+      computedInputId,
+      computedAriaDescribedby,
+      computedAriaInvalid
     } = useFieldData(
       toRef(props, "disabled"),
       toRef(props, "status"),
-      idAttribute
+      idAttribute,
+      attrs
     );
-    const descriptionId = inject(FieldDescriptionIdKey, void 0);
     const textareaClasses = computed(() => ({
       "cdx-text-area__textarea--has-value": !!wrappedModel.value,
       "cdx-text-area__textarea--is-autosize": props.autosize
@@ -12081,7 +12415,8 @@ const _sfc_main$7 = defineComponent({
       wrappedModel,
       computedDisabled,
       computedInputId,
-      descriptionId,
+      computedAriaDescribedby,
+      computedAriaInvalid,
       textareaClasses,
       otherAttrsMinusId,
       onInput,
@@ -12151,7 +12486,7 @@ const _sfc_main$7 = defineComponent({
     }
   }
 });
-const _hoisted_1$5 = ["id", "aria-describedby", "disabled"];
+const _hoisted_1$5 = ["id", "aria-describedby", "aria-invalid", "disabled"];
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_cdx_icon = resolveComponent("cdx-icon");
   return openBlock(), createElementBlock(
@@ -12167,7 +12502,8 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
       }, _ctx.otherAttrsMinusId, {
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => _ctx.wrappedModel = $event),
         class: [_ctx.textareaClasses, "cdx-text-area__textarea"],
-        "aria-describedby": _ctx.descriptionId,
+        "aria-describedby": _ctx.computedAriaDescribedby,
+        "aria-invalid": _ctx.computedAriaInvalid,
         disabled: _ctx.computedDisabled,
         onInput: _cache[1] || (_cache[1] = (...args) => _ctx.onInput && _ctx.onInput(...args)),
         onChange: _cache[2] || (_cache[2] = (...args) => _ctx.onChange && _ctx.onChange(...args)),
@@ -13897,8 +14233,13 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
 }
 const TypeaheadSearch = /* @__PURE__ */ _export_sfc(_sfc_main, [["render", _sfc_render]]);
 let counter = 0;
+let hasWarnedDeprecation = false;
 function useGeneratedId(identifier) {
   var _a;
+  if (!hasWarnedDeprecation) {
+    warn("[Codex]: useGeneratedId() is deprecated. Use Vue's useId() instead.");
+    hasWarnedDeprecation = true;
+  }
   const vm = getCurrentInstance();
   const externalId = (_a = vm == null ? void 0 : vm.props.id) != null ? _a : vm == null ? void 0 : vm.attrs.id;
   if (identifier) {
@@ -13936,6 +14277,7 @@ export {
   CdxSearchInput,
   CdxSearchResultTitle,
   CdxSelect,
+  Skeleton as CdxSkeleton,
   CdxTab,
   Table as CdxTable,
   Tabs as CdxTabs,

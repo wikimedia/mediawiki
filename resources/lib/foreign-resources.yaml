@@ -130,11 +130,11 @@ codex:
   license: GPL-2.0+
   homepage: https://doc.wikimedia.org/codex/
   authors: Design System team, Wikimedia Foundation
-  version: 2.8.0
-  purl: pkg:npm/@wikimedia/codex@2.8.0
+  version: 2.9.0
+  purl: pkg:npm/@wikimedia/codex@2.9.0
   type: tar
-  src: https://registry.npmjs.org/@wikimedia/codex/-/codex-2.8.0.tgz
-  integrity: sha384-ysNBSCo7gk/YXreOfHSOH94vW1vmiCiRykBYoMGj9ToahURJQNatNEi/ojQDzA6j
+  src: https://registry.npmjs.org/@wikimedia/codex/-/codex-2.9.0.tgz
+  integrity: sha384-WGnRbkRp64F9STYpFr6zmWJ9rr8IvgWZpsb2P568tBtvkcaAi7KCTWIex6k+Q+64
   dest:
     package/dist/codex.cjs:
     package/dist/codex.js:
@@ -151,11 +151,11 @@ codex-design-tokens:
   license: GPL-2.0+
   homepage: https://doc.wikimedia.org/codex/
   authors: Design System team, Wikimedia Foundation
-  version: 2.8.0
-  purl: pkg:npm/@wikimedia/codex-design-tokens@2.8.0
+  version: 2.9.0
+  purl: pkg:npm/@wikimedia/codex-design-tokens@2.9.0
   type: tar
-  src: https://registry.npmjs.org/@wikimedia/codex-design-tokens/-/codex-design-tokens-2.8.0.tgz
-  integrity: sha384-NZ+HOhsNT5gSUV2UBOSkDZnR+YiDrksCmQ03CFM5rE76gErzdzn7VGs2o1zbuKAJ
+  src: https://registry.npmjs.org/@wikimedia/codex-design-tokens/-/codex-design-tokens-2.9.0.tgz
+  integrity: sha384-RkjZ/94tuM2h3tETvvZDH+CIRlP8/6s6XKFxoCi2irqN1ycxtMDL1oZ3lObb4/hU
   dest:
     package/dist/theme-*.less:
     package/dist/theme-wikimedia-ui-root.css:
@@ -167,11 +167,11 @@ codex-icons:
   license: MIT
   homepage: https://doc.wikimedia.org/codex/
   authors: Design System team, Wikimedia Foundation
-  version: 2.8.0
-  purl: pkg:npm/@wikimedia/codex-icons@2.8.0
+  version: 2.9.0
+  purl: pkg:npm/@wikimedia/codex-icons@2.9.0
   type: tar
-  src: https://registry.npmjs.org/@wikimedia/codex-icons/-/codex-icons-2.8.0.tgz
-  integrity: sha384-PcUMhoWvineX6SgUF+31P0Ty0P7pmoFcJCAXHHHaQhL598QKcCXHGFHgPgA7LVBd
+  src: https://registry.npmjs.org/@wikimedia/codex-icons/-/codex-icons-2.9.0.tgz
+  integrity: sha384-omklLJOylcezG4Jvs+BEgm4PljeuxACnbTJzVwJiSRLqIRbfnBK3NbAIN2d9g6TB
   dest:
     package/dist/codex-icons.json:
     package/dist/codex-icon-paths.less:

@@ -434,6 +434,7 @@
       "_useI18nWithOverride.js",
       "src/composables/useResizeObserver.ts",
       "_useScrollLock.js",
+      "src/composables/useWarnOnce.ts",
       "_unwrapElement.js",
       "_constants.js",
       "_floating-ui.dom.js",
@@ -537,6 +538,20 @@
     ],
     "css": [
       "CdxSelect-bidi.css"
+    ]
+  },
+  "src/components/skeleton/Skeleton.vue": {
+    "file": "CdxSkeleton.cjs",
+    "name": "CdxSkeleton",
+    "src": "src/components/skeleton/Skeleton.vue",
+    "isEntry": true,
+    "imports": [
+      "_useI18nWithOverride.js",
+      "_constants.js",
+      "__plugin-vue_export-helper.js"
+    ],
+    "css": [
+      "CdxSkeleton-bidi.css"
     ]
   },
   "src/components/tab/Tab.vue": {

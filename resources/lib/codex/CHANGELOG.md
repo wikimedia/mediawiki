@@ -1,3 +1,56 @@
+# 2.9.0 / 2026-12-10
+
+## Features
+- Skeleton: Move component out of WIP (Volker E.)
+
+## Deprecating changes
+- [DEPRECATING CHANGE] icons: Deprecate cdxIconDraggable (Volker E.)
+- Popover, useGeneratedId: Add deprecation warnings (Volker E.)
+
+## Styles
+- styles: Wrap all Less math operations in parentheses (Volker E.)
+- Table, styles: Keep CSS-only sort button labels at start of the column (Hridyesh Gupta)
+- Toast, styles: Use the `size-full` token instead of `100%` in `calc()` (Volker E.)
+
+## Tokens
+- tokens, Dialog: Use dynamic viewport height on mobile (Amin Al Hazwani)
+
+## Icons
+- icons: Optimize various larger SVG icon files (Thiemo Kreuz)
+
+## Code
+- [Button] Add keyup guard so button doesn't trigger accidentally (lmora)
+- Field: handle ARIA attributes for error messages inside Field (bernardwang)
+- MenuButton, Button: Move focus into the menu to make options accessible (Volker E.)
+- MenuButton: Make the focus retry test independent of frame timing (Volker E.)
+- MenuButton: Close the menu on a pointerdown outside it (Volker E.)
+- MultiselectLookup: Let Home and End keys move the cursor in the input (Daphne Smit)
+- Popover: Keep focus-trap sentinels inside the panel (lmora)
+- Skeleton: Add snapshot tests and more unit tests (Daphne Smit)
+- Skeleton: Add the "Loading" text after the status region is on the page (Daphne Smit)
+- Skeleton: Add a `statusText` prop for the announcement text (Daphne Smit)
+- Toast: Move the action button below the text when it doesn't fit (Daphne Smit)
+
+## Build
+- build: Set Less to rely on 'strict' math config (Volker E.)
+- build: Update ESLint to v9 and use flat config (Volker E.)
+- build: Update Vue to 3.5.45 and 'vue-tsc' to 3.3.14 (Volker E.)
+- build: Convert .mjs files to .js in Codex packages (Rohit Pal)
+- build: bring ESLint to current Vue version (Volker E.)
+- build: Match whole words in changelog commit prefixes (Volker E.)
+- build: Show a summary of changed files in diff-release.sh (Volker E.)
+
+## Documentation
+- docs: Document how to use Codex from cdnjs (Daphne Smit)
+- docs: Make the mobile "On this page" arrow always point down (Daphne Smit)
+- docs: Clarify the Menu groups example with visually hidden titles (Daphne Smit)
+- docs: Update why to add the show-thumbnail class to CSS-only TypeaheadSearch (Daphne Smit)
+- docs, Button: Describe the keyboard behavior of fake buttons (Volker E.)
+- docs: Add demos, guidelines and a CSS-only version to the Skeleton page (Daphne Smit)
+- docs: Fix the lists of files in the Codex and icons packages (Daphne Smit)
+- Skeleton, docs: Remove `aria-busy` from the demos (Volker E.)
+- Skeleton, docs: Explain the limits of the `announce` prop (Volker E.)
+
 # 2.8.0 / 2026-11-12
 
 ## Features
