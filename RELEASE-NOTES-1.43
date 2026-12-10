@@ -13,6 +13,14 @@ THIS IS NOT A RELEASE YET
 
 === Changes since 1.43.13 ===
 * Localisation updates.
+* (T446667) Updated phpunit/phpunit from 9.6.34 to 9.6.39.
+* (T445253) Upgrading seld/jsonlint (1.10.2 => 1.12.1).
+* HookContainer: Improve callableToString() for Closures.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
 
 == MediaWiki 1.43.13 ==
 
