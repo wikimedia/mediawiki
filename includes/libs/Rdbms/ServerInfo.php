@@ -13,7 +13,7 @@ use UnexpectedValueException;
  */
 class ServerInfo {
 	/**
-	 * Default 'maxLag' when unspecified
+	 * Default 'max lag' when unspecified
 	 * @internal Only for use within LoadBalancer/LoadMonitor
 	 */
 	public const MAX_LAG_DEFAULT = 6;

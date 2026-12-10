@@ -264,10 +264,10 @@ class SpecialRecentChanges extends ChangesListSpecialPage {
 	 * @param FormOptions $opts
 	 */
 	public function outputChangesList( $rows, $opts ) {
-		$dbr = $this->getDB();
-		$lag = $dbr->getSessionLagStatus()['lag'];
-		if ( $lag > 0 ) {
-			$this->getOutput()->showLagWarning( $lag );
+		$laggedReplicaMode = MediaWikiServices::getInstance()->getDBLoadBalancerFactory()->laggedReplicaUsed();
+		$dbLag = MediaWikiServices::getInstance()->getDBLoadBalancer()->getMaxLag()[1];
+		if ( $laggedReplicaMode && $dbLag > 0 ) {
+			$this->getOutput()->showLagWarning( $dbLag );
 		}
 
 		$limit = $opts['limit'];

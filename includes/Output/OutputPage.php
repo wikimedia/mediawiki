@@ -3481,7 +3481,7 @@ class OutputPage extends ContextSource {
 	public function showLagWarning( $lag ) {
 		$config = $this->getConfig();
 		if ( $lag >= $config->get( MainConfigNames::DatabaseReplicaLagWarning ) ) {
-			// floor to avoid nano seconds to display
+			// round off fractions before display
 			$lag = floor( $lag );
 			$message = $lag < $config->get( MainConfigNames::DatabaseReplicaLagCritical )
 				? 'lag-warn-normal'

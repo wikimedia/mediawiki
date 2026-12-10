@@ -426,14 +426,14 @@ class SpecialWatchlist extends ChangesListSpecialPage {
 	 * @param FormOptions $opts
 	 */
 	public function outputChangesList( $rows, $opts ) {
-		$dbr = $this->getDB();
 		$user = $this->getUser();
 		$output = $this->getOutput();
 
-		// Show a message about replica DB lag, if applicable
-		$lag = $dbr->getSessionLagStatus()['lag'];
-		if ( $lag > 0 ) {
-			$output->showLagWarning( $lag );
+		// Show a message about replica DB lag
+		$laggedReplicaMode = MediaWikiServices::getInstance()->getDBLoadBalancerFactory()->laggedReplicaUsed();
+		$dbLag = MediaWikiServices::getInstance()->getDBLoadBalancer()->getMaxLag()[1];
+		if ( $laggedReplicaMode && $dbLag > 0 ) {
+			$output->showLagWarning( $dbLag );
 		}
 
 		// If there are no rows to display, show message before trying to render the list

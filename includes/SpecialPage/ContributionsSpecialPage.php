@@ -17,6 +17,7 @@ use MediaWiki\HTMLForm\Field\HTMLMultiSelectField;
 use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\Logging\LogEventsList;
 use MediaWiki\MainConfigNames;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Pager\ContributionsPager;
 use MediaWiki\Permissions\PermissionManager;
 use MediaWiki\PoolCounter\PoolCounterWorkViaCallback;
@@ -341,10 +342,11 @@ abstract class ContributionsSpecialPage extends IncludableSpecialPage {
 				}
 				$work = new PoolCounterWorkViaCallback( 'Special' . $this->mName, $poolKey, [
 					'doWork' => function () use ( $pager, $out ) {
-						# Show a message about replica DB lag, if applicable
-						$lag = $pager->getDatabase()->getSessionLagStatus()['lag'];
-						if ( $lag > 0 ) {
-							$out->showLagWarning( $lag );
+						$laggedReplicaMode = MediaWikiServices::getInstance()->getDBLoadBalancerFactory()
+							->laggedReplicaUsed();
+						$dbLag = MediaWikiServices::getInstance()->getDBLoadBalancer()->getMaxLag()[1];
+						if ( $laggedReplicaMode && $dbLag > 0 ) {
+							$out->showLagWarning( $dbLag );
 						}
 
 						$output = $pager->getBody();
