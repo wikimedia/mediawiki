@@ -647,7 +647,15 @@ return [
 	],
 
 	'pinia' => [
-		'packageFiles' => [
+		'scripts' => [
+			'resources/src/pinia/object-hasOwn-shim.js',
+			[
+				'name' => 'resources/src/pinia/virtual-import.js',
+				'callback' => static function ( Context $context, Config $config ) {
+					// The file shipped by Pinia assumes Vue is global
+					return 'var Vue=require("vue");';
+				},
+			],
 			[
 				'name' => 'resources/lib/pinia/pinia.js',
 				'callback' => static function ( Context $context, Config $config ) {
@@ -655,20 +663,16 @@ return [
 					$file = $config->get( MainConfigNames::VueDevelopmentMode ) || $context->getDebug() ?
 						'resources/lib/pinia/pinia.iife.js' :
 						'resources/lib/pinia/pinia.iife.prod.js';
-					// The file shipped by Pinia does var Pinia = ...;, but doesn't export it
-					// Prepend the Object.hasOwn shim, require Vue, then export Pinia
-					return 'require("../../src/pinia/object-hasOwn-shim.js");var Vue=require("vue");' .
-						file_get_contents( MW_INSTALL_PATH . "/$file" ) .
-						'module.exports=Pinia;';
-				},
-				'versionCallback' => static function ( Context $context, Config $config ) {
-					$file = $config->get( MainConfigNames::VueDevelopmentMode ) || $context->getDebug() ?
-						'resources/lib/pinia/pinia.iife.js' :
-						'resources/lib/pinia/pinia.iife.prod.js';
 					return new FilePath( $file );
 				},
 			],
-			'resources/src/pinia/object-hasOwn-shim.js',
+			[
+				'name' => 'resources/src/pinia/virtual-export.js',
+				'callback' => static function ( Context $context, Config $config ) {
+					// The file shipped by Pinia does var Pinia = ...;, but doesn't export it
+					return 'module.exports=Pinia;';
+				},
+			],
 		],
 		'dependencies' => [
 			'vue',
