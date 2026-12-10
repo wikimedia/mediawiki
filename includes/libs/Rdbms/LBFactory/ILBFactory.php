@@ -347,7 +347,14 @@ interface ILBFactory extends IConnectionProvider {
 	/**
 	 * Determine if any lagged replica database server connection was used.
 	 *
-	 * This only applies to the instantiated tracked load balancer instances.
+	 * This returns true if IConnectionProvider::getReplicaDatabase or
+	 * ILoadBalancer::getConnection returned a connection to a replica that was
+	 * behind more than the configured "max lag" threshold in $wgLBFactoryConf
+	 * (defaults to \Wikimedia\Rdbms\ServerInfo::MAX_LAG_DEFAULT), or that
+	 * the chosen replica timed out waiting for a ChronologyProtector position.
+	 *
+	 * NOTE: The load balancer prefers non-lagged replicas, so this generally
+	 * means all replicas are lagged by at least this much.
 	 *
 	 * @return bool
 	 */
@@ -355,8 +362,6 @@ interface ILBFactory extends IConnectionProvider {
 
 	/**
 	 * Determine if any primary connection has pending/written changes from this request
-	 *
-	 * This only applies to the instantiated tracked load balancer instances.
 	 *
 	 * @param float|null $age How many seconds ago is "recent" [defaults to LB lag wait timeout]
 	 * @return bool

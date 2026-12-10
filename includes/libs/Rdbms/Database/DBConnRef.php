@@ -809,11 +809,6 @@ class DBConnRef implements Stringable, IMaintainableDatabase, IDatabaseForOwner 
 	}
 
 	/** @inheritDoc */
-	public function getSessionLagStatus() {
-		return $this->__call( __FUNCTION__, func_get_args() );
-	}
-
-	/** @inheritDoc */
 	public function encodeBlob( $b ) {
 		return $this->__call( __FUNCTION__, func_get_args() );
 	}

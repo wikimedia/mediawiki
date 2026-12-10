@@ -329,6 +329,10 @@ For notes on 1.47.x and older releases, see HISTORY.
   There is no replacement; pass a fixed TTL instead.
 * DBAccessObjectUtils::getDBFromIndex(), deprecated since 1.42, has been
   removed. Use DBAccessObjectUtils::getDBFromRecency() instead.
+* IDatabase::getCacheSetOptions(), deprecated since 1.47, has been removed.
+* IDatabase::getSessionLagStatus() has been removed without deprecation. Use
+  ILBFactory::laggedReplicaUsed(), ILoadBalancer::getMaxLag(), or
+  IDatabase::getLag instead.
 * HookContainer::getHandlerCallbacks(), deprecated since 1.41, has been
   removed.
 * MediaWikiServices::disableStorageBackend(), deprecated since 1.40, has been

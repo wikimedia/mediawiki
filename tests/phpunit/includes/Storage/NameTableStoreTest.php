@@ -69,7 +69,6 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 			'selectField' => $selectFieldCalls,
 			'affectedRows' => null,
 			'insertId' => null,
-			'getSessionLagStatus' => null,
 			'onTransactionPreCommitOrIdle' => null,
 			'doAtomicSection' => null,
 			'begin' => null,

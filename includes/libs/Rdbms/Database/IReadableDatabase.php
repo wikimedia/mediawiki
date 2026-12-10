@@ -593,29 +593,22 @@ interface IReadableDatabase extends Stringable, ISQLPlatform, DbQuoter, IDatabas
 	public function ping();
 
 	/**
-	 * Get the seconds of replication lag on this database server
+	 * Get the uncached replication lag from this database server
 	 *
-	 * Callers should avoid using this method while a transaction is active
+	 * If you call this method while a transaction is active, it may return false.
+	 * Replica connections from MediaWiki web requests have a transaction by
+	 * default for REPEATABLE-READ isolation. You should only call this on
+	 * dedicated "gauge" or "auto-commit" connections.
 	 *
-	 * @return float|int|false Database replication lag in seconds or false on error
+	 * It is recommended to call ILBFactory::laggedReplicaUsed() or
+	 * ILoadBalancer::getMaxLag() instead, which use such dedicated connections,
+	 * and they also cache the data for a short period of time.
+	 *
+	 * @return float|int|false Database replication lag in seconds or false if
+	 *  lag check fail or is not allowed (e.g. transaction is active).
 	 * @throws DBError If an error occurs, {@see query}
 	 */
 	public function getLag();
-
-	/**
-	 * Get a cached estimate of the seconds of replication lag on this database server,
-	 * using the estimate obtained at the start of the current transaction if one is active
-	 *
-	 * This is useful when transactions might use snapshot isolation (e.g. REPEATABLE-READ in
-	 * innodb), so the "real" lag of that data is this lag plus transaction duration. If they
-	 * don't, it is still safe to be pessimistic. In AUTOCOMMIT mode, this still gives an
-	 * indication of the staleness of subsequent reads.
-	 *
-	 * @return array ('lag': seconds or false on error, 'since': UNIX timestamp of BEGIN)
-	 * @throws DBError If an error occurs, {@see query}
-	 * @since 1.27
-	 */
-	public function getSessionLagStatus();
 
 	/**
 	 * Some DBMSs have a special format for inserting into blob fields, they
