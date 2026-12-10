@@ -3,7 +3,8 @@
 		"authors": [
 			"Conky77",
 			"Cusolotto",
-			"Fierodelveneto"
+			"Fierodelveneto",
+			"Vajotwo"
 		]
 	},
 	"botpasswords": "Ciave bot",
@@ -21,9 +22,11 @@
 	"botpasswords-label-delete": "Scanseła",
 	"botpasswords-label-resetpassword": "Rinposta ła ciave",
 	"botpasswords-label-grants": "Asegnasioni aplicabili:",
-	"botpasswords-help-grants": "Łe insegnasion łe consente l'entrada a diriti che ła to utensa xa ła ga. Ativar na insegnasion cuà no ła dà ła entrada a nisun derito che ła utensa trimenti no ła garia. Varda ła [[Special:ListGrants|tabeła de łe insegnasion]] par piasè informasion.",
+	"botpasswords-help-grants": "Łe autorizasion łe dà aceso ai diriti che el to conto utensa el ga za. Ativar na autorizasion cua no’l dà aceso a diriti che el to conto utensa no’l gavarìa za. Varda ła [[Special:ListGrants|tabeła de łe autorizasion]] par pì informasion.\n\nŁe autorizasion riscioxe łe xe segnà. De sòłito łe autorizasion mìa segnà łe xe difìsiłi da doparar in modo abuxivo se calchedun co intenzion cative el prende el controło de’l bot. Łe autorizasion co riscio de vandałismo (<span class=\"mw-grantriskgroup-vandalism\">{{int:grantriskgroup-vandalism}}</span>) łe poł causar problemi difìsiłi da sistemar. Łe autorizasion co riscio par ła seguresa (<span class=\"mw-grantriskgroup-security\">{{int:grantriskgroup-security}}</span>) łe poł causar dani duraturi (cofà el furto de dati privati). Łe autorizasion interne (<span class=\"mw-grantriskgroup-internal\">{{int:grantriskgroup-internal}}</span>) łe xe doparà de sòłito soło da l’operator de’l sito. No sta domandar autorizasion riscioxe se no łe te serve da bon.",
 	"botpasswords-label-grants-column": "Asegnasioni",
 	"botpasswords-bad-appid": "El nome bot \"$1\" no el xé mìja bon!",
+	"botpasswords-toolong-restrictions": "Xe stà inserìi masa indirisi IP o intervałi.",
+	"botpasswords-toolong-grants": "Xe stà sełesionà masa autorizasion.",
 	"botpasswords-insert-failed": "No xé pusibiłe xontare el nome bot \"$1\". Xeło xà sta xontà?",
 	"botpasswords-update-failed": "Inpusibiłe ajornare el bot \"$1\". Xeło sta descançełà?",
 	"botpasswords-created-title": "ciave bot creada",
