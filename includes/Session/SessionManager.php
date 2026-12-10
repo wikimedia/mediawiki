@@ -1218,18 +1218,21 @@ class SessionManager implements SessionManagerInterface {
 		array $data,
 		string $level = LogLevel::INFO
 	): void {
-		$user = ( !$info->getUserInfo() || $info->getUserInfo()->isAnon() )
+		$userName = ( !$info->getUserInfo() || $info->getUserInfo()->isAnon() )
 			? '<anon>'
 			: $info->getUserInfo()->getName();
+		// TODO remove clientip/userAgent in favor of clientIp/ua in the security context
 		LoggerFactory::getInstance( 'session-sampled' )->log( $level, 'Session store: {action} for {reason}', $data + [
 				'action' => $data['type'],
 				'reason' => $data['reason'],
 				'id' => $info->getId(),
 				'provider' => $info->getProvider() ? get_class( $info->getProvider() ) : 'null',
-				'user' => $user,
+				'user' => $userName,
 				'clientip' => $request->getIP(),
 				'userAgent' => $request->getHeader( 'user-agent' ),
-			] );
+			// do not pass the user, it might not be safe to use yet, and we only really care
+			// about the request attributes here
+			] + $request->getSecurityLogContext() );
 	}
 
 	// endregion -- end of Internal methods
