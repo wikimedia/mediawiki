@@ -17,6 +17,37 @@ THIS IS NOT A RELEASE YET
 * (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
 * Rdbms: Handle null server in DatabaseMySQL::mysqlConnect().
 * (T446763) Do not use HttpHeader in PHPVersionCheck.
+* (T446766) mediawiki.api: do not leak headers into later requests.
+* (T423049) ApiSandbox: Break long strings in the result to keep the URL
+  visible.
+* (T441253) RevisionStore: Also cache NS_MODULE rows.
+* (T442121) Language::isMultiByte(): Use preg_match() over mb_strlen().
+* (T444748) Add anchor IDs to Special:Interwiki section headings.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T422447) QueryPage: Pass all qc_* fields from external sources.
+* (T447068) BitmapHandler: Only apply optimizeTransparency to gif.
+* (T446608) Parser: Fix catastrophic backtracking in Parser::handleHeadings.
+* (T443398) REST: Add missing messages for response headers.
+* REST: Add Content-Disposition header.
+* JobQueue: Convert job id to int in sql for JobQueueDB.
+* (T444382) LockManager: Return false from unlockKey() when the lock is not
+  held.
+* (T445253)Upgrade mck89/peast from 1.18.0 to 1.18.3.
+* Upgrade symfony/polyfill-php86 from 1.43.0 to 1.44.1.
+* Upgrade symfony/yaml from 7.4.24 to 7.4.25.
+* (T211943) Link to redirects with redirect=no in the page creation log.
+* Upgrade wikimedia/remex-html from 6.0.0 to 6.0.2.
+* composer.json: Replace away symfony/polyfill-php82 and -php83.
+* Upgrading guzzlehttp/guzzle (7.16.5 => 7.17.2).
+* (T443207) Upgrading composer/semver (3.5.2 => 3.6.0).
+* ObjectCache: Fix default for host in MemcachedClient.
+* Upgrade wikimedia/ip-utils to 6.0.3.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* Xml: Handle non-string attributes in Xml::elementClean.
+* EditPage: Reduce debug logging for incomplete form.
+* (T447611) Request: Skip ints in WebRequest::normalizeUnicode.
+* (T443755) mediawiki.util: Escape hyphens as \x2d in escapeRegExp().
 
 == MediaWiki 1.47.0 ==
 
