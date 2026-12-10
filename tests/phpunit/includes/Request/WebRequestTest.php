@@ -813,46 +813,71 @@ class WebRequestTest extends MediaWikiIntegrationTestCase {
 	/**
 	 * @dataProvider provideGetSecurityLogContext
 	 */
-	public function testGetSecurityLogContext( ?UserIdentity $user ) {
+	public function testGetSecurityLogContext( ?UserIdentity $user, array $expectedContext ) {
 		$request = new WebRequest();
 		$this->setServerVars( [ 'REMOTE_ADDR' => '127.0.0.1' ] );
 		$this->setTemporaryHook(
 			'GetSecurityLogContext',
-			function ( array $info, array &$context ) use ( $request, $user ) {
+			function ( array $info, array &$context ) use ( $request, $user, $expectedContext ) {
 				$this->assertSame( $request, $info['request'] );
-				$this->assertSame( $user, $info['user'] );
+				if ( array_key_exists( 'user', $expectedContext ) ) {
+					$this->assertSame( $user, $info['user'] );
+				} else {
+					$this->assertNull( $info['user'] );
+				}
 				$context['foo'] = 'bar';
 			}
 		);
 
 		$context = $request->getSecurityLogContext( $user );
-		$this->assertSame( '127.0.0.1', $context['clientIp'] );
-		if ( $user ) {
-			$this->assertSame( $user->getName(), $context['user'] );
-			$this->assertFalse( $context['user_is_bot'] );
-		} else {
-			$this->assertArrayNotHasKey( 'user', $context );
+		foreach ( $expectedContext as $fieldName => $expectedValue ) {
+			$this->assertArrayHasKey( $fieldName, $context );
+			$this->assertSame( $expectedValue, $context[$fieldName] );
 		}
-		$this->assertSame( 'bar', $context['foo'] );
-
-		$this->setTemporaryHook( 'GetSecurityLogContext', fn () => $this->fail( 'should be cached' ) );
-		$request->getSecurityLogContext( $user );
-
-		$this->setTemporaryHook(
-			'GetSecurityLogContext',
-			static function ( array $info, array &$context ) use ( $request, $user ) {
-				$context['foo'] = 'bar2';
-			}
-		);
-		$context2 = $request->getSecurityLogContext( new UserIdentityValue( 0, 'DifferentTestUser' ) );
-		// different cache entry for different user
-		$this->assertSame( 'DifferentTestUser', $context2['user'] );
 	}
 
 	public static function provideGetSecurityLogContext() {
-		return [
-			[ null ],
-			[ new UserIdentityValue( 0, 'TestUser' ) ],
+		$baseContext = [
+			'clientIp' => '127.0.0.1',
+			'foo' => 'bar',
 		];
+		return [
+			// $userIdentity, $expectedContext
+			[ null, $baseContext ],
+			[ new UserIdentityValue( 0, '1.2.3.4' ), $baseContext ],
+			[ new UserIdentityValue( 0, 'TestUser' ), $baseContext + [
+				'user' => 'TestUser',
+				'user_is_bot' => false,
+				'user_exists_locally' => false,
+			] ],
+			[ new UserIdentityValue( 12345, 'TestUser2' ), $baseContext + [
+				'user' => 'TestUser2',
+				'user_is_bot' => false,
+				'user_exists_locally' => true,
+			] ],
+		];
+	}
+
+	public function testGetSecurityLogContext_caching() {
+		$request = new WebRequest();
+		$this->setServerVars( [ 'REMOTE_ADDR' => '127.0.0.1' ] );
+
+		// second request for the same user uses cache
+		$context = $request->getSecurityLogContext( new UserIdentityValue( 0, 'TestUser' ) );
+		$this->assertSame( 'TestUser', $context['user'] );
+		$this->setTemporaryHook( 'GetSecurityLogContext', fn () => $this->fail( 'should be cached' ) );
+		$request->getSecurityLogContext( new UserIdentityValue( 0, 'TestUser' ) );
+		$this->clearHook( 'GetSecurityLogContext' );
+
+		// request to another user does not use the same cache entry
+		$context = $request->getSecurityLogContext( new UserIdentityValue( 0, 'DifferentTestUser' ) );
+		$this->assertSame( 'DifferentTestUser', $context['user'] );
+
+		// all anon users use the same cache
+		$request->getSecurityLogContext( new UserIdentityValue( 0, '1.2.3.4' ) );
+		$this->setTemporaryHook( 'GetSecurityLogContext', fn () => $this->fail( 'should be cached' ) );
+		$request->getSecurityLogContext( new UserIdentityValue( 0, '10.11.12.13' ) );
+		$request->getSecurityLogContext();
+		$this->clearHook( 'GetSecurityLogContext' );
 	}
 }

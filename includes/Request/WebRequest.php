@@ -1452,9 +1452,10 @@ class WebRequest {
 	 * etc).
 	 *
 	 * @param ?UserIdentity $user The user whose action is being logged. Optional; passing it will
-	 *   result in more context information. The user is not required to exist locally. It must
-	 *   have a name though (ie. it should not have the IP address as its name; temp users are
-	 *   allowed).
+	 *   result in more context information. Should be a user that exists centrally (though
+	 *   not necessarily locally) and owns the local account. For convenience you can also pass
+	 *   an anonymous user object but it will be ignored. In practice usually you can pass the
+	 *   RequestContext user here.
 	 * @return array By default it will have the following keys:
 	 *   - clientIp: the IP address (as in WebRequest::getIP())
 	 *   - ua: the User-Agent header (or the Api-User-Agent header when using the action API)
@@ -1468,6 +1469,13 @@ class WebRequest {
 	 * @see GetSecurityLogContextHook
 	 */
 	public function getSecurityLogContext( ?UserIdentity $user = null ): array {
+		$services = MediaWikiServices::getInstance();
+
+		// make sure anon users share the same in-process cache
+		if ( $user && $services->getUserNameUtils()->isIP( $user->getName() ) ) {
+			$user = null;
+		}
+
 		$this->securityLogContext ??= new HashBagOStuff( [ 'maxKeys' => 5 ] );
 		$cacheKey = $user
 			? $this->securityLogContext->makeKey( 'user', $user->getName() )
@@ -1491,7 +1499,6 @@ class WebRequest {
 			$context['originalUserAgent'] = $userAgent;
 		}
 
-		$services = MediaWikiServices::getInstance();
 		if ( $user ) {
 			$context += [
 				'user' => $user->getName(),
