@@ -3296,7 +3296,7 @@ return [
 			// The wpAntispam check in EditPage::internalAttemptSave uses the 'SimpleAntiSpam' channel, but
 			// SpamRegexConstraint uses 'SpamRegex'.
 			// TODO can they be combined into the same channel?
-			LoggerFactory::getProvider()->getLogger( 'SpamRegex' ),
+			LoggerFactory::getInstance( 'SpamRegex' ),
 
 			// LinkPurgeRateLimitConstraint
 			$services->getRateLimiter(),
