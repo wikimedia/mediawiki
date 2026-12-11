@@ -110,6 +110,12 @@ class DeleteAction extends FormAction {
 		return 'delete';
 	}
 
+	/** @inheritDoc */
+	protected function getDescription() {
+		// Disable the default subtitle, which would be the "delete" message
+		return '';
+	}
+
 	private function getStashKeyForTitle(): string {
 		return $this->getName() . ':' . $this->getTitle()->getPrefixedDBkey();
 	}
