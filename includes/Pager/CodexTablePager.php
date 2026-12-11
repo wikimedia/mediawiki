@@ -91,58 +91,74 @@ abstract class CodexTablePager extends TablePager {
 
 		// Build each th element.
 		foreach ( $fields as $field => $name ) {
-			if ( $name === '' ) {
-				// th with no label (not advised).
-				$theadContent .= Html::rawElement( 'th', $this->getCellAttrs( $field, $name ), "\u{00A0}" ) . "\n";
-			} elseif ( $this->isFieldSortable( $field ) ) {
-				// Sortable column.
-				$query = [ 'sort' => $field, 'limit' => $this->mLimit ];
-				$sortIconClasses = [ 'cdx-table__table__sort-icon' ];
-
-				if ( $this->mSort == $field ) {
-					// Set data for the currently sorted column.
-					if ( $this->mDefaultDirection == IndexPager::DIR_DESCENDING ) {
-						$sortIconClasses[] = 'cdx-table__table__sort-icon--desc';
-						$query['asc'] = '1';
-						$query['desc'] = '';
-					} else {
-						$sortIconClasses[] = 'cdx-table__table__sort-icon--asc';
-						$query['asc'] = '';
-						$query['desc'] = '1';
-					}
-				} else {
-					$sortIconClasses[] = 'cdx-table__table__sort-icon--unsorted';
-				}
-
-				// Build the label and icon span that go inside the link.
-				$linkContents = Html::rawElement( 'span',
-					[ 'class' => 'cdx-table__table__sort-label' ],
-					htmlspecialchars( $name )
-				) . "\n" .
-				Html::rawElement( 'span',
-					[ 'class' => $sortIconClasses, 'aria-hidden' => true ]
-				) . "\n";
-
-				// Build the link that goes inside the th.
-				$link = Html::rawElement( 'a',
-					[
-						'class' => [ 'cdx-table__table__sort-button' ],
-						'role' => 'button',
-						'href' => $this->getTitle()->getLinkURL( $query + $this->getDefaultQuery() ),
-					],
-					$linkContents
-				);
-
-				// Build the th.
-				$thAttrs = $this->getCellAttrs( $field, $name );
-				$thAttrs[ 'class' ][] = $this->getSortHeaderClass();
-				$theadContent .= Html::rawElement( 'th', $thAttrs, $link ) . "\n";
-			} else {
-				// Unsortable column.
-				$theadContent .= Html::element( 'th', $this->getCellAttrs( $field, $name ), $name ) . "\n";
-			}
+			$theadContent .= $this->getTableColumnHeader( $field, $name );
 		}
 		return Html::rawElement( 'thead', [], Html::rawElement( 'tr', [], "\n" . $theadContent . "\n" ) );
+	}
+
+	/**
+	 * Generate the `<th>` element.
+	 *
+	 * This creates a th and includes sort buttons if applicable. To customize
+	 * the th layout, override this method.
+	 *
+	 * @since 1.48
+	 * @stable to override
+	 */
+	protected function getTableColumnHeader( string $field, string $name ): string {
+		$result = '';
+		if ( $name === '' ) {
+			// th with no label (not advised).
+			$result .= Html::rawElement( 'th', $this->getCellAttrs( $field, $name ), "\u{00A0}" ) . "\n";
+		} elseif ( $this->isFieldSortable( $field ) ) {
+			// Sortable column.
+			$query = [ 'sort' => $field, 'limit' => $this->mLimit ];
+			$sortIconClasses = [ 'cdx-table__table__sort-icon' ];
+
+			if ( $this->mSort == $field ) {
+				// Set data for the currently sorted column.
+				if ( $this->mDefaultDirection == IndexPager::DIR_DESCENDING ) {
+					$sortIconClasses[] = 'cdx-table__table__sort-icon--desc';
+					$query['asc'] = '1';
+					$query['desc'] = '';
+				} else {
+					$sortIconClasses[] = 'cdx-table__table__sort-icon--asc';
+					$query['asc'] = '';
+					$query['desc'] = '1';
+				}
+			} else {
+				$sortIconClasses[] = 'cdx-table__table__sort-icon--unsorted';
+			}
+
+			// Build the label and icon span that go inside the link.
+			$linkContents = Html::rawElement( 'span',
+				[ 'class' => 'cdx-table__table__sort-label' ],
+				htmlspecialchars( $name )
+			) . "\n" .
+			Html::rawElement( 'span',
+				[ 'class' => $sortIconClasses, 'aria-hidden' => true ]
+			) . "\n";
+
+			// Build the link that goes inside the th.
+			$link = Html::rawElement( 'a',
+				[
+					'class' => [ 'cdx-table__table__sort-button' ],
+					'role' => 'button',
+					'href' => $this->getTitle()->getLinkURL( $query + $this->getDefaultQuery() ),
+				],
+				$linkContents
+			);
+
+			// Build the th.
+			$thAttrs = $this->getCellAttrs( $field, $name );
+			$thAttrs[ 'class' ][] = $this->getSortHeaderClass();
+			$result .= Html::rawElement( 'th', $thAttrs, $link ) . "\n";
+		} else {
+			// Unsortable column.
+			$result .= Html::element( 'th', $this->getCellAttrs( $field, $name ), $name ) . "\n";
+		}
+
+		return $result;
 	}
 
 	/**
