@@ -11,7 +11,7 @@
 .mw-parser-output[ data-mw-parsoid-version ] {
 	counter-reset: mw-numbered-ext-link;
 
-	/* stylelint-disable selector-class-pattern */
+	/* stylelint-disable wikimedia/selector-class-prefix */
 	a[ rel~='mw:ExtLink' ].autonumber:empty::after {
 		content: '[' counter( mw-numbered-ext-link ) ']';
 		counter-increment: mw-numbered-ext-link;

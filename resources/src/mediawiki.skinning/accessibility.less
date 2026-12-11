@@ -26,7 +26,7 @@ plugin/no-unsupported-browser-features */
 	}
 }
 
-.mw-parser-output .mw-default-size img[ width="@{image-size-standard}" ],
+.mw-parser-output .mw-default-size img[ width='@{image-size-standard}' ],
 .mw-parser-output .mw-default-size img.mw-file-upright {
 	height: auto;
 	@calc-user: ~'var( --image-size-user ) * var( --mw-file-upright, 1 )';
@@ -38,12 +38,12 @@ plugin/no-unsupported-browser-features */
 }
 
 /* Underline preference */
-/* stylelint-disable-next-line selector-class-pattern */
+/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 html.skin-underline-clientpref-always a {
 	text-decoration: underline;
 }
 
-/* stylelint-disable-next-line selector-class-pattern */
+/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 html.skin-underline-clientpref-never a {
 	text-decoration: none;
 }

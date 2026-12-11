@@ -1,5 +1,5 @@
 /* Override styles from 'mediawiki.diff.styles' that mess with QUnit's diffs */
-/* stylelint-disable-next-line selector-class-pattern */
+/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 #qunit-tests table.diff {
 	border: 0;
 	white-space: normal;

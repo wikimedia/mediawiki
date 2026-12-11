@@ -13,7 +13,7 @@
 @import 'mediawiki.mixins.less';
 @import 'mediawiki.skin.variables.less';
 
-/* stylelint-disable selector-class-pattern */
+/* stylelint-disable wikimedia/selector-class-prefix */
 
 /* Links */
 a {
@@ -192,7 +192,7 @@ dl {
 load the features `normalize` and `elements`. */
 pre,
 code,
-tt,
+tt, /* stylelint-disable-line selector-no-deprecated -- Legacy wikitext output */
 kbd,
 samp,
 .mw-code {

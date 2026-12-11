@@ -2,7 +2,7 @@
  * Styles for Special:MovePage
  */
 
-/* stylelint-disable-next-line selector-class-pattern */
+/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 .movepage-wrapper {
 	max-width: 50em;
 }

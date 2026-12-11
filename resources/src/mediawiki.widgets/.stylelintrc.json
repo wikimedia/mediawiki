@@ -4,5 +4,13 @@
 	],
 	"rules": {
 		"no-descending-specificity": null
-	}
+	},
+	"overrides": [
+		{
+			"files": [ "**/*.less" ],
+			"rules": {
+				"selector-no-invalid": null
+			}
+		}
+	]
 }

@@ -20,7 +20,7 @@
 	display: none;
 }
 
-// stylelint-disable selector-class-pattern
+// stylelint-disable wikimedia/selector-class-prefix
 #mw-apisandbox-ui .api-pretty-content,
 #mw-apisandbox-ui .api-pretty-content pre {
 	// Break long strings without spaces (for example long URLs or inline styles
@@ -31,7 +31,7 @@
 	// .api-pretty-content that sets its own 'overflow-wrap: break-word'.
 	overflow-wrap: anywhere;
 }
-// stylelint-enable selector-class-pattern
+// stylelint-enable wikimedia/selector-class-prefix
 
 .mw-apisandbox-popup {
 	.oo-ui-popupWidget-body > .oo-ui-widget {
@@ -147,13 +147,13 @@
 	}
 }
 
-/* stylelint-disable selector-class-pattern */
+/* stylelint-disable wikimedia/selector-class-prefix */
 .apihelp-deprecated,
 .apihelp-internal {
 	font-weight: bold;
 	color: @color-error;
 }
-/* stylelint-enable selector-class-pattern */
+/* stylelint-enable wikimedia/selector-class-prefix */
 
 .mw-apisandbox-deprecated-value .oo-ui-labelElement-label {
 	text-decoration: line-through;

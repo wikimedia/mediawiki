@@ -10,7 +10,7 @@
 
 // Corrections for the standard special page
 .client-js {
-	/* stylelint-disable-next-line selector-class-pattern */
+	/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 	.cloptions {
 		border: 0;
 	}
@@ -78,7 +78,7 @@
 			opacity: 0.5;
 			pointer-events: none;
 
-			/* stylelint-disable-next-line selector-class-pattern */
+			/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 			.cloptions {
 				display: none;
 			}
@@ -169,7 +169,7 @@
 
 	// Make the watchlist-details message display while loading, but make it not take up any
 	// space. This makes the min-height trick work better.
-	/* stylelint-disable-next-line selector-class-pattern */
+	/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 	.watchlistDetails {
 		float: left;
 		// The 20em should match the min-width we are setting up
@@ -187,7 +187,7 @@
 // so that the spinner doesn't appear beside it. T225127#5518870
 @media screen and ( max-width: @max-width-breakpoint-mobile ) {
 	.client-js {
-		/* stylelint-disable-next-line selector-class-pattern */
+		/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 		.watchlistDetails {
 			float: none;
 			width: auto;

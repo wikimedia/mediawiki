@@ -88,7 +88,7 @@ module.exports = exports = defineComponent( {
 
 @media screen {
 	// Override the default Codex Dialog component to look like an overlay
-	/* stylelint-disable-next-line selector-class-pattern */
+	/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 	.cdx-dialog.skin-dialog-search {
 		position: fixed;
 		top: 0;

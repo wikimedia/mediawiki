@@ -3,7 +3,7 @@
  */
 
 /* Distinguish actual data from information about it being hidden visually. */
-/* stylelint-disable-next-line selector-class-pattern */
+/* stylelint-disable-next-line wikimedia/selector-class-prefix */
 .prop-value-hidden {
 	font-style: italic;
 }

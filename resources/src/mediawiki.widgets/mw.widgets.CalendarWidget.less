@@ -11,10 +11,6 @@
 @calendarWidth: 21em;
 @calendarHeight: 14em;
 
-.mw-widget-calendarWidget {
-	width: @calendarWidth;
-}
-
 .mw-widget-calendarWidget-header {
 	position: relative;
 	line-height: 2.5;
@@ -245,6 +241,7 @@
 /* Theme-specific */
 .mw-widget-calendarWidget {
 	box-sizing: border-box;
+	width: @calendarWidth;
 	border: @border-base;
 	transition: border-color 100ms, box-shadow 100ms;
 
