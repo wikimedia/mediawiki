@@ -1253,6 +1253,7 @@
 	"newpageletter": "Н",
 	"boteditletter": "б",
 	"rc-change-size-new": "$1 {{PLURAL:$1|бајт|бајти}} по промената",
+	"rc-watching-users-tooltip": "Страницава ја {{PLURAL:$1|набљудува $1 корисник|набљудуваат $1 корисници}}",
 	"newsectionsummary": "/* $1 */ ново заглавие",
 	"rc-old-title": "првично создадено како „$1“",
 	"recentchangeslinked": "Поврзани промени",

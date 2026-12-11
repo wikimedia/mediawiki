@@ -16,6 +16,7 @@
 	"botpasswords-createnew": "새로운 봇 비밀번호 만들기",
 	"botpasswords-editexisting": "기존의 봇 비밀번호 편집하기",
 	"botpasswords-label-needsreset": "(비밀번호 재설정 필요)",
+	"botpasswords-reset-instructions": "봇 암호를 재설정하려면: 아래 해당 항목을 클릭하고 \"$1\"을 선택한 다음 \"$2\"을 클릭하세요. 자세한 내용은 [[mw:Manual:Bot_passwords|설명문서]]를 참조하세요.",
 	"botpasswords-label-appid": "봇 이름:",
 	"botpasswords-label-create": "만들기",
 	"botpasswords-label-update": "갱신",

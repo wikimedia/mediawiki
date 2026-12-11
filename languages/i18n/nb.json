@@ -1287,6 +1287,7 @@
 	"newpageletter": "N",
 	"boteditletter": "b",
 	"rc-change-size-new": "$1 {{PLURAL:$1|byte}} etter endring",
+	"rc-watching-users-tooltip": "$1 {{PLURAL:$1|bruker|brukere}} overvåker denne siden",
 	"newsectionsummary": "/* $1 */ ny seksjon",
 	"rc-old-title": "opprinnelig opprettet som «$1»",
 	"recentchangeslinked": "Relaterte endringer",
