@@ -295,33 +295,6 @@ if ( $wgUseXssLanguage ) {
 	$wgDummyLanguageCodes['x-xss'] = 'x-xss'; // Used for testing
 }
 
-// Temporary backwards-compatibility reading of old replica lag settings as of MediaWiki 1.36,
-// to support sysadmins who fail to update their settings immediately:
-
-if ( isset( $wgSlaveLagWarning ) ) {
-	// If the old value is set to something other than the default, use it.
-	if ( $wgDatabaseReplicaLagWarning === 10 && $wgSlaveLagWarning !== 10 ) {
-		$wgDatabaseReplicaLagWarning = $wgSlaveLagWarning;
-		$wgSettings->warning( 'SlaveLagWarning is no longer supported, ' .
-			'use DatabaseReplicaLagWarning instead!' );
-	}
-} else {
-	// Backwards-compatibility for extensions that read this value.
-	$wgSlaveLagWarning = $wgDatabaseReplicaLagWarning;
-}
-
-if ( isset( $wgSlaveLagCritical ) ) {
-	// If the old value is set to something other than the default, use it.
-	if ( $wgDatabaseReplicaLagCritical === 30 && $wgSlaveLagCritical !== 30 ) {
-		$wgDatabaseReplicaLagCritical = $wgSlaveLagCritical;
-		$wgSettings->warning( 'SlaveLagCritical is no longer supported, ' .
-			'use DatabaseReplicaLagCritical instead!' );
-	}
-} else {
-	// Backwards-compatibility for extensions that read this value.
-	$wgSlaveLagCritical = $wgDatabaseReplicaLagCritical;
-}
-
 if ( $wgInvalidateCacheOnLocalSettingsChange && defined( 'MW_CONFIG_FILE' ) ) {
 	// phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged
 	$wgCacheEpoch = max( $wgCacheEpoch, gmdate( 'YmdHis', @filemtime( MW_CONFIG_FILE ) ) );

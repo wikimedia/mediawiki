@@ -171,9 +171,7 @@ class SetupDynamicConfigTest extends MediaWikiUnitTestCase {
 			MainConfigNames::DBerrorLogTZ => 'UTC',
 			MainConfigNames::CanonicalNamespaceNames => NamespaceInfo::CANONICAL_NAMES,
 			MainConfigNames::DummyLanguageCodes => self::getExpectedDummyLanguageCodes( [] ),
-			'SlaveLagWarning' => 10,
 			MainConfigNames::DatabaseReplicaLagWarning => 10,
-			'SlaveLagCritical' => 30,
 			MainConfigNames::DatabaseReplicaLagCritical => 30,
 			// This will be wrong if LocalSettings.php was last touched before May 16, 2003.
 			MainConfigNames::CacheEpoch => static function (): string {
@@ -698,29 +696,11 @@ class SetupDynamicConfigTest extends MediaWikiUnitTestCase {
 		];
 		yield '$wgDatabaseReplicaLagWarning set' => [
 			[ MainConfigNames::DatabaseReplicaLagWarning => 20 ],
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20, 'SlaveLagWarning' => 20 ],
-		];
-		yield '$wgSlaveLagWarning set' => [
-			[ 'SlaveLagWarning' => 20 ],
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20, 'SlaveLagWarning' => 20 ],
-		];
-		// XXX The settings are out of sync, this doesn't look intended
-		yield '$wgDatabaseReplicaLagWarning and $wgSlaveLagWarning set' => [
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20, 'SlaveLagWarning' => 30 ],
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20, 'SlaveLagWarning' => 30 ],
+			[ MainConfigNames::DatabaseReplicaLagWarning => 20 ],
 		];
 		yield '$wgDatabaseReplicaLagCritical set' => [
 			[ MainConfigNames::DatabaseReplicaLagCritical => 40 ],
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40, 'SlaveLagCritical' => 40 ],
-		];
-		yield '$wgSlaveLagCritical set' => [
-			[ 'SlaveLagCritical' => 40 ],
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40, 'SlaveLagCritical' => 40 ],
-		];
-		// XXX The settings are out of sync, this doesn't look intended
-		yield '$wgDatabaseReplicaLagCritical and $wgSlaveLagCritical set' => [
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40, 'SlaveLagCritical' => 60 ],
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40, 'SlaveLagCritical' => 60 ],
+			[ MainConfigNames::DatabaseReplicaLagCritical => 40 ],
 		];
 		yield '$wgCacheEpoch set to before LocalSettings touched' => [
 			[ MainConfigNames::CacheEpoch => static function () use ( $expectedDefault ): string {

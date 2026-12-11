@@ -66,6 +66,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 * $wgStatsdServer and $wgStatsdMetricPrefix, deprecated since 1.25
   and unused since 1.45, have been removed. For StatsD support, see:
   https://www.mediawiki.org/wiki/Manual:Stats.
+* $wgSlaveLagWarning and $wgSlaveLagCritical, replaced in 1.36 by
+  $wgDatabaseReplicaLagWarning and $wgDatabaseReplicaLagCritical, are no
+  longer read or set.
 * …
 
 === New user-facing features in 1.48 ===
