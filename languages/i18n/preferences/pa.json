@@ -34,7 +34,7 @@
 	"prefs-registration": "ਰਜਿਸਟਰੇਸ਼ਨ ਸਮਾਂ:",
 	"yourrealname": "ਅਸਲੀ ਨਾਂ:",
 	"prefs-help-realname": "ਅਸਲੀ ਨਾਮ ਚੋਣਵਾਂ ਹੈ। \nਜੇ ਤੁਸੀਂ ਦੇ ਦਿਓ, ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਕੰਮ ਲਈ ਤੁਹਾਂਨੂ ਪਛਾਨ ਦੇਣ ਲਈ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
-	"yourpassword": "ਪਾਰਸ਼ਬਦ:",
+	"yourpassword": "ਪਾਸਵਰਡ:",
 	"prefs-resetpass": "ਪਾਰਸ਼ਬਦ ਬਦਲੋ",
 	"passwordtooshort": "ਪਾਰਸ਼ਬਦ {{PLURAL:$1|1 ਅੱਖਰ|$1 ਅੱਖਰਾਂ}} ਦਾ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।",
 	"passwordtoolong": "ਪਾਰਸ਼ਬਦ {{PLURAL:$1|1 ਅੱਖਰ|$1 ਅੱਖਰਾਂ}} ਤੋਂ ਵੱਡਾ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
