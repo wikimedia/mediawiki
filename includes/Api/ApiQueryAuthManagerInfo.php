@@ -116,7 +116,7 @@ class ApiQueryAuthManagerInfo extends ApiQueryBase {
 				],
 			],
 			'reauthenticate' => [
-				ApiBase::PARAM_TYPE => 'string',
+				ParamValidator::PARAM_TYPE => 'string',
 			],
 		] + ApiAuthManagerHelper::getStandardParams( '', 'mergerequestfields', 'messageformat' );
 	}

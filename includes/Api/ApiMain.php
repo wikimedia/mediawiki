@@ -2255,7 +2255,7 @@ class ApiMain extends ApiBase {
 	 * Mark parameters as sensitive
 	 *
 	 * This is called automatically for you when declaring a parameter
-	 * with ApiBase::PARAM_SENSITIVE.
+	 * with ParamValidator::PARAM_SENSITIVE.
 	 *
 	 * @since 1.29
 	 * @param string|string[] $params
