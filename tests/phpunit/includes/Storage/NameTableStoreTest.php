@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Tests\Storage;
 
+use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Storage\NameTableAccessException;
 use MediaWiki\Storage\NameTableStore;
 use MediaWikiIntegrationTestCase;
@@ -40,7 +41,8 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 	}
 
 	private function getHashWANObjectCache( $cacheBag ) {
-		return new WANObjectCache( [ 'cache' => $cacheBag ] );
+		$logger = LoggerFactory::getInstance( 'objectcache' );
+		return new WANObjectCache( [ 'cache' => $cacheBag, 'logger' => $logger ] );
 	}
 
 	/**
@@ -266,7 +268,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$this->populateTable( [ 'foo', 'bar' ] );
 		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 1, 0 );
 
-		// We are using a cache, so 2 calls should only result in 1 select on the db
+		// We have an in-class process cache, so 2 calls should only result in 1 db read
 		$store->getMap();
 		$table = $store->getMap();
 
@@ -276,26 +278,11 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( $expected, TestingAccessWrapper::newFromObject( $store )->tableCache );
 	}
 
-	public function testReloadMap() {
-		$this->populateTable( [ 'foo' ] );
-		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 2, 0 );
-
-		// force load
-		$this->assertCount( 1, $store->getMap() );
-
-		// add more stuff to the table, so the cache gets out of sync
-		$this->populateTable( [ 'bar' ] );
-
-		$expected = [ 1 => 'foo', 2 => 'bar' ];
-		$this->assertSame( $expected, $store->reloadMap() );
-		$this->assertSame( $expected, $store->getMap() );
-	}
-
 	public function testCacheRaceCondition() {
-		$wanHashBag = new HashBagOStuff();
-		$store1 = $this->getNameTableSqlStore( $wanHashBag, 1, 1, 0 );
-		$store2 = $this->getNameTableSqlStore( $wanHashBag, 1, 0, 0 );
-		$store3 = $this->getNameTableSqlStore( $wanHashBag, 2, 0, 2 );
+		$bagA = new HashBagOStuff();
+		$store1 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
+		$store2 = $this->getNameTableSqlStore( $bagA, 1, 0, 0 );
+		$store3 = $this->getNameTableSqlStore( $bagA, 2, 0, 2 );
 
 		// Cache the current table in the instances we will use
 		// This simulates multiple requests running simultaneously
@@ -303,24 +290,41 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$store2->getMap();
 		$store3->getMap();
 
+		$bagB = new HashBagOStuff();
+		$store5 = $this->getNameTableSqlStore( $bagB, 0, 2, 0 );
+		$store5->getMap();
+
 		// Store 2 separate names using different instances
 		$fooId = $store1->acquireId( 'foo' );
 		$barId = $store2->acquireId( 'bar' );
 
-		// Each of these instances should be aware of what they have inserted
+		// Each instance must be aware of their own insertion
 		$this->assertSame( $fooId, $store1->acquireId( 'foo' ) );
 		$this->assertSame( $barId, $store2->acquireId( 'bar' ) );
 
 		// A new store should be able to get both of these new Ids
+		//
+		// This covers acquireId()/store() purging WANObjectCache.
+		// This way even getId and getMap (which unlike getName do not have a DB fallback
+		// with touchedCallback detecting new IDs) do eventually return new values
+		// (i.e. not wait a month for TTL expiry).
+		//
 		// Note: before there was a race condition here where acquireId( 'bar' ) would update the
 		//       cache with data missing the 'foo' key that it was not aware of
-		$store4 = $this->getNameTableSqlStore( $wanHashBag, 0, 1, 0 );
+		$store4 = $this->getNameTableSqlStore( $bagA, 0, 1, 0 );
 		$this->assertSame( $fooId, $store4->getId( 'foo' ) );
 		$this->assertSame( $barId, $store4->getId( 'bar' ) );
 
-		// If a store with old cached data tries to acquire these we will get the same ids.
+		// An existing store with stale process cache trying to insert the same new name
+		// we find our new IDs in the primary DB.
 		$this->assertSame( $fooId, $store3->acquireId( 'foo' ) );
 		$this->assertSame( $barId, $store3->acquireId( 'bar' ) );
+
+		// An existing store with stale process cache must find new IDs
+		//
+		// This covers getName's WANCache/touchedCallback logic and primary DB fallback
+		$this->assertSame( 'foo', $store5->getName( $fooId ) );
+		$this->assertSame( 'bar', $store5->getName( $barId ) );
 	}
 
 	public function testGetAndAcquireIdInsertCallback() {

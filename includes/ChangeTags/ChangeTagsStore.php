@@ -452,8 +452,6 @@ class ChangeTagsStore {
 		$this->wanCache->touchCheckKey( $this->wanCache->makeKey( 'valid-tags-db', $this->wiki ) );
 		$this->wanCache->touchCheckKey( $this->wanCache->makeKey( 'valid-tags-hook', $this->wiki ) );
 		$this->wanCache->touchCheckKey( $this->wanCache->makeKey( 'tags-usage-statistics', $this->wiki ) );
-
-		$this->changeTagDefStore->reloadMap();
 	}
 
 	/**
