@@ -330,6 +330,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   provider. Make the data provider a static method.
 * The global function wfPercent(), deprecated since 1.46, has been removed.
 * The mediawiki.ui.icon module, deprecated in 1.41 and unused, was removed.
+* The EDIT_DEFER_UPDATES constant, deprecated since 1.27, has been removed.
+  Updates are always deferred; drop the flag.
 * …
 
 === Deprecations in 1.48 ===
