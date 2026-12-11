@@ -6,7 +6,6 @@
 
 namespace MediaWiki\Session;
 
-use BadMethodCallException;
 use LogicException;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
@@ -36,8 +35,8 @@ use RuntimeException;
  * @ingroup Session
  */
 class Session implements \Countable, \Iterator, \ArrayAccess {
-	/** @var null|string[] Encryption algorithm to use */
-	private static $encryptionAlgorithm = null;
+	/** Cipher used by setSecret() and getSecret() */
+	private const CIPHER = 'aes-256-ctr';
 
 	/** @var SessionBackend Session backend (can't be type-hinted, see DummySessionBackend in tests) */
 	private $backend;
@@ -452,32 +451,6 @@ class Session implements \Countable, \Iterator, \ArrayAccess {
 	}
 
 	/**
-	 * Decide what type of encryption to use, based on system capabilities.
-	 * @return array
-	 */
-	private static function getEncryptionAlgorithm() {
-		if ( self::$encryptionAlgorithm === null ) {
-			if ( function_exists( 'openssl_encrypt' ) ) {
-				$methods = openssl_get_cipher_methods();
-				if ( in_array( 'aes-256-ctr', $methods, true ) ) {
-					self::$encryptionAlgorithm = [ 'openssl', 'aes-256-ctr' ];
-					return self::$encryptionAlgorithm;
-				}
-				if ( in_array( 'aes-256-cbc', $methods, true ) ) {
-					self::$encryptionAlgorithm = [ 'openssl', 'aes-256-cbc' ];
-					return self::$encryptionAlgorithm;
-				}
-			}
-
-			throw new BadMethodCallException(
-				'Encryption is not available. You need to install the PHP OpenSSL extension.'
-			);
-		}
-
-		return self::$encryptionAlgorithm;
-	}
-
-	/**
 	 * Set a value in the session, encrypted
 	 *
 	 * This relies on the secrecy of $wgSecretKey (by default), or $wgSessionSecret.
@@ -494,16 +467,9 @@ class Session implements \Countable, \Iterator, \ArrayAccess {
 
 		// Encrypt
 		$iv = random_bytes( 16 );
-		$algorithm = self::getEncryptionAlgorithm();
-		switch ( $algorithm[0] ) {
-			case 'openssl':
-				$ciphertext = openssl_encrypt( $serialized, $algorithm[1], $encKey, OPENSSL_RAW_DATA, $iv );
-				if ( $ciphertext === false ) {
-					throw new \UnexpectedValueException( 'Encryption failed: ' . openssl_error_string() );
-				}
-				break;
-			default:
-				throw new LogicException( 'invalid algorithm' );
+		$ciphertext = openssl_encrypt( $serialized, self::CIPHER, $encKey, OPENSSL_RAW_DATA, $iv );
+		if ( $ciphertext === false ) {
+			throw new \UnexpectedValueException( 'Encryption failed: ' . openssl_error_string() );
 		}
 
 		// Seal
@@ -549,19 +515,12 @@ class Session implements \Countable, \Iterator, \ArrayAccess {
 		}
 
 		// Decrypt
-		$algorithm = self::getEncryptionAlgorithm();
-		switch ( $algorithm[0] ) {
-			case 'openssl':
-				$serialized = openssl_decrypt( base64_decode( $ciphertext ), $algorithm[1], $encKey,
-					OPENSSL_RAW_DATA, base64_decode( $iv ) );
-				if ( $serialized === false ) {
-					$ex = new RuntimeException( 'Decyption failed: ' . openssl_error_string() );
-					$this->logger->debug( $ex->getMessage(), [ 'exception' => $ex ] );
-					return $default;
-				}
-				break;
-			default:
-				throw new \LogicException( 'invalid algorithm' );
+		$serialized = openssl_decrypt( base64_decode( $ciphertext ), self::CIPHER, $encKey,
+			OPENSSL_RAW_DATA, base64_decode( $iv ) );
+		if ( $serialized === false ) {
+			$ex = new RuntimeException( 'Decryption failed: ' . openssl_error_string() );
+			$this->logger->debug( $ex->getMessage(), [ 'exception' => $ex ] );
+			return $default;
 		}
 
 		$value = unserialize( $serialized );
