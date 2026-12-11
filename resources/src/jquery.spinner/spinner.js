@@ -9,6 +9,7 @@
  * } );
  *
  * @module jquery.spinner
+ * @deprecated since 1.48. Use the Codex ProgressIndicator component instead.
  */
 ( function () {
 

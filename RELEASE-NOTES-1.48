@@ -374,6 +374,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   The old name is kept as a deprecated alias.
 * SpecialVersion::getVersion() has been deprecated. Use
   GitInfo::getMediaWikiVersion() instead.
+* The jquery.spinner module has been deprecated. Use the Codex
+  ProgressIndicator component instead.
 * …
 
 === Other changes in 1.48 ===

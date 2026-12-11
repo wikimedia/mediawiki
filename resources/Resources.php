@@ -265,6 +265,8 @@ return [
 		'messages' => [ 'collapsible-expand', 'collapsible-collapse' ],
 	],
 	'jquery.spinner' => [
+		'deprecated' => '[1.48] Use the Codex ProgressIndicator component instead.'
+			. ' See https://doc.wikimedia.org/codex/latest/components/demos/progress-indicator.html',
 		'scripts' => 'resources/src/jquery.spinner/spinner.js',
 		'dependencies' => [ 'jquery.spinner.styles' ],
 	],
