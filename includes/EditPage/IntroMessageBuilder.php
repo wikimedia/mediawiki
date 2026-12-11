@@ -466,7 +466,7 @@ class IntroMessageBuilder {
 		if ( $this->readOnlyMode->isReadOnly() ) {
 			$messages->add(
 				$localizer->msg( 'readonlywarning', $this->readOnlyMode->getReason() ),
-				"<div id=\"mw-read-only-warning\">\n$1\n</div>"
+				Html::warningBox( '$1', 'mw-read-only-warning' ),
 			);
 		}
 	}
