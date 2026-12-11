@@ -41,10 +41,7 @@ class SpinnerWidget implements Stringable {
 			$type === 'inline' ? 'mw-spinner-inline' : 'mw-spinner-block',
 		];
 
-		$this->content =
-			'<div class="mw-spinner-container">' .
-				str_repeat( '<div></div>', 12 ) .
-			'</div>';
+		$this->content = '';
 	}
 
 	/**
