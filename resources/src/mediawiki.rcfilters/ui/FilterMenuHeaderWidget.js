@@ -196,6 +196,10 @@ FilterMenuHeaderWidget.prototype.onModelSearchChange = function () {
 			this.helpIcon.setHref( mw.util.getUrl( 'Special:Tags' ) );
 			this.helpIcon.setTitle( mw.msg( 'rcfilters-view-tags-help-icon-tooltip' ) );
 			this.helpIcon.toggle( true );
+		} else if ( currentView === 'namespaces' ) {
+			this.helpIcon.setHref( mw.util.getUrl( 'Special:NamespaceInfo' ) );
+			this.helpIcon.setTitle( mw.msg( 'rcfilters-view-namespaces-help-icon-tooltip' ) );
+			this.helpIcon.toggle( true );
 		} else {
 			this.helpIcon.toggle( false );
 		}

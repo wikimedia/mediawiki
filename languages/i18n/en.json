@@ -1176,6 +1176,7 @@
 	"rcfilters-view-namespaces-tooltip": "Filter results by namespace",
 	"rcfilters-view-tags-tooltip": "Filter results using edit tags",
 	"rcfilters-view-return-to-default-tooltip": "Return to main filter menu",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Learn more about the namespaces on this wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Learn more about Tagged edits",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Learn more about watchlist labels",
 	"rcfilters-liveupdates-button": "Live updates",
