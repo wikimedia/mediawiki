@@ -329,7 +329,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		unset( $menus['user-menu']['userpage'] );
 		unset( $menus['user-page']['userpage'] );
 		unset( $menus['user-menu']['mycontris'] );
-		unset( $menus['user-menu']['mytalk'] );
 		// From UploadsLink extension (T445752)
 		unset( $menus['user-menu']['uploads'] );
 		// From AdminLinks extension (T445751)
