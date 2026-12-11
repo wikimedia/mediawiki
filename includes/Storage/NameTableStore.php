@@ -146,28 +146,6 @@ class NameTableStore {
 	}
 
 	/**
-	 * Reloads the name table from the primary database, and purges the WAN cache entry.
-	 *
-	 * @note This should only be called in situations where the local cache has been detected
-	 * to be out of sync with the database. There should be no reason to call this method
-	 * from outside the NameTableStore during normal operation. This method may however be
-	 * useful in unit tests.
-	 *
-	 * @param int $connFlags ILoadBalancer::CONN_XXX flags. Optional.
-	 *
-	 * @return string[] The freshly reloaded name map
-	 */
-	public function reloadMap( $connFlags = 0 ) {
-		$dbw = $this->getDBConnection( DB_PRIMARY, $connFlags );
-		$this->tableCache = $this->loadTable( $dbw );
-		$dbw->onTransactionPreCommitOrIdle( function () {
-			$this->cache->delete( $this->getCacheKey() );
-		}, __METHOD__ );
-
-		return $this->tableCache;
-	}
-
-	/**
 	 * Get the id of the given name.
 	 * If the name doesn't exist this will throw.
 	 * This should be used in cases where we believe the name already exists or want to check for
@@ -182,7 +160,6 @@ class NameTableStore {
 
 		$table = $this->getTableFromCachesOrReplica();
 		$searchResult = array_search( $name, $table, true );
-
 		if ( $searchResult !== false ) {
 			return $searchResult;
 		}
@@ -252,10 +229,11 @@ class NameTableStore {
 	}
 
 	/**
-	 * Get the whole table, in no particular order as a map of ids to names.
-	 * This method could be subject to DB or cache lag.
+	 * Get the whole table, in no particular order as a map of IDs to names.
 	 *
-	 * @return string[] keys are the name ids, values are the names themselves
+	 * This method may be subject to DB lag and process cache.
+	 *
+	 * @return array<int,string> Map from ID keys to string names
 	 *  Example: [ 1 => 'foo', 3 => 'bar' ]
 	 */
 	public function getMap() {
@@ -266,11 +244,7 @@ class NameTableStore {
 	 * @return array<int,string>
 	 */
 	private function getTableFromCachesOrReplica() {
-		if ( $this->tableCache !== null ) {
-			return $this->tableCache;
-		}
-
-		$table = $this->cache->getWithSetCallback(
+		$this->tableCache ??= $this->cache->getWithSetCallback(
 			$this->getCacheKey(),
 			$this->cacheTTL,
 			function () {
@@ -279,9 +253,7 @@ class NameTableStore {
 			}
 		);
 
-		$this->tableCache = $table;
-
-		return $table;
+		return $this->tableCache;
 	}
 
 	/**
