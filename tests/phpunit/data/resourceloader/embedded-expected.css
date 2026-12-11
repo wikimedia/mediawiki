@@ -1,0 +1,5 @@
+.embedded { background-image: url(data:image/svg+xml;base64,); }
+
+.localpath { background-image: url(empty.svg); }
+
+.missing {  background-image: url(missing.svg); }

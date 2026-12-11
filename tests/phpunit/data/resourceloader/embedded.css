@@ -1,0 +1,5 @@
+.embedded { /*@embed*/ background-image: url(empty.svg); }
+
+.localpath { background-image: url(empty.svg); }
+
+.missing {  background-image: url(missing.svg); }

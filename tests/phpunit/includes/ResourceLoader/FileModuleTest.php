@@ -370,6 +370,36 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		);
 	}
 
+	public function testCssEmbedding() {
+		$testModule = new ResourceLoaderFileTestModule( [
+			'localBasePath' => __DIR__ . '/../../data/resourceloader',
+			'styles' => [ 'embedded.css' ],
+		] );
+		$testModule->setName( 'test' );
+
+		$expectedModule = new ResourceLoaderFileTestModule( [
+			'localBasePath' => __DIR__ . '/../../data/resourceloader',
+			'styles' => [ 'embedded-expected.css' ],
+		] );
+		$expectedModule->setName( 'expected' );
+
+		$context = $this->getResourceLoaderContext( [ 'lang' => 'en' ] );
+		$this->assertEquals(
+			$expectedModule->getStyles( $context ),
+			$testModule->getStyles( $context ),
+		);
+
+		$testModule = TestingAccessWrapper::newFromObject( $testModule );
+		$this->assertEquals(
+			[ __DIR__ . '/../../data/resourceloader/empty.svg' ],
+			array_unique( $testModule->localFileRefs )
+		);
+		$this->assertEquals(
+			[ __DIR__ . '/../../data/resourceloader/missing.svg' ],
+			$testModule->missingLocalFileRefs
+		);
+	}
+
 	/**
 	 * Test reading files from elsewhere than localBasePath using FilePath.
 	 *

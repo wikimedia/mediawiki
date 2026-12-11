@@ -988,7 +988,6 @@ class FileModule extends Module {
 	 */
 	protected function processStyle( $style, $styleLang, $path, Context $context ) {
 		$localPath = $this->getLocalPath( $path );
-		$remotePath = $context->getResourceLoader()->getRemotePath( $localPath );
 
 		if ( $styleLang === 'less' ) {
 			$style = $this->compileLessString( $style, $localPath, $context );
@@ -1004,7 +1003,6 @@ class FileModule extends Module {
 		}
 
 		$localDir = dirname( $localPath );
-		$remoteDir = dirname( $remotePath );
 		// Get and register local file references
 		$localFileRefs = CSSMin::getLocalFileReferences( $style, $localDir );
 		foreach ( $localFileRefs as $file ) {
@@ -1014,9 +1012,18 @@ class FileModule extends Module {
 				$this->missingLocalFileRefs[] = $file;
 			}
 		}
-		// Don't cache this call. remap() ensures data URIs embeds are up to date,
-		// and urls contain correct content hashes in their query string. (T128668)
-		return CSSMin::remap( $style, $localDir, $remoteDir, true );
+
+		// Optimization: Avoid re-map if no local files
+		if ( $localFileRefs ) {
+			$remotePath = $context->getResourceLoader()->getRemotePath( $localPath );
+			$remoteDir = dirname( $remotePath );
+
+			// Don't cache this call. remap() ensures data URIs embeds are up to date,
+			// and urls contain correct content hashes in their query string. (T128668)
+			$style = CSSMin::remap( $style, $localDir, $remoteDir, true );
+		}
+
+		return $style;
 	}
 
 	/**
