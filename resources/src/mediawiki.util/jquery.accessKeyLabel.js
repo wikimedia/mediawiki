@@ -50,15 +50,11 @@ function getAccessKeyModifiers( nav ) {
 			}
 			break;
 		// Historical: Firefox 1.x used alt- (no longer supported).
+		// Historical: Firefox 2-13 on macOS used ctrl- (no longer supported).
 		case 'firefox':
 		case 'iceweasel':
 			if ( profile.platform === 'mac' ) {
-				if ( profile.versionNumber < 14 ) {
-					accessKeyModifiers = 'ctrl';
-				} else {
-					// Firefox 14+ on macOS
-					accessKeyModifiers = 'ctrl-option';
-				}
+				accessKeyModifiers = 'ctrl-option';
 			} else {
 				// Firefox 2+ on Windows or Linux
 				accessKeyModifiers = 'alt-shift';
@@ -70,7 +66,7 @@ function getAccessKeyModifiers( nav ) {
 			// Safari 4+ (WebKit 526+) on macOS
 			accessKeyModifiers = 'ctrl-option';
 			break;
-		case 'msie':
+		// Historical: Internet Explorer used alt- (no longer supported).
 		case 'edge':
 			accessKeyModifiers = 'alt';
 			break;
