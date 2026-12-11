@@ -12,6 +12,7 @@ use MediaWiki\Auth\AuthenticationResponse;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Auth\CreateFromLoginAuthenticationRequest;
 use MediaWiki\Utils\UrlUtils;
+use Wikimedia\ParamValidator\ParamValidator;
 
 /**
  * Log in to the wiki with AuthManager
@@ -128,7 +129,7 @@ class ApiClientLogin extends ApiBase {
 			'requests', 'messageformat', 'mergerequestfields', 'preservestate', 'returnurl', 'continue'
 		) + [
 			'reauthenticate' => [
-				ApiBase::PARAM_TYPE => 'string',
+				ParamValidator::PARAM_TYPE => 'string',
 			],
 		];
 	}
