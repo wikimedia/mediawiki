@@ -54,6 +54,12 @@ class SpecialPageSuggester {
 			$special = $this->specialPageFactory->getPage( $specialTitle->getText() );
 			if ( $special ) {
 				$subpages = $special->prefixSearchSubpages( $subpageSearch, $limit, $offset );
+				if ( !$subpages && $subpageSearch === '' && $offset === 0 ) {
+					// "Special:Purge/" is the same page as "Special:Purge". Keep suggesting
+					// the page itself, under the name or alias that was typed, until there
+					// is a subpage to suggest (T444570).
+					return [ $specialTitle ];
+				}
 				return array_map( $specialTitle->getSubpage( ... ), $subpages );
 			} else {
 				return [];
