@@ -54,6 +54,22 @@ class SpecialPageSuggesterTest extends MediaWikiLangTestCase {
 			[ 'Special:EditWatchlist/clear' ],
 			'en'
 		];
+		yield 'trailing slash on page without sub pages' => [
+			'Purge/',
+			[ 'Special:Purge' ],
+			'en'
+		];
+		yield 'trailing slash on lowercase page name' => [
+			'purge/',
+			[ 'Special:Purge' ],
+			'en'
+		];
+		yield 'trailing slash on alias' => [
+			'BrokenLinks/',
+			[ 'Special:BrokenLinks' ],
+			'en'
+		];
+		yield 'unknown page with trailing slash' => [ 'NoSuchSpecialPage/', [], 'en' ];
 		yield 'prefix on canonical page' => [
 			'ListGroupRight',
 			[ 'Special:ListGroupRights' ],
@@ -84,6 +100,23 @@ class SpecialPageSuggesterTest extends MediaWikiLangTestCase {
 		$expected_results = [ $results[1] ];
 		$results = $specialPageSuggester->suggest( 'Un', 1, 1 );
 		$this->assertEquals( $expected_results, $results );
+	}
+
+	public function testSearchPageNameAfterSlash(): void {
+		$this->editPage( 'Chalk', 'Test page' );
+		$specialPageSuggester = new SpecialPageSuggester(
+			$this->getServiceContainer()->getSpecialPageFactory(),
+			$this->getServiceContainer()->getContentLanguage(),
+		);
+		$toText = static fn ( Title $title ): string => $title->getPrefixedText();
+		$this->assertSame(
+			[ 'Special:Purge' ],
+			array_map( $toText, $specialPageSuggester->suggest( 'Purge/', 3, 0 ) )
+		);
+		$this->assertSame(
+			[ 'Special:Purge/Chalk' ],
+			array_map( $toText, $specialPageSuggester->suggest( 'Purge/Cha', 3, 0 ) )
+		);
 	}
 
 }
