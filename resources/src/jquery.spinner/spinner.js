@@ -89,11 +89,6 @@
 				.addClass( opts.size === 'large' ? 'mw-spinner-large' : 'mw-spinner-small' )
 				.addClass( opts.type === 'block' ? 'mw-spinner-block' : 'mw-spinner-inline' );
 
-			const $container = $( '<div>' ).addClass( 'mw-spinner-container' ).appendTo( $spinner );
-			for ( let i = 0; i < 12; i++ ) {
-				$container.append( $( '<div>' ) );
-			}
-
 			return $spinner;
 		},
 
