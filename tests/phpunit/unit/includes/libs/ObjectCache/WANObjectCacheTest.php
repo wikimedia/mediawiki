@@ -609,7 +609,7 @@ class WANObjectCacheTest extends MediaWikiUnitTestCase {
 	public function testGetWithSetCallback_touchedCallback_versioned() {
 		// Use a fresh WANObjectCache instance for each step here to
 		// simulate separate requests in a more realistic way by
-		// remving influence from process cache and other in-class state.
+		// removing influence from process cache and other in-class state.
 		$wanOpts = [
 			'cache' => new HashBagOStuff(),
 			// 'logger' => new \Monolog\Logger( 'objectcache', [ new \Monolog\Handler\ErrorLogHandler() ] ),
@@ -748,6 +748,98 @@ class WANObjectCacheTest extends MediaWikiUnitTestCase {
 		$this->assertSame( 5, $touchCallbackCalled, 'Checked interim value' );
 		// FIXME: Data from prior version needlessly passed to touchedCallback
 		$this->assertSame( 'xxx4', $touchCallbackValue, 'Checked interim value' );
+	}
+
+	public function testGetWithSetCallback_touchedCallback_purged() {
+		// Use a fresh WANObjectCache instance for each step here to
+		// simulate separate requests in a more realistic way by
+		// removing influence from process cache and other in-class state.
+		$bag = new HashBagOStuff();
+		$wanOpts = [
+			'cache' => $bag,
+			// 'logger' => new \Monolog\Logger( 'objectcache', [ new \Monolog\Handler\ErrorLogHandler() ] ),
+		];
+		$mockWallClock = 1549343530.0;
+		$key = 'some-example-key';
+		$wasSet = 0;
+		$func = static function () use ( &$wasSet ) {
+			$wasSet++;
+			return 'xxx' . $wasSet;
+		};
+		$options = [
+			// Disable worthRefreshPopular random chance
+			'hotTTR' => 0,
+		];
+
+		// t=0
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$v = $cache->getWithSetCallback( $key, WANObjectCache::TTL_DAY, $func,
+			[ ...$options ]
+		);
+		$this->assertSame( 'xxx1', $v, 'Initial compute' );
+		$this->assertSame( 1, $wasSet, 'Initial compute' );
+
+		// t=1h
+		// Purged with default 11s hold-off, store an interim value
+		$mockWallClock += 3600;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$cache->delete( $key );
+		$mockWallClock += 0.01;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$v = $cache->getWithSetCallback( $key, $cache::TTL_DAY, $func,
+			[ ...$options ]
+		);
+		$this->assertSame( 'xxx2', $v, 'Recomputed under interim key' );
+		$this->assertSame( 2, $wasSet, 'Recomputed under interim key' );
+
+		// Within 0.1s use interim unconditionally without lock as "volatile hit"
+		$mockWallClock += 0.01;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$v = $cache->getWithSetCallback( $key, $cache::TTL_DAY, $func,
+			[ ...$options ]
+		);
+		$this->assertSame( 'xxx2', $v, 'Volatile hit on interim key' );
+		$this->assertSame( 2, $wasSet, 'Volatile hit on interim key' );
+
+		// t=1h0m1s
+		// One thread may always regen
+		$mockWallClock += 1;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$v = $cache->getWithSetCallback( $key, $cache::TTL_DAY, $func,
+			[ ...$options ]
+		);
+		$this->assertSame( 'xxx3', $v, 'Recomputed under interim key' );
+		$this->assertSame( 3, $wasSet, 'Recomputed under interim key' );
+
+		// Lost thread must return interim value (kept for 2s per INTERIM_KEY_TTL)
+		$mockWallClock += 0.5;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$this->setMutexKey( $bag, $key );
+		$v = $cache->getWithSetCallback( $key, $cache::TTL_DAY, $func,
+			[ ...$options ]
+		);
+		$this->assertSame( 'xxx3', $v, 'Stale hit under interim key' );
+		$this->assertSame( 3, $wasSet, 'Stale hit under interim key' );
+		$this->clearMutexKey( $bag, $key );
+
+		// t=1h0m2s
+		// T435546: Rejected interim values (e.g. touchedCallback) must not
+		// be returned to unsuspecting callers (i.e. no lockTSE/busyValue).
+		$mockWallClock += 0.5;
+		$cache = new WANObjectCache( $wanOpts );
+		$cache->setMockTime( $mockWallClock );
+		$this->setMutexKey( $bag, $key );
+		$v = $cache->getWithSetCallback( $key, $cache::TTL_DAY, $func,
+			[ ...$options, 'touchedCallback' => static fn () => INF ]
+		);
+		$this->assertSame( 'xxx4', $v, 'Recomputed under interim key' );
+		$this->assertSame( 4, $wasSet, 'Recomputed under interim key' );
 	}
 
 	public static function getWithSetCallbackProvider() {
