@@ -510,9 +510,14 @@ class ApiEditPage extends ApiBase {
 		$oldRequest = $wgRequest;
 		$wgRequest = $req;
 
-		$status = $ep->attemptSave( $result );
+		try {
+			$status = $ep->attemptSave( $result );
+		} finally {
+			$wgRequest = $oldRequest;
+		}
+		// TODO Remove @phan-var after we're using phan >= 6.0.6 (T447668)
+		'@phan-var \StatusValue $status';
 		$statusValue = is_int( $status->value ) ? $status->value : 0;
-		$wgRequest = $oldRequest;
 		// phpcs:enable
 
 		$r = [];
