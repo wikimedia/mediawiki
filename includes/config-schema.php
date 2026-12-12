@@ -892,7 +892,7 @@ return [
 					'class' => 'MediaWiki\\User\\CentralId\\LocalIdLookup',
 					'services' => [
 						'MainConfig',
-						'DBLoadBalancerFactory',
+						'ConnectionProvider',
 						'HideUserUtils',
 					],
 				],
@@ -994,7 +994,7 @@ return [
 					'MediaWiki\\Auth\\TemporaryPasswordPrimaryAuthenticationProvider' => [
 						'class' => 'MediaWiki\\Auth\\TemporaryPasswordPrimaryAuthenticationProvider',
 						'services' => [
-							'DBLoadBalancerFactory',
+							'ConnectionProvider',
 							'UserOptionsLookup',
 						],
 						'args' => [
@@ -1007,7 +1007,7 @@ return [
 					'MediaWiki\\Auth\\LocalPasswordPrimaryAuthenticationProvider' => [
 						'class' => 'MediaWiki\\Auth\\LocalPasswordPrimaryAuthenticationProvider',
 						'services' => [
-							'DBLoadBalancerFactory',
+							'ConnectionProvider',
 						],
 						'args' => [
 							[
@@ -1029,7 +1029,7 @@ return [
 					'MediaWiki\\Auth\\EmailNotificationSecondaryAuthenticationProvider' => [
 						'class' => 'MediaWiki\\Auth\\EmailNotificationSecondaryAuthenticationProvider',
 						'services' => [
-							'DBLoadBalancerFactory',
+							'ConnectionProvider',
 						],
 						'sort' => 200,
 					],

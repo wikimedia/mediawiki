@@ -62,7 +62,7 @@ class ActionFactory {
 				'LanguageNameUtils',
 				'LinkBatchFactory',
 				'LinkRenderer',
-				'DBLoadBalancerFactory',
+				'ConnectionProvider',
 				'MagicWordFactory',
 				'MessageParser',
 				'NamespaceInfo',

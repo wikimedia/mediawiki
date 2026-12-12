@@ -204,7 +204,7 @@ class ApiMain extends ApiBase {
 				'LinkRenderer',
 				'LinkBatchFactory',
 				'HookContainer',
-				'DBLoadBalancerFactory',
+				'ConnectionProvider',
 				'NamespaceInfo',
 				'UserFactory',
 				'CommentFormatter',
@@ -276,7 +276,7 @@ class ApiMain extends ApiBase {
 		'setnotificationtimestamp' => [
 			'class' => ApiSetNotificationTimestamp::class,
 			'services' => [
-				'DBLoadBalancerFactory',
+				'ConnectionProvider',
 				'RevisionStore',
 				'WatchedItemStore',
 				'TitleFormatter',
@@ -463,7 +463,7 @@ class ApiMain extends ApiBase {
 		'tag' => [
 			'class' => ApiTag::class,
 			'services' => [
-				'DBLoadBalancerFactory',
+				'ConnectionProvider',
 				'RevisionStore',
 				'ChangeTagsStore',
 				'RecentChangeLookup',
@@ -478,7 +478,7 @@ class ApiMain extends ApiBase {
 		'setpagelanguage' => [
 			'class' => ApiSetPageLanguage::class,
 			'services' => [
-				'DBLoadBalancerFactory',
+				'ConnectionProvider',
 				'LanguageNameUtils',
 			]
 		],

@@ -7176,7 +7176,7 @@ class MainConfigSchema {
 				'class' => LocalIdLookup::class,
 				'services' => [
 					'MainConfig',
-					'DBLoadBalancerFactory',
+					'ConnectionProvider',
 					'HideUserUtils',
 				]
 			]
@@ -7370,7 +7370,7 @@ class MainConfigSchema {
 				TemporaryPasswordPrimaryAuthenticationProvider::class => [
 					'class' => TemporaryPasswordPrimaryAuthenticationProvider::class,
 					'services' => [
-						'DBLoadBalancerFactory',
+						'ConnectionProvider',
 						'UserOptionsLookup',
 					],
 					'args' => [ [
@@ -7382,7 +7382,7 @@ class MainConfigSchema {
 				LocalPasswordPrimaryAuthenticationProvider::class => [
 					'class' => LocalPasswordPrimaryAuthenticationProvider::class,
 					'services' => [
-						'DBLoadBalancerFactory',
+						'ConnectionProvider',
 					],
 					'args' => [ [
 						// Last one should be authoritative, or else the user will get
@@ -7411,7 +7411,7 @@ class MainConfigSchema {
 				EmailNotificationSecondaryAuthenticationProvider::class => [
 					'class' => EmailNotificationSecondaryAuthenticationProvider::class,
 					'services' => [
-						'DBLoadBalancerFactory',
+						'ConnectionProvider',
 					],
 					'sort' => 200,
 				],

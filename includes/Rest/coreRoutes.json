@@ -6,7 +6,7 @@
 			"RevisionStore",
 			"NameTableStoreFactory",
 			"GroupPermissionsLookup",
-			"DBLoadBalancerFactory",
+			"ConnectionProvider",
 			"PageStore",
 			"TitleFormatter",
 			"PageRestHelperFactory"
@@ -23,7 +23,7 @@
 			"RevisionStore",
 			"NameTableStoreFactory",
 			"GroupPermissionsLookup",
-			"DBLoadBalancerFactory",
+			"ConnectionProvider",
 			"WANObjectCache",
 			"PageStore",
 			"PageRestHelperFactory",
@@ -161,7 +161,7 @@
 		"path": "/v1/page/{title}/links/language",
 		"class": "MediaWiki\\Rest\\Handler\\LanguageLinksHandler",
 		"services": [
-			"DBLoadBalancerFactory",
+			"ConnectionProvider",
 			"LanguageNameUtils",
 			"TitleFormatter",
 			"TitleParser",
@@ -240,7 +240,7 @@
 		"path": "/v1/page/{title}/links/media",
 		"class": "MediaWiki\\Rest\\Handler\\MediaLinksHandler",
 		"services": [
-			"DBLoadBalancerFactory",
+			"ConnectionProvider",
 			"RepoGroup",
 			"PageStore"
 		],
