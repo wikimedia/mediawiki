@@ -378,6 +378,10 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 === Other changes in 1.48 ===
 
+* initEditCount.php has been renamed to recountUserEdits.php. The old name
+  still works but is deprecated. The script now counts deleted edits as well,
+  like the edit counts that MediaWiki keeps when users edit. It always updates
+  users in batches now.
 * (T444213) Special:ResetPassword and Special:ResetPass used to redirect to
   Special:ChangePassword. They now redirect to Special:PasswordReset instead.
 * (T443789) REST page routes such as /v1/page/{title} accept a page ID
