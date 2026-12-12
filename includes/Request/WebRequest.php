@@ -20,6 +20,7 @@ use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Session\Session;
 use MediaWiki\Session\SessionId;
+use MediaWiki\User\User;
 use MediaWiki\User\UserIdentity;
 use Wikimedia\IPUtils;
 use Wikimedia\ObjectCache\HashBagOStuff;
@@ -1458,7 +1459,7 @@ class WebRequest {
 	 *   - ua: the User-Agent header (or the Api-User-Agent header when using the action API)
 	 *   - originalUserAgent: the User-Agent header (only when Api-User-Agent is also present)
 	 *   Furthermore, when $user has been provided:
-	 *   - user: the username
+	 *   - user: the username (or '<not loaded yet>' if it's too early to try to load the user)
 	 *   - user_exists_locally: whether the user account exists on the current wiki
 	 *   More fields can be added via the GetSecurityLogContext hook.
 	 *
@@ -1466,22 +1467,30 @@ class WebRequest {
 	 * @see GetSecurityLogContextHook
 	 */
 	public function getSecurityLogContext( ?UserIdentity $user = null ): array {
+		$context = [];
+		$cacheKey = null;
+		$this->securityLogContext ??= new HashBagOStuff( [ 'maxKeys' => 5 ] );
 		$services = MediaWikiServices::getInstance();
 
-		// make sure anon users share the same in-process cache
-		if ( $user && $services->getUserNameUtils()->isIP( $user->getName() ) ) {
+		if ( ( $user instanceof User ) && !$user->isSafeToLoad() ) {
 			$user = null;
+			$context['user'] = '<not loaded yet>';
+			$cacheKey = $this->securityLogContext->makeKey( 'unsafe', '-' );
+		} else {
+			if ( $user && $services->getUserNameUtils()->isIP( $user->getName() ) ) {
+				// make sure anon users share the same in-process cache
+				$user = null;
+			}
+			$cacheKey = $user
+				? $this->securityLogContext->makeKey( 'user', $user->getName() )
+				: $this->securityLogContext->makeKey( 'anon', '-' );
 		}
 
-		$this->securityLogContext ??= new HashBagOStuff( [ 'maxKeys' => 5 ] );
-		$cacheKey = $user
-			? $this->securityLogContext->makeKey( 'user', $user->getName() )
-			: $this->securityLogContext->makeKey( 'anon', '-' );
 		if ( $this->securityLogContext->hasKey( $cacheKey ) ) {
 			return $this->securityLogContext->get( $cacheKey );
 		}
 
-		$context = [
+		$context += [
 			'clientIp' => $this->getIP(),
 		];
 

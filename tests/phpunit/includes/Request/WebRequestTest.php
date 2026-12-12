@@ -4,6 +4,7 @@ use MediaWiki\Exception\MWException;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Request\ProxyLookup;
 use MediaWiki\Request\WebRequest;
+use MediaWiki\User\User;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityValue;
 
@@ -879,5 +880,22 @@ class WebRequestTest extends MediaWikiIntegrationTestCase {
 		$request->getSecurityLogContext( new UserIdentityValue( 0, '10.11.12.13' ) );
 		$request->getSecurityLogContext();
 		$this->clearHook( 'GetSecurityLogContext' );
+	}
+
+	public function testGetSecurityLogContext_unsafe() {
+		$request = new WebRequest();
+		$this->setServerVars( [ 'REMOTE_ADDR' => '127.0.0.1' ] );
+
+		$user = $this->createNoOpMock( User::class, [ 'isSafeToLoad' ] );
+		$context = $request->getSecurityLogContext( $user );
+		$this->assertSame( '<not loaded yet>', $context['user'] );
+		$this->setTemporaryHook( 'GetSecurityLogContext', fn () => $this->fail( 'should be cached' ) );
+		$request->getSecurityLogContext( $user );
+
+		$this->clearHook( 'GetSecurityLogContext' );
+		$context = $request->getSecurityLogContext( new UserIdentityValue( 0, '1.2.3.4' ) );
+		$this->assertArrayNotHasKey( 'user', $context );
+		$context = $request->getSecurityLogContext();
+		$this->assertArrayNotHasKey( 'user', $context );
 	}
 }
