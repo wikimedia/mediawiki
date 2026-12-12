@@ -87,11 +87,6 @@ class McrUndoAction extends FormAction {
 	}
 
 	/** @inheritDoc */
-	public function getDescription() {
-		return '';
-	}
-
-	/** @inheritDoc */
 	public function getRestriction() {
 		// Require 'edit' permission to even see this action (T297322)
 		return 'edit';

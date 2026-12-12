@@ -84,11 +84,6 @@ class WatchAction extends FormAction {
 	}
 
 	/** @inheritDoc */
-	protected function getDescription() {
-		return '';
-	}
-
-	/** @inheritDoc */
 	public function onSubmit( $data ) {
 		// Even though we're never unwatching here, use WatchlistManager::setWatch()
 		// because it also checks for changed expiry.

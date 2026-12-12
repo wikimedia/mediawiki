@@ -410,12 +410,14 @@ abstract class Action implements MessageLocalizer {
 	/**
 	 * Returns the description that goes below the `<h1>` element.
 	 *
+	 * Empty by default.
+	 *
 	 * @since 1.17
 	 * @stable to override
 	 * @return string HTML
 	 */
 	protected function getDescription() {
-		return $this->msg( strtolower( $this->getName() ) )->escaped();
+		return '';
 	}
 
 	/**

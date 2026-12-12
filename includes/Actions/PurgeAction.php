@@ -29,11 +29,6 @@ class PurgeAction extends FormAction {
 	}
 
 	/** @inheritDoc */
-	public function getDescription() {
-		return '';
-	}
-
-	/** @inheritDoc */
 	public function onSubmit( $data ) {
 		$authority = $this->getAuthority();
 		$page = $this->getWikiPage();

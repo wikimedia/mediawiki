@@ -26,11 +26,6 @@ class McrRestoreAction extends McrUndoAction {
 		return 'mcrrestore';
 	}
 
-	/** @inheritDoc */
-	public function getDescription() {
-		return '';
-	}
-
 	protected function initFromParameters() {
 		$curRev = $this->getWikiPage()->getRevisionRecord();
 		if ( !$curRev ) {

@@ -66,11 +66,6 @@ class RollbackAction extends FormAction {
 	}
 
 	/** @inheritDoc */
-	protected function getDescription() {
-		return '';
-	}
-
-	/** @inheritDoc */
 	public function doesWrites() {
 		return true;
 	}

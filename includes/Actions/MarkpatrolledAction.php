@@ -45,12 +45,6 @@ class MarkpatrolledAction extends FormAction {
 	}
 
 	/** @inheritDoc */
-	protected function getDescription() {
-		// Disable default header "subtitle"
-		return '';
-	}
-
-	/** @inheritDoc */
 	public function getRestriction() {
 		return 'patrol';
 	}

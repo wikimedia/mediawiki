@@ -999,15 +999,6 @@ class InfoAction extends FormlessAction {
 	}
 
 	/**
-	 * Returns the description that goes below the "<h1>" tag.
-	 *
-	 * @return string
-	 */
-	protected function getDescription() {
-		return '';
-	}
-
-	/**
 	 * @param WANObjectCache $cache
 	 * @param PageIdentity $page
 	 * @param int $revId

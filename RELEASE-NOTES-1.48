@@ -354,6 +354,10 @@ For notes on 1.47.x and older releases, see HISTORY.
 * (T443789) REST page routes such as /v1/page/{title} accept a page ID
   formatted like "#123" (URL-encoded as %23123) instead of a title. Invalid
   titles now return a 400 error instead of a 404.
+* Action::getDescription(), which sets the subtitle below the <h1> of action
+  pages, now returns an empty string by default. Previously it returned the
+  message whose key is the lowercase action name. Actions that want a subtitle
+  should override getDescription().
 * …
 
 == Compatibility ==
