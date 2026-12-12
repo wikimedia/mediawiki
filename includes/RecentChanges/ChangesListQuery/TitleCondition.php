@@ -2,8 +2,8 @@
 
 namespace MediaWiki\RecentChanges\ChangesListQuery;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageReference;
+use MediaWiki\Title\LinkTarget;
 use stdClass;
 use Wikimedia\Rdbms\IReadableDatabase;
 use Wikimedia\Rdbms\RawSQLExpression;

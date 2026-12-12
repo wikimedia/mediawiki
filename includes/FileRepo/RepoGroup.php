@@ -8,8 +8,8 @@ namespace MediaWiki\FileRepo;
 
 use InvalidArgumentException;
 use MediaWiki\FileRepo\File\File;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\MWFileProps;
 use Wikimedia\FileBackend\FileBackend;

@@ -2,7 +2,7 @@
 
 namespace MediaWiki\CommentFormatter;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * An object to represent one of the inputs to a batch formatting operation.

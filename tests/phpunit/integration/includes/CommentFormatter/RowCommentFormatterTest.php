@@ -4,8 +4,8 @@ namespace MediaWiki\Tests\Integration\CommentFormatter;
 
 use MediaWiki\CommentFormatter\CommentParser;
 use MediaWiki\CommentFormatter\RowCommentFormatter;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Tests\Unit\CommentFormatter\CommentFormatterTestUtils;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * @covers \MediaWiki\CommentFormatter\RowCommentFormatter

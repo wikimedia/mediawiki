@@ -2,10 +2,10 @@
 
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\HookContainer\HookRunner;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\LinkAlwaysKnownLookup;
 use MediaWiki\ShadowPage\ShadowPageLoader;
 use MediaWiki\SpecialPage\SpecialPageFactory;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use Psr\Log\LoggerInterface;

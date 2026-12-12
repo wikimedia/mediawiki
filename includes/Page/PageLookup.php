@@ -3,7 +3,7 @@
 namespace MediaWiki\Page;
 
 use InvalidArgumentException;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use Wikimedia\Rdbms\IDBAccessObject;
 
 /**

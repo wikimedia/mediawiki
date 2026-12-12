@@ -8,9 +8,9 @@
 
 namespace MediaWiki\Revision;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * SlotRoleHandler instances are used to declare the existence and behavior of slot roles.

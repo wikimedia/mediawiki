@@ -2,7 +2,7 @@
 
 namespace MediaWiki\ParamValidator\TypeDef;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFactory;
 use Wikimedia\Message\MessageValue;
 use Wikimedia\ParamValidator\Callbacks;

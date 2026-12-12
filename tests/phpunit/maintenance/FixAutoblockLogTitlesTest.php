@@ -2,9 +2,9 @@
 
 namespace MediaWiki\Tests\Maintenance;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Logging\ManualLogEntry;
 use MediaWiki\Maintenance\FixAutoblockLogTitles;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 
 /**

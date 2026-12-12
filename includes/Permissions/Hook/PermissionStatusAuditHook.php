@@ -1,8 +1,8 @@
 <?php
 namespace MediaWiki\Permissions\Hook;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Permissions\PermissionStatus;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\User\UserIdentity;
 
 /**

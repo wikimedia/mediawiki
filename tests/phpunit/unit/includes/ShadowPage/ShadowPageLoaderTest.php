@@ -3,13 +3,13 @@
 namespace MediaWiki\Tests\ShadowPage;
 
 use MediaWiki\DAO\WikiAwareEntity;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Page\PageReferenceValue;
 use MediaWiki\ShadowPage\BaseShadowPage;
 use MediaWiki\ShadowPage\BaseShadowPageProvider;
 use MediaWiki\ShadowPage\ShadowPage;
 use MediaWiki\ShadowPage\ShadowPageLoader;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use Wikimedia\ObjectFactory\ObjectFactory;
 use Wikimedia\Services\ServiceContainer;

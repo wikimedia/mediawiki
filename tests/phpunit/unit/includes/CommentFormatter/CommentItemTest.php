@@ -7,7 +7,7 @@
 namespace MediaWiki\Tests\Unit\CommentFormatter;
 
 use MediaWiki\CommentFormatter\CommentItem;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWikiUnitTestCase;
 
 /**

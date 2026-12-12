@@ -3,9 +3,9 @@
 namespace MediaWiki\CommentFormatter;
 
 use MediaWiki\Linker\Linker;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Title\LinkTarget;
 use Traversable;
 
 /**

@@ -8,7 +8,7 @@
 namespace MediaWiki\Cache;
 
 use MediaWiki\Context\RequestContext;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\UserIdentity;

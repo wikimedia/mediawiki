@@ -10,7 +10,7 @@ use InvalidArgumentException;
 use MediaWiki\Cache\GenderCache;
 use MediaWiki\Language\Language;
 use MediaWiki\Linker\LinksMigration;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFormatter;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\TempUser\TempUserDetailsLookup;

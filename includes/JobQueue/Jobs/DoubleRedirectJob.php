@@ -7,7 +7,6 @@
 namespace MediaWiki\JobQueue\Jobs;
 
 use MediaWiki\JobQueue\Job;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\CacheKeyHelper;
 use MediaWiki\Page\PageReference;
@@ -15,6 +14,7 @@ use MediaWiki\Page\WikiPageFactory;
 use MediaWiki\Parser\MagicWordFactory;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\SlotRecord;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use Wikimedia\Rdbms\IDBAccessObject;

@@ -347,6 +347,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   warnings. Use RecentChangeLookup::getRecentChangeByRevision() instead.
 * RevisionStore::getRcIdIfUnpatrolled() has been deprecated without a
   direct replacement
+* MediaWiki\Linker\LinkTarget has been moved to MediaWiki\Title\LinkTarget.
+  The old name is kept as a deprecated alias.
 * …
 
 === Other changes in 1.48 ===

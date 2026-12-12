@@ -9,11 +9,11 @@ namespace MediaWiki\EditPage\Constraint;
 use MediaWiki\Content\Content;
 use MediaWiki\Content\WikitextContent;
 use MediaWiki\Html\Html;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Page\RedirectLookup;
 use MediaWiki\PageEdit\PageEditAttemptState;
 use MediaWiki\PageEdit\PageEditStatus;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use Wikimedia\Message\MessageValue;
 

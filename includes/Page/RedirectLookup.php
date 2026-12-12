@@ -7,7 +7,7 @@
 
 namespace MediaWiki\Page;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Service for resolving a wiki page redirect.

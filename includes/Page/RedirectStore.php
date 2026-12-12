@@ -9,7 +9,7 @@ namespace MediaWiki\Page;
 
 use MediaWiki\DB\WriteDuplicator;
 use MediaWiki\FileRepo\RepoGroup;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleParser;
 use MediaWiki\Title\TitleValue;

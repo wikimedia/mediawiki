@@ -8,6 +8,7 @@ namespace MediaWiki\Linker;
 
 use InvalidArgumentException;
 use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use RuntimeException;
 use stdClass;

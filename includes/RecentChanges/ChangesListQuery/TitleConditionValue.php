@@ -2,8 +2,8 @@
 
 namespace MediaWiki\RecentChanges\ChangesListQuery;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageReference;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * A simple value class and helpers for a namespace/dbkey pair

@@ -2,7 +2,7 @@
 
 namespace MediaWiki\CommentFormatter;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use Traversable;
 
 /**

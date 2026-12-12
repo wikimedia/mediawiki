@@ -2,8 +2,8 @@
 
 namespace MediaWiki\Page;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\Hook\WikiPageFactoryHook;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use stdClass;

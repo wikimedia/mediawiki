@@ -8,6 +8,7 @@ namespace MediaWiki\Linker;
 
 use InvalidArgumentException;
 use MediaWiki\Config\Config;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Service for compat reading of links tables

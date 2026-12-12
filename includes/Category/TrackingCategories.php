@@ -8,11 +8,11 @@
 namespace MediaWiki\Category;
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleParser;

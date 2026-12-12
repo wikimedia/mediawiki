@@ -8,9 +8,9 @@ namespace MediaWiki\Watchlist;
 
 use InvalidArgumentException;
 use MediaWiki\JobQueue\Job;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\PageReference;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Job for updating user activity like "last viewed" timestamps

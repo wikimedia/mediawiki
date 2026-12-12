@@ -9,7 +9,6 @@
 namespace MediaWiki\Title;
 
 use MediaWiki\Language\MessageLocalizer;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
 use Wikimedia\Parsoid\Core\LinkTarget as ParsoidLinkTarget;

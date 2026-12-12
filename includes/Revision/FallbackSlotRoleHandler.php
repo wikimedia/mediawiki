@@ -8,8 +8,8 @@
 
 namespace MediaWiki\Revision;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * A SlotRoleHandler for providing basic functionality for undefined slot roles.

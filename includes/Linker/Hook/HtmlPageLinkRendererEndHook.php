@@ -3,7 +3,7 @@
 namespace MediaWiki\Linker\Hook;
 
 use MediaWiki\Linker\LinkRenderer;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use Wikimedia\HtmlArmor\HtmlArmor;
 
 /**

@@ -3,7 +3,6 @@
 namespace MediaWiki\Rest\Handler\Helper;
 
 use MediaWiki\Language\LanguageConverterFactory;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
 use MediaWiki\Page\RedirectStore;
@@ -12,6 +11,7 @@ use MediaWiki\Rest\Response;
 use MediaWiki\Rest\ResponseFactory;
 use MediaWiki\Rest\ResponseHeaders;
 use MediaWiki\Rest\Router;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFormatter;
 use MediaWiki\Title\TitleValue;
 

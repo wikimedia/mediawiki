@@ -2,7 +2,7 @@
 
 namespace MediaWiki\PageEdit;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Data returned by an edit attempt that can be passed to the next one to allow bypassing

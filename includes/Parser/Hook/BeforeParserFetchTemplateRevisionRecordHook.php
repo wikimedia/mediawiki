@@ -2,8 +2,8 @@
 
 namespace MediaWiki\Parser\Hook;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * @stable to implement

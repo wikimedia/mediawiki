@@ -8,8 +8,8 @@
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Exception\MWException;
 use MediaWiki\HookContainer\HookContainer;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;

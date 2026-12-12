@@ -9,7 +9,7 @@ namespace MediaWiki\Page;
 use MediaWiki\Cache\GenderCache;
 use MediaWiki\Language\Language;
 use MediaWiki\Linker\LinksMigration;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFormatter;
 use MediaWiki\User\TempUser\TempUserDetailsLookup;
 use Psr\Log\LoggerInterface;

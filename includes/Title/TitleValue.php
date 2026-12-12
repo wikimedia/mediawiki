@@ -10,7 +10,6 @@
 namespace MediaWiki\Title;
 
 use InvalidArgumentException;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageReference;
 use Stringable;
 use Wikimedia\Assert\Assert;

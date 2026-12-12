@@ -4,7 +4,7 @@
  * @file
  * @author Addshore
  */
-namespace MediaWiki\Linker;
+namespace MediaWiki\Title;
 
 use Stringable;
 use Wikimedia\Parsoid\Core\LinkTarget as ParsoidLinkTarget;
@@ -128,3 +128,6 @@ interface LinkTarget extends Stringable, ParsoidLinkTarget {
 	public function __toString(): string;
 
 }
+
+/** @deprecated class alias since 1.48 */
+class_alias( LinkTarget::class, 'MediaWiki\Linker\LinkTarget' );

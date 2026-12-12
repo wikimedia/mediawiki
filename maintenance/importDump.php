@@ -12,9 +12,9 @@
 
 use MediaWiki\Import\ImportStreamSource;
 use MediaWiki\Import\WikiRevision;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Permissions\UltimateAuthority;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\User\User;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 

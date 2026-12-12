@@ -5,6 +5,7 @@
  */
 namespace MediaWiki\Linker;
 
+use MediaWiki\Title\LinkTarget;
 use RuntimeException;
 use stdClass;
 use Wikimedia\Rdbms\IDatabase;

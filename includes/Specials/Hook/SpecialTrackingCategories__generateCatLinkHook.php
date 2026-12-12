@@ -2,8 +2,8 @@
 
 namespace MediaWiki\Specials\Hook;
 
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Specials\SpecialTrackingCategories;
+use MediaWiki\Title\LinkTarget;
 
 // phpcs:disable Squiz.Classes.ValidClassName.NotCamelCaps
 /**
