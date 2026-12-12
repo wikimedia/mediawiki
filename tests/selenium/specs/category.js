@@ -12,7 +12,7 @@ describe( 'Category page', () => {
 	} );
 
 	beforeEach( async function () {
-		await browser.deleteAllCookies();
+		await browser.deleteCookies();
 		category = getTestString( 'Category-' );
 
 		// First try to load a blank page, so the next command works.
