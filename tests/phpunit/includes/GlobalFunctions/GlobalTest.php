@@ -215,33 +215,6 @@ class GlobalTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
-	 * @covers ::wfPercent
-	 * @dataProvider provideWfPercentTest
-	 */
-	public function testWfPercentTest( float $input,
-		string $expected,
-		int $accuracy = 2,
-		bool $round = true
-	) {
-		$this->hideDeprecated( 'wfPercent' );
-		$this->assertSame( $expected, wfPercent( $input, $accuracy, $round ) );
-	}
-
-	public static function provideWfPercentTest() {
-		return [
-			[ 6 / 7, '0.86%', 2, false ],
-			[ 3 / 3, '1%' ],
-			[ 22 / 7, '3.14286%', 5 ],
-			[ 3 / 6, '0.5%' ],
-			[ 1 / 3, '0%', 0 ],
-			[ 10 / 3, '0%', -1 ],
-			[ 123.456, '120%', -1 ],
-			[ 3 / 4 / 5, '0.1%', 1 ],
-			[ 6 / 7 * 8, '6.8571428571%', 10 ],
-		];
-	}
-
-	/**
 	 * @dataProvider provideShorthand
 	 * @covers ::wfShorthandToInteger
 	 */
