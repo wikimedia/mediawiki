@@ -23,10 +23,11 @@ use MediaWiki\Block\Restriction\NamespaceRestriction;
 use MediaWiki\Block\Restriction\PageRestriction;
 use MediaWiki\Block\Restriction\Restriction;
 use MediaWiki\MainConfigNames;
-use MediaWiki\ParamValidator\TypeDef\TitleDef;
+use MediaWiki\Message\Message;
 use MediaWiki\ParamValidator\TypeDef\UserDef;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
+use MediaWiki\Title\TitleFactory;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\UserIdentityLookup;
 use MediaWiki\Watchlist\WatchedItemStoreInterface;
@@ -58,6 +59,7 @@ class ApiBlock extends ApiBase {
 		private readonly DatabaseBlockStore $blockStore,
 		WatchlistManager $watchlistManager,
 		UserOptionsLookup $userOptionsLookup,
+		private readonly TitleFactory $titleFactory,
 	) {
 		parent::__construct( $main, $action );
 
@@ -84,6 +86,26 @@ class ApiBlock extends ApiBase {
 		$this->requireMaxOneParameter( $params, 'newblock', 'reblock' );
 		$this->requireNoConflictingParameters( $params,
 			'id', [ 'newblock', 'reblock' ] );
+
+		// T282574: Skip page restrictions for pages that do not exist, with a
+		// warning, as is done for unknown namespaces, instead of failing the
+		// whole request
+		if ( $params['pagerestrictions'] ) {
+			$params['pagerestrictions'] = array_values( array_filter(
+				$params['pagerestrictions'],
+				function ( string $page ): bool {
+					if ( $this->titleFactory->newFromText( $page )?->exists() ) {
+						return true;
+					}
+					$this->addWarning( [
+						'paramvalidator-missingtitle',
+						$this->encodeParamName( 'pagerestrictions' ),
+						Message::plaintextParam( $page ),
+					], 'missingtitle' );
+					return false;
+				}
+			) );
+		}
 
 		$additionalBlocksStatuses = [];
 		if ( $params['id'] !== null ) {
@@ -380,7 +402,6 @@ class ApiBlock extends ApiBase {
 			'partial' => false,
 			'pagerestrictions' => [
 				ParamValidator::PARAM_TYPE => 'title',
-				TitleDef::PARAM_MUST_EXIST => true,
 
 				// TODO: TitleDef returns instances of TitleValue when PARAM_RETURN_OBJECT is
 				// truthy. At the time of writing,
