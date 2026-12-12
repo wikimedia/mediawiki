@@ -333,6 +333,7 @@ class ApiMain extends ApiBase {
 				'DatabaseBlockStore',
 				'WatchlistManager',
 				'UserOptionsLookup',
+				'TitleFactory',
 			]
 		],
 		'unblock' => [

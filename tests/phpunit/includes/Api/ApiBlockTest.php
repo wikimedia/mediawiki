@@ -264,6 +264,32 @@ class ApiBlockTest extends ApiTestCase {
 		$this->assertEquals( $title, $block->getRestrictions()[0]->getTitle()->getText() );
 	}
 
+	public function testBlockWithNonexistentPageRestriction() {
+		// T282574: a page that does not exist gives a warning, not an error
+		$title = 'Foo';
+		$this->getExistingTestPage( $title );
+		$missing = 'ApiBlockTest page that does not exist';
+		$this->getNonexistingTestPage( $missing );
+
+		$res = $this->doBlock( [
+			'partial' => true,
+			'pagerestrictions' => "$title|$missing",
+			'allowusertalk' => true,
+			'errorformat' => 'plaintext',
+		] );
+
+		$this->assertSame( [ $title ], $res[0]['block']['pagerestrictions'] );
+		$this->assertCount( 1, $res[0]['warnings'] );
+		$this->assertSame( 'missingtitle', $res[0]['warnings'][0]['code'] );
+		$this->assertStringContainsString( $missing, $res[0]['warnings'][0]['text'] );
+
+		$block = $this->blockStore->newFromTarget( $this->mUser->getName() );
+		$this->assertFalse( $block->isSitewide() );
+		$this->assertCount( 1, $block->getRestrictions() );
+		$this->assertInstanceOf( PageRestriction::class, $block->getRestrictions()[0] );
+		$this->assertEquals( $title, $block->getRestrictions()[0]->getTitle()->getText() );
+	}
+
 	public function testBlockWithRestrictionsNamespace() {
 		$namespace = NS_TALK;
 
