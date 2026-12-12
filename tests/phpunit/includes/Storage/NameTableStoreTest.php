@@ -344,4 +344,29 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		);
 		$this->assertSame( 7251, $store->acquireId( 'A' ) );
 	}
+
+	public function testGetName_staleCacheDuringRegeneration() {
+		$this->populateTable( [ 'foo' ] );
+		$wanHashBag = new HashBagOStuff();
+		$store = $this->getNameTableSqlStore( $wanHashBag, 0, 1, 0 );
+		$storeWrapper = TestingAccessWrapper::newFromObject( $store );
+		$cacheKey = $storeWrapper->getCacheKey();
+		$wanCache = TestingAccessWrapper::newFromObject( $storeWrapper->cache );
+
+		// A new name was stored, so the key is in hold-off.
+		$wanCache->delete( $cacheKey );
+		// A different process regenerated the key from data without 'foo'.
+		$wanCache->getWithSetCallback( $cacheKey, 3600, static fn () => [] );
+		// A different process regenerates the key now.
+		$wanHashBag->add(
+			$wanCache->makeSisterKey(
+				$cacheKey,
+				TestingAccessWrapper::constant( WANObjectCache::class, 'TYPE_MUTEX' )
+			),
+			1,
+			60
+		);
+
+		$this->assertSame( 'foo', $store->getName( 1 ) );
+	}
 }

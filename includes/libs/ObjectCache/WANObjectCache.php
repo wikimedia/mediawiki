@@ -1643,25 +1643,33 @@ class WANObjectCache implements
 		$segmentable = $opts['segmentable'] ?? false;
 		$version = $opts['version'] ?? null;
 
-		// Determine whether one thread per datacenter should handle regeneration at a time
+		// Decide whether only one thread per datacenter may regenerate this value, and thus
+		// whether we may return a stale value if we another thread acquires the lock first.
 		$useRegenerationLock =
-			// Note that since tombstones no-op set(), $lockTSE and $curTTL cannot be used to
-			// deduce the key hotness because |$curTTL| will always keep increasing until the
-			// tombstone expires or is overwritten by a new tombstone. Also, even if $lockTSE
-			// is not set, constant regeneration of a key for the tombstone lifetime might be
-			// very expensive. Assume tombstoned keys are possibly hot in order to reduce
-			// the risk of high regeneration load after the delete() method is called.
-			$isKeyTombstoned ||
-			// Assume a key is hot if requested soon ($lockTSE seconds) after purge.
+			// Enable lock for the lockTSE option, if we have a expired value and are in the window.
+			// These are assumed to be hot if requested within $lockTSE seconds after purge.
 			// This avoids stampedes when timestamps from $checkKeys/$touchedCb bump.
 			(
+				$lockTSE !== self::TSE_NONE &&
 				$curState[self::RES_CUR_TTL] !== null &&
 				$curState[self::RES_CUR_TTL] <= 0 &&
 				abs( $curState[self::RES_CUR_TTL] ) <= $lockTSE
 			) ||
-			// Assume a key is hot if there is no value and a busy fallback is given.
+			// Enable lock for the busyValue option. Keys with this option are assumed to be hot.
 			// This avoids stampedes on eviction or preemptive regeneration taking too long.
-			( $busyValue !== null && $volValue === false );
+			( $busyValue !== null && $volValue === false ) ||
+			// If neither option is enabled, we may still use a lock during HOLDOFF_TTL.
+			//
+			// Since tombstones no-op set(), constant regeneration during the holdoff would be
+			// expensive. Limit the regeneration burst during delete() holdoff to one thread
+			// while returning a recently-written interim value to any concurrent callers.
+			//
+			// T435546: An interim value that predates the last purge (e.g. multiple edits and purges
+			// overlap) or interim value that touchedCallback explicitly rejected may not be
+			// returned as stale value, and so we musn't use a lock unless the callers opted in
+			// to locks with and stale/busy values (lockTSE/busyValue), because regular callers
+			// don't expect stale values.
+			( $isKeyTombstoned && $lastPurgeTime < $volState[self::RES_AS_OF] );
 
 		// If a regeneration lock is required, threads that do not get the lock will try to use
 		// the stale value, the interim value, or the $busyValue placeholder, in that order. If
