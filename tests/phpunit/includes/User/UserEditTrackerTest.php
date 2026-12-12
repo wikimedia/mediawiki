@@ -99,6 +99,16 @@ class UserEditTrackerTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 1, $tracker->getUserEditCount( $user ) );
 	}
 
+	public function testInitializeUserEditCount_deletedEdits() {
+		$user = $this->getMutableTestUser()->getUser();
+		$this->editTrackerDoEdit( $user, '20200101000000' );
+		$page = $this->getNonexistingTestPage();
+		$this->editPage( $page, 'A', '', NS_MAIN, $user );
+		$this->deletePage( $page );
+		$tracker = $this->getServiceContainer()->getUserEditTracker();
+		$this->assertSame( 2, $tracker->initializeUserEditCount( $user ) );
+	}
+
 	public function testGetEditTimestamp() {
 		$user = $this->getMutableTestUser()->getUser();
 		$tracker = $this->getServiceContainer()->getUserEditTracker();

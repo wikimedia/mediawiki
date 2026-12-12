@@ -126,6 +126,8 @@ class UserEditTracker {
 	}
 
 	/**
+	 * Count the user's live and deleted edits, and schedule storing the count
+	 *
 	 * @internal For use in UserEditCountUpdate class
 	 * @param UserIdentity $user
 	 * @return int
@@ -138,10 +140,17 @@ class UserEditTracker {
 
 		$actorStore = $this->actorStoreFactory->getActorStore( $user->getWikiId() );
 		$dbr = $this->dbProvider->getReplicaDatabase();
+		$actorId = $actorStore->findActorId( $user, $dbr );
 		$count = (int)$dbr->newSelectQueryBuilder()
 			->select( 'COUNT(*)' )
 			->from( 'revision' )
-			->where( [ 'rev_actor' => $actorStore->findActorId( $user, $dbr ) ] )
+			->where( [ 'rev_actor' => $actorId ] )
+			->caller( __METHOD__ )
+			->fetchField();
+		$count += (int)$dbr->newSelectQueryBuilder()
+			->select( 'COUNT(*)' )
+			->from( 'archive' )
+			->where( [ 'ar_actor' => $actorId ] )
 			->caller( __METHOD__ )
 			->fetchField();
 
