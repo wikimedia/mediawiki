@@ -2,6 +2,8 @@
 
 namespace MediaWiki\Tests\Api\Query;
 
+use MediaWiki\MainConfigNames;
+use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Tests\Api\ApiTestCase;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 
@@ -269,6 +271,13 @@ class ApiQueryLanguageinfoTest extends ApiTestCase {
 	 * @dataProvider provideTestAllPropsForSingleLanguage
 	 */
 	public function testAllPropsForSingleLanguage( string $langCode, array $expected ) {
+		// T437382: Ignore extra namespaces
+		$reset = ExtensionRegistry::getInstance()->setAttributeForTest( 'ExtensionNamespaces', [] );
+		$this->overrideConfigValue( MainConfigNames::ExtraNamespaces, [] );
+		$this->clearHook( 'CanonicalNamespaces' );
+		$this->clearHook( 'LanguageGetNamespaces' );
+		$this->resetServices();
+
 		[ $response, $continue ] = $this->doQuery( [
 			'liprop' => 'code|bcp47|dir|autonym|name|fallbacks|variants|variantnames|' .
 				'digittransforms|digitgroupingpattern|minimumgroupingdigits|namespacenames|namespacealiases',
