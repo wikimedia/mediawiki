@@ -302,8 +302,8 @@ class MediaWikiIntegrationTestCaseTest extends MediaWikiIntegrationTestCase {
 	public function testNullLogger_createAndRemove__after() {
 		$logger = LoggerFactory::getInstance( 'tocreate' );
 		// Unwrap from LogCapturingSpi
-		$inner = TestingAccessWrapper::newFromObject( $logger )->logger;
-		$this->assertInstanceOf( \MediaWiki\Logger\LegacyLogger::class, $inner );
+		$inner = TestingAccessWrapper::newFromObject( $logger )->parent->getInnerSpi();
+		$this->assertInstanceOf( \MediaWiki\Logger\LegacySpi::class, $inner );
 	}
 
 	public function testNullLogger_mutateAndRestore__before() {
@@ -313,7 +313,8 @@ class MediaWikiIntegrationTestCaseTest extends MediaWikiIntegrationTestCase {
 
 		$logger = LoggerFactory::getInstance( 'tomutate' );
 		// Unwrap from LogCapturingSpi
-		$inner = TestingAccessWrapper::newFromObject( $logger )->logger;
+		$inner = TestingAccessWrapper::newFromObject( $logger )->parent->getInnerSpi()
+			->getLogger( 'tomutate' );
 		$this->assertInstanceOf( \MediaWiki\Logger\LegacyLogger::class, $inner );
 		$this->assertSame(
 			100,

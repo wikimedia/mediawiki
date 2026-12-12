@@ -5,6 +5,7 @@
 namespace Wikimedia\Tests\ObjectCache;
 
 use ArrayIterator;
+use MediaWiki\Logger\LoggerFactory;
 use MediaWikiUnitTestCase;
 use Psr\Log\NullLogger;
 use UnexpectedValueException;
@@ -612,7 +613,7 @@ class WANObjectCacheTest extends MediaWikiUnitTestCase {
 		// removing influence from process cache and other in-class state.
 		$wanOpts = [
 			'cache' => new HashBagOStuff(),
-			// 'logger' => new \Monolog\Logger( 'objectcache', [ new \Monolog\Handler\ErrorLogHandler() ] ),
+			'logger' => LoggerFactory::getInstance( 'objectcache' ),
 		];
 		$mockWallClock = 1549343530.0;
 		$key = 'some-example-key';
