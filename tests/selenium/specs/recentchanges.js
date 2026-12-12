@@ -11,7 +11,7 @@ describe( 'Special:RecentChanges', () => {
 	} );
 
 	beforeEach( async () => {
-		await browser.deleteAllCookies();
+		await browser.deleteCookies();
 		content = getTestString();
 		name = getTestString();
 	} );

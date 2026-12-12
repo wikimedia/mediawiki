@@ -15,7 +15,7 @@ describe( 'User', () => {
 	} );
 
 	beforeEach( async () => {
-		await browser.deleteAllCookies();
+		await browser.deleteCookies();
 		username = getTestString( 'User-' );
 		password = getTestString();
 	} );

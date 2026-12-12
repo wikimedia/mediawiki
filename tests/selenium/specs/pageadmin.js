@@ -61,7 +61,7 @@ describe( 'Page admin actions', () => {
 		);
 
 		// Log out the user
-		await browser.deleteAllCookies();
+		await browser.deleteCookies();
 
 		// Check that we can't edit the page anymore
 		await EditPage.openForEditing( name );
