@@ -60,6 +60,33 @@ class SpecialListUsersTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( '(listusers-blocked', $html );
 	}
 
+	public function testSitewideBlockShown(): void {
+		$testUser = $this->getTestUser()->getUser();
+		$this->getServiceContainer()->getDatabaseBlockStore()->insertBlockWithParams( [
+			'targetUser' => $testUser,
+			'by' => $this->getTestSysop()->getUser(),
+			'expiry' => 'infinity',
+		] );
+
+		[ $html ] = $this->executeSpecialPage();
+		$this->assertStringContainsString( '(listusers-blocked:', $html );
+		$this->assertStringNotContainsString( '(listusers-blocked-partial', $html );
+	}
+
+	public function testPartialBlockShown(): void {
+		$testUser = $this->getTestUser()->getUser();
+		$this->getServiceContainer()->getDatabaseBlockStore()->insertBlockWithParams( [
+			'targetUser' => $testUser,
+			'by' => $this->getTestSysop()->getUser(),
+			'expiry' => 'infinity',
+			'sitewide' => false,
+		] );
+
+		[ $html ] = $this->executeSpecialPage();
+		$this->assertStringContainsString( '(listusers-blocked-partial:', $html );
+		$this->assertStringNotContainsString( '(listusers-blocked:', $html );
+	}
+
 	public function testExecuteForNoUsersShown(): void {
 		$testUser = $this->getTestUser()->getUserIdentity();
 

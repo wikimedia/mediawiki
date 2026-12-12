@@ -1828,6 +1828,7 @@
 	"listusers-submit": "Show",
 	"listusers-noresult": "No user found.",
 	"listusers-blocked": "(blocked)",
+	"listusers-blocked-partial": "(partially blocked)",
 	"activeusers": "Active users list",
 	"activeusers-intro": "This is a list of users who had some kind of activity within the last $1 {{PLURAL:$1|day|days}}.",
 	"activeusers-count": "$1 {{PLURAL:$1|action|actions}} in the last {{PLURAL:$3|day|$3 days}}",

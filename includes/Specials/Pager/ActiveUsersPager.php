@@ -305,9 +305,9 @@ class ActiveUsersPager extends UsersPager {
 			if ( $this->blockStatusByUid[$row->user_id]['deleted'] == 1 ) {
 				$item = "<span class=\"deleted\">$item</span>";
 			}
-			if ( $this->blockStatusByUid[$row->user_id]['sitewide'] == 1 ) {
-				$blocked = ' ' . $this->msg( 'listusers-blocked', $userName )->escaped();
-			}
+			$blockedMsg = $this->blockStatusByUid[$row->user_id]['sitewide'] == 1 ?
+				'listusers-blocked' : 'listusers-blocked-partial';
+			$blocked = ' ' . $this->msg( $blockedMsg, $userName )->escaped();
 		}
 		$count = $this->msg( 'activeusers-count' )->numParams( $row->recentedits )
 			->params( $userName )->numParams( $this->RCMaxAge )->escaped();

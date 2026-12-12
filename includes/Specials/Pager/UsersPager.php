@@ -295,9 +295,11 @@ class UsersPager extends AlphabeticPager {
 			$created = ' ' . $this->msg( 'parentheses' )->rawParams( $created )->escaped();
 		}
 
-		$blocked = $row->deleted !== null && $row->sitewide === '1' ?
-			' ' . $this->msg( 'listusers-blocked', $userName )->escaped() :
-			'';
+		$blocked = '';
+		if ( $row->deleted !== null && $row->sitewide !== null ) {
+			$blockedMsg = $row->sitewide === '1' ? 'listusers-blocked' : 'listusers-blocked-partial';
+			$blocked = ' ' . $this->msg( $blockedMsg, $userName )->escaped();
+		}
 
 		$this->hookRunner->onSpecialListusersFormatRow( $item, $row );
 

@@ -2114,6 +2114,7 @@
 	"listusers-submit": "Text displayed in the submission button of the [[Special:ListUsers]] form.\n{{Identical|Show}}",
 	"listusers-noresult": "identical with {{msg-mw|activeusers-noresult}}",
 	"listusers-blocked": "Used on [[Special:ActiveUsers]] when a user has been blocked. Parameters:\n* $1 - (Optional) a username for use with GENDER\n{{Identical|Blocked}}",
+	"listusers-blocked-partial": "Used on [[Special:ListUsers]] and [[Special:ActiveUsers]] when a user has a partial block (a block that applies only to some pages, namespaces or actions). Parameters:\n* $1 - (Optional) a username for use with GENDER\n\nSee also:\n* {{msg-mw|listusers-blocked}}",
 	"activeusers": "Title of [[Special:ActiveUsers]]",
 	"activeusers-intro": "Used as introduction in [[Special:ActiveUsers]]. Parameters:\n* $1 - number of days (<code>$wgActiveUserDays</code>)",
 	"activeusers-count": "Used in [[Special:ActiveUsers]] to show the active user's recent action count in brackets ([]).\n* $1 is the number of recent actions\n* $2 is the user's name for use with GENDER (optional)\n* $3 is the maximum number of days of the RecentChangesList",
