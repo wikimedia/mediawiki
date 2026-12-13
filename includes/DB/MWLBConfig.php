@@ -11,7 +11,6 @@ namespace MediaWiki\DB;
 
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
-use MediaWiki\Rest\EntryPoint;
 use UnexpectedValueException;
 use Wikimedia\Rdbms\DatabaseDomain;
 use Wikimedia\Rdbms\LBFactoryMulti;
@@ -167,8 +166,7 @@ class MWLBConfig {
 			if ( MW_ENTRY_POINT === 'rest' && !$isHttpRead ) {
 				// Hack to support some re-entrant invocations using sqlite
 				// See: T259685, T91820
-				$request = EntryPoint::getMainRequest();
-				if ( $request->hasHeader( 'Promise-Non-Write-API-Action' ) ) {
+				if ( isset( $_SERVER['HTTP_PROMISE_NON_WRITE_API_ACTION'] ) ) {
 					$isHttpRead = true;
 				}
 			}
