@@ -17,6 +17,19 @@ use MediaWiki\User\UserFactory;
  */
 class RecentChangeNotificationHandler implements NotificationHandler {
 
+	/**
+	 * Object spec for MediaWiki's notification handler for watchlist, talk page,
+	 * and admin notifications
+	 */
+	public const SPEC = [
+		'class' => self::class,
+		'services' => [
+			'UserFactory',
+			'TitleFactory',
+		],
+		'types' => [ 'mediawiki.recent_change' ]
+	];
+
 	private UserFactory $userFactory;
 	private TitleFactory $titleFactory;
 
