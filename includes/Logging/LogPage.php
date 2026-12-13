@@ -221,6 +221,31 @@ class LogPage {
 	}
 
 	/**
+	 * Get Special:Log for the given log entries, narrowed to their log type
+	 * if they all have the same one.
+	 *
+	 * @internal
+	 * @since 1.48
+	 * @param int[] $logIds
+	 * @return Title
+	 */
+	public static function getSpecialLogTitleForIds( array $logIds ): Title {
+		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
+		$result = $dbr->newSelectQueryBuilder()
+			->select( 'log_type' )
+			->distinct()
+			->from( 'logging' )
+			->where( [ 'log_id' => $logIds ] )
+			->caller( __METHOD__ )->fetchResultSet();
+		if ( $result->numRows() == 1 ) {
+			// If there's only one type, the target can be set to include it.
+			return SpecialPage::getTitleFor( 'Log', $result->current()->log_type );
+		}
+
+		return SpecialPage::getTitleFor( 'Log' );
+	}
+
+	/**
 	 * Generate text for a log entry.
 	 * Only LogFormatter should call this function.
 	 *

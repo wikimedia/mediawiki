@@ -13,6 +13,7 @@ use MediaWiki\Language\Language;
 use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Language\RawMessage;
 use MediaWiki\Language\SimpleLocalizationContext;
+use MediaWiki\Logging\LogPage;
 use MediaWiki\Logging\ManualLogEntry;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
@@ -20,7 +21,6 @@ use MediaWiki\Permissions\Authority;
 use MediaWiki\Permissions\PermissionStatus;
 use MediaWiki\Permissions\SimpleAuthority;
 use MediaWiki\Permissions\UltimateAuthority;
-use MediaWiki\RevisionDelete\RevDelLogList;
 use MediaWiki\Skin\Skin;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Status\Status;
@@ -524,10 +524,7 @@ class ChangeTags {
 				->getRevisionById( $rev_id );
 			$target = $revisionRecord?->getPageAsLinkTarget();
 		} elseif ( $log_id ) {
-			// This function is from revision deletion logic and has nothing to do with
-			// change tags, but it appears to be the only other place in core where we
-			// perform logged actions on log items.
-			$target = RevDelLogList::suggestTarget( null, [ $log_id ] );
+			$target = LogPage::getSpecialLogTitleForIds( [ $log_id ] );
 		}
 
 		if ( $target === null ) {

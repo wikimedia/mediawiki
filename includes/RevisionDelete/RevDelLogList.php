@@ -14,7 +14,6 @@ use MediaWiki\Logging\LogFormatterFactory;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\PageIdentity;
-use MediaWiki\SpecialPage\SpecialPage;
 use Wikimedia\Rdbms\IResultWrapper;
 use Wikimedia\Rdbms\LBFactory;
 use Wikimedia\Rdbms\SelectQueryBuilder;
@@ -63,19 +62,7 @@ class RevDelLogList extends RevDelList {
 
 	/** @inheritDoc */
 	public static function suggestTarget( $target, array $ids ) {
-		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
-		$result = $dbr->newSelectQueryBuilder()
-			->select( 'log_type' )
-			->distinct()
-			->from( 'logging' )
-			->where( [ 'log_id' => $ids ] )
-			->caller( __METHOD__ )->fetchResultSet();
-		if ( $result->numRows() == 1 ) {
-			// If there's only one type, the target can be set to include it.
-			return SpecialPage::getTitleFor( 'Log', $result->current()->log_type );
-		}
-
-		return SpecialPage::getTitleFor( 'Log' );
+		return LogPage::getSpecialLogTitleForIds( $ids );
 	}
 
 	/**
