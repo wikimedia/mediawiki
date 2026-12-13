@@ -5,15 +5,13 @@ namespace MediaWiki\Tests\Integration\HTMLForm\Field;
 use MediaWiki\ChangeTags\ChangeTags;
 use MediaWiki\HTMLForm\Field\HTMLTagFilter;
 use MediaWiki\HTMLForm\HTMLForm;
-use MediaWiki\Tests\Integration\HTMLForm\HTMLFormFieldTestCase;
+use MediaWikiIntegrationTestCase;
 use Wikimedia\TestingAccessWrapper;
 
 /**
  * @covers \MediaWiki\HTMLForm\Field\HTMLTagFilter
  */
-class HTMLTagFilterTest extends HTMLFormFieldTestCase {
-	/** @inheritDoc */
-	protected $className = HTMLTagFilter::class;
+class HTMLTagFilterTest extends MediaWikiIntegrationTestCase {
 
 	/** @dataProvider provideConstruct */
 	public function testConstruct( $config, $expectedPropertyValues ) {
