@@ -85,6 +85,9 @@ class ResourceLoader implements LoggerAwareInterface {
 	/** @var int|null */
 	protected static $debugMode = null;
 
+	/** @var bool */
+	private $isWindows = \DIRECTORY_SEPARATOR === '\\';
+
 	/** @var Config */
 	private $config;
 	/** @var MessageBlobStore */
@@ -161,9 +164,16 @@ class ResourceLoader implements LoggerAwareInterface {
 	) {
 		$this->maxageVersioned = $params['maxageVersioned'] ?? 30 * 24 * 60 * 60;
 		$this->maxageUnversioned = $params['maxageUnversioned'] ?? 5 * 60;
-		$this->remoteBasePaths = $params['remoteBasePaths'] ?? [
+
+		$remoteBasePaths = $params['remoteBasePaths'] ?? [
 			realpath( $_SERVER['DOCUMENT_ROOT'] ) ?: __DIR__ => '/'
 		];
+		if ( $this->isWindows ) {
+			foreach ( $remoteBasePaths as $localDir => $remotePath ) {
+				$remoteBasePaths[strtr( $localDir, '\\', '/' )] = $remotePath;
+			}
+		}
+		$this->remoteBasePaths = $remoteBasePaths;
 
 		$this->config = $config;
 		$this->logger = $logger ?? new NullLogger();
@@ -1407,6 +1417,9 @@ MESSAGE;
 	 * @return string URL
 	 */
 	public function getRemotePath( string $localPath ): string {
+		if ( $this->isWindows ) {
+			$localPath = strtr( $localPath, '\\', '/' );
+		}
 		foreach ( $this->remoteBasePaths as $localDir => $remotePath ) {
 			// We don't need to resolve $localDir with realpath() because we require
 			// it to be absolute and resolved already.

@@ -178,6 +178,47 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		);
 	}
 
+	/**
+	 * @covers \MediaWiki\ResourceLoader\FileModule
+	 * @covers \MediaWiki\ResourceLoader\ResourceLoader
+	 */
+	public function testGetURLsForDebug_customRemotesAndMixedSlashesOnWindows() {
+		// Simulate a wiki that:
+		// 1. uses Windows
+		// 2. sets $wgStyleDirectory outside MW_INSTALL_PATH
+		//    e.g. D:\Dev\mediawiki-skins and D:\Dev\mediawiki-core
+		// 3. sets $wgStyleDirectory in a way that mixes forward and backslash
+		//    e.g. "$IP/../mediawiki-skins" producing "D:\Dev\mediawiki-core/../mediawiki-skins"
+		$rl = new ResourceLoader(
+			$this->getServiceContainer()->getMainConfig(),
+			null,
+			null,
+			[
+				'loadScript' => '/w/load.php',
+				'remoteBasePaths' => [
+					realpath( __DIR__ . '/../../data/resourceloader' ) => '/test/data/rl',
+					MW_INSTALL_PATH => '/w'
+				],
+			]
+		);
+		TestingAccessWrapper::newFromObject( $rl )->isWindows = true;
+		$ctx = $this->getResourceLoaderContext( [], $rl );
+		$module = new FileModule( [
+			'localBasePath' => realpath( __DIR__ . '/../..' ) . '\\data\\resourceloader/subdir',
+			'styles' => [ 'purple.css' ],
+		] );
+		$module->setName( 'testing' );
+		$module->setConfig( $ctx->getResourceLoader()->getConfig() );
+
+		$this->assertEquals(
+			[ 'all' => [
+				'/test/data/rl/subdir/purple.css'
+			] ],
+			$module->getStyleURLsForDebug( $ctx ),
+			'style urls'
+		);
+	}
+
 	public function testGetAllSkinStyleFiles() {
 		$baseParams = [
 			'scripts' => [
