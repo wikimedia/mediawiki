@@ -1103,14 +1103,13 @@ abstract class LanguageConverter implements ILanguageConverter {
 	 * @param bool $fromCache Whether to load from cache. Defaults to true.
 	 */
 	protected function loadTables( $fromCache = true ) {
-		$services = MediaWikiServices::getInstance();
-		$languageConverterCacheType = $services
-			->getMainConfig()->get( MainConfigNames::LanguageConverterCacheType );
-
 		if ( $this->mTablesLoaded ) {
 			return;
 		}
 
+		$services = MediaWikiServices::getInstance();
+		$languageConverterCacheType = $services->getMainConfig()
+			->get( MainConfigNames::LanguageConverterCacheType );
 		$cache = $services->getObjectCacheFactory()->getInstance( $languageConverterCacheType );
 		$cacheKey = $cache->makeKey(
 			'conversiontables', $this->getMainCode(),
