@@ -12,6 +12,60 @@ class HTMLMultiSelectFieldTest extends HTMLFormFieldTestCase {
 	/** @inheritDoc */
 	protected $className = HTMLMultiSelectField::class;
 
+	public static function provideInputHtml(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[],
+			<<<HTML
+			 <div class="mw-htmlform-flatlist-item">
+				<input id="mw-input-testfield-a" type="checkbox" value="a" name="testfield[]">
+				 <label for="mw-input-testfield-a">Apple</label>
+			</div>
+			 <div class="mw-htmlform-flatlist-item">
+				<input id="mw-input-testfield-b" type="checkbox" value="b" name="testfield[]">
+				 <label for="mw-input-testfield-b">Banana</label>
+			</div>
+			HTML
+		];
+	}
+
+	public static function provideInputOOUI(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[],
+			<<<HTML
+			<div class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-checkboxMultiselectInputWidget'>
+				<div class='oo-ui-layout oo-ui-labelElement oo-ui-fieldLayout oo-ui-fieldLayout-align-inline'>
+					<div class='oo-ui-fieldLayout-body'>
+						<span class='oo-ui-fieldLayout-field'>
+							<span class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-checkboxInputWidget'>
+								<input type='checkbox' tabindex='0' name='testfield[]' value='a' id='ooui-php-1' class='oo-ui-inputWidget-input' />
+								<span class='oo-ui-checkboxInputWidget-checkIcon oo-ui-widget oo-ui-widget-enabled oo-ui-iconElement-icon oo-ui-icon-check oo-ui-iconElement oo-ui-labelElement-invisible oo-ui-iconWidget'></span>
+							</span>
+						</span>
+						<span class='oo-ui-fieldLayout-header'>
+							<label for='ooui-php-1' class='oo-ui-labelElement-label'>Apple</label>
+						</span>
+					</div>
+				</div>
+				<div class='oo-ui-layout oo-ui-labelElement oo-ui-fieldLayout oo-ui-fieldLayout-align-inline'>
+					<div class='oo-ui-fieldLayout-body'>
+						<span class='oo-ui-fieldLayout-field'>
+							<span class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-checkboxInputWidget'>
+								<input type='checkbox' tabindex='0' name='testfield[]' value='b' id='ooui-php-2' class='oo-ui-inputWidget-input' />
+								<span class='oo-ui-checkboxInputWidget-checkIcon oo-ui-widget oo-ui-widget-enabled oo-ui-iconElement-icon oo-ui-icon-check oo-ui-iconElement oo-ui-labelElement-invisible oo-ui-iconWidget'></span>
+							</span>
+						</span>
+						<span class='oo-ui-fieldLayout-header'>
+							<label for='ooui-php-2' class='oo-ui-labelElement-label'>Banana</label>
+						</span>
+					</div>
+				</div>
+			</div>
+			HTML
+		];
+	}
+
 	public static function provideInputCodex(): iterable {
 		yield 'basic field' => [
 			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
@@ -113,6 +167,29 @@ class HTMLMultiSelectFieldTest extends HTMLFormFieldTestCase {
 					<span class="cdx-checkbox__icon">\u{00A0}</span>
 					<label for="mw-input-testfield-b" class="cdx-checkbox__label">&lt;b&gt;bold-key&lt;/b&gt;</label>
 				</div>
+			HTML
+		];
+	}
+
+	public static function provideCodex(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[],
+			<<<HTML
+			<div class="mw-htmlform-field-HTMLMultiSelectField cdx-field">
+				<div class="cdx-field__control">
+					<div class="cdx-checkbox">
+						<input id="mw-input-testfield-a" class="cdx-checkbox__input" type="checkbox" value="a" name="testfield[]">
+						<span class="cdx-checkbox__icon"> </span>
+						<label for="mw-input-testfield-a" class="cdx-checkbox__label">Apple</label>
+					</div>
+					<div class="cdx-checkbox">
+						<input id="mw-input-testfield-b" class="cdx-checkbox__input" type="checkbox" value="b" name="testfield[]">
+						<span class="cdx-checkbox__icon"> </span>
+						<label for="mw-input-testfield-b" class="cdx-checkbox__label">Banana</label>
+					</div>
+				</div>
+			</div>
 			HTML
 		];
 	}

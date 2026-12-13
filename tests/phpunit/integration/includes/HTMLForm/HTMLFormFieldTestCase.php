@@ -6,6 +6,7 @@ use InvalidArgumentException;
 use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\HTMLForm\HTMLFormField;
 use MediaWiki\Language\RawMessage;
+use MediaWiki\Output\OutputPage;
 use MediaWikiIntegrationTestCase;
 
 abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
@@ -43,6 +44,8 @@ abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
 		$form->method( 'msg' )
 			// @phan-suppress-next-line PhanParamTooFewUnpack
 			->willReturnCallback( static fn ( ...$args ) => new RawMessage( ...$args ) );
+		$form->method( 'getOutput' )
+			->willReturn( $this->createMock( OutputPage::class ) );
 
 		return new $this->className( $params + [
 			'parent' => $form,
@@ -50,9 +53,7 @@ abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
 		] );
 	}
 
-	public static function provideInputHtml() {
-		return [];
-	}
+	abstract public static function provideInputHtml(): iterable;
 
 	/**
 	 * @dataProvider provideInputHtml
@@ -62,9 +63,7 @@ abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
 		$this->assertHTMLEqualStrippingWhitespace( $expected, $field->getInputHtml( $value ) );
 	}
 
-	public static function provideInputOOUI() {
-		return [];
-	}
+	abstract public static function provideInputOOUI(): iterable;
 
 	/**
 	 * @dataProvider provideInputOOUI
@@ -76,9 +75,7 @@ abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
 		$this->assertHTMLEqualStrippingWhitespace( $expected, $field->getInputOOUI( $value ) );
 	}
 
-	public static function provideInputCodex() {
-		return [];
-	}
+	abstract public static function provideInputCodex(): iterable;
 
 	/**
 	 * @dataProvider provideInputCodex
@@ -88,9 +85,7 @@ abstract class HTMLFormFieldTestCase extends MediaWikiIntegrationTestCase {
 		$this->assertHTMLEqualStrippingWhitespace( $expected, $field->getInputCodex( $value, $hasError ) );
 	}
 
-	public static function provideCodex(): iterable {
-		return [];
-	}
+	abstract public static function provideCodex(): iterable;
 
 	/**
 	 * @dataProvider provideCodex
