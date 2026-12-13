@@ -14,10 +14,25 @@ use MediaWiki\Widget\NamespacesMultiselectWidget;
  * which itself duplicates HTMLUsersMultiselectField. These classes
  * should be refactored.
  *
+ * Optional parameters:
+ * 'exists' - Whether to validate that the namespace exists
+ *
  * @stable to extend
  * @note This widget is not likely to remain functional in non-OOUI forms.
  */
 class HTMLNamespacesMultiselectField extends HTMLSelectNamespace {
+	/**
+	 * @stable to call
+	 * @inheritDoc
+	 */
+	public function __construct( $params ) {
+		$params += [
+			'exists' => false,
+		];
+
+		parent::__construct( $params );
+	}
+
 	/** @inheritDoc */
 	public function loadDataFromRequest( $request ) {
 		$value = $request->getText( $this->mName, $this->getDefault() ?? '' );
