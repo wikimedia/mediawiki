@@ -35,7 +35,7 @@ class HTMLSelectNamespaceTest extends HTMLFormFieldTestCase {
 		return $expectedOptions;
 	}
 
-	public static function provideInputHtml() {
+	public static function provideInputHtml(): iterable {
 		$expectedOptions = static::makeNamespaceOptionsList(
 			MediaWikiServices::getInstance()->getContentLanguage()
 		);
@@ -79,7 +79,7 @@ class HTMLSelectNamespaceTest extends HTMLFormFieldTestCase {
 		];
 	}
 
-	public static function provideInputCodex() {
+	public static function provideInputCodex(): iterable {
 		$expectedOptions = static::makeNamespaceOptionsList(
 			MediaWikiServices::getInstance()->getContentLanguage()
 		);
@@ -110,7 +110,7 @@ class HTMLSelectNamespaceTest extends HTMLFormFieldTestCase {
 		];
 	}
 
-	public static function provideInputOOUI() {
+	public static function provideInputOOUI(): iterable {
 		$expectedOptions = str_replace(
 			'"', "'",
 			static::makeNamespaceOptionsList( MediaWikiServices::getInstance()->getContentLanguage() )
@@ -154,6 +154,18 @@ class HTMLSelectNamespaceTest extends HTMLFormFieldTestCase {
 			],
 			'',
 			"<div id='mw-input-testfield' class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-dropdownInputWidget oo-ui-dropdownInputWidget-php mw-widget-namespaceInputWidget'><select tabindex='0' name='testfield' class='oo-ui-inputWidget-input'><option value='all' selected='selected'>all</option><option value='0'>(Main)</option></select><span class='oo-ui-widget oo-ui-widget-enabled oo-ui-indicatorElement-indicator oo-ui-indicator-down oo-ui-indicatorElement oo-ui-labelElement-invisible oo-ui-indicatorWidget'></span></div>"
+		];
+	}
+
+	public static function provideCodex(): iterable {
+		$expectedOptions = static::makeNamespaceOptionsList(
+			MediaWikiServices::getInstance()->getContentLanguage()
+		);
+
+		yield 'Basic list' => [
+			[],
+			'',
+			'<div class="mw-htmlform-field-HTMLSelectNamespace cdx-field"><div class="cdx-field__control"><select name="testfield" id="mw-input-testfield" class="cdx-select"><option value="all">all</option>' . $expectedOptions . "\n</select></div></div>"
 		];
 	}
 }

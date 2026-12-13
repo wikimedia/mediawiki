@@ -12,7 +12,7 @@ class HTMLButtonFieldTest extends HTMLFormFieldTestCase {
 	/** @inheritDoc */
 	protected $className = HTMLButtonField::class;
 
-	public static function provideInputHtml() {
+	public static function provideInputHtml(): iterable {
 		yield 'Basic button' => [
 			[
 				'buttonlabel' => 'Click me',
@@ -68,7 +68,7 @@ class HTMLButtonFieldTest extends HTMLFormFieldTestCase {
 		];
 	}
 
-	public static function provideInputCodex() {
+	public static function provideInputCodex(): iterable {
 		yield 'Basic button' => [
 			[
 				'buttonlabel' => 'Click me',
@@ -142,7 +142,7 @@ class HTMLButtonFieldTest extends HTMLFormFieldTestCase {
 		];
 	}
 
-	public static function provideInputOOUI() {
+	public static function provideInputOOUI(): iterable {
 		yield 'Basic button' => [
 			[
 				'buttonlabel' => 'Click me',

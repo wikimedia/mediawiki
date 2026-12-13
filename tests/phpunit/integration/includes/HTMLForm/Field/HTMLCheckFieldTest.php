@@ -11,7 +11,35 @@ class HTMLCheckFieldTest extends HTMLFormFieldTestCase {
 	/** @inheritDoc */
 	protected $className = HTMLCheckField::class;
 
-	public static function provideInputCodex() {
+	public static function provideInputHtml(): iterable {
+		yield 'Basic checkbox' => [
+			[
+				'label' => 'Check me',
+			],
+			false,
+			<<<HTML
+			<input id="mw-input-testfield" type="checkbox" value="1" name="testfield">
+			 <label for="mw-input-testfield">Check me</label>
+			HTML
+		];
+	}
+
+	public static function provideInputOOUI(): iterable {
+		yield 'Basic checkbox' => [
+			[
+				'label' => 'Check me',
+			],
+			false,
+			<<<HTML
+			<span id='mw-input-testfield' class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-checkboxInputWidget'>
+				<input type='checkbox' tabindex='0' name='testfield' value='1' class='oo-ui-inputWidget-input' />
+				<span class='oo-ui-checkboxInputWidget-checkIcon oo-ui-widget oo-ui-widget-enabled oo-ui-iconElement-icon oo-ui-icon-check oo-ui-iconElement oo-ui-labelElement-invisible oo-ui-iconWidget'></span>
+			</span>
+			HTML
+		];
+	}
+
+	public static function provideInputCodex(): iterable {
 		yield 'Basic checkbox' => [
 			[
 				'label' => 'Check me',
@@ -87,6 +115,26 @@ class HTMLCheckFieldTest extends HTMLFormFieldTestCase {
 				<input title="Add this page to your watchlist [w]" accesskey="w" id="mw-input-testfield" class="cdx-checkbox__input" type="checkbox" value="1" name="testfield">
 				<span class="cdx-checkbox__icon">\u{00A0}</span>
 				<label for="mw-input-testfield" class="cdx-checkbox__label">Watch</label>
+			</div>
+			HTML
+		];
+	}
+
+	public static function provideCodex(): iterable {
+		yield 'Basic checkbox' => [
+			[
+				'label' => 'Check me',
+			],
+			false,
+			<<<HTML
+			<div class="mw-htmlform-field-HTMLCheckField cdx-field">
+				<div class="cdx-field__control">
+					<div class="cdx-checkbox">
+						<input id="mw-input-testfield" class="cdx-checkbox__input" type="checkbox" value="1" name="testfield">
+						<span class="cdx-checkbox__icon"> </span>
+						<label for="mw-input-testfield" class="cdx-checkbox__label">Check me</label>
+					</div>
+				</div>
 			</div>
 			HTML
 		];

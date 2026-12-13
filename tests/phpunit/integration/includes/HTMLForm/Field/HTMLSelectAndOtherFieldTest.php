@@ -12,6 +12,48 @@ class HTMLSelectAndOtherFieldTest extends HTMLFormFieldTestCase {
 	/** @inheritDoc */
 	protected $className = HTMLSelectAndOtherField::class;
 
+	public static function provideInputHtml(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[ '', 'other', '' ],
+			<<<HTML
+			<div id="mw-input-testfield" class="mw-htmlform-select-and-other-field">
+				<select name="testfield" id="mw-input-testfield">
+					<option value="other" selected="">htmlform-selectorother-other</option>
+					<option value="a">Apple</option>
+					<option value="b">Banana</option>
+				</select>
+				<br />
+				<input size="45" name="testfield-other">
+			</div>
+			HTML
+		];
+	}
+
+	public static function provideInputOOUI(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[ '', 'other', '' ],
+			<<<HTML
+			<div id='mw-input-testfield' class='mw-htmlform-select-and-other-field oo-ui-widget oo-ui-widget-enabled mw-widget-selectWithInputWidget'>
+				<div class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-dropdownInputWidget oo-ui-dropdownInputWidget-php'>
+					<select tabindex='0' name='testfield' class='oo-ui-inputWidget-input'>
+						<option value='other' selected='selected'>htmlform-selectorother-other</option>
+						<option value='a'>Apple</option>
+						<option value='b'>Banana</option>
+					</select>
+					<span class='oo-ui-widget oo-ui-widget-enabled oo-ui-indicatorElement-indicator oo-ui-indicator-down oo-ui-indicatorElement oo-ui-labelElement-invisible oo-ui-indicatorWidget'></span>
+				</div>
+				<div class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-textInputWidget oo-ui-textInputWidget-type-text oo-ui-textInputWidget-php'>
+					<input type='text' tabindex='0' name='testfield-other' value='' class='oo-ui-inputWidget-input' />
+					<span class='oo-ui-iconElement-icon oo-ui-iconElement-noIcon'></span>
+					<span class='oo-ui-indicatorElement-indicator oo-ui-indicatorElement-noIndicator'></span>
+				</div>
+			</div>
+			HTML
+		];
+	}
+
 	public static function provideInputCodex(): iterable {
 		yield 'basic field' => [
 			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
@@ -66,6 +108,30 @@ class HTMLSelectAndOtherFieldTest extends HTMLFormFieldTestCase {
 						<input size="45" name="testfield-other" disabled="" class="cdx-text-input__input" value="Text">
 					</div>
 				</div>
+			HTML
+		];
+	}
+
+	public static function provideCodex(): iterable {
+		yield 'basic field' => [
+			[ 'options' => [ 'Apple' => 'a', 'Banana' => 'b' ] ],
+			[ '', 'other', '' ],
+			<<<HTML
+			<div class="mw-htmlform-field-HTMLSelectAndOtherField cdx-field">
+				<div class="cdx-field__control">
+					<div id="mw-input-testfield" class="mw-htmlform-select-and-other-field">
+						<select name="testfield" id="mw-input-testfield" class="cdx-select">
+							<option value="other" selected="">htmlform-selectorother-other</option>
+							<option value="a">Apple</option>
+							<option value="b">Banana</option>
+						</select>
+						<br />
+						<div class="cdx-text-input">
+							<input size="45" name="testfield-other" class="cdx-text-input__input">
+						</div>
+					</div>
+				</div>
+			</div>
 			HTML
 		];
 	}

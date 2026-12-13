@@ -16,6 +16,30 @@ class HTMLTextFieldTest extends HTMLFormFieldTestCase {
 	/** @inheritDoc */
 	protected $className = HTMLTextField::class;
 
+	public static function provideInputHtml(): iterable {
+		yield 'basic text field' => [
+			[],
+			'',
+			<<<HTML
+			<input id="mw-input-testfield" name="testfield" size="45">
+			HTML
+		];
+	}
+
+	public static function provideInputOOUI(): iterable {
+		yield 'basic text field' => [
+			[],
+			'',
+			<<<HTML
+			<div id='mw-input-testfield' class='oo-ui-widget oo-ui-widget-enabled oo-ui-inputWidget oo-ui-textInputWidget oo-ui-textInputWidget-type-text oo-ui-textInputWidget-php'>
+				<input type='text' tabindex='0' name='testfield' value='' class='oo-ui-inputWidget-input' />
+				<span class='oo-ui-iconElement-icon oo-ui-iconElement-noIcon'></span>
+				<span class='oo-ui-indicatorElement-indicator oo-ui-indicatorElement-noIndicator'></span>
+			</div>
+			HTML
+		];
+	}
+
 	public static function provideCodex(): iterable {
 		yield 'basic field with description and help-text' => [
 			[
