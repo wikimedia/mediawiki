@@ -12,7 +12,7 @@ namespace MediaWiki\Parser;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Language\Language;
 use MediaWiki\MainConfigNames;
-use MediaWiki\Specials\SpecialVersion;
+use MediaWiki\Utils\GitInfo;
 use MediaWiki\Utils\MWTimestamp;
 use Psr\Log\LoggerInterface;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
@@ -269,7 +269,7 @@ class CoreMagicVariables {
 
 				return $localTs->format( 'YmdHis' );
 			case 'currentversion':
-				return SpecialVersion::getVersion();
+				return GitInfo::getMediaWikiVersion();
 			case 'articlepath':
 				return (string)$svcOptions->get( MainConfigNames::ArticlePath );
 			case 'sitename':

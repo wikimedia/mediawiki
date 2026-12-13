@@ -9,6 +9,7 @@ namespace MediaWiki\Utils;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Json\FormatJson;
+use MediaWiki\Language\Language;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
@@ -399,6 +400,38 @@ class GitInfo {
 
 			file_put_contents( $this->cacheFile, FormatJson::encode( $this->cache ) );
 		}
+	}
+
+	/**
+	 * Return a string of the MediaWiki version with Git revision if available.
+	 *
+	 * @since 1.48
+	 * @param bool $localized Whether to use the language-specific parentheses. This
+	 *   uses the message cache, which may need the database; pass false when the
+	 *   database is not available.
+	 * @param Language|string|null $lang Language in which to render the version; ignored if
+	 *   $localized is false.
+	 * @return string A version string, as wikitext. This should be parsed
+	 *   (if $localized is true) and escaped before being inserted as HTML.
+	 */
+	public static function getMediaWikiVersion( bool $localized = true, $lang = null ): string {
+		$gitInfo = self::repo()->getHeadSHA1();
+		if ( !$gitInfo ) {
+			$version = MW_VERSION;
+		} elseif ( !$localized ) {
+			$shortSha1 = substr( $gitInfo, 0, 7 );
+			$version = MW_VERSION . " ($shortSha1)";
+		} else {
+			$shortSha1 = substr( $gitInfo, 0, 7 );
+			$msg = wfMessage( 'parentheses' );
+			if ( $lang !== null ) {
+				$msg->inLanguage( $lang );
+			}
+			$shortSha1 = $msg->params( $shortSha1 )->text();
+			$version = MW_VERSION . ' ' . $shortSha1;
+		}
+
+		return $version;
 	}
 
 	/**

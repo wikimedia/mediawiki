@@ -349,6 +349,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   direct replacement
 * MediaWiki\Linker\LinkTarget has been moved to MediaWiki\Title\LinkTarget.
   The old name is kept as a deprecated alias.
+* SpecialVersion::getVersion() has been deprecated. Use
+  GitInfo::getMediaWikiVersion() instead.
 * …
 
 === Other changes in 1.48 ===

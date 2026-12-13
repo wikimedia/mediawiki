@@ -22,9 +22,9 @@ use MediaWiki\Parser\Sanitizer;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\Skin\SkinFactory;
 use MediaWiki\SpecialPage\SpecialPage;
-use MediaWiki\Specials\SpecialVersion;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\ExtensionInfo;
+use MediaWiki\Utils\GitInfo;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\Parsoid\Core\SectionMetadata;
 use Wikimedia\Parsoid\Core\TOCData;
@@ -156,7 +156,7 @@ class ApiHelp extends ApiBase {
 				// Get help text from cache if present
 				$cacheKey = $cache->makeKey( 'apihelp', $modules[0]->getModulePath(),
 					(int)!empty( $options['toc'] ),
-					str_replace( ' ', '_', SpecialVersion::getVersion( 'nodb' ) ) );
+					str_replace( ' ', '_', GitInfo::getMediaWikiVersion( localized: false ) ) );
 				$cached = $cache->get( $cacheKey );
 				if ( $cached ) {
 					$out->addHTML( $cached );

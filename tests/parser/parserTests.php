@@ -14,7 +14,6 @@ require_once __DIR__ . '/../../maintenance/Maintenance.php';
 
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Settings\SettingsBuilder;
-use MediaWiki\Specials\SpecialVersion;
 use MediaWiki\Tests\Common\Parser\AnsiTermColorer;
 use MediaWiki\Tests\Common\Parser\DbTestPreviewer;
 use MediaWiki\Tests\Common\Parser\DbTestRecorder;
@@ -22,6 +21,7 @@ use MediaWiki\Tests\Common\Parser\DummyTermColorer;
 use MediaWiki\Tests\Common\Parser\MultiTestRecorder;
 use MediaWiki\Tests\Common\Parser\ParserTestPrinter;
 use MediaWiki\Tests\Common\Parser\ParserTestRunner;
+use MediaWiki\Utils\GitInfo;
 use Wikimedia\Parsoid\Utils\ScriptUtils;
 
 define( 'MW_AUTOLOAD_TEST_CLASSES', true );
@@ -111,7 +111,7 @@ class ParserTestsMaintenance extends Maintenance {
 
 	public function execute() {
 		// Print out software version to assist with locating regressions
-		$version = SpecialVersion::getVersion( 'nodb' );
+		$version = GitInfo::getMediaWikiVersion( localized: false );
 		echo "This is MediaWiki version {$version}.\n\n";
 
 		if ( $this->hasOption( 'color' ) ) {

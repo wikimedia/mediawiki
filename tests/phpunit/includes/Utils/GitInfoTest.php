@@ -119,4 +119,18 @@ class GitInfoTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( 'refs/heads/master', $fixture->getHead() );
 		$this->assertEquals( 'abcdef6789012345678901234567890123456789', $fixture->getHeadSHA1() );
 	}
+
+	public function testGetMediaWikiVersion(): void {
+		$this->assertSame(
+			MW_VERSION . ' (parentheses: ' . substr( GitInfo::repo()->getHeadSHA1(), 0, 7 ) . ')',
+			GitInfo::getMediaWikiVersion( lang: 'qqx' )
+		);
+	}
+
+	public function testGetMediaWikiVersionNotLocalized(): void {
+		$this->assertSame(
+			MW_VERSION . ' (' . substr( GitInfo::repo()->getHeadSHA1(), 0, 7 ) . ')',
+			GitInfo::getMediaWikiVersion( localized: false )
+		);
+	}
 }

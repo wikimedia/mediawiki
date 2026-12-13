@@ -379,6 +379,7 @@ class SpecialVersion extends SpecialPage {
 	/**
 	 * Return a string of the MediaWiki version with Git revision if available.
 	 *
+	 * @deprecated since 1.48, use GitInfo::getMediaWikiVersion()
 	 * @param string $flags If set to 'nodb', the language-specific parentheses are not used.
 	 * @param Language|string|null $lang Language in which to render the version; ignored if
 	 *   $flags is set to 'nodb'.
@@ -386,23 +387,7 @@ class SpecialVersion extends SpecialPage {
 	 *   (unless `nodb` is set) and escaped before being inserted as HTML.
 	 */
 	public static function getVersion( $flags = '', $lang = null ) {
-		$gitInfo = GitInfo::repo()->getHeadSHA1();
-		if ( !$gitInfo ) {
-			$version = MW_VERSION;
-		} elseif ( $flags === 'nodb' ) {
-			$shortSha1 = substr( $gitInfo, 0, 7 );
-			$version = MW_VERSION . " ($shortSha1)";
-		} else {
-			$shortSha1 = substr( $gitInfo, 0, 7 );
-			$msg = wfMessage( 'parentheses' );
-			if ( $lang !== null ) {
-				$msg->inLanguage( $lang );
-			}
-			$shortSha1 = $msg->params( $shortSha1 )->text();
-			$version = MW_VERSION . ' ' . $shortSha1;
-		}
-
-		return $version;
+		return GitInfo::getMediaWikiVersion( $flags !== 'nodb', $lang );
 	}
 
 	private function getMWVersionLinked(): string {
