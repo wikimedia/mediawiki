@@ -38,6 +38,13 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		$this->getServiceContainer()->disableStorage();
 	}
 
+	protected function tearDown(): void {
+		TestingAccessWrapper::newFromClass( ResourceLoader::class )
+			->isWindows = \DIRECTORY_SEPARATOR === '\\';
+
+		parent::tearDown();
+	}
+
 	private static function getModules() {
 		$base = [
 			'localBasePath' => __DIR__,
@@ -189,6 +196,7 @@ class FileModuleTest extends ResourceLoaderTestCase {
 		//    e.g. D:\Dev\mediawiki-skins and D:\Dev\mediawiki-core
 		// 3. sets $wgStyleDirectory in a way that mixes forward and backslash
 		//    e.g. "$IP/../mediawiki-skins" producing "D:\Dev\mediawiki-core/../mediawiki-skins"
+		TestingAccessWrapper::newFromClass( ResourceLoader::class )->isWindows = true;
 		$rl = new ResourceLoader(
 			$this->getServiceContainer()->getMainConfig(),
 			null,
@@ -196,15 +204,14 @@ class FileModuleTest extends ResourceLoaderTestCase {
 			[
 				'loadScript' => '/w/load.php',
 				'remoteBasePaths' => [
-					realpath( __DIR__ . '/../../data/resourceloader' ) => '/test/data/rl',
+					realpath( __DIR__ . '/../..' ) . '\\data\\resourceloader' => '/test/data/rl',
 					MW_INSTALL_PATH => '/w'
 				],
 			]
 		);
-		TestingAccessWrapper::newFromObject( $rl )->isWindows = true;
 		$ctx = $this->getResourceLoaderContext( [], $rl );
 		$module = new FileModule( [
-			'localBasePath' => realpath( __DIR__ . '/../..' ) . '\\data\\resourceloader/subdir',
+			'localBasePath' => realpath( __DIR__ . '/../..' ) . '\\data/resourceloader/subdir',
 			'styles' => [ 'purple.css' ],
 		] );
 		$module->setName( 'testing' );

@@ -86,7 +86,7 @@ class ResourceLoader implements LoggerAwareInterface {
 	protected static $debugMode = null;
 
 	/** @var bool */
-	private $isWindows = \DIRECTORY_SEPARATOR === '\\';
+	private static $isWindows = \DIRECTORY_SEPARATOR === '\\';
 
 	/** @var Config */
 	private $config;
@@ -168,10 +168,12 @@ class ResourceLoader implements LoggerAwareInterface {
 		$remoteBasePaths = $params['remoteBasePaths'] ?? [
 			realpath( $_SERVER['DOCUMENT_ROOT'] ) ?: __DIR__ => '/'
 		];
-		if ( $this->isWindows ) {
+		if ( self::$isWindows ) {
+			$tmp = [];
 			foreach ( $remoteBasePaths as $localDir => $remotePath ) {
-				$remoteBasePaths[strtr( $localDir, '\\', '/' )] = $remotePath;
+				$tmp[strtr( $localDir, '\\', '/' )] = $remotePath;
 			}
+			$remoteBasePaths = $tmp;
 		}
 		$this->remoteBasePaths = $remoteBasePaths;
 
@@ -1417,7 +1419,7 @@ MESSAGE;
 	 * @return string URL
 	 */
 	public function getRemotePath( string $localPath ): string {
-		if ( $this->isWindows ) {
+		if ( self::$isWindows ) {
 			$localPath = strtr( $localPath, '\\', '/' );
 		}
 		foreach ( $this->remoteBasePaths as $localDir => $remotePath ) {
