@@ -814,9 +814,8 @@ class TransactionManager {
 		$this->trxWriteAdjDuration = 0.0;
 		$this->trxWriteAdjQueryCount = 0;
 		// T147697: make explicitTrxActive() return true until begin() finishes. This way,
-		// no caller triggered by getApproximateLagStatus() will think its OK to muck around
-		// with the transaction just because startAtomic() has not yet finished updating the
-		// tracking fields (e.g. trxAtomicLevels).
+		// no callback triggered within begin() will muck around with the transaction just
+		// because startAtomic() has not yet updated the tracking fields (e.g. trxAtomicLevels).
 		$this->trxAutomatic = ( $mode === IDatabase::TRANSACTION_INTERNAL );
 		$this->trxAutomaticAtomic = false;
 		$this->trxFname = $fname;

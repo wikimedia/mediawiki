@@ -595,7 +595,7 @@ interface IReadableDatabase extends Stringable, ISQLPlatform, DbQuoter, IDatabas
 	/**
 	 * Get the uncached replication lag from this database server
 	 *
-	 * If you call this method while a transaction is active, it may return false.
+	 * If you call this method while a transaction is active, it will return false.
 	 * Replica connections from MediaWiki web requests have a transaction by
 	 * default for REPEATABLE-READ isolation. You should only call this on
 	 * dedicated "gauge" or "auto-commit" connections.
