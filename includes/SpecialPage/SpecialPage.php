@@ -7,6 +7,7 @@
 
 namespace MediaWiki\SpecialPage;
 
+use BadMethodCallException;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\IContextSource;
@@ -172,6 +173,15 @@ abstract class SpecialPage implements MessageLocalizer {
 	 * @param string $name Name of the special page, as seen in links and URLs
 	 */
 	public function __construct( $name = '' ) {
+		if ( func_num_args() > 1 ) {
+			// Throw an exception if extra parameters were provided, as the special page can otherwise be used without
+			// the required permission if the code in an extension was not updated and still passes $restriction
+			// instead of overriding ::getRestriction().
+			throw new BadMethodCallException(
+				'The constructor parameters $restriction, $listed, $function, $file and $includable of '
+				. __CLASS__ . ' were removed in 1.47.'
+			);
+		}
 		$this->mName = $name;
 	}
 
@@ -419,6 +429,10 @@ abstract class SpecialPage implements MessageLocalizer {
 	 * Tells if the special page does something security-sensitive and needs extra defense against
 	 * a stolen account (e.g. a reauthentication). What exactly that will mean is decided by the
 	 * authentication framework.
+	 *
+	 * This is called after beforeExecute() but before execute(). If the check fails, execute() is
+	 * not called.
+	 *
 	 * @stable to override
 	 * @return string|false False or the argument for AuthManager::securitySensitiveOperationStatus().
 	 *   Typically, a special page needing elevated security would return its name here.
@@ -680,6 +694,11 @@ abstract class SpecialPage implements MessageLocalizer {
 		if ( $this->beforeExecute( $subPage ) === false ) {
 			return;
 		}
+		$securityLevel = $this->getLoginSecurityLevel();
+		if ( $securityLevel !== false && !$this->checkLoginSecurityLevel( $securityLevel ) ) {
+			return;
+		}
+
 		$this->execute( $subPage );
 		$this->afterExecute( $subPage );
 
@@ -689,6 +708,9 @@ abstract class SpecialPage implements MessageLocalizer {
 	/**
 	 * Gets called before {@link execute}.
 	 * Return false to prevent calling execute() (since 1.27+).
+	 *
+	 * Note that checkLoginSecurityLevel() is called after this method, so this method can be called
+	 * even if reauthentication is required.
 	 *
 	 * @stable to override
 	 * @since 1.20
@@ -732,10 +754,6 @@ abstract class SpecialPage implements MessageLocalizer {
 	public function execute( $subPage ) {
 		$this->setHeaders();
 		$this->checkPermissions();
-		$securityLevel = $this->getLoginSecurityLevel();
-		if ( $securityLevel !== false && !$this->checkLoginSecurityLevel( $securityLevel ) ) {
-			return;
-		}
 		$this->outputHeader();
 	}
 

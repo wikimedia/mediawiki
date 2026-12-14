@@ -2,7 +2,7 @@
 
 namespace MediaWiki\Tests\Unit\Language;
 
-use DateTimeZone;
+use MediaWiki\Language\Dependency\GlobalDependency;
 use MediaWiki\Language\LCStoreStaticArray;
 use MediaWikiUnitTestCase;
 
@@ -44,6 +44,11 @@ class LCStoreStaticArrayTest extends MediaWikiUnitTestCase {
 		$dir = $this->prepareDir();
 		$cache = new LCStoreStaticArray( [ 'directory' => $dir ] );
 
+		// set up GlobalDependency
+		// @phpcs:ignore MediaWiki.NamingConventions.ValidGlobalName.allowedPrefix
+		global $foo, $bar;
+		$foo = $bar = '';
+
 		$data = [
 			'mr-boole' => false,
 			'the-zero' => 0,
@@ -53,10 +58,10 @@ class LCStoreStaticArrayTest extends MediaWikiUnitTestCase {
 				3 => [ 'three', 'threa', 'phree' ],
 				6 => [ 'six', 'seaks', 'phrix' ],
 			],
-			'some-obj' => new DateTimeZone( '-0630' ),
+			'some-obj' => new GlobalDependency( 'foo' ),
 			'unlikely' => [
 				3 => 'three',
-				6 => new DateTimeZone( '-0315' ),
+				6 => new GlobalDependency( 'bar' ),
 			],
 		];
 		$this->file = $dir . '/en.l10n.php';
@@ -66,6 +71,7 @@ class LCStoreStaticArrayTest extends MediaWikiUnitTestCase {
 		}
 		$cache->finishWrite();
 
+		$cls = 'MediaWiki\\Language\\Dependency\\GlobalDependency';
 		$this->assertEquals(
 			[
 				'mr-boole' => false,
@@ -81,11 +87,11 @@ class LCStoreStaticArrayTest extends MediaWikiUnitTestCase {
 				],
 				'some-obj' => [
 					's',
-					'O:12:"DateTimeZone":2:{s:13:"timezone_type";i:1;s:8:"timezone";s:6:"-06:30";}'
+					"O:46:\"$cls\":2:{s:52:\"\0$cls\0name\";s:3:\"foo\";s:53:\"\0$cls\0value\";s:0:\"\";}"
 				],
 				'unlikely' => [
 					's',
-					'a:2:{i:3;s:5:"three";i:6;O:12:"DateTimeZone":2:{s:13:"timezone_type";i:1;s:8:"timezone";s:6:"-03:15";}}'
+					"a:2:{i:3;s:5:\"three\";i:6;O:46:\"$cls\":2:{s:52:\"\0$cls\0name\";s:3:\"bar\";s:53:\"\0$cls\0value\";s:0:\"\";}}"
 				],
 			],
 			require $dir . '/en.l10n.php',
@@ -97,15 +103,59 @@ class LCStoreStaticArrayTest extends MediaWikiUnitTestCase {
 		$this->assertSame( '0', $cache->get( 'en', 'some-string' ), 'decode string' );
 		$this->assertSame( [ 'six', 'seaks', 'phrix' ], $cache->get( 'en', 'common-data' )[6], 'decode array' );
 		$this->assertInstanceOf(
-			DateTimeZone::class,
+			GlobalDependency::class,
 			$cache->get( 'en', 'some-obj' ),
 			'decode object'
 		);
 		$this->assertInstanceOf(
-			DateTimeZone::class,
+			GlobalDependency::class,
 			$cache->get( 'en', 'unlikely' )[6],
 			'decode nested object'
 		);
+	}
+
+	public function testSetMessages() {
+		$dir = $this->prepareDir();
+		$cache = new LCStoreStaticArray( [ 'directory' => $dir ] );
+		$cache->startWrite( 'en' );
+		$cache->setMessages( [] );
+		$cache->setMessages( [ 'foo' => 'Foo', 'bar' => [ 'Bar' ] ] );
+		$cache->finishWrite();
+
+		$this->assertEquals(
+			[ 'messages' => [ 'foo' => 'Foo', 'bar' => [ 'v', [ 'Bar' ] ] ] ],
+			require $dir . '/en.l10n.php'
+		);
+		$this->assertSame( 'Foo', $cache->get( 'en', 'messages:foo' ) );
+		$this->assertSame( [ 'Bar' ], $cache->get( 'en', 'messages:bar' ) );
+	}
+
+	public function testDecodeMw145Messages() {
+		$dir = $this->prepareDir();
+		$this->prepareFile( $dir, 'en', [
+			// MediaWiki 1.45 and earlier: store messages under prefixed key
+			'messages:foo' => 'Foo bar',
+			'messages:quux' => 'Quux',
+			'list' => [
+				'v',
+				[ 'messages' => [ 'foo', 'quux' ] ]
+			]
+		] );
+		$cache = new LCStoreStaticArray( [ 'directory' => $dir ] );
+
+		$this->assertSame( 'Foo bar', $cache->get( 'en', 'messages:foo' ) );
+		$this->assertSame( [ 'messages' => [ 'foo', 'quux' ] ], $cache->get( 'en', 'list' ), 'missing list' );
+	}
+
+	public function testDecodeMw134Array() {
+		$dir = $this->prepareDir();
+		$this->prepareFile( $dir, 'en', [
+			// MediaWiki 1.34 and earlier: arrays with each element encoded, scalars unwrapped
+			'some-array' => [ 'a', [ 'foo', 42, [ 'a', [ false ] ], [ 's', serialize( [ 'bar' ] ) ] ] ],
+		] );
+		$cache = new LCStoreStaticArray( [ 'directory' => $dir ] );
+
+		$this->assertSame( [ 'foo', 42, [ false ], [ 'bar' ] ], $cache->get( 'en', 'some-array' ) );
 	}
 
 	public function testDecodeMw132Value() {

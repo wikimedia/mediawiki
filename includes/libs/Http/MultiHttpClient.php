@@ -423,14 +423,22 @@ class MultiHttpClient implements LoggerAwareInterface {
 			if ( str_contains( $name, ':' ) ) {
 				throw new InvalidArgumentException( "Header name must not contain colon-space." );
 			}
-			$headers[] = $name . ': ' . trim( $value );
+			// A line break would end the header and start a new one
+			if ( strpbrk( $name, "\r\n" ) !== false ) {
+				throw new InvalidArgumentException( "Header name must not contain CR or LF." );
+			}
+			$value = trim( (string)$value );
+			if ( strpbrk( $value, "\r\n" ) !== false ) {
+				throw new InvalidArgumentException( "Header value for '$name' must not contain CR or LF." );
+			}
+			$headers[] = $name . ': ' . $value;
 		}
 		curl_setopt( $ch, CURLOPT_HTTPHEADER, $headers );
 
 		curl_setopt( $ch, CURLOPT_HEADERFUNCTION,
 			static function ( $ch, $header ) use ( &$req ) {
 				if ( !empty( $req['flags']['relayResponseHeaders'] ) && trim( $header ) !== '' ) {
-					header( $header );
+					HttpHeader::send( $header );
 				}
 				$length = strlen( $header );
 				$matches = [];
@@ -658,7 +666,7 @@ class MultiHttpClient implements LoggerAwareInterface {
 
 			if ( !isset( $req['body'] ) ) {
 				$req['body'] = '';
-				$req['headers']['content-length'] = 0;
+				$req['headers']['content-length'] = '0';
 			}
 			// Redact some headers we know to have tokens before logging them
 			$logHeaders = $req['headers'];

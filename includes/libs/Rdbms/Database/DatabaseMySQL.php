@@ -70,12 +70,12 @@ class DatabaseMySQL extends Database {
 	 * @param array $params
 	 */
 	public function __construct( array $params ) {
-		foreach ( [ 'KeyPath', 'CertPath', 'CAFile', 'CAPath', 'Ciphers' ] as $name ) {
-			$var = "ssl{$name}";
-			if ( isset( $params[$var] ) ) {
-				$this->$var = $params[$var];
-			}
-		}
+		$this->sslKeyPath = $params['sslKeyPath'] ?? null;
+		$this->sslCertPath = $params['sslCertPath'] ?? null;
+		$this->sslCAFile = $params['sslCAFile'] ?? null;
+		$this->sslCAPath = $params['sslCAPath'] ?? null;
+		$this->sslCiphers = $params['sslCiphers'] ?? null;
+
 		$this->utf8Mode = !empty( $params['utf8Mode'] );
 		parent::__construct( $params );
 		$this->platform = new MySQLPlatform(
@@ -132,8 +132,12 @@ class DatabaseMySQL extends Database {
 
 			$set = [];
 			if ( !$this->flagsHolder->getFlag( self::DBO_GAUGE ) ) {
-				// Abstract over any excessive MySQL defaults
-				$set[] = 'group_concat_max_len = 262144';
+				[ $variant ] = $this->getMySqlServerVariant();
+				if ( $variant !== 'MariaDB' ) {
+					// MariaDB default value is 1MB, which is enough
+					// MySQL default value is 1KB, which is too small
+					$set[] = 'group_concat_max_len = 262144';
+				}
 				// Set any custom settings defined by site config
 				// https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html
 				foreach ( $this->connectionVariables as $var => $val ) {
@@ -728,13 +732,13 @@ class DatabaseMySQL extends Database {
 		// We need to parse the port or socket path out of $realServer
 		$port = null;
 		$socket = null;
-		$hostAndPort = IPUtils::splitHostAndPort( $server );
+		$hostAndPort = $server !== null ? IPUtils::splitHostAndPort( $server ) : null;
 		if ( $hostAndPort ) {
 			$realServer = $hostAndPort[0];
 			if ( $hostAndPort[1] ) {
 				$port = $hostAndPort[1];
 			}
-		} elseif ( substr_count( $server, ':/' ) == 1 ) {
+		} elseif ( $server !== null && substr_count( $server, ':/' ) == 1 ) {
 			// If we have a colon slash instead of a colon and a port number
 			// after the ip or hostname, assume it's the Unix domain socket path
 			[ $realServer, $socket ] = explode( ':', $server, 2 );

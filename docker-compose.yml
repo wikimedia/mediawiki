@@ -6,7 +6,7 @@
 # DEVELOPERS.md
 services:
   mediawiki:
-    image: docker-registry.wikimedia.org/dev/trixie-php85-fpm:1.0.0
+    image: docker-registry.wikimedia.org/dev/trixie-php85-fpm:1.0.0-s9
     user: "${MW_DOCKER_UID}:${MW_DOCKER_GID}"
     volumes:
       - ./:/var/www/html/w:cached
@@ -28,9 +28,14 @@ services:
       XDEBUG_CONFIG: '${XDEBUG_CONFIG}'
       XDEBUG_ENABLE: '${XDEBUG_ENABLE:-true}'
       XHPROF_ENABLE: '${XHPROF_ENABLE:-true}'
+      # Docker Desktop on macOS shows the bind mount root as owned by root.
+      # Git then refuses the repository. Tell Git to trust this path.
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /var/www/html/w
 
   mediawiki-web:
-    image: docker-registry.wikimedia.org/dev/trixie-apache2:1.0.0-s1
+    image: docker-registry.wikimedia.org/dev/trixie-apache2:1.0.0-s4
     user: "${MW_DOCKER_UID}:${MW_DOCKER_GID}"
     ports:
       - "${MW_DOCKER_PORT:-8080}:8080"
@@ -43,7 +48,7 @@ services:
       MW_DOCKER_PORT: "${MW_DOCKER_PORT:-8080}"
 
   mediawiki-jobrunner:
-    image: docker-registry.wikimedia.org/dev/trixie-php85-jobrunner:1.0.0
+    image: docker-registry.wikimedia.org/dev/trixie-php85-jobrunner:1.0.0-s8
     user: "${MW_DOCKER_UID}:${MW_DOCKER_GID}"
     volumes:
       - ./:/var/www/html/w:cached
@@ -52,3 +57,6 @@ services:
     environment:
       MW_LOG_DIR: /var/www/html/w/cache
       MW_INSTALL_PATH: /var/www/html/w
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /var/www/html/w

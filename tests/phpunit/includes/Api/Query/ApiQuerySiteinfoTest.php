@@ -476,7 +476,10 @@ class ApiQuerySiteinfoTest extends ApiTestCase {
 
 		// We don't care about the arrays being equal, just that actual contains
 		// expected values...
-		$this->assertArrayContains( $expected, $this->doQuery( 'libraries' ) );
+		$actual = $this->doQuery( 'libraries' );
+		foreach ( $expected as $item ) {
+			$this->assertContains( $item, $actual );
+		}
 	}
 
 	public function testExtensions() {

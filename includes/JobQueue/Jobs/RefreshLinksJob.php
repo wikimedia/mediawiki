@@ -358,12 +358,7 @@ class RefreshLinksJob extends Job {
 
 	private static function getParserOptions( WikiPage $page ): ParserOptions {
 		$parserOptions = $page->makeParserOptions( 'canonical' );
-		$useParsoidLinksUpdate = MediaWikiServices::getInstance()->getMainConfig()->get(
-			MainConfigNames::UseParsoidLinksUpdate
-		);
-		if ( $useParsoidLinksUpdate !== null ) {
-			$parserOptions->setUseParsoid( $useParsoidLinksUpdate );
-		}
+		$parserOptions->setUseParsoidForLinksUpdate();
 		return $parserOptions;
 	}
 
@@ -394,7 +389,8 @@ class RefreshLinksJob extends Job {
 		// Parsoid can do selective updates, so it is always worth the I/O
 		// to check for a previous parse. For the legacy parser, we only
 		// check the cache if we think it is likely to be up-to-date.
-		$force = $parserOptions->getUseParsoid();
+		// T442669: Disabled for now because of the memory footprint
+		$force = false; /* $parserOptions->getUseParsoid(); */
 		$cachedOutput = $this->maybeGetParserOutputFromCache(
 			$parserOptions, $parserOutputAccess, $page, $force
 		);
@@ -420,6 +416,7 @@ class RefreshLinksJob extends Job {
 			MainConfigNames::ParsoidSelectiveUpdateSampleRate
 		);
 		$doSample = $sampleRate && mt_rand( 1, $sampleRate ) === 1;
+		// @phan-suppress-next-line PhanImpossibleCondition
 		if ( $doSample && !$force && $cachedOutput === null ) {
 			// In order to collect accurate statistics, check for
 			// a dirty copy in the cache even if we wouldn't have
@@ -627,7 +624,8 @@ class RefreshLinksJob extends Job {
 			'recursive' => !empty( $this->params['useRecursiveLinksUpdate'] ),
 			// Carry over cause so the update can do extra logging
 			'causeAction' => $this->params['causeAction'],
-			'causeAgent' => $this->params['causeAgent']
+			'causeAgent' => $this->params['causeAgent'],
+			'for-links-update' => true,
 		];
 		if ( !empty( $this->params['triggeringUser'] ) ) {
 			$userInfo = $this->params['triggeringUser'];

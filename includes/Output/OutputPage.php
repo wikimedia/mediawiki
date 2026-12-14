@@ -874,7 +874,7 @@ class OutputPage extends ContextSource {
 			// URLs to other files and services) and must roll-over in a timely manner (T46570)
 			$modifiedTimes['sepoch'] = wfTimestamp(
 				TS::MW,
-				time() - $config->get( MainConfigNames::CdnMaxAge )
+				MWTimestamp::time() - $config->get( MainConfigNames::CdnMaxAge )
 			);
 		}
 		$this->getHookRunner()->onOutputPageCheckLastModified( $modifiedTimes, $this );
@@ -924,7 +924,10 @@ class OutputPage extends ContextSource {
 		# Not modified
 		# Give a 304 Not Modified response code and disable body output
 		wfDebug( __METHOD__ . ": NOT MODIFIED, $info", 'private' );
-		ini_set( 'zlib.output_compression', 0 );
+		if ( !defined( 'MW_PHPUNIT_TEST' ) ) {
+			// Avoid "headers already sent" warnings in tests.
+			ini_set( 'zlib.output_compression', 0 );
+		}
 		$this->getRequest()->response()->statusHeader( 304 );
 		$this->sendCacheControl();
 		$this->disable();
@@ -1270,9 +1273,11 @@ class OutputPage extends ContextSource {
 	 * @see Parser::splitPageTitle()
 	 */
 	public function getDisplayTitleParts(): array {
+		// Sanitize like ::getDisplayTitle(), since callers output the parts
+		// unescaped and nothing guarantees that the stored HTML is safe.
 		if ( ( $this->displayTitleParts[0] ?? null ) !== null ) {
 			return array_map(
-				static fn ( string $s ) => new HtmlArmor( $s ),
+				static fn ( string $s ) => new HtmlArmor( Sanitizer::removeSomeTags( $s ) ),
 				array_slice( $this->displayTitleParts, 0, 3 ),
 			);
 		}
@@ -1289,7 +1294,7 @@ class OutputPage extends ContextSource {
 			// to maintain ParserCache compatibility with the past two LTS
 			// releases, this can be removed in MW >= 1.52.
 			return Parser::splitPageTitle(
-				new HtmlArmor( $displayTitle ),
+				new HtmlArmor( Sanitizer::removeSomeTags( $displayTitle ) ),
 				$this->getTitle(),
 				$converter,
 			);
@@ -3016,7 +3021,7 @@ class OutputPage extends ContextSource {
 				wfDebug( __METHOD__ .
 					": local proxy caching; {$this->mLastModified} **", 'private' );
 				# start with a shorter timeout for initial testing
-				# header( "Cache-Control: s-maxage=2678400, must-revalidate, max-age=0" );
+				# HttpHeader::send( "Cache-Control: s-maxage=2678400, must-revalidate, max-age=0" );
 				$response->header( 'Cache-Control: ' .
 					"s-maxage={$this->mCdnMaxage}, must-revalidate, max-age=0" );
 			} else {
@@ -4831,13 +4836,11 @@ class OutputPage extends ContextSource {
 	 */
 	public static function transformResourcePath( Config $config, $path ) {
 		$localDir = MW_INSTALL_PATH;
-		$remotePathPrefix = $config->get( MainConfigNames::ResourceBasePath );
-		if ( $remotePathPrefix === '' ) {
+		$remotePath = $config->get( MainConfigNames::ResourceBasePath );
+		if ( $remotePath === '' ) {
 			// The configured base path is required to be empty string for
 			// wikis in the domain root
 			$remotePath = '/';
-		} else {
-			$remotePath = $remotePathPrefix;
 		}
 		if ( !str_starts_with( $path, $remotePath ) || str_starts_with( $path, '//' ) ) {
 			// - Path is outside wgResourceBasePath, ignore.
@@ -4851,11 +4854,11 @@ class OutputPage extends ContextSource {
 		$uploadPath = $config->get( MainConfigNames::UploadPath );
 		if ( str_starts_with( $path, $uploadPath ) ) {
 			$localDir = $config->get( MainConfigNames::UploadDirectory );
-			$remotePathPrefix = $remotePath = $uploadPath;
+			$remotePath = $uploadPath;
 		}
 
 		$path = RelPath::getRelativePath( $path, $remotePath );
-		return self::transformFilePath( $remotePathPrefix, $localDir, $path );
+		return self::transformFilePath( $remotePath, $localDir, $path );
 	}
 
 	/**
@@ -4864,15 +4867,16 @@ class OutputPage extends ContextSource {
 	 * Caller is responsible for ensuring the file exists. Emits a PHP warning otherwise.
 	 *
 	 * @since 1.27
-	 * @param string $remotePathPrefix URL path prefix that points to $localPath
-	 * @param string $localPath File directory exposed at $remotePath
-	 * @param string $file Path to target file relative to $localPath
+	 * @param string $remotePath URL path prefix that points to $localDir
+	 * @param string $localDir File directory exposed at $remotePath
+	 * @param string $file Path to target file relative to $localDir
 	 * @return string URL
 	 */
-	public static function transformFilePath( $remotePathPrefix, $localPath, $file ) {
+	public static function transformFilePath( $remotePath, $localDir, $file ) {
 		// This MUST match the equivalent logic in CSSMin::remapOne()
-		$localFile = "$localPath/$file";
-		$url = "$remotePathPrefix/$file";
+		$localFile = "$localDir/$file";
+		// Don't insert another slash (T284391).
+		$url = $remotePath === '/' ? "/$file" : "$remotePath/$file";
 		if ( is_file( $localFile ) ) {
 			$hash = md5_file( $localFile );
 			if ( $hash === false ) {

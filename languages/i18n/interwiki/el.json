@@ -11,7 +11,8 @@
 			"Omnipaedista",
 			"Protnet",
 			"Warudo",
-			"ZaDiak"
+			"ZaDiak",
+			"Jimkats"
 		]
 	},
 	"interwiki": "Εμφάνιση και επεξεργασία δεδομένων interwiki",
@@ -38,7 +39,7 @@
 	"interwiki_reasonfield": "Αιτία:",
 	"interwiki_deleting": "Διαγράφετε το πρόθεμα «$1».",
 	"interwiki_deleted": "Το πρόθεμα «$1» αφαιρέθηκε από τον πίνακα interwiki.",
-	"interwiki_delfailed": "Το πρόθεμα «$1» δεν μπορεί να καταργηθεί από τον πίνακα interwiki.",
+	"interwiki_delfailed": "Το πρόθεμα «$1» δεν μπόρεσε να αφαιρεθεί από τον πίνακα interwiki.",
 	"interwiki-logtext": "Προβολή αρχείου καταγραφής",
 	"interwiki_addtext": "Προσθήκη ενός interwiki ή γλώσσας προθέματος",
 	"interwiki-addtext-local": "Προσθέστε ένα τοπικό interwiki ή ένα γλωσσικό πρόθεμα",

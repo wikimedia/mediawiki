@@ -5,12 +5,87 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
-== MediaWiki 1.47.0-PRERELEASE ==
+== MediaWiki 1.47.1 ==
 
 THIS IS NOT A RELEASE YET
 
-MediaWiki 1.47 is an alpha-quality development branch, and is not recommended
-for use in production.
+=== Changes since 1.47.0 ===
+* Localisation updates.
+* (T192727) User: Don't invalidate bot passwords on email change.
+* (T446667) Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* Rdbms: Handle null server in DatabaseMySQL::mysqlConnect().
+* (T446763) Do not use HttpHeader in PHPVersionCheck.
+
+== MediaWiki 1.47.0 ==
+
+=== Changes since MediaWiki 1.47.0-rc.1 ===
+* Localisation updates.
+* (T279120) RawAction: Enable full CDN caching for canonical CSS/JSON/JS URLs.
+* (T279120) RawAction: Reduce action=raw maxage without CSS/JSON/JS ctype
+  to 5s.
+* (T279120) RawAction: Improve test coverage.
+* (T279120) RawAction: Add tests for not found, unreg user, unprotected
+  namespace.
+* (T192727) Invalidate emailed temporary passwords on email address change.
+* (T444437) Add missing prefix search for special page sub-pages.
+* ApiBase: Keep the module prefix after a submodule parameter.
+* Fix variable name ($privateKey → $publicKey).
+* (T438209) maintenance: Move external-schemas/ into maintenance/.
+* (T445168) Special:FilePath: Do not show an error before the form is used.
+* (T290932) OutputPage: Minor simplifying of transformResourcePath() logic.
+* (T370431) Add explicit typing for visibility "newBits".
+* (T347123) Rdbms: Avoid setting group_concat_max_len in MariaDB.
+* Auth: Avoid using ILB::getReaderIndex() in AuthManager.
+* (T347123) rdbms: Open the replica probe connection in the caller's pool.
+* Rdbms: Move X-Database-Lagged message to rdbms channel.
+* (T430717) MagicWordFactory: Remove 'isbn' from $mVariableIDs.
+* Rdbms: Document LikeMatch and LikeValue better.
+* (T347123) Skin: Avoid DB query for $wgRightsPage in
+  SkinComponentCopyright.
+* (T446101) HTMLFormField: Include conflicting option key in duplicate
+  option log.
+* (T446250) SvgHandler: Put input before -thumbnail in ImageMagick
+  converter.
+* (T446340) Upgrade symfony/*.
+* (T445568) PoolCounterRedis: Assign a session ID to each instance.
+* tests: Fix MWDebugTest failure when logging not configured.
+* tests: Skip FileTest for image/tiff files when not configured.
+* tests: Fix ApiQuerySiteinfoTest when an extension has its own vendor dir.
+* (T428516) tests: Skip SVG verification tests on buggy version of libxml2.
+* (T399990) SpecialVersion: Add libxml2 version.
+* (T446342) Updated lcobucci/jwt from 5.6.0 to 5.6.2 and allow 5.7.0.
+
+=== Changes since MediaWiki 1.47.0-rc.0 ===
+Security patches and routine maintenance patches have been backported
+from the master branch.
+
+Specific release notes added since rc.0:
+* Updated composer/semver from 3.4.4 to 3.5.2.
+* Updated justinrainbow/json-schema from 5.3.4 to 6.14.0.
+* SamplingStatsdClient, deprecated since 1.43, has been removed.
+* StatsdAwareInterface, deprecated since 1.45, has been removed.
+* MediaWikiServices::getStatsdDataFactory() and
+  StatsFactory::withStatsdDataFactory(), deprecated since 1.45,
+  have been removed.
+* MediaWikiServices::getPerDbNameStatsdDataFactory(), deprecated since 1.44,
+  has been removed. Use StatsFactory with wiki ID from
+  WikiMap::getCurrentWikiId() as label instead.
+* TextSlotDiffRenderer::setStatsdDataFactory(), deprecated since 1.43,
+  has been removed.
+* CacheDependency is not stable to extend anymore, as the list of possible
+  subclasses is needed during unserialization, and no known extension
+  extended it.
+* LCStore::set() and other ways to set data in the localization cache
+  (notably the LocalisationCacheRecache and LocalisationCacheRecache hooks)
+  are restricted to JSON-compatible values plus CacheDependency subclasses.
+  Setting other values never did anything useful, and no known extension
+  did so.
+* The web2017-polyfills module has been deprecated and is now a no-op (T443153).
+* JsonLocalizer::localizeValue() is deprecated and emits deprecation warnings.
+  Use JsonLocalizer::localizeJson() or JsonLocalizer::getFormattedMessage()
+  instead.
 
 == Upgrading notes for 1.47 ==
 Don't forget to always back up your database before upgrading!
@@ -26,7 +101,20 @@ Some specific notes for MediaWiki 1.47 upgrades are below:
   by 1.47.  Rollback from 1.47 to 1.45 is fully supported.  We recommend
   a two-step upgrade from 1.43 to 1.45.6 and then to 1.47, which will
   preserve rollback-compatibility of ParserCache entries.
-* …
+* (T405901) If you use APCu for any of your caches (for instance
+  $wgMainCacheType = CACHE_ACCEL), clear the APCu cache after
+  upgrading. This can be done by restarting your web server or PHP-FPM.
+  Entries cached by an older MediaWiki version can contain objects of
+  classes that have since been namespaced. Due to a serialization bug in
+  PHP, private properties of such objects are not restored when they are
+  unserialized, causing errors such as "Typed property
+  ReplacementArray::$data must not be accessed before initialization".
+* Parsoid is the new default parser. You can switch back to the legacy parser
+  by setting $wgUseParsoidParser=false. Some third party extensions might
+  not support Parsoid yet. Extension developers are encouraged to read
+  https://www.mediawiki.org/wiki/Parsoid/So_you_want_your_extension_to_work_with_Parsoid
+  Features like $wgAllowExternalImages, $wgEnableImageWhitelist and
+  $wgAllowExternalImagesFrom are not yet supported with the new parser.
 
 For notes on 1.46.x and older releases, see HISTORY.
 
@@ -42,7 +130,6 @@ For notes on 1.46.x and older releases, see HISTORY.
   This is due to a change in `$wgSVGConverter['rsvg']`; see T125710.
 * 'xx-uca-ckb' collation is no longer supported for $wgCategoryCollation,
   use 'uppercase-ckb' collation instead.
-* …
 
 ==== New configuration ====
 
@@ -79,15 +166,17 @@ For notes on 1.46.x and older releases, see HISTORY.
 * (T432760) Added $wgUseParsoidParser, $wgUseParsoidLinksUpdate,
   and $wgUseParsoidMessages to control the use of Parsoid for wikitext parsing.
   $wgUseParsoidParser is enabled by default, meaning articles will be rendered
-  by Parsoid. $wgUseParsoidLinksUpdate is set to null, meaning that it will
+  by Parsoid. $wgUseParsoidLinksUpdate selects the parser for the parses on
+  edit, purge and in jobs which update the links tables and other derived page
+  metadata. It is set to null, meaning that it will
   take the same value as $wgUseParsoidParser. $wgUseParsoidMessages is
   disabled by default. Using Parsoid for parsing messages is still considered
-  experimental.
-* …
-
-==== Changed configuration ====
-
-* …
+  experimental.  These variables are temporary, and intended to allow
+  controlled transition to the new default parser.
+  Content handlers which override ContentHandler::getParserOutputForIndexing()
+  may wish to examine $wgUseParsoidLinksUpdate, to ensure the parser options
+  used for indexing your content match those used for links updates and
+  indexing of wikitext content.
 
 ==== Removed configuration ====
 * $wgThumbnailStepsRatio, a temporary config, has been removed.
@@ -105,7 +194,8 @@ For notes on 1.46.x and older releases, see HISTORY.
   longer read or write to the MediaWiki session store. If you access $_SESSION
   this will call the PHP built-in session handler (e.g. local tmp files).
   It is recommended to turn this off in php.ini to prevent misuse (T434399).
-* …
+* $wgForcedRawSMaxage has been removed. The caching of canonical action=raw
+  URLs is now controlled by $wgCdnMaxAge.
 
 === New user-facing features in 1.47 ===
 
@@ -147,7 +237,6 @@ For notes on 1.46.x and older releases, see HISTORY.
   'cldsort=timestamp' listing.
 * (T32211) The page move form now detects if someone else moved the page
   between the form being opened and submitted.
-* …
 
 === New features for sysadmins in 1.47 ===
 
@@ -166,7 +255,6 @@ For notes on 1.46.x and older releases, see HISTORY.
   (bagostuff_resident_keys and bagostuff_resident_bytes, plus the per-cluster
   totals bagostuff_resident_cluster_keys and bagostuff_resident_cluster_bytes)
   for tracking growth over time.
-* …
 
 === New developer features in 1.47 ===
 * (T389281) The Language and LocalisationCache classes now support using the
@@ -254,29 +342,28 @@ For notes on 1.46.x and older releases, see HISTORY.
 * (T388663) New Notification types TitleNotification and AgentNotification
   were added for notifications that have only a related page or only an agent,
   complementing WikiNotification, which requires both.
-* …
 
 === External library changes in 1.47 ===
 
 ==== New external libraries ====
 
-* Added symfony/mailer at 7.4.19.
-* Added symfony/mime at 7.4.19.
+* Added symfony/mailer at 7.4.24.
+* Added symfony/mime at 7.4.24.
 * Added symfony/polyfill-php86 at 1.43.0.
-* …
 
 ===== New development-only external libraries =====
 
 * Added @stoplight/spectral-cli at 6.16.3.
 * Added fig/log-test at 1.2.1.
-* …
 
 ==== Changed external libraries ====
 
 * Updated codex, codex-design-tokens and codex-icons
   from v2.5.1 to v2.7.0.
-* Updated composer/semver from 3.4.4 to 3.5.1.
-* Updated guzzlehttp/guzzle from 7.12.3 to 7.15.5.
+* Updated composer/semver from 3.4.4 to 3.5.2.
+* Updated guzzlehttp/guzzle from 7.12.3 to 7.16.5.
+* Updated justinrainbow/json-schema from 5.3.4 to 6.14.0.
+* Updated lcobucci/jwt from 5.6.0 to 5.6.2 and allow 5.7.0 for PHP 8.6 support.
 * Updated mck89/peast from 1.17.5 to 1.18.0.
 * Updated monolog/monolog from 2.11.0 to 3.12.0.
 * Updated OOUI from v0.53.2 to v0.54.2
@@ -284,17 +371,17 @@ For notes on 1.46.x and older releases, see HISTORY.
 * Updated pinia from 2.0.16 to 3.0.4.
 * Updated psr/log from 1.1.4 to 3.0.2.
 * Updated symfony/polyfill-php84 from 1.36.0 to 1.43.0.
-* Updated symfony/polyfill-php85 from 1.36.0 to 1.43.0.
-* Updated symfony/yaml from 7.4.6 to 7.4.20.
+* Updated symfony/polyfill-php85 from 1.36.0 to 1.44.0.
+* Updated symfony/yaml from 7.4.6 to 7.4.24.
 * Updated wikimedia/cldr-plural-rule-parser from 3.0.1 to 3.0.2.
 * Updated wikimedia/codex (Codex PHP) from 0.7.1 to 0.8.0.
 * Updated wikimedia/cssjanus from 2.3.0 to 2.3.1.
-* Updated wikimedia/json-codec from 4.0.0 to 5.0.0.
+* Updated wikimedia/json-codec from 4.0.0 to 5.1.0.
 * Updated wikimedia/language-data from 1.1.13 to 1.1.14.
 * Updated wikimedia/minify from 2.10.0 to 2.12.0.
 * Updated wikimedia/object-factory from 6.0.0 to 7.0.0.
+* Updated wikimedia/parsoid from 0.23.0 to 0.24.2.
 * Updated wikimedia/shellbox from 4.4.0 to 4.5.2.
-* …
 
 ===== Changed development-only external libraries =====
 
@@ -312,7 +399,6 @@ For notes on 1.46.x and older releases, see HISTORY.
 * Updated seld/jsonlint from 1.11.0 to 1.12.1.
 * Updated stylelint-config-wikimedia from 0.19.2 to 0.19.4.
 * Updated svgo from 3.3.3 to 3.3.5.
-* …
 
 ==== Removed external libraries ====
 
@@ -320,16 +406,21 @@ For notes on 1.46.x and older releases, see HISTORY.
   transitive dependency pear/net_socket), replaced by symfony/mailer and
   symfony/mime.
 * Removed wikimedia/php-session-serializer, no longer used (T431315).
-* …
+
+===== Removed development-only external libraries =====
+
+* Removed wikimedia/langconv.
 
 === Bug fixes in 1.47 ===
 
 * (T74768) Fix an issue in 'mediawiki.Upload.js' where 'watchlist' is set to an
   integer instead of an enum, resulting in a badvalue error if set.
-* …
 
 === Action API changes in 1.47 ===
 * php response format has been removed.
+* list=users and list=allusers have a new blockhidden field in the blockinfo
+  property, which is true when the block is hidden. Only these two modules
+  output the field, and only to users with the hideuser right.
 * When encountering a 'reauthenticate' error, clients must start a new
   authentication process by passing the "operation" value included in the
   error into meta=authmanagerinfo&amirequestsfor=login as 'amireauthenticate',
@@ -355,21 +446,12 @@ For notes on 1.46.x and older releases, see HISTORY.
   generated server-side from 'comment', 'license', 'copystatus' and 'source',
   overriding the 'text' parameter. Extensions may alter the generated text via
   the UploadForm:getInitialPageText hook, just like Special:Upload POST.
-* …
 
 === Action API internal changes in 1.47 ===
 
 * Added EnumDef::PARAM_INTERNAL_VALUES to mark individual enum parameter values
   as internal/unstable; these appear in action=paraminfo output as
   "internalvalues".
-* …
-
-=== Languages updated in 1.47 ===
-MediaWiki supports over 350 languages. Many localisations are updated regularly.
-Below only new and removed languages are listed, as well as changes to languages
-because of Phabricator reports.
-
-* …
 
 === Breaking changes in 1.47 ===
 
@@ -570,13 +652,31 @@ because of Phabricator reports.
   Use standard CSS transform and @keyframes instead.
 * The SpecialPage constructor parameters $restriction, $listed, $function,
   $file and $includable and the property $mRestricted have been removed.
+  Passing them to the constructor will result in an exception.
 * Task::getVirtualDomains() and the "VirtualDomains" installer provision have
   been removed. Installer tasks that need the list of virtual domains should
   read the VirtualDomainsMapping configuration variable instead.
 * ConfigRepository class and MediaWikiServices::getConfigRepository(),
   deprecated since 1.42, have been removed.
 * ApiBase::makeMessage(), deprecated since 1.43, has been removed.
-* …
+* SamplingStatsdClient, deprecated since 1.43, has been removed.
+* StatsdAwareInterface, deprecated since 1.45, has been removed.
+* MediaWikiServices::getStatsdDataFactory() and
+  StatsFactory::withStatsdDataFactory(), deprecated since 1.45,
+  have been removed.
+* MediaWikiServices::getPerDbNameStatsdDataFactory(), deprecated since 1.44,
+  has been removed. Use StatsFactory with wiki ID from
+  WikiMap::getCurrentWikiId() as label instead.
+* TextSlotDiffRenderer::setStatsdDataFactory(), deprecated since 1.43,
+  has been removed.
+* CacheDependency is not stable to extend anymore, as the list of possible
+  subclasses is needed during unserialization, and no known extension
+  extended it.
+* LCStore::set() and other ways to set data in the localization cache
+  (notably the LocalisationCacheRecache and LocalisationCacheRecache hooks)
+  are restricted to JSON-compatible values plus CacheDependency subclasses.
+  Setting other values never did anything useful, and no known extension
+  did so.
 
 === Deprecations in 1.47 ===
 
@@ -585,8 +685,8 @@ because of Phabricator reports.
   speed up general code loading of MediaWiki. The old global namespace class
   names are being left behind as deprecated aliases.
 
-  In this release of MediaWiki, XXX classes now have a namespace and XXX do
-  not yet (XXX% done, up from 99% in MediaWiki 1.46.0). The following have newly
+  In this release of MediaWiki, 3070 classes now have a namespace and 14 do not
+  yet (99.5% done, up from 99% in MediaWiki 1.46.0). The following have newly
   been moved:
   - Wikimedia:
     - Cookie
@@ -610,7 +710,6 @@ because of Phabricator reports.
     - FileDependency
     - GlobalDependency
     - MainConfigDependency
-  - …
 * The PatrolLog::record method is deprecated and will trigger
   deprecation warnings. Use PatrolManager::createPatrolLog instead.
 * Title::canUseNoindex() is deprecated with warnings. Please use
@@ -652,6 +751,8 @@ because of Phabricator reports.
 * The "MainWANObjectCache" service and MediaWikiServices::getMainWANObjectCache
   method have been deprecated. Inject the "WANObjectCache" service name
   or call MediaWikiServices::getWANObjectCache instead.
+* MetricInterface::copyToStatsdAt(), deprecated since 1.45, now emits
+  deprecation warnings.
 * OutputPage::setPrintable, OutputPage::isPrintable, and
   OutputPage::transformCssMedia are no longer needed per T259141 and have been
   deprecated without replacement.
@@ -659,7 +760,7 @@ because of Phabricator reports.
   be used any more.
 * The shell global functions wfEscapeShellArg(), wfShellExec(),
   wfShellExecWithStderr() deprecated since 1.30 and wfShellWikiCmd()
-  deprecated in 1.31 will now emit warnings. Use Shell::escpae(),
+  deprecated in 1.31 will now emit warnings. Use Shell::escape(),
   Shell::command() and Shell::makeScriptCommand() instead.
 * The EditPageBeforeConflictDiff hook has been deprecated and will trigger
   deprecation warnings.
@@ -789,6 +890,7 @@ because of Phabricator reports.
   instead.
 * The ResourceLoader module mediawiki.skinning.content.parsoid has been
   deprecated. Please remove usages.
+* The web2017-polyfills module has been deprecated and is now a no-op (T443153).
 * Title::estimateRevisionCount() is unused and has been deprecated.
 * Title::getOtherPage(), deprecated since 1.34, now emits deprecation warnings.
 * WikiPage::shouldCheckParserCache() has been deprecated. Use
@@ -796,6 +898,9 @@ because of Phabricator reports.
 * (T436997) Passing an int bitmask as the $options parameter to
   ParserOutputAccess::getParserOutput() and ::getCachedParserOutput() is
   deprecated and emits deprecation warnings. Pass an options array instead.
+* JsonLocalizer::localizeValue() is deprecated and emits deprecation warnings.
+  Use JsonLocalizer::localizeJson() or JsonLocalizer::getFormattedMessage()
+  instead.
 * Calling PageConfigFactory::createFromParserOptions() with ParserOptions
   that do not have the 'useParsoid' option set is deprecated and emits
   warnings.
@@ -803,7 +908,6 @@ because of Phabricator reports.
   $pageLanguageOverride parameter is deprecated and emits warnings;
   instead use ::setTargetLanguage() on the ParserOptions passed to the
   method.
-* …
 
 === Other changes in 1.47 ===
 
@@ -815,7 +919,6 @@ because of Phabricator reports.
   with 'virtual-' to be recognized as a virtual domain.
 * The REST API endpoints /page/{title}/html and /page/{title}/lint now
   respond with 404 instead of 403 when the requested title is invalid.
-* …
 
 == Compatibility ==
 

@@ -166,17 +166,7 @@ return [
 
 	/* Polyfills */
 	'web2017-polyfills' => [
-		'scripts' => [
-			'resources/lib/intersection-observer/intersection-observer.js',
-			'resources/lib/fetch-polyfill/fetch.umd.js',
-			// The URL polyfill depends on the following in addition to the ES6 baseline
-			// https://github.com/Financial-Times/polyfill-library/blob/v3.110.1/polyfills/URL/config.toml#L10
-			// - ES6 Symbol.iterator (no fill needed, used conditionally)
-			'resources/lib/url/URL.js',
-			'resources/lib/url/URL-toJSON.js',
-		],
-		'skipFunction' => 'resources/src/skip-web2017-polyfills.js',
-		'dependencies' => []
+		'deprecated' => '[1.47] No longer needed. See https://phabricator.wikimedia.org/T443153',
 	],
 
 	/* Base modules */
@@ -940,7 +930,6 @@ return [
 		'dependencies' => [
 			'mediawiki.api',
 			'oojs',
-			'web2017-polyfills',
 		],
 	],
 	'mediawiki.helplink' => [
@@ -1312,7 +1301,6 @@ return [
 		],
 		'dependencies' => [
 			'jquery.client',
-			'web2017-polyfills',
 		],
 		'messages' => [ 'brackets', 'word-separator' ],
 	],
@@ -2113,7 +2101,6 @@ return [
 			'quotation-marks',
 		],
 		'dependencies' => [
-			'web2017-polyfills',
 			'jquery.makeCollapsible',
 			'mediawiki.String',
 			'mediawiki.api',
@@ -2235,7 +2222,6 @@ return [
 			'mediawiki.widgets.datetime',
 			'mediawiki.widgets.TitlesMultiselectWidget',
 			'jquery.makeCollapsible',
-			'web2017-polyfills'
 		],
 		'messages' => [
 			'apisandbox-intro',
@@ -2344,6 +2330,7 @@ return [
 			'special.revisionDelete.js',
 			'special.undelete.js',
 			'special.undelete.loadMoreRevisions.js',
+			'special.version.js',
 		],
 		'styles' => [ 'styles.less' ],
 		'dependencies' => [
@@ -2482,6 +2469,7 @@ return [
 			'block-log-flags-nocreate',
 			'block-log-flags-noemail',
 			'block-log-flags-nousertalk',
+			'block-createpage-namespaces-placeholder',
 			'block-namespaces-placeholder',
 			'block-options',
 			'block-pages-placeholder',
@@ -2520,6 +2508,7 @@ return [
 			'blocklist-editing-sitewide',
 			'blocklist-editing-page',
 			'blocklist-editing-ns',
+			'blocklist-editing-createpage-ns',
 			'blocklist-editing-action',
 			'blocklist-expiry',
 			'blocklist-params',
@@ -2547,6 +2536,7 @@ return [
 			'ipb-edit-dropdown',
 			'ipb-hardblock',
 			'block-multiblocks-new-feature',
+			'ipb-createpage-namespaces-label',
 			'ipb-namespaces-label',
 			'ipb-needreblock',
 			'ipb-pages-label',
@@ -2719,7 +2709,6 @@ return [
 		'dependencies' => [
 			'mediawiki.api',
 			'mediawiki.Title',
-			'web2017-polyfills'
 		],
 		'messages' => [
 			'search-interwiki-more-results',
@@ -2813,14 +2802,22 @@ return [
 		'codexStyleOnly' => true,
 	],
 	'mediawiki.authenticationPopup' => [
+		'class' => CodexModule::class,
+		'localBasePath' => MW_INSTALL_PATH . '/resources/src/mediawiki.authenticationPopup',
+		'remoteBasePath' => "$wgResourceBasePath/resources/src/mediawiki.authenticationPopup",
+		'codexComponents' => [
+			'CdxButton',
+			'CdxDialog',
+			'CdxProgressIndicator',
+		],
 		'packageFiles' => [
-			'resources/src/mediawiki.authenticationPopup/index.js',
-			'resources/src/mediawiki.authenticationPopup/constants.js',
-			'resources/src/mediawiki.authenticationPopup/AuthPopup.js',
-			'resources/src/mediawiki.authenticationPopup/AuthMessageDialog.js',
-			'resources/src/mediawiki.authenticationPopup/AuthPopupError.js',
+			'index.js',
+			'constants.js',
+			'AuthPopup.js',
+			'AuthMessageDialog.vue',
+			'AuthPopupError.js',
 			[
-				'name' => 'resources/src/mediawiki.authenticationPopup/config.json',
+				'name' => 'config.json',
 				'callback' => static function ( Context $context ) {
 					$specials = MediaWikiServices::getInstance()->getSpecialPageFactory();
 					return [
@@ -2834,16 +2831,14 @@ return [
 		],
 		'messages' => [
 			'userlogin-authpopup-loggingin-title',
-			'userlogin-authpopup-loggingin-body',
-			'userlogin-authpopup-loggingin-body-link',
+			'userlogin-authpopup-loggingin-body-popup',
+			'userlogin-authpopup-fallback',
 			'userlogin-authpopup-retry',
 			'userlogin-authpopup-cancel',
 		],
 		'dependencies' => [
-			'jquery.spinner',
 			'mediawiki.Title',
-			'oojs-ui-windows',
-		]
+		],
 	],
 	'mediawiki.authenticationPopup.success' => [
 		'packageFiles' => [

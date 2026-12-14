@@ -1,4 +1,5 @@
 # Upstream code
+/maintenance/external-schemas/
 /resources/lib/
 /resources/src/mediawiki.libs.jpegmeta/
 

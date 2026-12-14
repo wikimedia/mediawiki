@@ -22,7 +22,6 @@ class ModuleManager {
 		'includes/Rest/site.v1.json',
 		'includes/Rest/specs.v0.json',
 		'includes/Rest/fragments.v0-internal.json',
-		'includes/Rest/content.v2-beta.json',
 	];
 
 	/**
@@ -49,9 +48,6 @@ class ModuleManager {
 		],
 		'fragments.v0-internal' => [
 			'file' => "./includes/Rest/fragments.v0-internal.json",
-		],
-		'content.v2-beta' => [
-			'file' => "./includes/Rest/content.v2-beta.json",
 		],
 	];
 
@@ -106,28 +102,28 @@ class ModuleManager {
 	}
 
 	/**
-	 * Gets the module mode for a given module id.
+	 * Gets the availability for a given module id.
 	 *
 	 * @param string $moduleId The module id
 	 *
-	 * @return ModuleMode
+	 * @return ModuleAvailability
 	 * @since 1.47
 	 */
-	public function getModuleMode( string $moduleId ): ModuleMode {
-		// If an override is attempted, but the mode is unrecognized, disable the module. This
+	public function getModuleAvailability( string $moduleId ): ModuleAvailability {
+		// If an override is attempted, but the availability is unrecognized, disable the module. This
 		// helps guard against undesired module activation/publishing due to configuration typos.
 		if ( isset( $this->restModuleOverrides[$moduleId]['availability'] ) ) {
-			$mm = ModuleMode::tryFrom( $this->restModuleOverrides[$moduleId]['availability'] );
-			$mm ??= ModuleMode::DISABLED;
+			$availability = ModuleAvailability::tryFrom( $this->restModuleOverrides[$moduleId]['availability'] );
+			return $availability ?? ModuleAvailability::DISABLED;
 		}
 
-		return $mm ?? ModuleMode::getModuleMode( $this->getModuleAudience( $moduleId ) );
+		return ModuleAvailability::getModuleAvailability( $this->getModuleAudience( $moduleId ) );
 	}
 
 	/**
 	 * Gets a module's audience designation from its module id, or null if it is malformed or
 	 * unrecognized. Local and external modules follow the same rules. The prefix-less flat route
-	 * module has none (AudienceDesignation::NONE). Unlike the module's mode, its audience
+	 * module has none (AudienceDesignation::NONE). Unlike the module's availability, its audience
 	 * designation cannot be overridden by RestModuleOverrides.
 	 *
 	 * @param string $moduleId The module id
@@ -160,17 +156,17 @@ class ModuleManager {
 	 * defaults. Deprecated modules additionally get the 'deprecated' group.
 	 *
 	 * @param string $moduleId The module id
-	 * @param ModuleMode $availability The module's resolved mode
+	 * @param ModuleAvailability $availability The module's resolved availability
 	 * @param array $moduleDefInfo The module definition info, for local modules
 	 *
 	 * @return string[]
 	 */
 	private function resolveGroups(
 		string $moduleId,
-		ModuleMode $availability,
+		ModuleAvailability $availability,
 		array $moduleDefInfo = []
 	): array {
-		if ( $availability === ModuleMode::DISABLED || $availability === ModuleMode::HIDDEN ) {
+		if ( $availability === ModuleAvailability::DISABLED || $availability === ModuleAvailability::HIDDEN ) {
 			return [];
 		}
 
@@ -245,7 +241,7 @@ class ModuleManager {
 			$moduleDefInfo = $this->getModuleDefinitionInfo( $file );
 			if (
 				$moduleDefInfo &&
-				$this->getModuleMode( $moduleDefInfo['moduleId'] ) === ModuleMode::DISABLED
+				$this->getModuleAvailability( $moduleDefInfo['moduleId'] ) === ModuleAvailability::DISABLED
 			) {
 				$disabledRouteFiles[$key] = $file;
 				unset( $routeFiles[$key] );
@@ -282,7 +278,7 @@ class ModuleManager {
 			}
 
 			$moduleId = $moduleDefInfo['moduleId'];
-			$availability = $this->getModuleMode( $moduleId );
+			$availability = $this->getModuleAvailability( $moduleId );
 			$groups = $this->resolveGroups( $moduleId, $availability, $moduleDefInfo );
 
 			$modules[$moduleId] = new ModuleInfo(
@@ -298,7 +294,7 @@ class ModuleManager {
 		}
 
 		// Add the prefix-less module.
-		$prefixlessModuleAvailability = $this->getModuleMode( '' );
+		$prefixlessModuleAvailability = $this->getModuleAvailability( '' );
 		$modules[''] = new ModuleInfo(
 			'',
 			$prefixlessModuleAvailability,
@@ -312,7 +308,7 @@ class ModuleManager {
 
 		// Gather external modules.
 		foreach ( $this->restExternalModules as $externalModuleId => $externalModuleConfig ) {
-			$availability = $this->getModuleMode( $externalModuleId );
+			$availability = $this->getModuleAvailability( $externalModuleId );
 			$externalModuleConfig = $this->jsonLocalizer->localizeJson( $externalModuleConfig );
 			$groups = $this->resolveGroups( $externalModuleId, $availability );
 
@@ -384,7 +380,7 @@ class ModuleManager {
 		$defaultName = self::CORE_SPECS['mw-extra']['name'];
 
 		foreach ( $this->getModuleInfos() as $info ) {
-			if ( $info->getAvailability() !== ModuleMode::PUBLISHED ) {
+			if ( $info->getAvailability() !== ModuleAvailability::PUBLISHED ) {
 				continue;
 			}
 
@@ -449,15 +445,17 @@ class ModuleManager {
 			function () use ( $file ) {
 				// An exception here almost certainly means this is an old-style flat route file.
 				try {
-					$md = SpecBasedModule::loadModuleDefinition( $file, $this->jsonLocalizer );
+					$md = SpecBasedModule::loadModuleDefinition( $file );
+					$info = $this->jsonLocalizer->localizeJson( $md['info'] );
+
 					return [
 						'moduleId' => $md['moduleId'],
-						'title' => $md['info']['title'] ?? null,
-						'version' => $md['info']['version'] ?? null,
-						'description' => $md['info']['description'] ?? null,
-						'deprecationSettings' => $md['info']['deprecationSettings'] ?? null,
-						'groups' => isset( $md['info']['groups'] ) ? (array)$md['info']['groups'] : null,
-						'oadSpecPath' => $md['info']['oadSpecPath'] ?? null
+						'title' => $info['title'] ?? null,
+						'version' => $info['version'] ?? null,
+						'description' => $info['description'] ?? null,
+						'deprecationSettings' => $info['deprecationSettings'] ?? null,
+						'groups' => isset( $info['groups'] ) ? (array)$info['groups'] : null,
+						'oadSpecPath' => $info['oadSpecPath'] ?? null
 					];
 				} catch ( ModuleFormatException ) {
 					return null;

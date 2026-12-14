@@ -2,17 +2,21 @@
 
 namespace MediaWiki\Tests\Rest\Handler;
 
+use Closure;
 use Exception;
+use LogicException;
 use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiMain;
 use MediaWiki\Api\ApiMessage;
 use MediaWiki\Api\ApiRestHelper;
+use MediaWiki\Api\ApiRestHelperContext;
 use MediaWiki\Api\ApiRestHybrid;
 use MediaWiki\Api\ApiUsageException;
 use MediaWiki\Api\IApiMessage;
 use MediaWiki\Request\FauxResponse;
 use MediaWiki\Rest\Handler;
 use MediaWiki\Rest\Handler\GenericActionHandler;
+use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Rest\RequestData;
 use MediaWiki\Rest\Response;
 use MediaWiki\Session\Session;
@@ -105,26 +109,39 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 		string $actionName = 'test',
 		?ApiRestHelper $helper = null,
 		?Exception $throwException = null,
-		array $resultData = []
+		array $resultData = [],
+		?Closure $onInitRestMode = null
 	): ApiRestHybrid&ApiBase {
-		$helper ??= new class extends ApiRestHelper {
-		};
+		$helper ??= new ApiRestHelper( new ApiRestHelperContext( [], [] ) );
 
 		/** @var ApiRestHybrid & ApiBase $module */
-		$module = new class( $this->apiMain, $actionName, $helper, $resultData, $throwException )
+		$module = new class( $this->apiMain, $actionName, $helper, $resultData, $throwException, $onInitRestMode )
 			extends ApiBase implements ApiRestHybrid
 		{
+			private ?ApiRestHelperContext $context = null;
+
 			public function __construct(
 				ApiMain $main,
 				string $name,
 				private ApiRestHelper $helper,
 				private array $resultData,
-				private ?Exception $throwException
+				private ?Exception $throwException,
+				private ?Closure $onInitRestMode
 			) {
 				parent::__construct( $main, $name );
 			}
 
+			/**
+			 * The handler must inject the context before it uses the module in any way.
+			 */
+			private function assertRestModeInitialized(): void {
+				if ( !$this->context ) {
+					throw new LogicException( 'The module was used before initRestMode() was called' );
+				}
+			}
+
 			public function execute() {
+				$this->assertRestModeInitialized();
 				if ( $this->throwException ) {
 					throw $this->throwException;
 				}
@@ -146,11 +163,16 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 				);
 			}
 
-			public function getRestHelper(): ApiRestHelper {
+			public function initRestMode( ApiRestHelperContext $context ): ApiRestHelper {
+				$this->context = $context;
+				if ( $this->onInitRestMode ) {
+					( $this->onInitRestMode )( $context );
+				}
 				return $this->helper;
 			}
 
 			protected function getAllowedParams() {
+				$this->assertRestModeInitialized();
 				// Examples taken from ApiMove
 				return [
 					'from' => null,
@@ -202,6 +224,55 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 		return $session;
 	}
 
+	public function testInitRestMode_receivesAdapterAndHandlerConfig() {
+		$contexts = [];
+		$module = $this->newHybridModule(
+			onInitRestMode: static function ( ApiRestHelperContext $context ) use ( &$contexts ) {
+				$contexts[] = $context;
+			}
+		);
+		$adapterConfig = [ GenericActionHandler::SUPPRESSED_PARAMS_KEY => [ 'movetalk' ] ];
+		$handler = $this->newHandler( [
+			'module' => $module,
+			'adapterConfig' => $adapterConfig,
+			'init' => true,
+			'config' => [ 'method' => 'GET', 'path' => '/test/path' ],
+		] );
+
+		// Anything that needs the module triggers the injection.
+		$handler->getParamSettings();
+
+		$this->assertCount( 1, $contexts );
+		// The essential assertions: the context carries the route's adapter spec,
+		// and the handler's own config, which is the route config.
+		$this->assertSame( $adapterConfig, $contexts[0]->getAdapterConfig() );
+		$this->assertSame( $handler->getConfig(), $contexts[0]->getRouteConfig() );
+		$this->assertSame( '/test/path', $contexts[0]->getRouteConfig()['path'] );
+	}
+
+	public function testInitRestMode_calledOnceBeforeTheModuleIsUsed() {
+		$contexts = [];
+		$module = $this->newHybridModule(
+			actionName: 'fakeaction',
+			onInitRestMode: static function ( ApiRestHelperContext $context ) use ( &$contexts ) {
+				$contexts[] = $context;
+			}
+		);
+		$handler = $this->newHandler( [ 'module' => $module ] );
+		$request = new RequestData( [
+			'method' => 'POST',
+			// 'to' is required by the fake action module.
+			'parsedBody' => [ 'from' => 'A', 'to' => 'B' ],
+		] );
+
+		// The module throws if the handler uses it before injecting the context
+		// (to declare parameters, to validate the request, or to execute), so
+		// executing successfully is the essential assertion.
+		$this->executeHandlerAndGetBodyData( $handler, $request );
+
+		$this->assertCount( 1, $contexts, 'The context should be injected once, not per use' );
+	}
+
 	public function testPost() {
 		$handler = $this->newHandler( [
 			'actionName' => 'fakeaction',
@@ -243,16 +314,17 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 				'maxlag' => 17,
 				'requestid' => 'abc',
 			],
-			'parsedBody' => [ 'from' => 'SourceTwo', 'extra' => 123 ],
+			// Extra body fields are rejected, see testExtraneousBodyFieldsAreRejected().
+			'parsedBody' => [ 'from' => 'SourceTwo' ],
 		] );
 
-		$data = $this->executeHandlerAndGetBodyData( $handler, $request );
+		// Run as a POST route, as in production, so the body params are declared.
+		$data = $this->executeHandlerAndGetBodyData( $handler, $request, [ 'method' => 'POST' ] );
 
 		// The fake hybrid module has that hard coded
 		$params = $data['PARAMETERS'];
 
 		// check supplied module parameters
-		$this->assertArrayNotHasKey( 'extra', $params, 'Extra parameter should be ignored' );
 		$this->assertSame( 'SourceTwo', $params['from'] );
 		$this->assertSame( 'Target', $params['to'] );
 
@@ -267,6 +339,27 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'plaintext', $mainParams['errorformat'] );
 
 		// NOTE: formatversion is not in ApiMain but in ApiFormat.
+	}
+
+	/**
+	 * Unlike extra body fields, extra query parameters are ignored, consistent
+	 * with how the REST framework treats query parameters for all handlers.
+	 */
+	public function testExtraQueryParamIsIgnored() {
+		$handler = $this->newHandler( [
+			'module' => $this->newHybridModule( actionName: 'fakeaction' ),
+		] );
+		$request = new RequestData( [
+			'method' => 'GET',
+			// 'to' is required by the fake action module.
+			'queryParams' => [ 'to' => 'B', 'extra' => '123' ],
+		] );
+
+		// The essential assertion is implicit: the request succeeds.
+		$data = $this->executeHandlerAndGetBodyData( $handler, $request );
+
+		$this->assertArrayNotHasKey( 'extra', $data['PARAMETERS'], 'Extra parameter should be ignored' );
+		$this->assertSame( 'B', $data['PARAMETERS']['to'] );
 	}
 
 	public static function provideErrorMapping() {
@@ -317,7 +410,7 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testExecuteUsesHelperForUnmappedCode() {
-		$helper = new class extends ApiRestHelper {
+		$helper = new class ( new ApiRestHelperContext( [], [] ) ) extends ApiRestHelper {
 			public function getStatusForErrorMessage( IApiMessage $msg ): int {
 				return $msg->getApiCode() === 'fileexists-sharedrepo-perm' ? 403 : 0;
 			}
@@ -505,8 +598,10 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 		$module = $this->newHybridModule();
 		$handler = $this->newHandler( [ 'module' => $module, 'init' => true ] );
 
-		$moduleParams = $module->getFinalParams();
+		// The handler injects the REST context into the module, which may
+		// change the module's parameters, so ask the handler first.
 		$handlerParams = $handler->getParamSettings();
+		$moduleParams = $module->getFinalParams();
 
 		// All parameters must be looped through
 		foreach ( array_keys( $moduleParams ) as $name ) {
@@ -772,11 +867,12 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 			],
 		];
 
-		$helper = new class( $bodySchema ) extends ApiRestHelper {
-			public function __construct( private array $bodySchema ) {
+		$helper = new class ( new ApiRestHelperContext( [], [] ), $bodySchema ) extends ApiRestHelper {
+			public function __construct( ApiRestHelperContext $context, private array $bodySchema ) {
+				parent::__construct( $context );
 			}
 
-			public function getResponseBodySchema(): ?array {
+			public function getResponseBodySchema(): array {
 				return $this->bodySchema;
 			}
 		};
@@ -814,11 +910,7 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 			__DIR__ . '/GenericActionHandlerTest.schema.json'
 		), true );
 
-		$helper = new class() extends ApiRestHelper {
-			public function getResponseBodySchemaFileName(): string {
-				return __DIR__ . '/GenericActionHandlerTest.schema.json';
-			}
-		};
+		$helper = new ApiRestHelper( new ApiRestHelperContext( [], [] ), __DIR__ . '/GenericActionHandlerTest.schema.json' );
 
 		$module = $this->newHybridModule( helper: $helper );
 		$handler = $this->newHandler( [
@@ -831,7 +923,12 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 
 		// Every param the hybrid module declared in getAllowedParams() must
 		// appear in the OpenAPI spec's request body schema (because it's a POST route).
-		$this->assertEquals( [], $spec['parameters'], 'No parameters expected for POST route' );
+		// Only the params that can't move into the body stay in the query.
+		$this->assertSame(
+			[ 'origin', 'crossorigin' ],
+			array_column( $spec['parameters'], 'name' ),
+			'Only query-only parameters expected for POST route'
+		);
 		$paramNames = array_keys( $spec['requestBody']['content']['application/json']['schema']['properties'] );
 		foreach ( array_keys( $module->getFinalParams() ) as $expected ) {
 			$this->assertContains(
@@ -877,7 +974,7 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 	 * decision about whether it belongs in a REST endpoint.
 	 */
 	public function testGetActionModuleParamSpecs() {
-		$handler = $this->newHandler( [ 'module' => $this->newHybridModule() ] );
+		$handler = $this->newHandler( [ 'module' => $this->newHybridModule(), 'init' => true ] );
 
 		$specs = TestingAccessWrapper::newFromObject( $handler )
 			->getActionModuleParamSpecs();
@@ -965,5 +1062,111 @@ class GenericActionHandlerTest extends MediaWikiIntegrationTestCase {
 
 		// movetalk defaults to false; the client's true must have been dropped.
 		$this->assertFalse( $data['PARAMETERS']['movetalk'] );
+	}
+
+	public static function provideNonBodyQueryParamDeclarations() {
+		// A route without a request body declares everything as query params.
+		yield 'GET' => [ 'GET', 'query' ];
+		// A route with a body declares the module's params as body params,
+		// except for those that have to stay in the query string.
+		yield 'POST' => [ 'POST', 'body' ];
+	}
+
+	/**
+	 * Parameters listed by getQueryOnlyParams() are declared as query
+	 * parameters whatever the route's method, and never as body parameters.
+	 *
+	 * @dataProvider provideNonBodyQueryParamDeclarations
+	 */
+	public function testNonBodyQueryParamsAreDeclaredAsQuery( string $method, string $moduleParamSource ) {
+		$handler = $this->newHandler( [
+			'module' => $this->newHybridModule(),
+			'init' => true,
+			'config' => [ 'method' => $method ],
+		] );
+
+		$queryParams = $handler->getParamSettings();
+		$bodyParams = $handler->getBodyParamSettings();
+
+		foreach ( [ 'origin', 'crossorigin' ] as $name ) {
+			$this->assertSame( 'query', $queryParams[$name][Handler::PARAM_SOURCE], $name );
+			$this->assertArrayNotHasKey( $name, $bodyParams, $name );
+		}
+
+		// Ordinary module params still follow the route's method, so the
+		// special case doesn't leak into them.
+		$declared = $queryParams + $bodyParams;
+		$this->assertSame( $moduleParamSource, $declared['from'][Handler::PARAM_SOURCE] );
+	}
+
+	public static function provideNonBodyQueryParamIsForwarded() {
+		yield 'GET' => [ 'GET', [ 'to' => 'B', 'origin' => '*' ], null ];
+		// On a POST route, the query-only param is read from the query string
+		// while the module's own params come from the body.
+		yield 'POST' => [ 'POST', [ 'origin' => '*' ], [ 'to' => 'B' ] ];
+	}
+
+	/**
+	 * A query-only parameter given in the query string reaches ApiMain, on
+	 * routes with and without a request body.
+	 *
+	 * @dataProvider provideNonBodyQueryParamIsForwarded
+	 */
+	public function testNonBodyQueryParamIsForwarded( string $method, array $query, ?array $body ) {
+		$handler = $this->newHandler( [
+			'module' => $this->newHybridModule( actionName: 'fakeaction' ),
+		] );
+		$request = new RequestData( [
+			'method' => $method,
+			'queryParams' => $query,
+			'parsedBody' => $body,
+		] );
+
+		// For POST, the essential part is implicit: the body check doesn't
+		// reject the request, since 'origin' isn't in the body.
+		$data = $this->executeHandlerAndGetBodyData( $handler, $request, [ 'method' => $method ] );
+
+		$this->assertSame( '*', $data['MAIN_PARAMETERS']['origin'] );
+		$this->assertSame( 'B', $data['PARAMETERS']['to'] );
+	}
+
+	public static function provideExtraneousBodyFields() {
+		yield 'unknown field' => [ [ 'extra' => 123 ], [ 'extra' ] ];
+		// The framework sets the format itself, so the client can't.
+		yield 'framework-controlled field' => [ [ 'format' => 'xml' ], [ 'format' ] ];
+		yield 'several fields' => [ [ 'extra' => 1, 'bogus' => 2 ], [ 'extra', 'bogus' ] ];
+		// Declared, but only as a query parameter, see getQueryOnlyParams().
+		yield 'query-only parameter' => [ [ 'origin' => '*' ], [ 'origin' ] ];
+	}
+
+	/**
+	 * Body fields the endpoint doesn't declare are rejected, rather than
+	 * silently dropped, with the framework's standard error.
+	 *
+	 * @dataProvider provideExtraneousBodyFields
+	 */
+	public function testExtraneousBodyFieldsAreRejected( array $extraFields, array $expectedNames ) {
+		$handler = $this->newHandler( [
+			'module' => $this->newHybridModule( actionName: 'fakeaction' ),
+		] );
+		$request = new RequestData( [
+			'method' => 'POST',
+			// 'to' and 'reason' are declared by the fake action module, so the
+			// error must name only the extraneous fields, not these.
+			'parsedBody' => [ 'to' => 'B', 'reason' => 'test' ] + $extraFields,
+		] );
+
+		// The route's method decides which params are declared as body params.
+		// Without it, no body params are declared, and the framework's check
+		// ignores the body entirely.
+		$ex = $this->executeHandlerAndGetHttpException(
+			$handler, $request, [ 'method' => 'POST' ]
+		);
+
+		$this->assertInstanceOf( LocalizedHttpException::class, $ex );
+		$this->assertSame( 400, $ex->getCode() );
+		$this->assertSame( 'rest-extraneous-body-fields', $ex->getMessageValue()->getKey() );
+		$this->assertSame( 'extraneous-body-fields', $ex->getErrorData()['failureCode'] );
+		$this->assertSame( $expectedNames, $ex->getErrorData()['failureData'] );
 	}
 }

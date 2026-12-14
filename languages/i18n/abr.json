@@ -5,7 +5,8 @@
 			"Obed554",
 			"SaldırganSincap",
 			"TMg",
-			"Yaw tuba"
+			"Yaw tuba",
+			"Nintendofan885"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|Nkyekyɛmu|Nkyekyɛmu ahorow}}",
@@ -92,7 +93,7 @@
 	"tool-link-userrights-readonly": "Hwɛ {{GENDER:$1|dwumadini}} kuo ahodoɔ",
 	"tool-link-emailuser": "Fa email nkratoɔ kɔ ma {{GENDER:$1|dwumadini}}",
 	"imagepage": "Hwɛ fael simpie",
-	"mediawikipage": " Hwɛ nkrasɛm simpie",
+	"mediawikipage": "Hwɛ nkrasɛm simpie",
 	"templatepage": "Hwɛ template simpie",
 	"viewhelppage": "Hwɛ mmoa simpie",
 	"categorypage": "Hwɛ nkyekyɛmu simpie",
@@ -241,7 +242,6 @@
 	"createacct-error": "Account yɛ mfomsoɔ",
 	"createaccounterror": "Bɛntumi anti account: $1",
 	"noname": "Wonkyerɛ dini a ɛyɛ adwuma.",
-	"userlogin-authpopup-loggingin-body-link": "Ɔkwane foforɔ a bɛ bɛfa so yɛ adwuma",
 	"userlogin-authpopup-retry": "Sane yɛ bio",
 	"userlogin-authpopup-cancel": "Twam",
 	"userlogin-authpopup-closeme": "Sɛ wohu nkratoɔ yi a, wobetumi atu mu",
