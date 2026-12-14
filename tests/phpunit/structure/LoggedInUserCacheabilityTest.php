@@ -446,6 +446,11 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		// to sysop below; getTestUser() with the same (empty) groups as $loggedinUser
 		// would return that same shared immutable fixture instead of a distinct user.
 		$sysopUser = $this->getMutableTestUser( [ 'sysop' ] );
+		// FlaggedRevs grants 'stablesettings' to sysops by default, which adds a
+		// "Stabilization" action link that isn't otherwise accounted for below -
+		// revoke it so this test isolates the page-protection difference it's
+		// actually trying to exercise (T448840)
+		$this->setGroupPermissions( 'sysop', 'stablesettings', false );
 		$loggedinUserExtended = $sysopUser->getUser();
 		$this->changeAllPreferencesFromDefaults( $loggedinUserExtended );
 		$serviceContainer = $this->getServiceContainer();
