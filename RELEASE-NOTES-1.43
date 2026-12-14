@@ -21,6 +21,8 @@ THIS IS NOT A RELEASE YET
 * (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
 * (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
 * (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
 
 == MediaWiki 1.43.13 ==
 
