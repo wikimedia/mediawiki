@@ -3472,10 +3472,7 @@ class OutputPage extends ContextSource {
 	/**
 	 * Show a warning about replica DB lag
 	 *
-	 * If the lag is higher than $wgDatabaseReplicaLagCritical seconds,
-	 * then the warning is a bit more obvious. If the lag is
-	 * lower than $wgDatabaseReplicaLagWarning, then no warning is shown.
-	 *
+	 * @see $wgDatabaseReplicaLagWarning
 	 * @param int $lag Replica lag
 	 */
 	public function showLagWarning( $lag ) {
@@ -3483,12 +3480,12 @@ class OutputPage extends ContextSource {
 		if ( $lag >= $config->get( MainConfigNames::DatabaseReplicaLagWarning ) ) {
 			// round off fractions before display
 			$lag = floor( $lag );
-			$message = $lag < $config->get( MainConfigNames::DatabaseReplicaLagCritical )
-				? 'lag-warn-normal'
-				: 'lag-warn-high';
-			// For grep: mw-lag-warn-normal, mw-lag-warn-high
-			$wrap = Html::rawElement( 'div', [ 'class' => "mw-{$message}" ], "\n$1\n" );
-			$this->wrapWikiMsg( "$wrap\n", [ $message, $this->getLanguage()->formatNum( $lag ) ] );
+			$this->addHTML( Html::warningBox(
+				$this->msg( 'lag-warn-high' )
+					->params( $this->getLanguage()->formatNum( $lag ) )
+					->parse(),
+				'mw-lag-warn-high'
+			) );
 		}
 	}
 

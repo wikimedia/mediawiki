@@ -404,7 +404,6 @@ return [
 			'LocalDatabases' => [
 			],
 			'DatabaseReplicaLagWarning' => 10,
-			'DatabaseReplicaLagCritical' => 30,
 			'MaxExecutionTimeForExpensiveQueries' => 0,
 			'VirtualDomainsMapping' => [
 			],

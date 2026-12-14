@@ -74,6 +74,10 @@ For notes on 1.47.x and older releases, see HISTORY.
 * $wgSlaveLagWarning and $wgSlaveLagCritical, replaced in 1.36 by
   $wgDatabaseReplicaLagWarning and $wgDatabaseReplicaLagCritical, are no
   longer read or set.
+* $wgDatabaseReplicaLagCritical has been removed. The message rendered by
+  OutputPage::showLagWarning on Special:RecentChanges, Special:Watchlist, and
+  Special:Contributions no longer has a separate "criticial" version.
+  The $wgDatabaseReplicaLagWarning configuration continues to work.
 * …
 
 === New user-facing features in 1.48 ===

@@ -1239,12 +1239,6 @@ $wgLocalDatabases = null;
 $wgDatabaseReplicaLagWarning = null;
 
 /**
- * Config variable stub for the DatabaseReplicaLagCritical setting, for use by phpdoc and IDEs.
- * @see MediaWiki\MainConfigSchema::DatabaseReplicaLagCritical
- */
-$wgDatabaseReplicaLagCritical = null;
-
-/**
  * Config variable stub for the MaxExecutionTimeForExpensiveQueries setting, for use by phpdoc and IDEs.
  * @see MediaWiki\MainConfigSchema::MaxExecutionTimeForExpensiveQueries
  */

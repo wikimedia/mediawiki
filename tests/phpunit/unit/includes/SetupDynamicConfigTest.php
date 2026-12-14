@@ -171,8 +171,6 @@ class SetupDynamicConfigTest extends MediaWikiUnitTestCase {
 			MainConfigNames::DBerrorLogTZ => 'UTC',
 			MainConfigNames::CanonicalNamespaceNames => NamespaceInfo::CANONICAL_NAMES,
 			MainConfigNames::DummyLanguageCodes => self::getExpectedDummyLanguageCodes( [] ),
-			MainConfigNames::DatabaseReplicaLagWarning => 10,
-			MainConfigNames::DatabaseReplicaLagCritical => 30,
 			// This will be wrong if LocalSettings.php was last touched before May 16, 2003.
 			MainConfigNames::CacheEpoch => static function (): string {
 				// We need a callback that will be evaluated at test time, because otherwise this
@@ -693,14 +691,6 @@ class SetupDynamicConfigTest extends MediaWikiUnitTestCase {
 			],
 			[ MainConfigNames::DummyLanguageCodes => self::getExpectedDummyLanguageCodes(
 				[ 'foo' => 'bar', 'abc' => 'def' ], [ 'foo' => 'baz', 'ghi' => 'jkl' ] ) ],
-		];
-		yield '$wgDatabaseReplicaLagWarning set' => [
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20 ],
-			[ MainConfigNames::DatabaseReplicaLagWarning => 20 ],
-		];
-		yield '$wgDatabaseReplicaLagCritical set' => [
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40 ],
-			[ MainConfigNames::DatabaseReplicaLagCritical => 40 ],
 		];
 		yield '$wgCacheEpoch set to before LocalSettings touched' => [
 			[ MainConfigNames::CacheEpoch => static function () use ( $expectedDefault ): string {

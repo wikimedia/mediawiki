@@ -1254,12 +1254,6 @@ class MainConfigNames {
 	public const DatabaseReplicaLagWarning = 'DatabaseReplicaLagWarning';
 
 	/**
-	 * Name constant for the DatabaseReplicaLagCritical setting, for use with Config::get()
-	 * @see MainConfigSchema::DatabaseReplicaLagCritical
-	 */
-	public const DatabaseReplicaLagCritical = 'DatabaseReplicaLagCritical';
-
-	/**
 	 * Name constant for the MaxExecutionTimeForExpensiveQueries setting, for use with Config::get()
 	 * @see MainConfigSchema::MaxExecutionTimeForExpensiveQueries
 	 */

@@ -3370,21 +3370,11 @@ class MainConfigSchema {
 	 * This should be higher than the 'max lag' value in $wgLBFactoryConf,
 	 * defaulting to Wikimedia\Rdbms\ServerInfo::MAX_LAG_DEFAULT.
 	 *
-	 * If the lag is higher than $wgDatabaseReplicaLagCritical, we show a stronger warning.
-	 *
 	 * @see OutputPage::showLagWarning
 	 * @since 1.36
 	 */
 	public const DatabaseReplicaLagWarning = [
 		'default' => 10,
-	];
-
-	/**
-	 * @see self::DatabaseReplicaLagWarning
-	 * @since 1.36
-	 */
-	public const DatabaseReplicaLagCritical = [
-		'default' => 30,
 	];
 
 	/**
