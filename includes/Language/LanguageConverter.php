@@ -506,7 +506,7 @@ abstract class LanguageConverter implements ILanguageConverter {
 			// possible, and only engage in backtracking when we hit a '<'.
 
 			// disable convert to variants between <code> tags
-			$codefix = '<code>[^<]*+(?:(?:(?!<\/code>).)[^<]*+)*+<\/code>|';
+			$codefix = '<code[^>]*+>[^<]*+(?:(?:(?!<\/code>).)[^<]*+)*+<\/code>|';
 			// disable conversion of <script> tags
 			$scriptfix = '<script[^>]*+>[^<]*+(?:(?:(?!<\/script>).)[^<]*+)*+<\/script>|';
 			// disable conversion of <pre> tags
