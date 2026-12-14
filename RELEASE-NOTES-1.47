@@ -38,7 +38,7 @@ THIS IS NOT A RELEASE YET
 * (T211943) Link to redirects with redirect=no in the page creation log.
 * Upgrade wikimedia/remex-html from 6.0.0 to 6.0.2.
 * composer.json: Replace away symfony/polyfill-php82 and -php83.
-* Upgrading guzzlehttp/guzzle (7.16.5 => 7.17.2).
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
 * (T443207) Upgrading composer/semver (3.5.2 => 3.6.0).
 * ObjectCache: Fix default for host in MemcachedClient.
 * Upgrade wikimedia/ip-utils to 6.0.3.
@@ -48,6 +48,21 @@ THIS IS NOT A RELEASE YET
 * EditPage: Reduce debug logging for incomplete form.
 * (T447611) Request: Skip ints in WebRequest::normalizeUnicode.
 * (T443755) mediawiki.util: Escape hyphens as \x2d in escapeRegExp().
+* Partially revert "Rdbms: Document LikeMatch and LikeValue better".
+* Session: Use aes-256-ctr directly for secrets.
+* (T447913) apihelp-parse: Use <kbd> instead of wikilink for default title.
+* (T443752) RepoGroup: Keep numeric DB keys in findFiles().
+* (T448053) EditPage: Wrap read-only warning in a warning box.
+* (T446790) mw.message: Add a isDisabled function.
+* api: Replace remaining ApiBase::PARAM_* uses.
+* Language: Simplify CrhConverter by loading exception data later.
+* Language: Optimize loadTables() to avoid repeat services and config.
+* i18n: Remove messages orphaned by code removals since 2023.
+* i18n: Remove messages orphaned by code removals in 2019-2021.
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* EditPage: Clarify LoggerFactory call in EditConstraintFactory wiring.
+* mediawiki.rcfilters: Add help icon for namespaces filter.
+* (T435546) Storage: Improve cache race test coverage.
 
 == MediaWiki 1.47.0 ==
 
