@@ -68,5 +68,6 @@
 	"rest-parsoid-error": "Błąd Parsoida.",
 	"rest-parsoid-bad-render-id": "Identyfikator problematycznego renderowania Parsoida: $1",
 	"rest-html-key-expected": "Oczekiwano klucza <var>html</var> w zawartości",
-	"rest-param-desc-compare-to-desc": "Szczegóły wersji „to” (do)"
+	"rest-param-desc-compare-to-desc": "Szczegóły wersji „to” (do)",
+	"rest-param-desc-skin-name": "Nazwa skórki"
 }

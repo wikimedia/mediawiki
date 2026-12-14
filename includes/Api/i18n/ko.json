@@ -383,7 +383,7 @@
 	"apihelp-paraminfo-example-2": "<kbd>[[Special:ApiHelp/query|action=query]]</kbd>의 모든 하위 모듈에 대한 정보를 표시합니다.",
 	"apihelp-parse-summary": "내용을 변환하고 출력을 반환합니다.",
 	"apihelp-parse-extended-description": "문서의 현재 버전에 대한 정보를 얻으려면 <kbd>[[Special:ApiHelp/query|action=query]]</kbd>의 다양한 prop-모듈을 참조하세요.\n\n구문 분석할 텍스트를 지정하는 방법에는 여러 가지가 있습니다:\n# <var>$1page</var>, <var>$1pageid</var> 또는 <var>$1oldid</var>를 사용하여 문서나 판을 지정합니다.\n# <var>$1text</var>, <var>$1title</var>, <var>$1revid</var>, <var>$1contentmodel</var>을 사용하여 콘텐츠를 명시적으로 지정합니다.\n# 구문 분석할 요약만 지정합니다. <var>$1prop</var>에는 빈 값을 지정해야 합니다.",
-	"apihelp-parse-param-title": "텍스트가 속한 문서의 제목입니다. 생략하면 <var>$1contentmodel</var>을 지정해야 하며 [[API]]가 제목으로 사용됩니다.",
+	"apihelp-parse-param-title": "텍스트가 속한 문서의 제목입니다. 생략하면 <var>$1contentmodel</var>을 지정해야 하며 <kbd>API</kbd>가 제목으로 사용됩니다.",
 	"apihelp-parse-param-text": "구문 분석할 텍스트입니다. 콘텐츠 모델을 제어하려면 <var>$1title</var> 또는 <var>$1contentmodel</var>을 사용하세요.",
 	"apihelp-parse-param-revid": "<code><nowiki>{{REVISIONID}}</nowiki></code>와 비슷한 변수들을 위한 판 ID입니다.",
 	"apihelp-parse-param-summary": "변환할 요약입니다.",

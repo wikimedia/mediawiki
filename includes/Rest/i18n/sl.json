@@ -177,6 +177,8 @@
 	"rest-param-desc-pagehistory-filter": "Uporabite filter, da prikažete samo redakcije, označene kot (vrnjeno, anonimno, bot, manjše). Sprejme en filter na zahtevek.",
 	"rest-param-desc-search-q": "Iskalni izrazi",
 	"rest-param-desc-search-limit": "Največje število zadetkov za vrnitev, med 1 in 100. Privzeto: 50",
+	"rest-param-desc-skin-name": "Ime preobleke",
+	"rest-param-desc-skin-fragment-name": "Ime fragmenta strani",
 	"rest-param-desc-transform-from": "Preoblikovanje iz",
 	"rest-param-desc-transform-format": "Format preoblikovanja",
 	"rest-param-desc-transform-title": "Naslov preoblikovanja",

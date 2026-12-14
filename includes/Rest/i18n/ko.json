@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Bluehill",
+			"Jerrykim306",
 			"Suleiman the Magnificent Television",
 			"Tensama0415",
 			"YeBoy371",
@@ -333,6 +334,7 @@
 	"rest-endpoint-summ-get-page-title-with-html": "문서를 HTML으로 가져오기",
 	"rest-endpoint-summ-get-page-title-lint": "문서 린트 오류 가져오기",
 	"rest-endpoint-summ-get-page-title-media": "문서의 파일 가져오기",
+	"rest-endpoint-summ-content.v2-post-move": "문서 이동",
 	"rest-endpoint-summ-get-file-title": "파일 가져오기",
 	"rest-endpoint-summ-get-file-title-thumbnails": "파일 섬네일을 가져옵니다",
 	"rest-endpoint-summ-put-page-title": "문서 업데이트",
