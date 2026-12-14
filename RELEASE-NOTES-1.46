@@ -21,6 +21,11 @@ THIS IS NOT A RELEASE YET
 * (T422447) QueryPage: Pass all qc_* fields from external sources.
 * (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
 * (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* Session: Use aes-256-ctr directly for secrets.
+* (T447913) apihelp-parse: Use <kbd> instead of wikilink for default title.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* (T435546) Storage: Improve cache race test coverage.
 
 == MediaWiki 1.46.4 ==
 
