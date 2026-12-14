@@ -1182,7 +1182,8 @@ class SpecialPageFactory {
 			'class' => SpecialMyLanguage::class,
 			'services' => [
 				'LanguageNameUtils',
-				'RedirectLookup'
+				'RedirectLookup',
+				'SearchEngineFactory',
 			]
 		],
 		'Mylog' => [
