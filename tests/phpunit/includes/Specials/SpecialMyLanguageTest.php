@@ -23,7 +23,8 @@ class SpecialMyLanguageTest extends SpecialPageTestBase {
 	protected function newSpecialPage() {
 		return new SpecialMyLanguage(
 			$this->getServiceContainer()->getLanguageNameUtils(),
-			$this->getServiceContainer()->getRedirectLookup()
+			$this->getServiceContainer()->getRedirectLookup(),
+			$this->getServiceContainer()->getSearchEngineFactory(),
 		);
 	}
 
@@ -199,6 +200,13 @@ class SpecialMyLanguageTest extends SpecialPageTestBase {
 		[ , $response ] = $this->executeSpecialPage( 'Test', $request );
 		$this->assertNull(
 			explode( '?', $response->getHeader( 'LOCATION' ), 2 )[1] ?? null
+		);
+	}
+
+	public function testPrefixSearchSubpages() {
+		$this->assertSame(
+			[ 'Page/Foreign' ],
+			$this->newSpecialPage()->prefixSearchSubpages( 'Page/Fo', 1, 0 )
 		);
 	}
 }

@@ -8,6 +8,7 @@ namespace MediaWiki\Specials;
 
 use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\Page\RedirectLookup;
+use MediaWiki\Search\SearchEngineFactory;
 use MediaWiki\SpecialPage\RedirectSpecialArticle;
 use MediaWiki\Title\Title;
 
@@ -27,6 +28,7 @@ class SpecialMyLanguage extends RedirectSpecialArticle {
 	public function __construct(
 		private readonly LanguageNameUtils $languageNameUtils,
 		private readonly RedirectLookup $redirectLookup,
+		private readonly SearchEngineFactory $searchEngineFactory,
 	) {
 		parent::__construct( 'MyLanguage' );
 	}
@@ -186,6 +188,11 @@ class SpecialMyLanguage extends RedirectSpecialArticle {
 	protected function showNoRedirectPage() {
 		$this->getOutput()->setPageTitleMsg( $this->msg( 'errorpagetitle' ) );
 		$this->getOutput()->addHTML( $this->msg( 'special-disallowed-raw-action' )->escaped() );
+	}
+
+	/** @inheritDoc */
+	public function prefixSearchSubpages( $search, $limit, $offset ) {
+		return $this->prefixSearchString( $search, $limit, $offset, $this->searchEngineFactory );
 	}
 }
 
