@@ -184,6 +184,33 @@ class LanguageConverterTest extends MediaWikiLangTestCase {
 	}
 
 	/**
+	 * @dataProvider provideAutoConvertSkipsTags
+	 */
+	public function testAutoConvertSkipsTags( string $text, string $expected ) {
+		$this->assertSame( $expected, $this->lc->autoConvert( $text, 'tg-latn' ) );
+	}
+
+	public static function provideAutoConvertSkipsTags() {
+		yield 'plain text' => [ 'бвг', 'bvg' ];
+		yield '<code> without attributes' => [
+			'<code>бвг</code> бвг',
+			'<code>бвг</code> bvg',
+		];
+		yield '<code> with attributes (T447910)' => [
+			'<code class="x" dir="ltr">бвг</code> бвг',
+			'<code class="x" dir="ltr">бвг</code> bvg',
+		];
+		yield '<code> with title attribute' => [
+			'<code title="бвг">бвг</code>',
+			'<code title="bvg">бвг</code>',
+		];
+		yield '<pre> with attributes' => [
+			'<pre class="x">бвг</pre> бвг',
+			'<pre class="x">бвг</pre> bvg',
+		];
+	}
+
+	/**
 	 * @dataProvider provideTitlesToConvert
 	 * @param LinkTarget|PageReference|callable $title title to convert
 	 * @param string $expected
