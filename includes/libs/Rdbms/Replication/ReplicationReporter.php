@@ -23,8 +23,6 @@ class ReplicationReporter {
 	protected $logger;
 	/** @var BagOStuff */
 	protected $srvCache;
-	/** @var array|null Replication lag estimate at the time of BEGIN for the last transaction */
-	private $trxReplicaLagStatus = null;
 
 	/**
 	 * @param string $topologyRole
@@ -73,30 +71,6 @@ class ReplicationReporter {
 	}
 
 	/**
-	 * Get a replica DB lag estimate for this server at the start of a transaction
-	 *
-	 * This is a no-op unless the server is known a priori to be a replica DB
-	 *
-	 * @param IDatabase $conn To make queries
-	 * @return array ('lag': seconds or false on error, 'since': UNIX timestamp of estimate)
-	 * @since 1.27 in Database, moved to ReplicationReporter in 1.40
-	 */
-	protected function getApproximateLagStatus( IDatabase $conn ) {
-		if ( $this->topologyRole === IDatabase::ROLE_STREAMING_REPLICA ) {
-			// Avoid exceptions as this is used internally in critical sections
-			try {
-				$lag = $this->getLag( $conn );
-			} catch ( DBError ) {
-				$lag = false;
-			}
-		} else {
-			$lag = 0;
-		}
-
-		return [ 'lag' => $lag, 'since' => microtime( true ) ];
-	}
-
-	/**
 	 * @param IDatabase $conn
 	 * @param DBPrimaryPos $pos
 	 * @param int $timeout
@@ -134,34 +108,6 @@ class ReplicationReporter {
 		}
 
 		return null;
-	}
-
-	public function resetReplicationLagStatus( IDatabase $conn ) {
-		// With REPEATABLE-READ isolation, the first SELECT establishes the read snapshot,
-		// so get the replication lag estimate before any transaction SELECT queries come in.
-		// This way, the lag estimate reflects what will actually be read. Also, if heartbeat
-		// tables are used, this avoids counting snapshot lag as part of replication lag.
-		$this->trxReplicaLagStatus = null; // clear cached value first
-		$this->trxReplicaLagStatus = $this->getApproximateLagStatus( $conn );
-	}
-
-	/**
-	 * Get the replica DB lag when the current transaction started
-	 *
-	 * This is useful given that transactions might use point-in-time read snapshots,
-	 * in which case the lag estimate should be recorded just before the transaction
-	 * establishes the read snapshot (either BEGIN or the first SELECT/write query).
-	 *
-	 * If snapshots are not used, it is still safe to be pessimistic.
-	 *
-	 * This returns null if there is no transaction or the lag status was not yet recorded.
-	 *
-	 * @param IDatabase $conn To make queries
-	 * @return array|null ('lag': seconds or false, 'since': UNIX timestamp of BEGIN) or null
-	 * @since 1.27 in Database, moved to ReplicationReporter in 1.40
-	 */
-	final protected function getRecordedTransactionLagStatus( IDatabase $conn ) {
-		return $conn->trxLevel() ? $this->trxReplicaLagStatus : null;
 	}
 
 	/**

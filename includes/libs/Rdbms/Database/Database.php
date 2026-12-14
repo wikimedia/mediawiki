@@ -2372,7 +2372,6 @@ abstract class Database implements Stringable, IDatabaseForOwner, IMaintainableD
 		// Treat "BEGIN" as a trivial query to gauge the RTT delay
 		$rtt = ( ConvertibleTimestamp::hrtime() - $beginTimer ) / 1e9;
 		$this->transactionManager->onBeginInCriticalSection( $mode, $fname, $rtt );
-		$this->replicationReporter->resetReplicationLagStatus( $this );
 		$this->completeCriticalSection( __METHOD__, $cs );
 	}
 

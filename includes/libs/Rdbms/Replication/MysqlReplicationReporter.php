@@ -37,9 +37,6 @@ class MysqlReplicationReporter extends ReplicationReporter {
 	// Cache getServerId() for 24 hours
 	private const SERVER_ID_CACHE_TTL = 86400;
 
-	/** @var float Warn if lag estimates are made for transactions older than this many seconds */
-	private const LAG_STALE_WARN_THRESHOLD = 0.100;
-
 	/**
 	 * @param string $topologyRole
 	 * @param LoggerInterface $logger
@@ -102,49 +99,32 @@ class MysqlReplicationReporter extends ReplicationReporter {
 	}
 
 	/**
+	 * NOTE: The pt-heartbeat query is subject to REPEATABLE-READ snapshots in a transaction
+	 * (unlike "SHOW SLAVE STATUS" queries). As such, you MUST NOT call for a regular connection
+	 * with an automatic read transaction, because that would return inaccurate information due
+	 * to mixing the current clock with a heartbeat snapshot.
+	 *
 	 * @param IDatabase $conn To make queries
 	 * @return float|false Seconds of lag
 	 */
 	protected function getLagFromPtHeartbeat( IDatabase $conn ) {
-		$currentTrxInfo = $this->getRecordedTransactionLagStatus( $conn );
-		if ( $currentTrxInfo ) {
-			// There is an active transaction and the initial lag was already queried
-			$staleness = microtime( true ) - $currentTrxInfo['since'];
-			if ( $staleness > self::LAG_STALE_WARN_THRESHOLD ) {
-				// Avoid returning higher and higher lag value due to snapshot age
-				// given that the isolation level will typically be REPEATABLE-READ
-				// but UTC_TIMESTAMP() is not affected by point-in-time snapshots
-				$this->logger->warning(
-					"Using cached lag value for {db_server} due to active transaction",
-					$this->getLogContext( $conn, [
-						'method' => __METHOD__,
-						'age' => $staleness,
-						'exception' => new RuntimeException()
-					] )
-				);
-			}
-
-			return $currentTrxInfo['lag'];
-		}
-
 		$ago = $this->fetchSecondsSinceHeartbeat( $conn );
-		if ( $ago !== null ) {
-			return max( $ago, 0.0 );
+		if ( $ago === false ) {
+			$this->logger->error(
+				"Unable to find pt-heartbeat row for {db_server}",
+				$this->getLogContext( $conn, [
+					'method' => __METHOD__
+				] )
+			);
+			return false;
 		}
 
-		$this->logger->error(
-			"Unable to find pt-heartbeat row for {db_server}",
-			$this->getLogContext( $conn, [
-				'method' => __METHOD__
-			] )
-		);
-
-		return false;
+		return max( $ago, 0.0 );
 	}
 
 	/**
 	 * @param IDatabase $conn To make queries
-	 * @return float|null Elapsed seconds since the newest beat or null if none was found
+	 * @return float|false Elapsed seconds since the newest beat, or false if not found
 	 * @see https://www.percona.com/doc/percona-toolkit/2.1/pt-heartbeat.html
 	 */
 	protected function fetchSecondsSinceHeartbeat( IDatabase $conn ) {
@@ -156,10 +136,23 @@ class MysqlReplicationReporter extends ReplicationReporter {
 			$this->lagDetectionOptions['conds'] ?? [ 'server_id != @@server_id' ],
 			ISQLPlatform::LIST_AND
 		);
-		// User mysql server time so that query time and trip time are not counted.
-		// Use ORDER BY for channel based queries since that field might not be UNIQUE.
+
+		// This is mainly for LoadBalancer::getLagTimes() to compute and cache lag data to inform
+		// LoadBalancer::getRandomNonLagged(). That uses a temporary DBO_GAUGE connection
+		// without default transaction (LoadBalancer::reallyOpenConnection), which means the
+		// query is not subject to a REPEATABLE-READ snapshot, and thus it is safe to compare
+		// the stored timestamp to the mysql server time. We prefer computing it this way,
+		// so that roundtrip time is not counted, and so that differences between webserver
+		// and db server clocks do not affect our measurement.
+		//
+		// Code outside Rdbms must only call IDatabase::getLag() on "auto-commit" connections.
+		if ( !$conn->getFlag( IDatabase::DBO_GAUGE ) && $conn->trxLevel() ) {
+			return false;
+		}
 		$query = new Query(
+			// Caller getLagFromPtHeartbeat clamps to zero in case of bugs
 			"SELECT TIMESTAMPDIFF(MICROSECOND,ts,UTC_TIMESTAMP(6)) AS us_ago " .
+			// Use ORDER BY for channel based queries since that field might not be UNIQUE.
 			"FROM heartbeat.heartbeat WHERE $where ORDER BY ts DESC LIMIT 1",
 			ISQLPlatform::QUERY_SILENCE_ERRORS | ISQLPlatform::QUERY_IGNORE_DBO_TRX | ISQLPlatform::QUERY_CHANGE_NONE,
 			'SELECT',
@@ -169,8 +162,7 @@ class MysqlReplicationReporter extends ReplicationReporter {
 		);
 		$res = $conn->query( $query, __METHOD__ );
 		$row = $res ? $res->fetchObject() : false;
-
-		return $row ? ( $row->us_ago / 1e6 ) : null;
+		return $row ? ( $row->us_ago / 1e6 ) : false;
 	}
 
 	/**
