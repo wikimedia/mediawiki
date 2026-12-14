@@ -928,6 +928,7 @@ class SpecialPageFactory {
 			'class' => SpecialRandomInCategory::class,
 			'services' => [
 				'ConnectionProvider',
+				'SearchEngineFactory',
 			]
 		],
 		'Randomredirect' => [

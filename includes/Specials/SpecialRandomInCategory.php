@@ -9,6 +9,7 @@ namespace MediaWiki\Specials;
 use BadMethodCallException;
 use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
 use MediaWiki\HTMLForm\HTMLForm;
+use MediaWiki\Search\SearchEngineFactory;
 use MediaWiki\SpecialPage\FormSpecialPage;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
@@ -56,6 +57,7 @@ class SpecialRandomInCategory extends FormSpecialPage {
 
 	public function __construct(
 		private readonly IConnectionProvider $dbProvider,
+		private readonly SearchEngineFactory $searchEngineFactory,
 	) {
 		parent::__construct( 'RandomInCategory' );
 	}
@@ -279,6 +281,22 @@ class SpecialRandomInCategory extends FormSpecialPage {
 	 */
 	private function selectRandomPageFromDB( $rand, $offset, $up, $fname ) {
 		return $this->getQueryBuilder( $rand, $offset, $up )->caller( $fname )->fetchRow();
+	}
+
+	/** @inheritDoc */
+	public function prefixSearchSubpages( $search, $limit, $offset ) {
+		$title = Title::newFromText( $search, NS_CATEGORY );
+		if ( !$title || $title->getNamespace() !== NS_CATEGORY ) {
+			return [];
+		}
+		$searchEngine = $this->searchEngineFactory->create();
+		$searchEngine->setLimitOffset( $limit, $offset );
+		$searchEngine->setNamespaces( [ NS_CATEGORY ] );
+		// The form field takes the category name without the namespace prefix
+		return array_map(
+			static fn ( Title $t ) => $t->getText(),
+			$searchEngine->defaultPrefixSearch( $search )
+		);
 	}
 
 	/** @inheritDoc */
