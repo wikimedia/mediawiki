@@ -284,11 +284,15 @@ module.exports = exports = defineStore( 'block', () => {
 	} );
 	/**
 	 * Controls visibility of the 'Defer block' checkbox. True when the user has the
-	 * deferredblock right and multiblocks are enabled (this is passed from PHP).
+	 * deferredblock right and multiblocks are enabled (this is passed from PHP),
+	 * and the target is not an IP address or range.
 	 *
-	 * @type {boolean}
+	 * @type {ComputedRef<boolean>}
 	 */
-	const deferredVisible = !!mw.config.get( 'blockDeferredVisible' );
+	const deferredVisible = computed(
+		() => !!mw.config.get( 'blockDeferredVisible' ) &&
+			!mw.util.isIPAddress( targetUser.value, true )
+	);
 	/**
 	 * Whether the 'Defer block' checkbox is disabled. A block that is already
 	 * in effect cannot be deferred.
@@ -554,7 +558,7 @@ module.exports = exports = defineStore( 'block', () => {
 			params.hidename = 1;
 		}
 
-		if ( deferredVisible && deferred.value ) {
+		if ( deferredVisible.value && deferred.value ) {
 			params.deferred = 1;
 		}
 

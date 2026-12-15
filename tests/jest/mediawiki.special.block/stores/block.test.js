@@ -171,6 +171,18 @@ describe( 'Block API', () => {
 		expect( spy ).toHaveBeenLastCalledWith( expect.not.objectContaining( { deferred: 1 } ) );
 	} );
 
+	it( 'should not pass the deferred param when the target is an IP address or range', () => {
+		mockMwConfigGet( { blockDeferredVisible: true } );
+		const store = useBlockStore();
+		const spy = jest.spyOn( mw.Api.prototype, 'postWithEditToken' );
+		mw.util.isIPAddress.mockReturnValue( true );
+		store.targetUser = '192.0.2.34';
+		store.deferred = true;
+		expect( store.deferredVisible ).toStrictEqual( false );
+		store.doBlock();
+		expect( spy ).toHaveBeenLastCalledWith( expect.not.objectContaining( { deferred: 1 } ) );
+	} );
+
 	it( 'should disable the deferred option only when editing a block that is in effect', () => {
 		mockMwConfigGet( { blockDeferredVisible: true } );
 		const store = useBlockStore();
@@ -358,4 +370,5 @@ describe( 'Block API', () => {
 
 afterEach( () => {
 	jest.clearAllMocks();
+	mw.util.isIPAddress.mockReset();
 } );

@@ -2789,6 +2789,7 @@
 	"ipb_already_blocked": "{{Identical|$1 is already blocked}}",
 	"ipb-deferred-already-blocked": "Error message shown when trying to change a block that is already being enforced into a deferred block.\n\nParameters:\n* $1 - the target of the block",
 	"ipb-deferred-multiblocks-disabled": "Error message shown when trying to place a deferred block on a wiki where users can have only one block ($wgEnableMultiBlocks is false).",
+	"ipb-deferred-ip": "Error message shown when trying to place a deferred block on an IP address or an IP range.\n\nSee also:\n* {{msg-mw|ipb-deferred}}",
 	"ipb-needreblock": "Used in [[Special:Block]].\n* $1 - target username, can be used for GENDER support",
 	"ipb-otherblocks-header": "[[File:Special.Block with other blocks from GlobalBlocking and TorBlocks.png|thumb|Example]]\nUsed on [[Special:Block]] as header for other blocks, i.e. from GlobalBlocking or TorBlocks\n\nParameters:\n* $1 - number of blocks\nSee also:\n* {{msg-mw|Ipblocklist-otherblocks}}",
 	"unblock-hideuser": "{{doc-singularthey}}",

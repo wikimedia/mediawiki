@@ -238,6 +238,26 @@ class BlockUserTest extends MediaWikiIntegrationTestCase {
 		$this->assertStatusError( 'ipb-deferred-multiblocks-disabled', $status );
 	}
 
+	public static function provideDeferredBlockOnIpTarget(): array {
+		return [
+			'IP address' => [ '1.2.3.4' ],
+			'IP range' => [ '1.2.3.0/24' ],
+		];
+	}
+
+	/** @dataProvider provideDeferredBlockOnIpTarget */
+	public function testDeferredBlockOnIpTarget( string $target ): void {
+		$status = $this->blockUserFactory->newBlockUser(
+			$target,
+			$this->performer,
+			'infinity',
+			'test block',
+			[ 'isDeferred' => true ]
+		)->placeBlock();
+		$this->assertStatusError( 'ipb-deferred-ip', $status );
+		$this->assertNoLogEntries( 'deferredblock' );
+	}
+
 	public static function provideUpdateBlockLogout(): array {
 		return [
 			'Deferred block becomes enforced' => [

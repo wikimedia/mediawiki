@@ -2503,6 +2503,7 @@
 	"ipb_already_blocked": "\"$1\" is already blocked.",
 	"ipb-deferred-already-blocked": "The block on \"$1\" is already in effect, so it cannot be deferred.",
 	"ipb-deferred-multiblocks-disabled": "Deferred blocks cannot be used on this wiki, because users cannot have more than one block.",
+	"ipb-deferred-ip": "Deferred blocks can only be placed on user accounts, not on IP addresses or IP ranges.",
 	"ipb-needreblock": "$1 is already blocked. Do you want to change the settings?",
 	"ipb-otherblocks-header": "Other {{PLURAL:$1|block|blocks}}",
 	"unblock-hideuser": "You cannot unblock this user, as their username has been hidden.",

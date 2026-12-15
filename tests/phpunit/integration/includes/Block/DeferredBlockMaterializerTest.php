@@ -140,13 +140,6 @@ class DeferredBlockMaterializerTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [], $this->getLogRows( 'deferredblock', 'materialize' ) );
 	}
 
-	public function testNotMaterializedForIP(): void {
-		$block = $this->placeDeferredBlock( 'infinity', [], [], '127.0.0.5' );
-
-		$this->assertFalse( $this->getMaterializer()->materialize( $block ) );
-		$this->assertTrue( $this->isDeferred( $block ) );
-	}
-
 	public function testLogDoesNotRevealOtherDeferredBlocks(): void {
 		$page = $this->getExistingTestPage( 'Blocked page' );
 		$partialBlock = $this->placeDeferredBlock( 'infinity', [ 'isPartial' => true ], [

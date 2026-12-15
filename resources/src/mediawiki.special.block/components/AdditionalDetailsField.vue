@@ -68,7 +68,7 @@ const useBlockStore = require( '../stores/block.js' );
  * The 'additional details' (aka 'block options') section contains:
  *  - AutoBlock (if the target is not an IP)
  *  - HideUser (if the user has the hideuser right, and the target is not an IP)
- *  - Deferred (if the user has the deferredblock right)
+ *  - Deferred (if the user has the deferredblock right, and the target is not an IP)
  *  - Watch (if the user is logged in)
  *  - HardBlock (if the target is an IP)
  */
@@ -83,12 +83,12 @@ module.exports = exports = defineComponent( {
 			hideUser,
 			hideUserVisible,
 			deferred,
+			deferredVisible,
 			deferredDisabled,
 			undeferWarningVisible,
 			watchUser,
 			hardBlock
 		} = storeToRefs( store );
-		const deferredVisible = store.deferredVisible;
 		const autoBlockExpiry = mw.config.get( 'blockAutoblockExpiry' ) || '';
 		const autoBlockVisible = computed(
 			() => !mw.util.isIPAddress( store.targetUser, true )

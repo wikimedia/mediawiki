@@ -486,6 +486,12 @@ class BlockUser {
 			return Status::newFatal( 'ipb-deferred-multiblocks-disabled' );
 		}
 
+		// Deferred blocks materialize only for registered users
+		if ( $this->isDeferred && !( $this->target instanceof UserBlockTarget ) ) {
+			$this->logger->debug( 'placeBlock: deferred blocks require a user target' );
+			return Status::newFatal( 'ipb-deferred-ip' );
+		}
+
 		$blockCheckResult = $this->blockPermissionChecker->checkBlockPermissions( $this->target );
 		if ( $blockCheckResult !== true ) {
 			$this->logger->debug( 'placeBlock: checkBlockPermissions failed' );

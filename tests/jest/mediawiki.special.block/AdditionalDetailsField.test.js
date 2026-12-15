@@ -7,6 +7,10 @@ const AdditionalDetailsField = require( '../../../resources/src/mediawiki.specia
 const useBlockStore = require( '../../../resources/src/mediawiki.special.block/stores/block.js' );
 
 describe( 'AdditionalDetailsField', () => {
+	afterEach( () => {
+		mw.util.isIPAddress.mockReset();
+	} );
+
 	it( 'should set hardBlockVisible when blocking an IP address', () => {
 		mockMwConfigGet();
 		const wrapper = shallowMount( AdditionalDetailsField, {
@@ -35,6 +39,21 @@ describe( 'AdditionalDetailsField', () => {
 			global: { plugins: [ createTestingPinia( { stubActions: false } ) ] }
 		} );
 		expect( wrapper.vm.deferredVisible ).toStrictEqual( true );
+	} );
+
+	it( 'should not show the deferred block option when blocking an IP address or range', () => {
+		mockMwConfigGet( { blockDeferredVisible: true } );
+		const wrapper = shallowMount( AdditionalDetailsField, {
+			global: { plugins: [ createTestingPinia( { stubActions: false } ) ] }
+		} );
+		const store = useBlockStore();
+		mw.util.isIPAddress.mockReturnValue( false );
+		store.targetUser = 'ExampleUser';
+		expect( wrapper.vm.deferredVisible ).toStrictEqual( true );
+
+		mw.util.isIPAddress.mockReturnValue( true );
+		store.targetUser = '192.0.2.0/24';
+		expect( wrapper.vm.deferredVisible ).toStrictEqual( false );
 	} );
 
 	it( 'should disable the deferred block option when editing a block that is in effect', () => {
