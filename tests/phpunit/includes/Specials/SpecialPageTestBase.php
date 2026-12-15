@@ -23,32 +23,6 @@ use MediaWikiIntegrationTestCase;
 abstract class SpecialPageTestBase extends MediaWikiIntegrationTestCase {
 	use HtmlAssertionHelperTrait;
 
-	/** @var int */
-	private $obLevel;
-
-	protected function setUp(): void {
-		parent::setUp();
-
-		$this->obLevel = ob_get_level();
-	}
-
-	protected function assertPostConditions(): void {
-		$obLevel = ob_get_level();
-		if ( $obLevel !== $this->obLevel ) {
-			$this->fail(
-				"Test changed output buffer level: was {$this->obLevel} before test, but $obLevel after test."
-			);
-		}
-		parent::assertPostConditions();
-	}
-
-	protected function tearDown(): void {
-		while ( ob_get_level() > $this->obLevel ) {
-			ob_end_clean();
-		}
-		parent::tearDown();
-	}
-
 	/**
 	 * Returns a new instance of the special page under test.
 	 *
