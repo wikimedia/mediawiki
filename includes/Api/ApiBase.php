@@ -1098,14 +1098,7 @@ abstract class ApiBase extends ContextSource {
 			// In order to allow client code to choose the correct method (GET or POST) depending *only*
 			// on mustBePosted(), make sure that the module requires posting if any of its potential
 			// parameters require posting.
-
-			// TODO: Uncomment this
-			// throw new LogicException( 'mustBePosted() must be true when using requirePostedParameters()' );
-
-			// This seems to already be the case in all modules in practice, but deprecate it first just
-			// in case.
-			wfDeprecatedMsg( 'mustBePosted() must be true when using requirePostedParameters()',
-				'1.42' );
+			throw new LogicException( 'mustBePosted() must be true when using requirePostedParameters()' );
 		}
 
 		// Skip if $wgDebugAPI is set, or if we're in internal mode

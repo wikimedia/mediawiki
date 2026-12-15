@@ -345,6 +345,8 @@ For notes on 1.47.x and older releases, see HISTORY.
 * The mediawiki.ui.icon module, deprecated in 1.41 and unused, was removed.
 * The EDIT_DEFER_UPDATES constant, deprecated since 1.27, has been removed.
   Updates are always deferred; drop the flag.
+* API modules using ApiBase::requirePostedParameters() must also override
+  mustBePosted() to return true.
 * …
 
 === Deprecations in 1.48 ===
