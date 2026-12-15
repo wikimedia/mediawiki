@@ -65,6 +65,11 @@ class SpecialWhatLinksHere extends FormSpecialPage {
 		return true;
 	}
 
+	/** @inheritDoc */
+	public function canHaveLanguageLinks(): bool {
+		return false;
+	}
+
 	/**
 	 * Get a better-looking target title from the subpage syntax.
 	 * @param string|null $par

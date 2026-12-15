@@ -121,6 +121,11 @@ class SpecialMovePage extends UnlistedSpecialPage {
 	}
 
 	/** @inheritDoc */
+	public function canHaveLanguageLinks(): bool {
+		return false;
+	}
+
+	/** @inheritDoc */
 	public function execute( $par ) {
 		$this->useTransactionalTimeLimit();
 		$this->checkReadOnly();
