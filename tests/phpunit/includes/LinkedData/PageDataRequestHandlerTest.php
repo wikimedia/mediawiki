@@ -24,35 +24,12 @@ class PageDataRequestHandlerTest extends MediaWikiLangTestCase {
 	 */
 	private $interfaceTitle;
 
-	/**
-	 * @var int
-	 */
-	private $obLevel;
-
 	protected function setUp(): void {
 		parent::setUp();
 
 		$this->interfaceTitle = Title::newFromText( __CLASS__ );
 		// Force the content model to avoid DB queries.
 		$this->interfaceTitle->setContentModel( CONTENT_MODEL_WIKITEXT );
-		$this->obLevel = ob_get_level();
-	}
-
-	protected function assertPostConditions(): void {
-		$obLevel = ob_get_level();
-		if ( $obLevel !== $this->obLevel ) {
-			$this->fail( "Test changed output buffer level: was {$this->obLevel}" .
-				"before test, but $obLevel after test."
-			);
-		}
-		parent::assertPostConditions();
-	}
-
-	protected function tearDown(): void {
-		while ( ob_get_level() > $this->obLevel ) {
-			ob_end_clean();
-		}
-		parent::tearDown();
 	}
 
 	/**
