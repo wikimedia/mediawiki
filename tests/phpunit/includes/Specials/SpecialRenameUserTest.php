@@ -1,6 +1,7 @@
 <?php
 namespace MediaWiki\Tests\Specials;
 
+use MediaWiki\Block\Restriction\NamespaceRestriction;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Exception\UserBlockedError;
 use MediaWiki\Request\FauxRequest;
@@ -146,6 +147,41 @@ class SpecialRenameUserTest extends SpecialPageTestBase {
 
 		$this->executeRename( $performer, false );
 		$this->assertTrue( $this->isDeferred( $block ) );
+	}
+
+	public static function providePartialBlock(): array {
+		return [
+			'active partial block' => [
+				'isDeferred' => false,
+			],
+			'deferred partial block' => [
+				'isDeferred' => true,
+			],
+		];
+	}
+
+	/**
+	 * @dataProvider providePartialBlock
+	 */
+	public function testPartialBlockDoesNotPreventRename( bool $isDeferred ) {
+		$this->enableDeferredBlocks();
+		$this->setGroupPermissions( 'user', 'renameuser', true );
+		$performer = $this->getTestUser()->getUser();
+		RequestContext::getMain()->setUser( $performer );
+		$block = $this->placeTestBlock(
+			$performer,
+			$this->getTestSysop()->getUser(),
+			[ 'isDeferred' => $isDeferred ],
+			[ new NamespaceRestriction( 0, NS_MAIN ) ]
+		);
+
+		$newName = 'SpecialRenameUserTest new name';
+		$this->executeRename( $performer, true, null, $newName );
+
+		$this->assertTrue(
+			$this->getServiceContainer()->getUserFactory()->newFromName( $newName )->isRegistered()
+		);
+		$this->assertSame( $isDeferred, $this->isDeferred( $block ) );
 	}
 
 	private function executeRename(
