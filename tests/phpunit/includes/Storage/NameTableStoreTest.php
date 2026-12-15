@@ -6,7 +6,6 @@ use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Storage\NameTableAccessException;
 use MediaWiki\Storage\NameTableStore;
 use MediaWikiIntegrationTestCase;
-use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\NullLogger;
 use Wikimedia\ObjectCache\BagOStuff;
 use Wikimedia\ObjectCache\EmptyBagOStuff;
@@ -55,51 +54,38 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		return $mock;
 	}
 
-	/**
-	 * @param int $insertCalls
-	 * @param int $selectCalls
-	 * @param int $selectFieldCalls
-	 *
-	 * @return MockObject&IDatabase
-	 */
-	private function getProxyDb( $insertCalls, $selectCalls, $selectFieldCalls ) {
-		$proxiedMethods = [
-			'select' => $selectCalls,
-			'insert' => $insertCalls,
-			'selectField' => $selectFieldCalls,
-			'affectedRows' => null,
-			'insertId' => null,
-			'onTransactionPreCommitOrIdle' => null,
-			'doAtomicSection' => null,
-			'begin' => null,
-			'rollback' => null,
-			'commit' => null,
-		];
-		$mock = $this->createMock( IDatabase::class );
-		foreach ( $proxiedMethods as $method => $count ) {
-			$mock->expects( is_int( $count ) ? $this->exactly( $count ) : $this->any() )
-				->method( $method )
-				->willReturnCallback( function ( ...$args ) use ( $method ) {
-					return $this->getDb()->$method( ...$args );
-				} );
-		}
-		$mock->method( 'newSelectQueryBuilder' )->willReturnCallback( static fn () => new SelectQueryBuilder( $mock ) );
-		$mock->method( 'newInsertQueryBuilder' )->willReturnCallback( static fn () => new InsertQueryBuilder( $mock ) );
-		return $mock;
-	}
-
 	private function getNameTableSqlStore(
 		BagOStuff $cacheBag,
-		$insertCalls,
-		$selectCalls,
-		$selectFieldCalls,
+		int $insertCalls,
+		int $selectCalls,
 		$normalizationCallback = null,
 		$insertCallback = null
 	) {
+		$db = $this->createMock( IDatabase::class );
+		$db->expects( $this->exactly( $insertCalls ) )
+			->method( 'insert' )
+			->willReturnCallback( $this->getDb()->insert( ... ) );
+		$db->expects( $this->exactly( $selectCalls ) )
+			->method( 'select' )
+			->willReturnCallback( $this->getDb()->select( ... ) );
+		$db->expects( $this->never() )->method( 'selectField' );
+		$db->method( 'newSelectQueryBuilder' )->willReturnCallback( static fn () => new SelectQueryBuilder( $db ) );
+		$db->method( 'newInsertQueryBuilder' )->willReturnCallback( static fn () => new InsertQueryBuilder( $db ) );
+		foreach ( [
+			'affectedRows',
+			'onTransactionPreCommitOrIdle',
+			'doAtomicSection',
+			'begin',
+			'rollback',
+			'commit',
+		] as $method ) {
+			$db->expects( $this->any() )
+				->method( $method )
+				->willReturnCallback( $this->getDb()->$method( ... ) );
+		}
+
 		return new NameTableStore(
-			$this->getMockLoadBalancer(
-				$this->getProxyDb( $insertCalls, $selectCalls, $selectFieldCalls )
-			),
+			$this->getMockLoadBalancer( $db ),
 			$this->getHashWANObjectCache( $cacheBag ),
 			new NullLogger(),
 			'slot_roles', 'role_id', 'role_name',
@@ -152,7 +138,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$expectedId
 	) {
 		$this->populateTable( $existingValues );
-		$store = $this->getNameTableSqlStore( $cacheBag, (int)$needsInsert, $selectCalls, 0 );
+		$store = $this->getNameTableSqlStore( $cacheBag, (int)$needsInsert, $selectCalls );
 
 		// Some names will not initially exist
 		try {
@@ -195,7 +181,6 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 			new EmptyBagOStuff(),
 			1,
 			2,
-			0,
 			$normalizationCallback
 		);
 		$acquiredId = $store->acquireId( $nameIn );
@@ -216,7 +201,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$now = microtime( true );
 		$cacheBag->setMockTime( $now );
 		// Check for operations to in-memory cache (IMC) and persistent cache (PC)
-		$store = $this->getNameTableSqlStore( $cacheBag, $insertCalls, $selectCalls, 0 );
+		$store = $this->getNameTableSqlStore( $cacheBag, $insertCalls, $selectCalls );
 
 		// Get 1 ID and make sure getName returns correctly
 		$fooId = $store->acquireId( 'foo' ); // regen PC, set IMC, update IMC, tombstone PC
@@ -244,7 +229,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testGetName_masterFallback() {
-		$store = $this->getNameTableSqlStore( new EmptyBagOStuff(), 1, 3, 0 );
+		$store = $this->getNameTableSqlStore( new EmptyBagOStuff(), 1, 3 );
 
 		// Insert a new name
 		$fooId = $store->acquireId( 'foo' );
@@ -258,14 +243,14 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 
 	public function testGetMap_empty() {
 		$this->populateTable( [] );
-		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 1, 0 );
+		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 1 );
 		$table = $store->getMap();
 		$this->assertSame( [], $table );
 	}
 
 	public function testGetMap_twoValues() {
 		$this->populateTable( [ 'foo', 'bar' ] );
-		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 1, 0 );
+		$store = $this->getNameTableSqlStore( new HashBagOStuff(), 0, 1 );
 
 		// We have an in-class process cache, so 2 calls should only result in 1 db read
 		$store->getMap();
@@ -279,9 +264,9 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 
 	public function testCacheRaceCondition() {
 		$bagA = new HashBagOStuff();
-		$store1 = $this->getNameTableSqlStore( $bagA, 1, 2, 0 );
-		$store2 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
-		$store3 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
+		$store1 = $this->getNameTableSqlStore( $bagA, 1, 2 );
+		$store2 = $this->getNameTableSqlStore( $bagA, 1, 1 );
+		$store3 = $this->getNameTableSqlStore( $bagA, 1, 1 );
 
 		// Cache the current table in the instances we will use
 		// This simulates multiple requests running simultaneously
@@ -290,7 +275,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$store3->getMap();
 
 		$bagB = new HashBagOStuff();
-		$store5 = $this->getNameTableSqlStore( $bagB, 0, 2, 0 );
+		$store5 = $this->getNameTableSqlStore( $bagB, 0, 2 );
 		$store5->getMap();
 
 		// Store 2 separate names using different instances
@@ -310,7 +295,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		//
 		// Note: before there was a race condition here where acquireId( 'bar' ) would update the
 		//       cache with data missing the 'foo' key that it was not aware of
-		$store4 = $this->getNameTableSqlStore( $bagA, 0, 1, 0 );
+		$store4 = $this->getNameTableSqlStore( $bagA, 0, 1 );
 		$this->assertSame( $fooId, $store4->getId( 'foo' ) );
 		$this->assertSame( $barId, $store4->getId( 'bar' ) );
 
@@ -334,7 +319,6 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 			new EmptyBagOStuff(),
 			1,
 			2,
-			0,
 			null,
 			static function ( $insertFields ) {
 				$insertFields['role_id'] = 7251;
@@ -347,7 +331,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 	public function testGetName_staleCacheDuringRegeneration() {
 		$this->populateTable( [ 'foo' ] );
 		$wanHashBag = new HashBagOStuff();
-		$store = $this->getNameTableSqlStore( $wanHashBag, 0, 1, 0 );
+		$store = $this->getNameTableSqlStore( $wanHashBag, 0, 1 );
 		$storeWrapper = TestingAccessWrapper::newFromObject( $store );
 		$cacheKey = $storeWrapper->getCacheKey();
 		$wanCache = TestingAccessWrapper::newFromObject( $storeWrapper->cache );

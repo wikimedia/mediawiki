@@ -105,7 +105,8 @@ class NameTableStore {
 	}
 
 	/**
-	 * Acquire the id of the given name.
+	 * Acquire the ID of the given name.
+	 *
 	 * This creates a row in the table if it doesn't already exist.
 	 *
 	 * @param string $name
@@ -116,55 +117,55 @@ class NameTableStore {
 		$name = $this->normalizeName( $name );
 
 		$id = array_search( $name, $this->getTableFromCachesOrReplica(), true );
-		return $id !== false ? $id : $this->store( $name );
+		if ( $id === false ) {
+			return $this->store( $name );
+		}
+
+		return $id;
 	}
 
 	/**
-	 * Get the id of the given name.
-	 * If the name doesn't exist this will throw.
-	 * This should be used in cases where we believe the name already exists or want to check for
-	 * existence.
+	 * Get the ID of the given name.
 	 *
 	 * @param string $name
-	 * @throws NameTableAccessException The name does not exist
-	 * @return int Id
+	 * @throws NameTableAccessException The name does not exist in the cache or replica DB.
+	 * @return int ID
 	 */
 	public function getId( string $name ) {
 		$name = $this->normalizeName( $name );
 
-		$table = $this->getTableFromCachesOrReplica();
-		$searchResult = array_search( $name, $table, true );
-		if ( $searchResult !== false ) {
-			return $searchResult;
+		$id = array_search( $name, $this->getTableFromCachesOrReplica(), true );
+		if ( $id === false ) {
+			throw NameTableAccessException::newFromDetails( $this->table, 'name', $name );
 		}
 
-		throw NameTableAccessException::newFromDetails( $this->table, 'name', $name );
+		return $id;
 	}
 
 	/**
-	 * Get the name of the given id.
-	 * If the id doesn't exist, this will throw.
-	 * This should be used in cases where we believe the id already exists.
+	 * Get the name of the given ID.
 	 *
-	 * Note: Calls to this method will result in a primary DB select for non existing IDs.
+	 * This must only be called in cases where you know the ID exists.
+	 *
+	 * NOTE: This method will incurr a primary DB query if the ID does not exist in the cache or replica DB.
 	 *
 	 * @param int $id
-	 * @throws NameTableAccessException The id does not exist
+	 * @throws NameTableAccessException The ID does not exist
 	 * @return string name
 	 */
 	public function getName( int $id ) {
-		$table = $this->getTableFromCachesOrReplica();
-		if ( !array_key_exists( $id, $table ) ) {
+		$name = $this->getTableFromCachesOrReplica()[$id] ?? null;
+		if ( $name === null ) {
 			// The ID can be newer than the cache or the replica
 			$this->logger->info( __METHOD__ . " falling back to primary select from {$this->table} with id $id" );
-			$table = $this->loadTableFromPrimary();
+			$name = $this->loadTableFromPrimary()[$id] ?? null;
 		}
 
-		if ( array_key_exists( $id, $table ) ) {
-			return $table[$id];
+		if ( $name === null ) {
+			throw NameTableAccessException::newFromDetails( $this->table, 'id', $id );
 		}
 
-		throw NameTableAccessException::newFromDetails( $this->table, 'id', $id );
+		return $name;
 	}
 
 	/**
