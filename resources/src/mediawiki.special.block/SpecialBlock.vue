@@ -225,7 +225,10 @@ module.exports = exports = defineComponent( {
 	setup() {
 		const store = useBlockStore();
 		const blockShowSuppressLog = mw.config.get( 'blockShowSuppressLog' ) || false;
-		const blockShowDeferredLog = mw.config.get( 'blockShowDeferredLog' ) || false;
+		const blockShowDeferredLog = computed(
+			() => !!mw.config.get( 'blockShowDeferredLog' ) &&
+				!mw.util.isIPAddress( store.targetUser, true )
+		);
 		const canDeleteLogEntry = mw.config.get( 'blockCanDeleteLogEntry' ) || false;
 		const {
 			alreadyBlocked,

@@ -455,6 +455,28 @@ describe( 'SpecialBlock', () => {
 			.toStrictEqual( 'block-user-no-active-range-blocks' );
 	} );
 
+	it( 'should show the deferred block log only when the target is not an IP address or range', async () => {
+		const deferredLogMock = {
+			params: { list: 'logevents', letype: 'deferredblock' },
+			response: { query: { logevents: [] } }
+		};
+		mw.util.isIPAddress = jest.fn().mockReturnValue( false );
+		wrapper = getSpecialBlock(
+			{ blockTargetUser: 'ExampleUser', blockTargetExists: true, blockShowDeferredLog: true },
+			[ deferredLogMock ]
+		);
+		await flushPromises();
+		expect( wrapper.find( '.mw-block-log__type-deferredblock' ).exists() ).toBeTruthy();
+
+		mw.util.isIPAddress = jest.fn().mockReturnValue( true );
+		wrapper = getSpecialBlock(
+			{ blockTargetUser: '192.168.0.1', blockTargetExists: true, blockShowDeferredLog: true },
+			[ deferredLogMock ]
+		);
+		await flushPromises();
+		expect( wrapper.find( '.mw-block-log__type-deferredblock' ).exists() ).toBeFalsy();
+	} );
+
 	it( 'should show "add block" form for an IP with range blocks and no active blocks', async () => {
 		mw.util.isIPAddress = jest.fn().mockReturnValue( true );
 		wrapper = getSpecialBlock( { blockTargetUser: '192.1.1.1', blockTargetExists: true, blockEnableMultblocks: false } );
