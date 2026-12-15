@@ -441,6 +441,62 @@ class SpecialSearchTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
+	public static function provideSearchIdHeader() {
+		return [
+			'search id is provided' => [ 'a-search-id' ],
+			'no search id' => [ null ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideSearchIdHeader
+	 * @covers \MediaWiki\Specials\SpecialSearch::showResults
+	 */
+	public function testSearchIdHeader( ?string $searchId ) {
+		$results = new SpecialSearchTestMockResultSet( null, null,
+			[ SearchResult::newFromTitle( Title::newMainPage() ) ] );
+		$mockSearchEngine = $this->getMockBuilder( SearchEngine::class )
+			->onlyMethods( [ 'searchText' ] )
+			->getMock();
+		$mockSearchEngine->setHookContainer( $this->getServiceContainer()->getHookContainer() );
+		$mockSearchEngine->method( 'searchText' )
+			->willReturnCallback( static function () use ( $mockSearchEngine, $searchId, $results ) {
+				// The backend sets the search id while it runs the search.
+				$mockSearchEngine->setFeatureData( SearchEngine::SEARCH_ID, $searchId );
+				return $results;
+			} );
+
+		$services = $this->getServiceContainer();
+		$search = $this->getMockBuilder( SpecialSearch::class )
+			->setConstructorArgs( [
+				$services->getSearchEngineConfig(),
+				$services->getSearchEngineFactory(),
+				$services->getNamespaceInfo(),
+				$services->getContentHandlerFactory(),
+				$services->getInterwikiLookup(),
+				$services->getReadOnlyMode(),
+				$services->getUserOptionsManager(),
+				$services->getLanguageConverterFactory(),
+				$services->getRepoGroup(),
+				$services->getSearchResultThumbnailProvider(),
+				$services->getTitleMatcher()
+			] )
+			->onlyMethods( [ 'getSearchEngine' ] )
+			->getMock();
+		$search->method( 'getSearchEngine' )
+			->willReturn( $mockSearchEngine );
+
+		$context = new RequestContext();
+		$context->setRequest( new FauxRequest() );
+		$context->setTitle( Title::makeTitle( NS_SPECIAL, 'Search' ) );
+		$context->setLanguage( 'en' );
+		$search->setContext( $context );
+		$search->load();
+		$search->showResults( 'this is a fake search' );
+
+		$this->assertSame( $searchId, $context->getRequest()->response()->getHeader( 'X-Search-ID' ) );
+	}
+
 	protected function mockSearchEngine( SpecialSearchTestMockResultSet $results ) {
 		$mock = $this->getMockBuilder( SearchEngine::class )
 			->onlyMethods( [ 'searchText' ] )

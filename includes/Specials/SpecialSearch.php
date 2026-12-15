@@ -396,6 +396,12 @@ class SpecialSearch extends SpecialPage {
 			$engine->augmentSearchResults( $textMatches );
 		}
 
+		$searchId = $engine->getFeatureData( SearchEngine::SEARCH_ID );
+		if ( $searchId ) {
+			// if the search backend provides a search id propagate it via headers.
+			$this->getRequest()->response()->header( 'X-Search-ID: ' . $searchId );
+		}
+
 		$this->getHookRunner()->onSpecialSearchResults( $term, $titleMatches, $textMatches );
 
 		// Get number of results
