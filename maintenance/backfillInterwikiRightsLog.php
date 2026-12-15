@@ -256,16 +256,16 @@ class BackfillInterwikiRightsLog extends Maintenance {
 	}
 
 	/**
-	 * Search for renames affecting the specified users
+	 * Search for renames affecting the specified users. Accepts and returns usernames in the text form (with spaces)
 	 * @param list<string> $originalUserNames The users to resolve the renames for
-	 * @return array<string,list<array{0:string,1:string}>> For each original name, a list of new names, keyed by
+	 * @return array<string,array<int,string>> For each original name, a map of new names, keyed by
 	 *   and ordered by the rename timestamp
 	 */
 	private function getRenames( array $originalUserNames ): array {
 		$renames = [];
 		$dbr = $this->getReplicaDB();
 
-		// Convert usernames to the title form (with underscores). Use space form only in output
+		// Convert usernames to the title form (with underscores) for query
 		$originalUserNames = array_map( static fn ( $name ) => strtr( $name, ' ', '_' ), $originalUserNames );
 
 		while ( $originalUserNames ) {
@@ -284,20 +284,20 @@ class BackfillInterwikiRightsLog extends Maintenance {
 			foreach ( $renameLogs as $renameLog ) {
 				$log = DatabaseLogEntry::newFromRow( $renameLog );
 
-				$oldName = $log->getTarget()->getDBkey();
+				$oldName = $log->getTarget()->getText();
 				$timestamp = $log->getTimestamp();
 				$params = $log->getParameters();
-				$newName = strtr( $params['5::newuser'] ?? $params[0] ?? '', ' ', '_' );
+				$newName = $params['5::newuser'] ?? $params[0] ?? '';
 
 				if ( $newName === '' ) {
 					// Invalid log entry, ignore
 					continue;
 				}
 
-				$renames[$oldName][$timestamp] = strtr( $newName, '_', ' ' );
+				$renames[$oldName][$timestamp] = $newName;
 				if ( !array_key_exists( $newName, $renames ) ) {
 					// Follow up on the next renames affecting the same user
-					$originalUserNames[] = $newName;
+					$originalUserNames[] = strtr( $newName, ' ', '_' );
 				}
 			}
 		}

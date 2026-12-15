@@ -94,20 +94,20 @@ class BackfillInterwikiRightsLogTest extends MaintenanceBaseTestCase {
 	public function testFollowsRenames() {
 		$this->insertRightsLogs();
 
-		// Target1 -> Target1b
+		// Target1 -> Target 1b
 		$renameLog1 = new ManualLogEntry( 'renameuser', 'renameuser' );
 		$renameLog1->setTimestamp( '20200102000000' );
 		$renameLog1->setPerformer( new UserIdentityValue( 100, 'Renamer' ) );
 		$renameLog1->setTarget( new PageIdentityValue( 0, NS_USER, 'Target1', false ) );
-		$renameLog1->setParameters( [ '5::newuser' => 'Target1b' ] );
+		$renameLog1->setParameters( [ '5::newuser' => 'Target 1b' ] );
 		$renameLog1->insert();
 
-		// Target1b -> Target1c
+		// Target 1b -> Target 1c
 		$renameLog2 = new ManualLogEntry( 'renameuser', 'renameuser' );
 		$renameLog2->setTimestamp( '20200103000000' );
 		$renameLog2->setPerformer( new UserIdentityValue( 100, 'Renamer' ) );
-		$renameLog2->setTarget( new PageIdentityValue( 0, NS_USER, 'Target1b', false ) );
-		$renameLog2->setParameters( [ '5::newuser' => 'Target1c' ] );
+		$renameLog2->setTarget( new PageIdentityValue( 0, NS_USER, 'Target_1b', false ) );
+		$renameLog2->setParameters( [ '5::newuser' => 'Target 1c' ] );
 		$renameLog2->insert();
 
 		// Target1 -> TargetX (but happens before original rights log, so should be ignored)
@@ -136,7 +136,7 @@ class BackfillInterwikiRightsLogTest extends MaintenanceBaseTestCase {
 
 		$this->assertSame( 'rights', $addedLog->getType() );
 		$this->assertSame( 'rights', $addedLog->getSubtype() );
-		$this->assertSame( 'Target1c', $addedLog->getTarget()->getText() );
+		$this->assertSame( 'Target 1c', $addedLog->getTarget()->getText() );
 		$this->assertSame( self::REMOTE_WIKI . '>Performer 1', $addedLog->getPerformerIdentity()->getName() );
 		$this->assertSame( [ '4::oldgroups' => [], '5::newgroups' => [ 'sysop' ] ], $addedLog->getParameters() );
 		$this->assertSame( '20200101000000', $addedLog->getTimestamp() );
