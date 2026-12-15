@@ -114,6 +114,11 @@
 		&-content {
 			font-size: @font-size-small;
 		}
+
+		// OOUI icons are absolute but don't specify a left, so they'd get centered (T336001)
+		.oo-ui-iconElement-icon {
+			display: block;
+		}
 	}
 
 	.mw-notification-visible {
