@@ -9,7 +9,7 @@ PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
 == MediaWiki 1.43.14 ==
 
-THIS IS NOT A RELEASE YET
+This is a security and maintenance release of the MediaWiki 1.43 branch.
 
 === Changes since 1.43.13 ===
 * Localisation updates.
@@ -23,6 +23,32 @@ THIS IS NOT A RELEASE YET
 * (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
 * (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
 * (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* (T442600, CVE-2026-151279) SECURITY: check animatetransform tag to prevent
+  XSS.
+* (T445053, CVE-2026-151288) SECURITY: Send OutputPage headers for hidden
+  redirects.
+* (T445533, CVE-2026-151292) SECURITY: Do not build the API pretty-print link
+  from the request URL.
+* (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
+  site IDs in $wgConf.
+* (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
+  on Special:Block.
+* (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
+  for tpls in tplargs.
+* (T435212, CVE-2026-151259) SECURITY: Check title-specific upload permission
+  for file redirects.
+* (T442575, CVE-2026-151278) SECURITY: Disallow raw action for other sensitive
+  redirect pages.
+* (T442575, CVE-2026-151278) SECURITY: Add tests for RawAction forbidden
+  &ctype=...
+* (T442797, CVE-2026-151280) SECURITY: DifferenceEngine: Don't reveal if author
+  is the same when it's hidden.
+* (T436399, CVE-2026-151261) SECURITY: EditResultBuilder: Check that reverted
+  edits belong to the same page.
+* (T445510, CVE-2026-151291) SECURITY: SiteConfiguration: Return early from
+  siteFromDB() for unknown wikis.
+* (T442575, T419768, CVE-2026-151278) SECURITY: Don't allow loading unprotected
+  CSS files either.
 
 == MediaWiki 1.43.13 ==
 
