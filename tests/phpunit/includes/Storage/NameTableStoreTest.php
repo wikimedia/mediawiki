@@ -113,25 +113,25 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 	public static function provideGetAndAcquireId() {
 		return [
 			'no wancache, empty table' =>
-				[ new EmptyBagOStuff(), true, 1, [], 'foo', 1 ],
+				[ new EmptyBagOStuff(), true, 2, [], 'foo', 1 ],
 			'no wancache, one matching value' =>
 				[ new EmptyBagOStuff(), false, 1, [ 'foo' ], 'foo', 1 ],
 			'no wancache, one not matching value' =>
-				[ new EmptyBagOStuff(), true, 1, [ 'bar' ], 'foo', 2 ],
+				[ new EmptyBagOStuff(), true, 2, [ 'bar' ], 'foo', 2 ],
 			'no wancache, multiple, one matching value' =>
 				[ new EmptyBagOStuff(), false, 1, [ 'foo', 'bar' ], 'bar', 2 ],
 			'no wancache, multiple, no matching value' =>
-				[ new EmptyBagOStuff(), true, 1, [ 'foo', 'bar' ], 'baz', 3 ],
+				[ new EmptyBagOStuff(), true, 2, [ 'foo', 'bar' ], 'baz', 3 ],
 			'wancache, empty table' =>
-				[ new HashBagOStuff(), true, 1, [], 'foo', 1 ],
+				[ new HashBagOStuff(), true, 2, [], 'foo', 1 ],
 			'wancache, one matching value' =>
 				[ new HashBagOStuff(), false, 1, [ 'foo' ], 'foo', 1 ],
 			'wancache, one not matching value' =>
-				[ new HashBagOStuff(), true, 1, [ 'bar' ], 'foo', 2 ],
+				[ new HashBagOStuff(), true, 2, [ 'bar' ], 'foo', 2 ],
 			'wancache, multiple, one matching value' =>
 				[ new HashBagOStuff(), false, 1, [ 'foo', 'bar' ], 'bar', 2 ],
 			'wancache, multiple, no matching value' =>
-				[ new HashBagOStuff(), true, 1, [ 'foo', 'bar' ], 'baz', 3 ],
+				[ new HashBagOStuff(), true, 2, [ 'foo', 'bar' ], 'baz', 3 ],
 		];
 	}
 
@@ -195,7 +195,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$store = $this->getNameTableSqlStore(
 			new EmptyBagOStuff(),
 			1,
-			1,
+			2,
 			0,
 			$normalizationCallback
 		);
@@ -205,8 +205,8 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 
 	public static function provideGetName() {
 		return [
-			[ new HashBagOStuff(), 3, 2 ],
-			[ new EmptyBagOStuff(), 3, 3 ],
+			[ new HashBagOStuff(), 3, 5 ],
+			[ new EmptyBagOStuff(), 3, 6 ],
 		];
 	}
 
@@ -245,7 +245,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testGetName_masterFallback() {
-		$store = $this->getNameTableSqlStore( new EmptyBagOStuff(), 1, 2, 0 );
+		$store = $this->getNameTableSqlStore( new EmptyBagOStuff(), 1, 3, 0 );
 
 		// Insert a new name
 		$fooId = $store->acquireId( 'foo' );
@@ -280,9 +280,9 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 
 	public function testCacheRaceCondition() {
 		$bagA = new HashBagOStuff();
-		$store1 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
-		$store2 = $this->getNameTableSqlStore( $bagA, 1, 0, 0 );
-		$store3 = $this->getNameTableSqlStore( $bagA, 2, 0, 2 );
+		$store1 = $this->getNameTableSqlStore( $bagA, 1, 2, 0 );
+		$store2 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
+		$store3 = $this->getNameTableSqlStore( $bagA, 1, 1, 0 );
 
 		// Cache the current table in the instances we will use
 		// This simulates multiple requests running simultaneously
@@ -334,7 +334,7 @@ class NameTableStoreTest extends MediaWikiIntegrationTestCase {
 		$store = $this->getNameTableSqlStore(
 			new EmptyBagOStuff(),
 			1,
-			1,
+			2,
 			0,
 			null,
 			static function ( $insertFields ) {
