@@ -6,6 +6,7 @@
 
 namespace MediaWiki\Specials;
 
+use MediaWiki\Block\DeferredBlockMaterializer;
 use MediaWiki\ChangeTags\ChangeTags;
 use MediaWiki\Config\Config;
 use MediaWiki\Content\WikitextContent;
@@ -58,6 +59,7 @@ class SpecialUpload extends SpecialPage {
 	private readonly WatchlistManager $watchlistManager;
 	private readonly WikiPageFactory $wikiPageFactory;
 	private readonly JobQueueGroup $jobQueueGroup;
+	private readonly DeferredBlockMaterializer $deferredBlockMaterializer;
 	private readonly LoggerInterface $log;
 
 	public function __construct(
@@ -71,6 +73,7 @@ class SpecialUpload extends SpecialPage {
 		// This class is extended and therefor fallback to global state - T265300
 		$services = MediaWikiServices::getInstance();
 		$this->jobQueueGroup = $services->getJobQueueGroup();
+		$this->deferredBlockMaterializer = $services->getDeferredBlockMaterializer();
 		$repoGroup ??= $services->getRepoGroup();
 		$this->localRepo = $repoGroup->getLocalRepo();
 		$this->userOptionsLookup = $userOptionsLookup ?? $services->getUserOptionsLookup();
@@ -160,9 +163,7 @@ class SpecialUpload extends SpecialPage {
 		$this->mRequest = $request = $this->getRequest();
 		$this->mSourceType = $request->getVal( 'wpSourceType', 'file' );
 		$this->mUpload = UploadBase::createFromRequest( $request );
-		$this->mUploadClicked = $request->wasPosted()
-			&& ( $request->getCheck( 'wpUpload' )
-				|| $request->getCheck( 'wpUploadIgnoreWarning' ) );
+		$this->mUploadClicked = $this->isUploadClicked( $request );
 
 		// Guess the desired name from the filename if not provided
 		$this->mDesiredDestName = $request->getText( 'wpDestFile' );
@@ -204,6 +205,12 @@ class SpecialUpload extends SpecialPage {
 
 		$this->uploadFormTextTop = '';
 		$this->uploadFormTextAfterSummary = '';
+	}
+
+	private function isUploadClicked( WebRequest $request ): bool {
+		return $request->wasPosted()
+			&& ( $request->getCheck( 'wpUpload' )
+				|| $request->getCheck( 'wpUploadIgnoreWarning' ) );
 	}
 
 	/**
@@ -253,10 +260,15 @@ class SpecialUpload extends SpecialPage {
 		}
 
 		# Check blocks
-		if ( $user->isBlockedFromUpload() ) {
+		$block = $this->deferredBlockMaterializer->getBlockForAction(
+			'upload',
+			$user,
+			null,
+			$this->isUploadClicked( $this->getRequest() )
+		);
+		if ( $block ) {
 			throw new UserBlockedError(
-				// @phan-suppress-next-line PhanTypeMismatchArgumentNullable Block is checked and not null
-				$user->getBlock(),
+				$block,
 				$user,
 				$this->getLanguage(),
 				$this->getRequest()->getIP()
