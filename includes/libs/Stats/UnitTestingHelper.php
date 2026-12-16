@@ -9,10 +9,9 @@ declare( strict_types=1 );
 namespace Wikimedia\Stats;
 
 use InvalidArgumentException;
-use MediaWiki\Logger\LoggerFactory;
 use OutOfBoundsException;
 use OutOfRangeException;
-use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Wikimedia\Stats\Emitters\NullEmitter;
 use Wikimedia\Stats\Formatters\DogStatsdFormatter;
 use Wikimedia\Stats\Metrics\MetricInterface;
@@ -32,19 +31,17 @@ class UnitTestingHelper {
 	private StatsCache $cache;
 	private StatsFactory $factory;
 	private string $component = '';
-	private LoggerInterface $logger;
 
 	/**
 	 * @internal Use StatsFactory::newUnitTestingHelper() instead.
 	 */
 	public function __construct() {
 		$this->cache = new StatsCache();
-		$this->logger = LoggerFactory::getInstance( 'Stats' );
 		// Disable StatsFactory::flush() and its StatsCache::clear() calls, because automatic
 		// flushes would otherwise delete metrics before we can assert them, e.g. after whenever
 		// a subject under test commits a database transaction or when a tested Maintenance script
 		// prints output.
-		$this->factory = new class( $this->cache, new NullEmitter(), $this->logger ) extends StatsFactory {
+		$this->factory = new class( $this->cache, new NullEmitter(), new NullLogger() ) extends StatsFactory {
 			public function flush(): void {
 			}
 		};
@@ -274,11 +271,8 @@ class UnitTestingHelper {
 			$operator = self::NOT_EQUALS;
 		}
 		if ( !$key || !$value || !$operator ) {
-			$this->logger->debug(
-				'Got filter expression: {' . $filter . '}',
-				[ 'key' => $key, 'value' => $value, 'operator' => $operator ]
-			);
-			throw new InvalidArgumentException( "Filter components cannot be empty." );
+			$debugInfo = "Got filter expression: $filter\nkey: $key, value: $value, operator: $operator";
+			throw new InvalidArgumentException( "Filter components cannot be empty.\n$debugInfo" );
 		}
 		$key = preg_replace( '/[^a-zA-Z0-9_]+/', '', $key );
 		$value = preg_replace( '/[^a-zA-Z0-9_]+/', '', $value );
