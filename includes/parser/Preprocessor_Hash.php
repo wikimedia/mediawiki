@@ -754,6 +754,7 @@ class Preprocessor_Hash extends Preprocessor {
 
 				# Unwind the stack
 				$stack->pop();
+				// @phan-suppress-next-line PhanTypeInvalidDimOffset
 				$stackDepths[$piece->open]--;
 				$accum =& $stack->getAccum();
 
@@ -765,6 +766,7 @@ class Preprocessor_Hash extends Preprocessor {
 					$min = $this->rules[$piece->open]['min'];
 					if ( $piece->count >= $min ) {
 						$stack->push( $piece );
+						// @phan-suppress-next-line PhanTypeInvalidDimOffset
 						$stackDepths[$piece->open]++;
 						$accum =& $stack->getAccum();
 					} elseif ( $piece->count === 1 && $piece->open === '{' && $piece->savedPrefix === '-' ) {
