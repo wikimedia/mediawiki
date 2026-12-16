@@ -109,7 +109,6 @@
 	"internalerror": "Sayup internal",
 	"internalerror_info": "Sayup internal: $1",
 	"filecopyerror": "Indi makopya ang ''file'' halin sa \"$1\" paagto sa \"$2\".",
-	"filerenameerror": "Indi maislan ang ngaran kang ''file'' halin sa \"$1\" paagto sa \"$2\".",
 	"filedeleteerror": "Indi mapara ang ''file'' nga \"$1\".",
 	"directorycreateerror": "Indi mahimo ang ''directory'' nga \"$1\".",
 	"filenotfound": "Indi makita ang ''file'' nga \"$1\".",

@@ -180,7 +180,6 @@
 	"internalerror": "И кӀуэцӀ щыуагъэ",
 	"internalerror_info": "И кӀуэцӀ щыуагъэ: $1",
 	"filecopyerror": "«$1»-м и копиэ «$2»-м хуэкӀуэкъым.",
-	"filerenameerror": "«$1»-м и цӀэр «$2»-кӀэ зэхъуэкӀыфкъым.",
 	"filedeleteerror": "Файл «$1»-р ирихыфкъым.",
 	"directorycreateerror": "«$1»-м и директориэ ищӀыфкъым.",
 	"filenotfound": "Файл «$1»-р игъуэтыфкъым.",

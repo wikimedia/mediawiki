@@ -164,7 +164,6 @@
 	"invalidtitle": ".i le cmene na drani",
 	"exception-nologin": ".i no da ca jaspu",
 	"logging-out-notify": ".i do ca'o co'u se jaspu .i ko denpa",
-	"logout-failed": ".i na cumki fa le nu ca co'u se jaspu\n$1",
 	"cannotlogoutnow-title": ".i na cumki fa le nu ca co'u se jaspu",
 	"welcomeuser": ".i fi'i la'o zoi. $1 .zoi",
 	"welcomecreation-msg": ".i mo'u cupra le jaspu be do\n.i do kakne le ka basygau fo le ka [[Special:Preferences|te tcimi'e]] la'o zoi. {{SITENAME}}",

@@ -145,7 +145,6 @@
 	"internalerror_info": "Ememekuxi: $1",
 	"internalerror-fatal-exception": "Kuxi sesẽ ƒomevi si nye \"$1\"",
 	"filecopyerror": "Mate ŋu akɔpi nutsɔ \"$1\" yi \"$2\" o.",
-	"filerenameerror": "Mete ŋu gbugbɔ ŋkɔ na nutsɔ \"$1\" be \"$2\" o.",
 	"badarticleerror": "Womateŋu awɔ nusia le axa sia dzi o.",
 	"cannotdelete": "Womateŋu atutu axa sia alo axa \"$1\" o.\nƉewomahĩ ame aɖe tutui xoxo.",
 	"badtitle": "Tanya gbegblẽ",

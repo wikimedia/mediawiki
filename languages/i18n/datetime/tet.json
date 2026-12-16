@@ -1,13 +1,14 @@
 {
 	"@metadata": {
 		"authors": [
-			"MF-Warburg"
+			"MF-Warburg",
+			"Diamantino Soares"
 		]
 	},
 	"january": "Janeiru",
 	"february": "Fevereiru",
 	"march": "Marsu",
-	"april": "Abríl",
+	"april": "Abril",
 	"may_long": "Maiu",
 	"june": "Juñu",
 	"july": "Jullu",
@@ -40,20 +41,20 @@
 	"oct": "Out.",
 	"nov": "Nov.",
 	"dec": "Dez.",
-	"monday": "Loron-segunda",
-	"tuesday": "Loron-tersa",
-	"wednesday": "Loron-kuarta",
-	"thursday": "Loron-kinta",
-	"friday": "Loron-sesta",
-	"saturday": "Loron-sábadu",
-	"sunday": "Loron-domingu",
-	"mon": "Seg",
-	"tue": "Ter",
-	"wed": "Kua",
-	"thu": "Kin",
-	"fri": "Ses",
-	"sat": "Sáb",
-	"sun": "Dom",
+	"monday": "Segunda",
+	"tuesday": "Tersa",
+	"wednesday": "kuarta",
+	"thursday": "Kinta",
+	"friday": "Sesta",
+	"saturday": "Sábadu",
+	"sunday": "Domingu",
+	"mon": "Segunda",
+	"tue": "Tersa",
+	"wed": "Kuarta",
+	"thu": "Kinta",
+	"fri": "Sesta",
+	"sat": "Sábadu",
+	"sun": "Domingu",
 	"period-am": "AM",
 	"period-pm": "PM"
 }

@@ -180,7 +180,6 @@
 	"internalerror": "Dogoggora keessoo",
 	"internalerror_info": "Dogoggora keessoo: $1",
 	"filecopyerror": "Faayila \"$1\" gara \"$2\" garagalchu hin dandeenye.",
-	"filerenameerror": "Maqaa faayila \"$1\" gara \"$2\" jijjiiruu hin dandeenye.",
 	"filedeleteerror": "Faayila \"$1\" haquu hin dandeenye.",
 	"filenotfound": "Faayila \"$1\" argamuu hin dandeenye.",
 	"badarticleerror": "Gochi kun fuula kana irratti hin raawwatamu.",

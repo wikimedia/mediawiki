@@ -25,6 +25,10 @@
 	"apihelp-login-param-password": "ಪ್ರವೇಶಪದ.",
 	"apihelp-login-example-login": "ಲಾಗ್ ಇನ್.",
 	"apihelp-move-param-noredirect": "ಪುನರ್ನಿರ್ದೇಶನವನ್ನು ರಚಿಸಬೇಡ.",
+	"apihelp-query+allcategories-param-limit": "ಎಷ್ಟು ವರ್ಗಗಳನ್ನು ಹಿಂದಿರುಗಿಸಬೇಕು.",
+	"apihelp-query+categories-param-show": "ಯಾವ ರೀತಿಯ ವರ್ಗಗಳನ್ನು ತೋರಿಸಬೇಕು.",
+	"apihelp-query+categories-param-limit": "ಎಷ್ಟು ವರ್ಗಗಳನ್ನು ಹಿಂದಿರುಗಿಸಬೇಕು.",
+	"apihelp-query+categoryinfo-summary": "ನೀಡಿರುವ ವರ್ಗಗಳ ಕುರಿತು ಮಾಹಿತಿಯನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ.",
 	"apihelp-query+watchlist-paramvalue-type-external": "ಬಾಹ್ಯ ಬದಲಾವಣೆಗಳು",
 	"apihelp-query+watchlist-paramvalue-type-new": "ಪುಟ ರಚನೆಗಳು.",
 	"apierror-assertbotfailed": "ನಿಮಗೆ <code>bot</code> ಹಕ್ಕಿಲ್ಲ, ಆದ್ದರಿಂದ ಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಿಲ್ಲ."

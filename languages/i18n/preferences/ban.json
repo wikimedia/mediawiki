@@ -108,7 +108,7 @@
 	"prefs-custom-js": "JavaScript kustom",
 	"prefs-custom-cssjs-safemode": "CSS/JavaScript kustom sané mangkin nénten kasedia santukan mode aman sampun kaidupang. Durus [[#mw-input-wpforcesafemode|matiang mode aman]] antuk nganggén CSS/JavaScript kustom.",
 	"prefs-skin-prefs": "Prépérénsi kules",
-	"prefs-skin-responsive": "Uripang mode résponsif",
+	"prefs-skin-responsive": "Minab situs selulér yéning wénten",
 	"prefs-help-skin-responsive": "Sesuaiyang tampilan sareng ukuran layar ring sélulér",
 	"prefs-dateformat": "Format tanggal",
 	"datedefault": "Tanpa prépérénsi",

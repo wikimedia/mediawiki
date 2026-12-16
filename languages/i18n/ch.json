@@ -140,7 +140,6 @@
 	"missingarticle-diff": "(Dif: $1, $2)",
 	"internalerror": "Linachi sanhalom",
 	"filecopyerror": "Ti siña u kopia i atkibu \"$1\" para \"$2\".",
-	"filerenameerror": "Ti siña u tulaika i na'an atkibu \"$1\" para \"$2\".",
 	"filedeleteerror": "Ti siña u na'suha i atkibu \"$1\".",
 	"directorycreateerror": "Ti siña u fa'tinas i direktorio \"$1\".",
 	"filenotfound": "Ti siña u sodda' i atkibu \"$1\".",

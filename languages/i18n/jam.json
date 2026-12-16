@@ -174,7 +174,6 @@
 	"internalerror": "Intoernal era",
 	"internalerror_info": "Intoernal era: $1",
 	"filecopyerror": "Kudn kapi fail \"$1\" tu \"$2\".",
-	"filerenameerror": "Kudn riiniem fail \"$1\" tu \"$2\".",
 	"filedeleteerror": "Kudn diliit fail \"$1\".",
 	"directorycreateerror": "Kudn kriet direkchri \"$1\".",
 	"filenotfound": "Kudn fain fail \"$1\".",

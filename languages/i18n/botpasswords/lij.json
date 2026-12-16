@@ -12,6 +12,7 @@
 	"botpasswords-createnew": "Crêa 'na nêuva password bot",
 	"botpasswords-editexisting": "Modìfica 'na password bot existénte",
 	"botpasswords-label-needsreset": "(bezéugna inpostâ tórna a password)",
+	"botpasswords-reset-instructions": "Pe sostitoî 'na pòula segrétta de bot: sciàcca in sce l'intrâ dedicâ chi sótta, màrca \"$1\" e sciàcca in sce \" $2 \". Pe ciù informaçioìn, amîa [[mw:Manual:Bot_passwords|a documentaçión]].",
 	"botpasswords-label-appid": "Nómme bot:",
 	"botpasswords-label-create": "Crêa",
 	"botpasswords-label-update": "Agiórna",

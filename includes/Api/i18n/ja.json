@@ -1188,6 +1188,7 @@
 	"api-help-param-no-description": "<span class=\"apihelp-empty\">(説明なし)</span>",
 	"api-help-examples": "{{PLURAL:$1|例}}:",
 	"api-help-open-in-apisandbox": "<small>[サンドボックスで開く]</small>",
+	"apierror-blocked": "あなたはブロックされています。",
 	"apierror-botsnotsupported": "この API インターフェースはボットをサポートしていません。",
 	"apierror-cannot-async-upload-file": "<var>async</var> と <var>file</var> パラメーターを同時に使用することはできません。アップロードしたファイルを非同期で処理したい場合は、まず <var>stash</var> パラメーターを用いて一時的にファイルを保管し、その後に保管しておいたファイルを非同期で公開します（<var>filekey</var> と <var>async</var> を使用する）。",
 	"apierror-cantblock": "あなたには利用者をブロックする権限がありません。",

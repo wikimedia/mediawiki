@@ -378,7 +378,7 @@
 	"apihelp-paraminfo-example-2": "Amosar a información para tódolos submódulos de <kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "Fai a análise sintáctica do contido e devolve o resultado da análise.",
 	"apihelp-parse-extended-description": "Consulta os distintos módulos de <kbd>[[Special:ApiHelp/query|action=query]]</kbd> para obter información sobre a versión actual dunha páxina.\n\nHai varias formas de especificar o texto a analizar:\n# Especificando unha páxina ou revisión, usando <var>$1page</var>, <var>$1pageid</var> ou <var>$1oldid</var>.\n# Especificando o contido explicitamente, usando <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> e <var>$1contentmodel</var>.\n# Especificando só un resumo a analizar. <var>$1prop</var> debe ter un valor baleiro.",
-	"apihelp-parse-param-title": "Título da páxina á que pertence o texto. Se non se indica, debe especificarse <var>$1contentmodel</var>, e [[API]] usarase como o título.",
+	"apihelp-parse-param-title": "Título da páxina á que pertence o texto. Se non se indica, debe especificarse <var>$1contentmodel</var>, e <kbd>API</kbd> usarase como o título.",
 	"apihelp-parse-param-text": "Texto a analizar. Use <var>$1title</var> ou <var>$1contentmodel</var> para controlar o modelo de contido.",
 	"apihelp-parse-param-revid": "ID de revisión, para <code><nowiki>{{REVISIONID}}</nowiki></code> e variables similares.",
 	"apihelp-parse-param-summary": "Resumo a analizar.",

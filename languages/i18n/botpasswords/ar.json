@@ -22,6 +22,7 @@
 	"botpasswords-createnew": "إنشاء كلمة سر جديدة للبوت",
 	"botpasswords-editexisting": "تعديل كلمة سر موجودة للبوت",
 	"botpasswords-label-needsreset": "(تحتاج كلمة المرور إلى إعادة الضبط)",
+	"botpasswords-reset-instructions": "لإعادة تعيين كلمة مرور البوت: انقر على الخيار المناسب أدناه، وحدد \" $1 \"، ثم انقر على \" $2 \". لمزيد من المعلومات، راجع [[mw:Manual:Bot_passwords|الوثائق]].",
 	"botpasswords-label-appid": "اسم البوت:",
 	"botpasswords-label-create": "إنشاء",
 	"botpasswords-label-update": "تحديث",

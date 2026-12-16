@@ -201,7 +201,6 @@
 	"internalerror_info": "خطائے اندرونی: $1",
 	"internalerror-fatal-exception": "\"$1\" قسمو تباہ کن استثنا",
 	"filecopyerror": "\"$1\" مسلو \"$2\" نقل کورونو نو ھوی",
-	"filerenameerror": "مسلو \"$1\" و \"$2\" خور نم دیونو نو ھوی",
 	"filedeleteerror": "مسلو \"$1\" حذف کورونو نو ھوی",
 	"directorycreateerror": "رہنامچہ \"$1\" تخلیق کورونو نو ھوی",
 	"directoryreadonlyerror": "ڈائریکٹری \"$1\" صرف ریکو بچے.",

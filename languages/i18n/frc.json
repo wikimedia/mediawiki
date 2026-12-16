@@ -182,7 +182,6 @@
 	"internalerror": "Erreur interne",
 	"internalerror_info": "Erreur interne : $1",
 	"filecopyerror": "Impossible de copier le dossier de \"$1\" à \"$2\".",
-	"filerenameerror": "Impossible de renommer le dossier de \"$1\" à \"$2\".",
 	"filedeleteerror": "Impossible d'ôter le dossier \"$1\".",
 	"directorycreateerror": "Impossible de créer le directoire \"$1\".",
 	"filenotfound": "Impossible de trouver le dossier \"$1\".",

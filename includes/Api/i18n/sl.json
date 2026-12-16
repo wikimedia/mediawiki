@@ -362,7 +362,7 @@
 	"apihelp-paraminfo-example-2": "Prikaz informacije za vse podmodule <kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "Razčlemba vsebine in vrnitev izhoda razčlenjevalnika.",
 	"apihelp-parse-extended-description": "Oglejte si različne prop-module <kbd>[[Special:ApiHelp/query|action=query]],</kbd> če želite pridobiti informacije iz trenutne različice strani.\n\nObstaja več načinov za določitev besedila za razčlembo:\n# Določite stran ali redakcijo z uporabo <var>$1page</var>, <var>$1pageid</var> ali <var>$1oldid</var>.\n# Izrecno določite vsebino z uporabo <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> in <var>$1contentmodel</var>.\n# Podajte samo povzetek za razčlembo. <var>$1prop</var> mora imeti prazno vrednost.",
-	"apihelp-parse-param-title": "Naslov strani, ki ji pripada besedilo. Če je izpuščen, je treba določiti <var>$1contentmodel</var> in bo [[API]] uporabljen kot naslov.",
+	"apihelp-parse-param-title": "Naslov strani, ki ji pripada besedilo. Če je izpuščen, je treba določiti <var>$1contentmodel</var> in bo <kbd>API</kbd> uporabljen kot naslov.",
 	"apihelp-parse-param-text": "Besedilo za razčlembo. Za nadzor vsebinskega modela uporabite <var>$1title</var> ali <var>$1contentmodel</var>.",
 	"apihelp-parse-param-revid": "ID redakcije za <code><nowiki>{{REVISIONID}}</nowiki></code> in podobne spremenljivke.",
 	"apihelp-parse-param-summary": "Povzetek za razčlembo.",

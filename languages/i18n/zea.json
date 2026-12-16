@@ -162,7 +162,6 @@
 	"internalerror": "Interne fout",
 	"internalerror_info": "Interne fout: $1",
 	"filecopyerror": "Bestand “$1” kon nie ni “$2” ekopieerd worn.",
-	"filerenameerror": "“$1” kon nie tot “$2” hernoemd worn.",
 	"filedeleteerror": "Bestand “$1” kon nie verwiederd worn.",
 	"directorycreateerror": "Map “$1” kon nie anemikt worn.",
 	"filenotfound": "Bestand “$1” wier nie evon'n.",

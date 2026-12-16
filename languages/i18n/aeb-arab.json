@@ -109,7 +109,6 @@
 	"internalerror": "خطأ داخلي",
 	"internalerror_info": "خطأ داخلي: $1",
 	"filecopyerror": "لم يمكن نسخ الملف \"$1\" إلى \"$2\".",
-	"filerenameerror": "لم يمكن إعادة تسمية الملف \"$1\" إلى \"$2\".",
 	"filedeleteerror": "لم يمكن حذف الملف \"$1\".",
 	"directorycreateerror": "لم يمكن إنشاء المجلد \"$1\".",
 	"filenotfound": "لم يمكن إيجاد الملف \"$1\".",

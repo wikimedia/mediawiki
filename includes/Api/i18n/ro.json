@@ -10,7 +10,8 @@
 			"Strainu",
 			"Trotinel Iftode",
 			"Vellion Eagle",
-			"Wintereu"
+			"Wintereu",
+			"SlartibartfastT"
 		]
 	},
 	"apihelp-main-param-action": "Ce acțiune trebuie efectuată. Acest parametru ar trebui trimis ca parte a adresei URL a solicitării (nu a corpului POST) pentru a facilita utilizarea în depanare, analiză și rutare sau filtrare a solicitărilor.",

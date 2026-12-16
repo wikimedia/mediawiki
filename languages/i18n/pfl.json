@@ -163,7 +163,6 @@
 	"internalerror": "Inderna Irrdumm",
 	"internalerror_info": "Inderna Irrdumm: $1",
 	"filecopyerror": "\"$1\" hoddma nedd zu \"$2\" kobiere kenne.",
-	"filerenameerror": "Die Said \"$1\" hoddma nedd uff \"$2\" umbenenne kenne.",
 	"filedeleteerror": "\"$1\" hoddma nedd lesche kenne.",
 	"directorycreateerror": "S'Vazaischnis \"$1\" hoddma nedd mache kenne.",
 	"filenotfound": "\"$1\" hoddma nedd finne kenne.",

@@ -192,7 +192,6 @@
 	"internalerror": "خطا داخلی",
 	"internalerror_info": "خطا داخلی:$1",
 	"filecopyerror": "نیوا قایلنه کپی کی \"$1\" تا \"$2\"",
-	"filerenameerror": "نیوا نوم قایلنه تغییر بی \"$1\" به \"$2\"",
 	"filedeleteerror": "نیوا فایلنه حذف کی \"$1\"",
 	"directorycreateerror": "نیوا پوشه بسازی \"$1\"",
 	"filenotfound": "نیوا فایلنه پیداس کی \"$1\"",

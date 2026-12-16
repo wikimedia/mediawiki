@@ -146,7 +146,6 @@
 	"internalerror": "İç yannış",
 	"internalerror_info": "İç yannış: $1",
 	"filecopyerror": "\"$1\"  \"$2\" faylına kopiyalanameer.",
-	"filerenameerror": "\"$1\" faylın adı \"$2\" adına diiştirilemeer.",
 	"filedeleteerror": "\"$1\" faylı silinemedi.",
 	"filenotfound": "\"$1\" faylı bulunamadı.",
 	"badtitle": "Yannış yazı adı",

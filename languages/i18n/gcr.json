@@ -195,7 +195,6 @@
 	"internalerror_info": "Lérò ofon : $1",
 	"internalerror-fatal-exception": "Lérò fatal di tip « $1 »",
 	"filecopyerror": "Enposib di kopyé fiché-a « $1 » bò'd « $2 ».",
-	"filerenameerror": "Enposib di rounonmen fiché-a « $1 » an « $2 ».",
 	"filedeleteerror": "Enposib di siprimen fiché-a « $1 ».",
 	"directorycreateerror": "Enposib di kréyé répèrtwar-a « $1 ».",
 	"directoryreadonlyerror": "Répèrtwar-a « $1 » sa an lèktir sèl.",

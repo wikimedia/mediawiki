@@ -66,7 +66,8 @@
 			"Краснорядцева Елена",
 			"Лилиә",
 			"Марио",
-			"Умар"
+			"Умар",
+			"Mitte27"
 		]
 	},
 	"apihelp-main-param-action": "Действие, которое необходимо выполнить. Этот параметр должен передаваться как часть URL-адреса запроса (а не в теле POST-запроса) для упрощения отладки, аналитики и маршрутизации или фильтрации запроса.",
@@ -965,7 +966,7 @@
 	"apihelp-query+info-paramvalue-prop-protection": "Перечисление уровней защиты каждой страницы.",
 	"apihelp-query+info-paramvalue-prop-talkid": "Идентификатор страницы обсуждения для каждой страницы не-обсуждения.",
 	"apihelp-query+info-paramvalue-prop-watched": "Перечислить статус наблюдения за каждой страницей.",
-	"apihelp-query+info-paramvalue-prop-watchlistlabels": "Перечислить метки списка наблюдения для каждой страницы.",
+	"apihelp-query+info-paramvalue-prop-watchlistlabels": "Перечислить папки списка наблюдения для каждой страницы.",
 	"apihelp-query+info-paramvalue-prop-watchers": "Количество наблюдающих, если разрешено.",
 	"apihelp-query+info-paramvalue-prop-visitingwatchers": "Количество наблюдающих за каждой страницей, просмотревших последние правки, если разрешено.",
 	"apihelp-query+info-paramvalue-prop-notificationtimestamp": "Временная метка уведомления для списка наблюдения для каждой страницы.",

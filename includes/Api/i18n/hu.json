@@ -9,7 +9,8 @@
 			"Macofe",
 			"Tacsipacsi",
 			"ViDam",
-			"Wolf Rex"
+			"Wolf Rex",
+			"Koko1998"
 		]
 	},
 	"apihelp-main-param-action": "A végrehajtandó művelet. Ezt a paramétert a kérés URL-jének részeként kell elküldeni (nem a POST törzsében), hogy megkönnyítse a hibakeresést, az elemzést, valamint a kérések útválasztását vagy szűrését.",
@@ -286,7 +287,7 @@
 	"apihelp-paraminfo-example-2": "Információk megjelenítése az <kbd>[[Special:ApiHelp/query|action=query]]</kbd> összes almoduljához.",
 	"apihelp-parse-summary": "Tartalom feldolgozása.",
 	"apihelp-parse-extended-description": "Lásd az <kbd>[[Special:ApiHelp/query|action=query]]</kbd> számos prop-modulját a információk lekérésére a lap aktuális változatáról.\n\nTöbbféle módon megadható a feldolgozandó szöveg:\n# Egy lap vagy lapváltozat megadásával, a <var>$1page</var>, <var>$1pageid</var> vagy <var>$1oldid</var> paraméterrel.\n# Magának a tartalomnak a megadásával, a <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> és <var>$1contentmodel</var> paraméterrel.\n# Csak egy összefoglaló feldolgozása. A <var>$1prop</var> paraméternek üresnek kell lennie.",
-	"apihelp-parse-param-title": "A lapnak a címe, amihez a szöveg tartozik. Ha nincs megadva, a <var>$1contentmodel</var> paraméter kötelező, és a cím [[API]] lesz.",
+	"apihelp-parse-param-title": "A lapnak a címe, amihez a szöveg tartozik. Ha nincs megadva, a <var>$1contentmodel</var> paraméter kötelező, és a cím <kbd>API</kbd> lesz.",
 	"apihelp-parse-param-text": "A feldolgozandó szöveg. Használd a <var>$1title</var> vagy <var>$1contentmodel</var> paramétert a tartalommodell megadásához.",
 	"apihelp-parse-param-revid": "Változatazonosító a <code><nowiki>{{REVISIONID}}</nowiki></code> és hasonló változók kibontásához.",
 	"apihelp-parse-param-summary": "Feldolgozandó szerkesztési összefoglaló.",

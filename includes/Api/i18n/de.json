@@ -403,7 +403,7 @@
 	"apihelp-paraminfo-example-2": "Zeigt Informationen für alle Untermodule von <kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "Parst den Inhalt und gibt die Parserausgabe zurück.",
 	"apihelp-parse-extended-description": "Siehe die Informationen zu den verschiedenen Prop-Modulen von <kbd>[[Special:ApiHelp/query|action=query]]</kbd>, um Informationen von der aktuellen Version der Seite zu erhalten.\n\nEs gibt mehrere Möglichkeiten, den zu parsenden Text anzugeben:\n# Angabe einer Seite oder Revision unter Verwendung von <var>$1page</var>, <var>$1pageid</var> oder <var>$1oldid</var>.\n# Explizite Angabe des Inhalts unter Verwendung von <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> und <var>$1contentmodel</var>.\n# Angabe einer zu parsenden Zusammenfassung. Für <var>$1prop</var> sollte ein leerer Wert angegeben werden.",
-	"apihelp-parse-param-title": "Titel der Seite, zu der der Text gehört. Falls ausgelassen, muss <var>$1contentmodel</var> angegeben werden und [[API]] wird als Titel verwendet.",
+	"apihelp-parse-param-title": "Titel der Seite, zu der der Text gehört. Falls ausgelassen, muss <var>$1contentmodel</var> angegeben werden und <kbd>API</kbd> wird als Titel verwendet.",
 	"apihelp-parse-param-text": "Zu parsender Text. <var>$1title</var> oder <var>$1contentmodel</var> verwenden, um das Inhaltsmodell zu steuern.",
 	"apihelp-parse-param-revid": "Versionskennung, für <code><nowiki>{{REVISIONID}}</nowiki></code> und ähnliche Variablen.",
 	"apihelp-parse-param-summary": "Zu parsende Zusammenfassung.",
