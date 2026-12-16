@@ -414,5 +414,6 @@
 	"exif-croppedarealeftpixels": "Panorama left crop",
 	"exif-croppedareatoppixels": "Panorama top crop",
 	"exif-initialcameradolly": "Initial camera dolly",
-	"exif-stitchingsoftware": "Stitching software"
+	"exif-stitchingsoftware": "Stitching software",
+	"exif-capturesoftware": "Software used to capture panorama"
 }

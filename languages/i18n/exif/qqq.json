@@ -619,5 +619,6 @@
 	"exif-croppedarealeftpixels": "Column where the left edge of the image was cropped from the full sized photo sphere. See [https://developers.google.com/streetview/spherical-metadata].",
 	"exif-croppedareatoppixels": "Row where the top edge of the image was cropped from the full sized photo sphere. See [https://developers.google.com/streetview/spherical-metadata].",
 	"exif-initialcameradolly": "Moves the virtual camera position along the line of sight. (Initial virtual camera location within a photosphere.) See [https://developers.google.com/streetview/spherical-metadata].",
-	"exif-stitchingsoftware": "Name of the used stitching software."
+	"exif-stitchingsoftware": "Name of the used stitching software.",
+	"exif-capturesoftware": "Software used to capture 360 panorama. Not used if the image was captured manually. Corresponds to https://developers.google.com/streetview/spherical-metadata"
 }
