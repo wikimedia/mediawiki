@@ -640,5 +640,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Used with {{msg-mw|exif-digitalsourcetype}}. See http://www.iptc.org/std/photometadata/documentation/userguide/#_guidance_for_using_digital_source_type for more information",
 	"exif-digitalsourcetype-composite": "Used with {{msg-mw|exif-digitalsourcetype}}. See http://www.iptc.org/std/photometadata/documentation/userguide/#_guidance_for_using_digital_source_type for more information",
 	"exif-digitalsourcetype-compositecapture": "Used with {{msg-mw|exif-digitalsourcetype}}. See http://www.iptc.org/std/photometadata/documentation/userguide/#_guidance_for_using_digital_source_type for more information",
-	"exif-digitalsourcetype-compositesynthetic": "Used with {{msg-mw|exif-digitalsourcetype}}. See http://www.iptc.org/std/photometadata/documentation/userguide/#_guidance_for_using_digital_source_type for more information"
+	"exif-digitalsourcetype-compositesynthetic": "Used with {{msg-mw|exif-digitalsourcetype}}. See http://www.iptc.org/std/photometadata/documentation/userguide/#_guidance_for_using_digital_source_type for more information",
+	"exif-capturesoftware": "Software used to capture 360 panorama. Not used if the image was captured manually. Corresponds to https://developers.google.com/streetview/spherical-metadata"
 }
