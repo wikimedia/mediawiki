@@ -626,7 +626,7 @@ class CodexModuleTest extends ResourceLoaderTestCase {
 			'messages' => [ 'monday', 'tuesday' ],
 		] );
 		$this->assertEquals(
-			[ 'monday', 'tuesday', 'ip_range_toolarge', 'nosuchusershort' ],
+			[ 'monday', 'tuesday', 'ip_range_invalid', 'ip_range_toolarge', 'nosuchusershort' ],
 			$testModule->getMessages(),
 			'Component messages are in addition to messages in the module definition'
 		);

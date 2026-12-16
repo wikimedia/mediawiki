@@ -55,6 +55,11 @@ module.exports = exports = defineComponent( {
 		 */
 		includeIps: { type: Boolean, default: false },
 		/**
+		 * Whether to reject IP ranges as invalid input.
+		 * This has an effect only when includeIps is true.
+		 */
+		excludeIpRanges: { type: Boolean, default: false },
+		/**
 		 * Minimum CIDR prefix length for IPv4 ranges.
 		 * If the input is a valid IP range but has a prefix length smaller than this,
 		 * it will be rejected as invalid.
@@ -312,11 +317,15 @@ module.exports = exports = defineComponent( {
 				if ( isIpAddress ) {
 					// Valid IP, we need to check if it's a valid range.
 					const range = currentSearchTerm.value.split( '/', 2 );
+					const isRange = range[ 1 ] !== undefined;
 					const minLength = mw.util.isIPv4Address( currentSearchTerm.value, true ) ?
 						props.cidrLimitIpv4 :
 						props.cidrLimitIpv6;
 
-					if ( minLength && range[ 1 ] < minLength ) {
+					if ( isRange && props.excludeIpRanges ) {
+						// IP ranges are not acceptable input.
+						error = mw.message( 'ip_range_invalid' ).text();
+					} else if ( isRange && minLength && range[ 1 ] < minLength ) {
 						// Not a valid IP range.
 						error = mw.message( 'ip_range_toolarge', minLength ).text();
 					}

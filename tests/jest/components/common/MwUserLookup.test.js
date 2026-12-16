@@ -340,6 +340,29 @@ describe( 'MwUserLookup', () => {
 				.toStrictEqual( [ 'nosuchusershort' ] );
 		} );
 
+		it( 'should emit an error for a range when excludeIpRanges is true', async () => {
+			mockAllUsersApi( [] );
+			mw.util.isIPAddress = jest.fn().mockReturnValue( true );
+			mw.util.isIPv4Address = jest.fn().mockReturnValue( true );
+			const wrapper = getWrapper( { includeIps: true, excludeIpRanges: true } );
+			await wrapper.find( '.cdx-text-input__input' ).setValue( '1.2.3.0/24' );
+			await flushPromises();
+			wrapper.vm.validate();
+			expect( lastEmitted( wrapper, 'validate' ) )
+				.toStrictEqual( [ 'ip_range_invalid' ] );
+		} );
+
+		it( 'should emit a null error for a single IP when excludeIpRanges is true', async () => {
+			mockAllUsersApi( [] );
+			mw.util.isIPAddress = jest.fn().mockReturnValue( true );
+			mw.util.isIPv4Address = jest.fn().mockReturnValue( true );
+			const wrapper = getWrapper( { includeIps: true, excludeIpRanges: true } );
+			await wrapper.find( '.cdx-text-input__input' ).setValue( '1.2.3.4' );
+			await flushPromises();
+			wrapper.vm.validate();
+			expect( lastEmitted( wrapper, 'validate' ) ).toStrictEqual( [ null ] );
+		} );
+
 		it( 'should emit a null error for an empty value', () => {
 			const wrapper = getWrapper();
 			wrapper.vm.validate();

@@ -75,6 +75,7 @@ class CodexModule extends FileModule {
 	/** Messages that each shared component needs. */
 	private const array MW_COMPONENT_MESSAGES = [
 		'MwUserLookup' => [
+			'ip_range_invalid',
 			'ip_range_toolarge',
 			'nosuchusershort',
 		],
