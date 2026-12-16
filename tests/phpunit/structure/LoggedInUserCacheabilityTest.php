@@ -451,6 +451,9 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 		// revoke it so this test isolates the page-protection difference it's
 		// actually trying to exercise (T448840)
 		$this->setGroupPermissions( 'sysop', 'stablesettings', false );
+		// Similarly, revoke 'review', which adds a form to the bottom of the page that
+		// contains the user's edit token (T448840)
+		$this->setGroupPermissions( 'sysop', 'review', false );
 		$loggedinUserExtended = $sysopUser->getUser();
 		$this->changeAllPreferencesFromDefaults( $loggedinUserExtended );
 		$serviceContainer = $this->getServiceContainer();
