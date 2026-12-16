@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Tests\Content;
 
+use MediaWiki\Content\CodeHighlighter;
 use MediaWiki\Content\ContentHandler;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Parser\ParserOutputLinkTypes;
@@ -44,6 +45,12 @@ class TextContentHandlerIntegrationTest extends MediaWikiLangTestCase {
 	public function testGetParserOutput( $title, $model, $text, $expectedHtml,
 		$expectedFields = null, $parserOptions = null
 	) {
+		// Remove CodeHighlighter services registered by extensions such as SyntaxHighlight,
+		// so code content handlers produce normal output. T449141.
+		$this->setService( 'CodeHighlighter', new CodeHighlighter(
+			$this->getServiceContainer()->getObjectFactory(),
+			[]
+		) );
 		$title = Title::newFromText( $title );
 		$content = ContentHandler::makeContent( $text, $title, $model );
 		$contentRenderer = $this->getServiceContainer()->getContentRenderer();
