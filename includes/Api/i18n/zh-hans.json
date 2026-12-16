@@ -1137,6 +1137,7 @@
 	"apihelp-query+logevents-param-title": "过滤记录至这些与页面相关的。",
 	"apihelp-query+logevents-param-namespace": "过滤事件为在这些指定的命名空间中。",
 	"apihelp-query+logevents-param-prefix": "过滤以此前缀开头的记录。",
+	"apihelp-query+logevents-param-id": "要列出的日志条目的ID。",
 	"apihelp-query+logevents-param-tag": "只列举带此标签的事件日志记录。",
 	"apihelp-query+logevents-param-limit": "返回的事件日志记录总数。",
 	"apihelp-query+logevents-example-simple": "列出最近日志事件。",

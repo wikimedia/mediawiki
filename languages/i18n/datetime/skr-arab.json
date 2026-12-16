@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"january": "جنوری",
@@ -81,6 +82,7 @@
 	"duration-centuries": "$1 {{PLURAL:$1|صدی|صدیاں}}",
 	"duration-decades": "$1 {{PLURAL:$1|ݙاہاکا|ݙاہاکے}}",
 	"duration-years": "$1 {{PLURAL:$1|سال}}",
+	"duration-months": "$1 {{PLURAL:$1|مہینہ|مہینے}}",
 	"duration-weeks": "$1 {{PLURAL:$1|ہفتہ|ہفتے}}",
 	"duration-days": "$1 {{PLURAL:$1|ݙینہ}}",
 	"duration-hours": "$1 {{PLURAL:$1|گھنٹہ|گھنٹے}}",

@@ -386,7 +386,7 @@
 	"apihelp-query+allfileusages-param-dir": "جهتی که باید فهرست شود.",
 	"apihelp-query+allfileusages-example-unique": "فهرست پرونده‌های با عنوان یکتا",
 	"apihelp-query+allfileusages-example-unique-generator": "گرفتن عنوان همهٔ پرونده‌ها، برچسب زدن موارد گم شده",
-	"apihelp-query+allfileusages-example-generator": "گرفتن صفحاتی که دارای پرونده هستند",
+	"apihelp-query+allfileusages-example-generator": "صفحه‌های حاوی پرونده‌ها را دریافت می‌کند.",
 	"apihelp-query+allimages-summary": "متوالی شمردن همهٔ تصاویر.",
 	"apihelp-query+allimages-param-sort": "ویژگی برای مرتب‌سازی بر پایه آن",
 	"apihelp-query+allimages-param-dir": "جهتی که باید فهرست شود.",

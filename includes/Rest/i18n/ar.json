@@ -181,6 +181,8 @@
 	"rest-param-desc-pagehistory-filter": "استخدم مرشحًا لإرجاع المراجعات التي تحمل علامة (مُعاد إصدارها، أو مجهولة المصدر، أو روبوت، أو ثانوية) فقط. يقبل مرشحًا واحدًا لكل طلب.",
 	"rest-param-desc-search-q": "مصطلحات البحث",
 	"rest-param-desc-search-limit": "الحد الأقصى لعدد نتائج البحث التي سيتم إرجاعها، بين 1 و100. الافتراضي: 50",
+	"rest-param-desc-skin-name": "اسم الجلد",
+	"rest-param-desc-skin-fragment-name": "اسم جزء الصفحة",
 	"rest-param-desc-transform-from": "تحويل من",
 	"rest-param-desc-transform-format": "تحويل التنسيق",
 	"rest-param-desc-transform-title": "تحويل العنوان",
