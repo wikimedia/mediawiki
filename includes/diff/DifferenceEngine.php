@@ -1821,14 +1821,9 @@ class DifferenceEngine extends ContextSource {
 				);
 				$numUsers = count( $users );
 
-				$newRevUser = $newRevRecord->getUser( RevisionRecord::RAW );
-				$newRevUserText = $newRevUser ? $newRevUser->getName() : '';
-				$newRevUserSafe = $newRevRecord->getUser(
-					RevisionRecord::FOR_THIS_USER,
-					$this->getAuthority()
-				);
+				$newRevUserSafe = $newRevRecord->getUser( RevisionRecord::FOR_PUBLIC );
 				$newRevUserForGender = $newRevUserSafe ? $newRevUserSafe->getName() : '[HIDDEN]';
-				if ( $numUsers == 1 && $users[0]->getName() == $newRevUserText ) {
+				if ( $numUsers == 1 && $users[0]->getName() == $newRevUserSafe?->getName() ) {
 					$numUsers = 0; // special case to say "by the same user" instead of "by one other user"
 				}
 			} catch ( InvalidArgumentException $e ) {

@@ -8026,6 +8026,7 @@ class MainConfigSchema {
 				'editcontentmodel' => true,
 				'viewmywatchlist' => true,
 				'editmywatchlist' => true,
+				'userrights-limited' => true,
 			],
 			'autoconfirmed' => [
 				'autoconfirmed' => true,
@@ -8194,6 +8195,9 @@ class MainConfigSchema {
 	 *
 	 * This allows users in the '*' group (i.e. any user) to remove themselves from
 	 * any group that they happen to be in.
+	 *
+	 * The user also needs the 'userrights-limited' right for these settings to
+	 * have an effect.
 	 */
 	public const GroupsAddToSelf = [
 		'default' => [],
@@ -8464,6 +8468,10 @@ class MainConfigSchema {
 	 * ```
 	 * $wgRemoveGroups['sysop'] = [ 'sysop', 'bot' ];
 	 * ```
+	 *
+	 * The user making the change also needs the 'userrights-limited' right for
+	 * these settings to have an effect. Users with the 'userrights' right can
+	 * add and remove all groups.
 	 */
 	public const AddGroups = [
 		'default' => [],

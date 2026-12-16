@@ -23,6 +23,7 @@ namespace MediaWiki\EditPage\Constraint;
 use MediaWiki\Content\Content;
 use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Permissions\Authority;
+use MediaWiki\Title\Title;
 use StatusValue;
 
 /**
@@ -59,7 +60,7 @@ class ImageRedirectConstraint implements IEditConstraint {
 		// Check isn't simple enough to just repeat when getting the status
 		if ( $this->title->getNamespace() === NS_FILE &&
 			$this->newContent->isRedirect() &&
-			!$this->performer->isAllowed( 'upload' )
+			!$this->performer->definitelyCan( 'upload', Title::newFromLinkTarget( $this->title ) )
 		) {
 			$this->result = self::CONSTRAINT_FAILED;
 			return self::CONSTRAINT_FAILED;

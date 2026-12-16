@@ -333,7 +333,8 @@ class EditResultBuilderTest extends MediaWikiUnitTestCase {
 	 */
 	private function getDummyRevision(): MutableRevisionRecord {
 		return new MutableRevisionRecord(
-			$this->makeMockTitle( 'Dummy' )
+			// All revisions of these tests belong to the same page
+			$this->makeMockTitle( 'Dummy', [ 'id' => 5 ] )
 		);
 	}
 

@@ -508,10 +508,18 @@ class SiteConfiguration {
 	 * @return array [ string|null $site, string|null $languageCode ]
 	 */
 	public function siteFromDB( $wiki ) {
+		if ( !in_array( $wiki, $this->getLocalDatabases(), true ) ) {
+			return [ null, null ];
+		}
+
 		// Allow override
 		$def = $this->getWikiParams( $wiki );
 		if ( $def['suffix'] !== null && $def['lang'] !== null ) {
 			return [ $def['suffix'], $def['lang'] ];
+		}
+
+		if ( !preg_match( '/^[a-zA-Z0-9_\-]+$/', $wiki ) ) {
+			return [ null, null ];
 		}
 
 		$languageCode = str_replace( '_', '-', $wiki );

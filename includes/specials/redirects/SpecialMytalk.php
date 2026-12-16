@@ -45,9 +45,14 @@ class SpecialMytalk extends RedirectSpecialArticle {
 
 	/**
 	 * @param string|null $subpage
-	 * @return Title
+	 * @return Title|bool
 	 */
 	public function getRedirect( $subpage ) {
+		// T120386, T442575 - disallow raw action
+		if ( strtolower( $this->getRequest()->getRawVal( 'action' ) ?? '' ) === 'raw' ) {
+			return false;
+		}
+
 		// Redirect to login for anon users when temp accounts are enabled.
 		if ( $this->tempUserConfig->isEnabled() && $this->getUser()->isAnon() ) {
 			$this->requireLogin();
@@ -68,6 +73,11 @@ class SpecialMytalk extends RedirectSpecialArticle {
 	 */
 	public function personallyIdentifiableTarget() {
 		return true;
+	}
+
+	protected function showNoRedirectPage() {
+		$this->getOutput()->setPageTitleMsg( $this->msg( 'errorpagetitle' ) );
+		$this->getOutput()->addHTML( $this->msg( 'special-disallowed-raw-action' )->escaped() );
 	}
 }
 /**

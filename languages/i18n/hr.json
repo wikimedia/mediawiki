@@ -56,7 +56,8 @@
 			"아라",
 			"Aca",
 			"Hijerovit",
-			"SaldırganSincap"
+			"SaldırganSincap",
+			"Dragoniez"
 		]
 	},
 	"sunday": "nedjelja",
@@ -289,7 +290,7 @@
 	"nstab-category": "Kategorija",
 	"mainpage-nstab": "Glavna stranica",
 	"nosuchaction": "Nema takve naredbe",
-	"nosuchactiontext": "Navedeni URL označava nepostojeću naredbu.\nMožda se pogrešno upisali URL ili slijedili pogrešnu poveznicu.\nOvo također može ukazivati na grešku u softveru kojeg koristi {{SITENAME}}.",
+	"nosuchactiontext": "Naredba navedena u URL-u nije valjana.\nMožda ste pogrešno upisali URL ili ste slijedili pogrešnu poveznicu.\nOvo bi također moglo ukazivati na grešku u softveru koji koristi {{SITENAME}}.",
 	"nosuchspecialpage": "Posebna stranica ne postoji",
 	"nospecialpagetext": "<strong>Takva posebna stranica ne postoji.</strong>\n\nZa popis svih posebnih stranica posjetite [[Special:SpecialPages|ovdje]].",
 	"error": "Pogreška",
@@ -2979,6 +2980,7 @@
 	"hebrew-calendar-m11-gen": "ava",
 	"hebrew-calendar-m12-gen": "elula",
 	"signature": "[[{{ns:user}}:$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
+	"signature-temp": "[[{{#special:Contributions}}/$1|$2]] ([[{{ns:user_talk}}:$1|razgovor]])",
 	"duplicate-defaultsort": "'''Upozorenje:''' Razvrstavanje po \"$2\" poništava ranije razvrstavanje po \"$1\".",
 	"duplicate-displaytitle": "<strong>Upozorenje:</strong> Pokaži naslov »$2« poništava prethodni naslov za pokazivanje »$1«.",
 	"restricted-displaytitle": "<strong>Upozorenje:</strong> Naslov za pokazivanje »$1« zanemaren je jer nije jednak stvarnom naslovu stranice.",

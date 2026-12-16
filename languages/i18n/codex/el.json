@@ -7,7 +7,7 @@
 	},
 	"cdx-chip-input-chip-added": "Το τσιπ $1 προστέθηκε.",
 	"cdx-chip-input-chip-removed": "Το τσιπ $1 αφαιρέθηκε.",
-	"cdx-input-chip-aria-description": "Πατήστε Enter για επεξεργασία ή Delete για κατάργηση.",
+	"cdx-input-chip-aria-description": "Πατήστε Enter για επεξεργασία ή Delete για αφαίρεση.",
 	"cdx-dialog-close-button-label": "Κλείσιμο",
 	"cdx-label-optional-flag": "(προαιρετικό)",
 	"cdx-message-dismiss-button-label": "Κλείσιμο",

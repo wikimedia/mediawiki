@@ -1239,6 +1239,7 @@
 	"right-unwatchedpages": "View a list of unwatched pages",
 	"right-mergehistory": "Merge the history of pages",
 	"right-userrights": "Edit all user rights",
+	"right-userrights-limited": "Edit user groups as allowed by the site configuration",
 	"right-userrights-interwiki": "Edit user rights of users on other wikis",
 	"right-siteadmin": "Lock and unlock the database",
 	"right-override-export-depth": "Export pages including linked pages up to a depth of 5",
@@ -1328,6 +1329,7 @@
 	"action-unwatchedpages": "view the list of unwatched pages",
 	"action-mergehistory": "merge the history of this page",
 	"action-userrights": "edit all user rights",
+	"action-userrights-limited": "edit user groups as allowed by the site configuration",
 	"action-userrights-interwiki": "edit user rights of users on other wikis",
 	"action-siteadmin": "lock or unlock the database",
 	"action-sendemail": "send emails",
@@ -4453,7 +4455,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "suggest change on login",
 	"mycustomjsredirectprotected": "You do not have permission to edit this JavaScript page because it is a redirect and it does not point inside your userspace.",
 	"deflate-invaliddeflate": "Content provided is not properly deflated",
-	"unprotected-js": "For security reasons JavaScript cannot be loaded from unprotected pages. Please only create javascript in the MediaWiki: namespace or as a User subpage",
+	"unprotected-js-css": "For security reasons, JavaScript and CSS cannot be loaded from unprotected pages. Please only create JavaScript and CSS pages in the MediaWiki: namespace or as a User subpage.",
 	"userlogout-continue": "Do you want to log out?",
 	"userlogout-temp": "Are you sure you want to log out? There will be no way to log back in to your temporary account.",
 	"paramvalidator-baduser": "Invalid value \"$2\" for user parameter <var>$1</var>.",
@@ -4548,5 +4550,5 @@
 	"temp-user-unable-to-acquire": "Unable to acquire a temporary account username. Please try again.",
 	"table-of-contents-show-button-aria-label": "Show the table of contents",
 	"table-of-contents-hide-button-aria-label": "Hide the table of contents",
-	"mypage-disallowed-action": "For security reasons, action \"$1\" cannot be used on the page Special:MyPage."
+	"special-disallowed-raw-action": "For security reasons, action \"raw\" cannot be used on this special page."
 }

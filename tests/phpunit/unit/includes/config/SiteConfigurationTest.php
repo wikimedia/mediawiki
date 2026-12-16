@@ -129,9 +129,9 @@ class SiteConfigurationTest extends \MediaWikiUnitTestCase {
 			'siteFromDB()'
 		);
 		$this->assertSame(
-			[ 'wikipedia', '' ],
+			[ null, null ],
 			$this->mConf->siteFromDB( 'wiki' ),
-			'siteFromDB() on a suffix'
+			'siteFromDB() on a suffix, which is not a wiki'
 		);
 		$this->assertSame(
 			[ null, null ],
@@ -139,11 +139,41 @@ class SiteConfigurationTest extends \MediaWikiUnitTestCase {
 			'siteFromDB() on a non-existing wiki'
 		);
 
+		$this->mConf->wikis = [ 'enwiki', 'zh_hanswiki', 'zh-hanswiki' ];
+		$this->assertSame(
+			[ 'wikipedia', 'zh-hans' ],
+			$this->mConf->siteFromDB( 'zh_hanswiki' ),
+			'multipart language name'
+		);
+		$this->assertSame(
+			[ 'wikipedia', 'zh-hans' ],
+			$this->mConf->siteFromDB( 'zh-hanswiki' ),
+			'multipart language name #2'
+		);
+
 		$this->mConf->suffixes = [ 'wiki', '' ];
+		$this->assertSame(
+			[ null, null ],
+			$this->mConf->siteFromDB( 'wikien' ),
+			'siteFromDB() on a non-existing wiki (2)'
+		);
+		$this->mConf->wikis[] = 'wikien';
 		$this->assertSame(
 			[ '', 'wikien' ],
 			$this->mConf->siteFromDB( 'wikien' ),
-			'siteFromDB() on a non-existing wiki (2)'
+			'siteFromDB() on a wiki without a known suffix'
+		);
+
+		$this->mConf->suffixes = [ 'wiki', '' ];
+		$this->assertSame(
+			[ null, null ],
+			$this->mConf->siteFromDB( 'evil.com/xwiki' ),
+			'T445510'
+		);
+		$this->assertSame(
+			[ null, null ],
+			$this->mConf->siteFromDB( 'evil.com/x' ),
+			'T445510'
 		);
 	}
 
@@ -299,9 +329,9 @@ class SiteConfigurationTest extends \MediaWikiUnitTestCase {
 			'siteFromDB() with callback'
 		);
 		$this->assertSame(
-			[ 'wiki', '' ],
+			[ null, null ],
 			$this->mConf->siteFromDB( 'wiki' ),
-			'siteFromDB() with callback on a suffix'
+			'siteFromDB() with callback on a suffix, which is not a wiki'
 		);
 		$this->assertSame(
 			[ null, null ],

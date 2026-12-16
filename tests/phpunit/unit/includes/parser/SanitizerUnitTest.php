@@ -63,6 +63,14 @@ class SanitizerUnitTest extends MediaWikiUnitTestCase {
 				Constants::UTF8_REPLACEMENT,
 				"&#x10000000000000041;",
 			],
+			'Invalid numbered entity above Unicode range (hex)' => [
+				Constants::UTF8_REPLACEMENT,
+				'&#x1000000;',
+			],
+			'Valid numbered entity w/ leading zeros (hex)' => [
+				'A',
+				'&#x0000000000000000000041;',
+			],
 		];
 	}
 
