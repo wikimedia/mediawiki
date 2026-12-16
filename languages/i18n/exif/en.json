@@ -435,5 +435,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Live recording of virtual event based on Generative AI and/or captured elements",
 	"exif-digitalsourcetype-composite": "Mix or composite of several elements, any of which may or may not be generative AI",
 	"exif-digitalsourcetype-compositecapture": "Mix or composite of several elements that are all captures of real life",
-	"exif-digitalsourcetype-compositesynthetic": "Mix or composite of several elements, at least one of which is Generative AI"
+	"exif-digitalsourcetype-compositesynthetic": "Mix or composite of several elements, at least one of which is Generative AI",
+	"exif-capturesoftware": "Software used to capture panorama"
 }
