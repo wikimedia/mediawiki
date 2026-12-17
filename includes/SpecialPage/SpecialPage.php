@@ -223,21 +223,6 @@ abstract class SpecialPage implements MessageLocalizer {
 	}
 
 	/**
-	 * Whether this special page can show language links to the same special
-	 * page on other wikis (for example, links added by the SiteMatrix extension).
-	 *
-	 * Override and return false for pages where such links do not make sense,
-	 * for example because the page shows content that exists only on this wiki.
-	 *
-	 * @stable to override
-	 * @since 1.48
-	 * @return bool
-	 */
-	public function canHaveLanguageLinks(): bool {
-		return true;
-	}
-
-	/**
 	 * How long to cache page when it is being included.
 	 *
 	 * @note If cache time is not 0, then the current user becomes an anon.

@@ -145,9 +145,6 @@ For notes on 1.47.x and older releases, see HISTORY.
   to TitleDef::TITLE_PARAM_VALUE, to get a TitleParam that has the page next to
   the title as requested. TitleDef::LINK_TARGET_VALUE replaces true, which is
   still accepted.
-* (T447911) SpecialPage has a new canHaveLanguageLinks() method. Special pages
-  override it and return false when language links to the same special page
-  on other wikis do not make sense.
 * (T445309) DomainEventDispatcher::dispatch() also accepts an IDatabase, to tie
   the event to the transaction of a database other than the local primary one.
 * …
