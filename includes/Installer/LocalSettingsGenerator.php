@@ -224,6 +224,15 @@ class LocalSettingsGenerator {
 		}
 	}
 
+	protected function getCacheDirText(): string {
+		return "
+// Set \$wgCacheDirectory to a writable directory on the web server
+// to make your wiki go slightly faster. The directory should not
+// be publicly accessible from the web.
+\$wgCacheDirectory = \"\$IP/cache\";
+";
+	}
+
 	/**
 	 * @return string
 	 */
@@ -301,6 +310,8 @@ class LocalSettingsGenerator {
 			$developmentSettings = "\n// Include DevelopmentSettings.php";
 			$developmentSettings .= "\nrequire_once \"\$IP/includes/DevelopmentSettings.php\";";
 		}
+
+		$cacheDir = $this->getCacheDirText();
 
 		$this->values['taglineConfig'] = $this->values['_LogoTagline'] ? "\n\t'tagline' => [
 		\"src\" => \"{$this->values['_LogoTagline']}\",
@@ -410,12 +421,7 @@ if ( !defined( 'MEDIAWIKI' ) ) {
 
 // Time zone
 \$wgLocaltimezone = \"{$this->values['wgLocaltimezone']}\";
-
-// Set \$wgCacheDirectory to a writable directory on the web server
-// to make your wiki go slightly faster. The directory should not
-// be publicly accessible from the web.
-\$wgCacheDirectory = \"\$IP/cache\";
-
+{$cacheDir}
 \$wgSecretKey = \"{$this->values['wgSecretKey']}\";
 
 // Changing this will log out all existing sessions.
