@@ -3988,7 +3988,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "suggereix canvi a l'inici de sessió",
 	"mycustomjsredirectprotected": "No teniu permisos per modificar aquesta pàgina JavaScript perquè és una redirecció i no apunta dins del vostre espai d'usuari.",
 	"deflate-invaliddeflate": "El contingut proporcionat no està deflactat adequadament",
-	"unprotected-js": "Per motius de seguretat, el JavaScript no es pot carregar de les pàgines desprotegides. Creeu javascript en l'espai de noms MediaWiki o en una subpàgina d'usuari",
 	"userlogout-submit": "Sortir",
 	"userlogout-continue": "Voleu finalitzar la sessió?",
 	"userlogout-temp": "Si esteu editant en un dispositiu compartit com ara una biblioteca o un ordinador de l'escola, heu de tancar aquesta sessió per evitar que altres persones utilitzin aquest compte temporal.",

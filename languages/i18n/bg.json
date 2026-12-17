@@ -3785,7 +3785,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "предложи промяна при вход",
 	"mycustomjsredirectprotected": "Нямате права за редактиране на тази JavaScript страница, защото представлява пренасочване и не сочи към вашето потребителско пространство.",
 	"deflate-invaliddeflate": "Съдържанието не е правилно компресирано",
-	"unprotected-js": "От съображения за сигурност JavaScript не може да бъде зареден от незащитени страници. Моля, създавате javascript в именното пространство МедияУики: или като подстраница на Потребител",
 	"userlogout-submit": "Излизане",
 	"userlogout-continue": "Искате да излезете?",
 	"paramvalidator-baduser": "Невалидна стойност „$2“ за потребителски параметър <var>$1</var>.",

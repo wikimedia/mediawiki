@@ -3943,7 +3943,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "soovita muutmist sisselogimisel",
 	"mycustomjsredirectprotected": "Sul pole õigust seda JavaScripti lehekülge redigeerida, sest see on ümbersuunamine ja see ei viita sinu kasutajaruumi.",
 	"deflate-invaliddeflate": "Ette antud sisu ei ole õigesti vähendatud",
-	"unprotected-js": "Turvalisuse huvides ei saa JavaScripti laadida kaitsmata lehekülgedelt. Palun koosta JavaScripti ainult nimeruumis MediaWiki või kasutajate nimeruumi alamleheküljel.",
 	"userlogout-submit": "Logi välja",
 	"userlogout-continue": "Kas soovid välja logida?",
 	"userlogout-temp": "Kui redigeerid jagatava seadme kaudu, näiteks raamatukogu- või kooliarvutis, siis saad selle seansi lõpetada, et takistada teisi kasutamast seda ajutist kontot.",
@@ -4043,6 +4042,5 @@
 	"benefit-3-description": "Eelistused, mille abil saad kasutajakogemust kohandada.",
 	"temp-user-unable-to-acquire": "Ei õnnestunud ajutise konto kasutajanime hankida. Palun proovi uuesti.",
 	"table-of-contents-show-button-aria-label": "Näita sisukorda",
-	"table-of-contents-hide-button-aria-label": "Peida sisukord",
-	"mypage-disallowed-action": "Turbekaalutlusel ei ole toiming \"$1\" leheküljel Special:MyPage lubatud."
+	"table-of-contents-hide-button-aria-label": "Peida sisukord"
 }

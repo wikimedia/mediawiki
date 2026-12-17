@@ -4041,7 +4041,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerowana zmiana po zalogowaniu",
 	"mycustomjsredirectprotected": "Nie masz uprawnień do edytowania tej strony JavaScript ponieważ jest ona przekierowaniem i nie wchodzi w skład twojej przestrzeni użytkownika.",
 	"deflate-invaliddeflate": "Dostarczona zawartość nie jest poprawnie skompresowana",
-	"unprotected-js": "Ze względów bezpieczeństwa kod JavaScript nie może zostać załadowany z niezabezpieczonych stron. Prosimy dodawać JavaScript w przestrzeni MediaWiki lub jako podstronę strony użytkownika.",
 	"userlogout-submit": "Wyloguj",
 	"userlogout-continue": "Chcesz się wylogować?",
 	"userlogout-temp": "Jeżeli edytujesz z urządzenia, do którego mają dostęp inni, takiego jak komputer w szkole lub bibliotece, możesz opuścić sesję, aby inni nie mogli korzystać z tego konta tymczasowego.",
@@ -4141,6 +4140,5 @@
 	"benefit-3-description": "Preferencje pozwalające dostosować Twoje korzystanie z projektu.",
 	"temp-user-unable-to-acquire": "Nie udało się uzyskać nazwy tymczasowego konta użytkownika. Spróbuj ponownie.",
 	"table-of-contents-show-button-aria-label": "Pokaż spis treści",
-	"table-of-contents-hide-button-aria-label": "Ukryj spis treści",
-	"mypage-disallowed-action": "Ze względów bezpieczeństwa, akcja „$1” nie może zostać użyta na stronie {{#special:MyPage}}."
+	"table-of-contents-hide-button-aria-label": "Ukryj spis treści"
 }

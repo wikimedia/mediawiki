@@ -458,10 +458,10 @@
 	"sort-initial": "Orden inicial",
 	"sort-rowspan-error": "Esta página contiene una tabla con un atributo de rowspan que abarca más filas que la tabla realmente tiene. Puedes arreglar esto al editar la página.",
 	"nstab-main": "Página",
-	"nstab-user": "Nombre de {{GENDER:$1|usuario|usuaria}}",
-	"nstab-media": "Meta Página",
+	"nstab-user": "Página {{GENDER:$1|del usuario|de la usuaria}}",
+	"nstab-media": "Multimedia",
 	"nstab-special": "Página especial",
-	"nstab-project": "Páginas del proyecto",
+	"nstab-project": "Página del proyecto",
 	"nstab-image": "Archivo",
 	"nstab-mediawiki": "Mensaje",
 	"nstab-template": "Plantilla",
@@ -4190,7 +4190,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerir cambio al acceder a la cuenta",
 	"mycustomjsredirectprotected": "No tienes permiso para editar esta página JavaScript porque es una redirección y no apunta hacia tu propio espacio de usuario.",
 	"deflate-invaliddeflate": "El contenido proporcionado no esta comprimido correctamente",
-	"unprotected-js": "Por razones de seguridad, JavaScript no se puede cargar desde páginas desprotegidas. Crea javascript solo en MediaWiki: espacio de nombres o como subpágina de usuario",
 	"userlogout-submit": "Cerrar sesión",
 	"userlogout-continue": "¿Quieres finalizar la sesión?",
 	"userlogout-temp": "Si estás editando en un dispositivo compartido, como una biblioteca o una computadora de la escuela, puedes salir de esta sesión para evitar que otras personas usen esta cuenta temporal.",
@@ -4290,6 +4289,5 @@
 	"benefit-3-description": "Y preferencias que te ayudan a personalizar tu experiencia.",
 	"temp-user-unable-to-acquire": "No se puede adquirir un nombre de usuario para una cuenta temporal. Por favor, inténtalo de nuevo.",
 	"table-of-contents-show-button-aria-label": "Mostrar índice",
-	"table-of-contents-hide-button-aria-label": "Ocultar la tabla de contenidos",
-	"mypage-disallowed-action": "Por razones de seguridad, la acción \"$1\" no se puede utilizar en la página Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Ocultar la tabla de contenidos"
 }

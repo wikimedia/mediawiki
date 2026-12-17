@@ -3648,7 +3648,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Vırnayışê cıkewtış bıwaz",
 	"mycustomjsredirectprotected": "Na pela JavaScript vurnayışi rê icazet çıniyo çıkıyee serşıkıtış u caynamey Karberê şıma de işaret nêbiyo",
 	"deflate-invaliddeflate": "Zerreko asaye be usıl ra pak nêbiyo",
-	"unprotected-js": "Seba itimadiya no JavaScript pelanê nêşeveknayan ra bar nêbeno. Kerem kerê teyna MediaWiki: cay nameyi ra ya zi bınpelay karberi de javascript vırazê.",
 	"userlogout-continue": "Şıma qayılê bıvıciyê?",
 	"paramvalidator-baduser": "<var>$1</var> seba parametrey karberi rê xırab ercê \"$2\" .",
 	"paramvalidator-help-type-user": "Tewr: {{PLURAL:$1|1=karber|2=lista karberan}}, {{PLURAL:$3|yew|kesê}} $2",

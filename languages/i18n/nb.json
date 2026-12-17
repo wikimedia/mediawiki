@@ -3971,7 +3971,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "foreslå endring ved innlogging",
 	"mycustomjsredirectprotected": "Du har ikke tillatelse til å redigere denne JavaScript-siden fordi den er en omdirigering og ikke peker til en annen side i ditt brukernavnerom.",
 	"deflate-invaliddeflate": "Det gitte innholdet er ikke riktig komprimert",
-	"unprotected-js": "Av sikkerhetsårsaker kan ikke JavaScript lastes fra ubeskyttede sider. Bare skap JavaScript i MediaWiki-navnerommet eller som en brukerunderside",
 	"userlogout-submit": "Logg ut",
 	"userlogout-continue": "Ønsker du å logge ut?",
 	"userlogout-temp": "Hvis du redigerer fra en delt enhet, som for eksempel en biblioteks- eller skole-PC, kan du avslutte denne økten for å hindre andre fra å bruke denne midlertidige kontoen.",
@@ -4071,6 +4070,5 @@
 	"benefit-3-description": "Innstillinger som lar deg tilpasse brukeropplevelsen din.",
 	"temp-user-unable-to-acquire": "Kunne ikke hente brukernavn for midlertidig konto. Prøv gjerne på nytt.",
 	"table-of-contents-show-button-aria-label": "Vis innholdsfortegnelsen",
-	"table-of-contents-hide-button-aria-label": "Skjul innholdsfortegnelsen",
-	"mypage-disallowed-action": "Av sikkerhetshensyn kan ikke handlingen «$1» utføres på siden Spesial:MinSide."
+	"table-of-contents-hide-button-aria-label": "Skjul innholdsfortegnelsen"
 }

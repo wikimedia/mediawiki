@@ -4046,7 +4046,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Änderung bei der Anmeldung vorschlagen",
 	"mycustomjsredirectprotected": "Du hast keine Berechtigung, diese JavaScript-Seite zu bearbeiten, da sie eine Weiterleitung, die nicht in deinen Benutzernamensraum zeigt, enthält.",
 	"deflate-invaliddeflate": "Der angegebene Inhalt ist nicht ordnungsgemäß komprimiert",
-	"unprotected-js": "Aus Sicherheitsgründen kann JavaScript-Code nicht mehr von ungeschützten Seiten geladen werden. Erstelle die JavaScript-Seite bitte ausschließlich im Namensraum „MediaWiki“ oder als Benutzerunterseite.",
 	"userlogout-submit": "Abmelden",
 	"userlogout-continue": "{{#FORMAL:Möchtest du dich|Möchten Sie sich}} abmelden?",
 	"userlogout-temp": "Wenn du auf einem gemeinsam genutzten Gerät wie einem Bibliotheks- oder Schulcomputer arbeitest, könntest du diese Sitzung beenden, um zu verhindern, dass andere Personen dieses temporäre Konto verwenden.",
@@ -4146,6 +4145,5 @@
 	"benefit-3-description": "Voreinstellungen, mit denen du dein Konto individuell gestalten kannst.",
 	"temp-user-unable-to-acquire": "Es ist nicht möglich, einen temporären Benutzernamen für das Konto zu erstellen. Bitte versuche es erneut.",
 	"table-of-contents-show-button-aria-label": "Inhaltsverzeichnis anzeigen",
-	"table-of-contents-hide-button-aria-label": "Inhaltsverzeichnis ausblenden",
-	"mypage-disallowed-action": "Aus Sicherheitsgründen kann die Aktion „$1“ auf der Seite Spezial:MyPage nicht verwendet werden."
+	"table-of-contents-hide-button-aria-label": "Inhaltsverzeichnis ausblenden"
 }

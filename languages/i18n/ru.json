@@ -1565,7 +1565,7 @@
 	"rcfilters-filter-previousrevision-description": "Все правки, не являющиеся «последней версией».",
 	"rcfilters-filter-excluded": "Исключено",
 	"rcfilters-tag-help": "Подробнее о метке «$1»",
-	"rcfilters-tag-prefix-namespace-inverted": "<strong>not</strong> :$1",
+	"rcfilters-tag-prefix-namespace-inverted": "<strong>не</strong> :$1",
 	"rcfilters-tag-prefix-tags-inverted": "<strong>not</strong> #$1",
 	"rcfilters-exclude-button-off": "Исключить выбранное",
 	"rcfilters-exclude-button-on": "Исключение выбранного",
@@ -4144,7 +4144,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "предложить изменение при входе",
 	"mycustomjsredirectprotected": "У вас нет прав на редактирование этой JavaScript-страницы, так как она является перенаправлением и не указывает внутрь вашего пространства участника.",
 	"deflate-invaliddeflate": "Предоставленное содержимое не спущено надлежащим образом",
-	"unprotected-js": "По соображениям безопасности JavaScript нельзя загружать с незащищённых страниц. Пожалуйста, создавайте скрипты только в пространстве имён MediaWiki: или как подстраницы участника.",
 	"userlogout-submit": "Выйти",
 	"userlogout-continue": "Вы хотите выйти?",
 	"userlogout-temp": "Если вы редактируете на общем устройстве, например, в библиотеке или на школьном компьютере, вы можете выйти из этого сеанса, чтобы другие люди не могли использовать эту временную учётную запись.",
@@ -4244,6 +4243,5 @@
 	"benefit-3-description": "Настройки, которые позволяют вам персонализировать свой опыт.",
 	"temp-user-unable-to-acquire": "Не удалось получить имя участника для временной учётной записи. Пожалуйста, попробуйте ещё раз.",
 	"table-of-contents-show-button-aria-label": "Показать содержание",
-	"table-of-contents-hide-button-aria-label": "Скрыть содержание",
-	"mypage-disallowed-action": "По соображениям безопасности действие «$1» нельзя использовать на странице Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Скрыть содержание"
 }

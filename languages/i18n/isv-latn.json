@@ -3879,7 +3879,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "prědložiti izměnu pri prijavjenju se",
 	"mycustomjsredirectprotected": "Pravjenje tutoj JavaScript-stranice ne jest vam dozvoljeno, zatože ona jest prěnapravjenje i ne napravjaje v vaš koristničsky prostor.",
 	"deflate-invaliddeflate": "Nadano sodržanje ne jest pravilno stisknuto",
-	"unprotected-js": "Iz pričin bezpečnosti včityvanje JavaScript’a s nezaščičenyh stranic jest nemožno. Prosimo, tvorite JavaScript samo v imennom prostoru MediaWiki ili kako koristničsku podstranicu.",
 	"userlogout-submit": "Odjaviti se",
 	"userlogout-continue": "Hočete li odjaviti se?",
 	"userlogout-temp": "Ako vy rabotajete na děljenom aparatu, napriklad v bibliotekě ili na školnom kompjuteru, vy možete završiti tutu sesiju, da by drugi ljudi ne mogli upotrěbiti tuto začasno koristničsko konto.",

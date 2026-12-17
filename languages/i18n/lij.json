@@ -3921,7 +3921,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerî modìfica a l'intrâ",
 	"mycustomjsredirectprotected": "No ti gh'æ i outorizaçioìn necesâie pe modificâ sta pàgina JavaScript chi percöse se tràtta de 'n rindirìsso ch'o no l'apónta into tò spàçio uténte.",
 	"deflate-invaliddeflate": "O contegnûo fornîo o no l'é conprèsso coretaménte",
-	"unprotected-js": "Pe de raxoìn de seguéssa, no l'é poscìbile caregâ di JavaScript da de pàgine no protètte. Pe piâxéi, crêa di JavaScript sôlo che into namespace MediaWiki ò cómme sotopàgina Uténte",
 	"userlogout-submit": "Sciortî",
 	"userlogout-continue": "Ti veu pròpio sciortî?",
 	"userlogout-temp": "Ti t'ê aprêuvo a fâ de modìfiche da 'n apægio sconpartîo, cómme o computer da bibliotêca ò de 'na schêua, ti peu sciortî da sta seçión chi pe no lasciâ a de âtre persónn-e a poscibilitæ de dêuviâ st'uténsa tenporània chi.",
@@ -4021,6 +4020,5 @@
 	"benefit-3-description": "Preferénse che te perméttan de personalizâ a tò espertîxe.",
 	"temp-user-unable-to-acquire": "No l'é stæto poscìbile òtegnî 'n nómme uténte tenporànio. Pe piâxéi, prêuva tórna.",
 	"table-of-contents-show-button-aria-label": "Móstra l'ìndice",
-	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice",
-	"mypage-disallowed-action": "Pe de raxoìn de seguréssa, l'açión \"$1\" a no se peu fâ inta pàgina Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice"
 }

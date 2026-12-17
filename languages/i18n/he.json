@@ -3994,7 +3994,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "להציע שינוי בעת כניסה לחשבון",
 	"mycustomjsredirectprotected": "אין לך הרשאה לערוך את דף ה־JavaScript הזה, כיוון שהוא הפניה לדף שנמצא מחוץ למרחב המשתמש שלך.",
 	"deflate-invaliddeflate": "התוכן שהועבר אינו דחוס כנדרש",
-	"unprotected-js": "מסיבות אבטחה, לא ניתן לטעון JavaScript מדפים שאינם מוגנים. נא לכתוב JavaScript רק במרחב השם \"מדיה ויקי:\" או בדפי־משנה של דף המשתמש.",
 	"userlogout-submit": "יציאה מהחשבון",
 	"userlogout-continue": "האם ברצונך לצאת מהחשבון?",
 	"userlogout-temp": "אם ערכת במכשיר משותף כמו מחשב של ספרייה או מקום לימודים, אפשר לצאת מההתחברות הזאת כדי למנוע מאנשים אחרים להשתמש בחשבון החולף הזה.",
@@ -4094,6 +4093,5 @@
 	"benefit-3-description": "העדפות שמאפשרות לך להתאים אישית את החוויה שלך.",
 	"temp-user-unable-to-acquire": "לא ניתן לקבל שם חשבון חולף. נא לנסות שוב.",
 	"table-of-contents-show-button-aria-label": "להציג את תוכן העניינים",
-	"table-of-contents-hide-button-aria-label": "להסתיר את תוכן העניינים",
-	"mypage-disallowed-action": "מסיבות אבטחה, לא ניתן להשתמש בפעולה \"$1\" בדף Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "להסתיר את תוכן העניינים"
 }

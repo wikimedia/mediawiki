@@ -3748,7 +3748,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "لاگ ان ویلے تبدیلی دی تجویز ݙیوو",
 	"mycustomjsredirectprotected": "تہاکوں ایں JavaScript ورقے دی ترمیم دی اجازت کائنی، کیوں جو اے ہک رجوع ہے تے تہاݙے ورتݨ آلے تھاں وچ نشاندہی کائنی کریندا۔",
 	"deflate-invaliddeflate": "فراہم کیتا ڳیا مواد مناسب طریقے نال deflated (کمپریس) کائنی۔",
-	"unprotected-js": "حفاظتی وجوہات دی وجہ توں JavaScript غیر محفوظ ورقیاں توں لوڈ کائنی کیتا ونڄ سڳدا۔ مہربانی کر کے javascript صرف MediaWiki: ناں تھاں وچ یا ورتݨ آلے دے ذیلی ورقے دے طور تے بݨاؤ۔",
 	"userlogout-submit": "لاگ آؤٹ",
 	"userlogout-continue": "بھلا تساں لاگ آؤٹ تھیوݨ چاہندے ہو؟",
 	"userlogout-temp": "جے تساں کہیں سانجھی ڈیوائس جیویں لائبریری یا سکول دے کمپیوٹر تے ترمیم کریندے پئے ہو تاں تساں ایں سیشن کوں ختم کر سڳدے ہو تاکہ ٻئے لوک ایں عارضی کھاتے کوں ورت نہ سڳن۔",
@@ -3840,6 +3839,5 @@
 	"log-unsafe-logentry": "(ایں لاگ اندراج کوں ݙکھایا کائنی ونڄ سڳیا، کیوں جو ایندے پیرامیٹرز وچ غیر محفوظ serialized data ہے۔)",
 	"temp-user-unable-to-acquire": "عارضی کھاتے دا ورتݨ آلا ناں حاصل کائنی کیتا ونڄ سڳیا۔ مہربانی کر کے دوبارہ کوشش کرو۔",
 	"table-of-contents-show-button-aria-label": "فہرست ݙکھاؤ",
-	"table-of-contents-hide-button-aria-label": "فہرست لُکاؤ",
-	"mypage-disallowed-action": "حفاظتی وجوہات دی وجہ توں، عمل \"$1\" Special:MyPage ورقے تے ورتیا کائنی ونڄ سڳدا۔"
+	"table-of-contents-hide-button-aria-label": "فہرست لُکاؤ"
 }

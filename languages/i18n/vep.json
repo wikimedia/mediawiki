@@ -3695,7 +3695,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "tarita vajehtada tuldes sistemaha",
 	"mycustomjsredirectprotected": "Sinai ei ole oiktusid vajehtada necidä JavaScript - lehtpol't, sikš miše nece om oigendamine da se ei ozuta sinun kävutajan avarut.",
 	"deflate-invaliddeflate": "Anttud südäimišt ei olend tühenzoittud oikti",
-	"unprotected-js": "Varumatomuden taguiči ei sa sada JavaScriptad  kaičematomil lehtpolilpäi. Ole hüvä, tege javascript vaiše MediaWikin nimiavarudel libo kut Kävutajan lehtpol'.",
 	"userlogout-continue": "Tahtoid-ik sinä lähtta sistemaspäi?",
 	"userlogout-temp": "Tahtoid-ik tozi lähtta sistemaspäi? Sinä ed voiškande möst tulda sinun keskaigaižele lehtpolele.",
 	"paramvalidator-baduser": "Kävutajan suruden <var>$1</var> vär znamoičend \"$2\".",

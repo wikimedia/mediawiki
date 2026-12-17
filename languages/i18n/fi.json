@@ -4027,7 +4027,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "ehdota vaihtamista kirjautuessa",
 	"mycustomjsredirectprotected": "Sinulla ei ole oikeutta muokata tätä JavaScript-sivua koska se on ohjaussivu joka ei johda millekään käyttäjäsivullesi.",
 	"deflate-invaliddeflate": "Annettua sisältöä ei ole tyhjennetty kunnolla",
-	"unprotected-js": "Turvallisuussyistä JavaScriptiä ei voi ladata suojaamattomilta sivuilta. Luo JavaScript-sivuja vain MediaWiki-nimiavaruuteen tai käyttäjän alasivulle.",
 	"userlogout-submit": "Kirjaudu ulos",
 	"userlogout-continue": "Haluatko kirjautua ulos?",
 	"userlogout-temp": "Jos muokkaat jaetulla laitteella, kuten kirjaston tai koulun tietokoneella, voit lopettaa tämän istunnon estääksesi muita ihmisiä käyttämästä tätä tilapäistä tunnusta.",
@@ -4126,6 +4125,5 @@
 	"benefit-3-description": "Asetukset, joiden avulla voit mukauttaa kokemustasi.",
 	"temp-user-unable-to-acquire": "Tilapäisen tunnuksen käyttäjänimen hankkiminen ei onnistunut. Yritä uudelleen.",
 	"table-of-contents-show-button-aria-label": "Näytä sisällysluettelo",
-	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo",
-	"mypage-disallowed-action": "Turvallisuussyistä toimintoa ”$1” ei voi käyttää toimintosivulla Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo"
 }

@@ -889,7 +889,7 @@
 	"showhideselectedfileversions": "Cambiar a visibilidade das versións seleccionadas do ficheiro",
 	"editundo": "desfacer",
 	"diff-incompatible": "Non se poden comparar os modelos de contido «$1» e «$2»",
-	"diff-empty": "(Sen diferenzas.)",
+	"diff-empty": "(Sen diferenzas)",
 	"diff-user-edits": "<span>$1</span> {{PLURAL:$1|edición|edicións}}",
 	"diff-multi-sameuser": "(Non se {{PLURAL:$1|amosa unha revisión|amosan $1 revisións}} do historial {{PLURAL:$1|feita|feitas}} {{GENDER:$3|polo mesmo usuario|pola mesma usuaria}})",
 	"diff-multi-otherusers": "(Non se {{PLURAL:$1|amosa unha revisión feita|amosan $1 revisións feitas}} por {{PLURAL:$2|outro usuario|$2 usuarios}}.)",
@@ -3967,7 +3967,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "suxerir cambio ó iniciar sesión",
 	"mycustomjsredirectprotected": "Non tes permiso para editar esta páxina de JavaScript porque é unha redirección e non apunta cara ó teu espazo de usuario.",
 	"deflate-invaliddeflate": "O contido fornecido non está debidamente comprimido",
-	"unprotected-js": "Por motivos de seguridade, non se pode cargar JavaScript desde páxinas non protexidas. Crea JavaScript só no espazo de nomes «MediaWiki» ou como subpáxina de usuario.",
 	"userlogout-submit": "Saír",
 	"userlogout-continue": "Queres pechar a sesión?",
 	"userlogout-temp": "Se estás a editar nun dispositivo compartido como o ordenador dunha biblioteca ou dunha escola, podes saír desta sesión para evitar que outras persoas usen esta conta temporal.",
@@ -4067,6 +4066,5 @@
 	"benefit-3-description": "Preferencias que che permiten personalizar a túa experiencia.",
 	"temp-user-unable-to-acquire": "Non se puido adquirir un nome de usuario para a conta temporal. Inténtao de novo.",
 	"table-of-contents-show-button-aria-label": "Amosar a táboa de contidos",
-	"table-of-contents-hide-button-aria-label": "Agochar a táboa de contidos",
-	"mypage-disallowed-action": "Por motivos de seguridade, non se pode efectuar a acción «$1» na páxina «Special:MyPage»."
+	"table-of-contents-hide-button-aria-label": "Agochar a táboa de contidos"
 }

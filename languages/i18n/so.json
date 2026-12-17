@@ -3616,7 +3616,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Soo jeedi in la beddelo marka la soo galo",
 	"mycustomjsredirectprotected": "Ma haysatid oggolaansho aad wax kaga beddesho boggan JavaScript-ka ah sababtoo ah waa u sii toosin oo kuma toosin bogaggaaga isticmaalaha.",
 	"deflate-invaliddeflate": "Waxyaabaha la bixiyay si sax ah looma furfurin",
-	"unprotected-js": "Sababo amni awgood, JavaScript lagama soo shubi karo bogag aan la ilaalin. Fadlan JavaScript ku samee kaliya meel magac MediaWiki: ama bog-hoosaadka isticmaale",
 	"userlogout-submit": "Ka bax",
 	"userlogout-continue": "Ma doonaysaa inaad ka baxdo?",
 	"userlogout-temp": "Haddii aad wax ka beddelayso qalab la wada isticmaalo sida maktabad ama kombiyuutar dugsi, waxaad ka bixi kartaa kalfadhigan si aad uga hortagto dadka kale inay isticmaalaan akoonkan ku meelgaarka ah.",
@@ -3711,6 +3710,5 @@
 	"benefit-3-description": "Dookhyada kuu oggolaanaya inaad habeyso khibraddaada.",
 	"temp-user-unable-to-acquire": "Lama helin magac koonto ku-meelgaar ah. Fadlan mar kale isku day.",
 	"table-of-contents-show-button-aria-label": "Muuji jadwalka waxyaabaha ku jira",
-	"table-of-contents-hide-button-aria-label": "Qari tusmada waxyaabaha ku jira",
-	"mypage-disallowed-action": "Sababo amni awgood, ficilka \"$1\" laguma isticmaali karo bogga Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Qari tusmada waxyaabaha ku jira"
 }

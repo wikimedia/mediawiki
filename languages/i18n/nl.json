@@ -4021,7 +4021,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "raad wijzigen aan bij het aanmelden",
 	"mycustomjsredirectprotected": "U hebt geen rechten om deze JavaScriptpagina te bewerken omdat het een doorverwijzing is en deze niet verwijst naar een pagina in uw gebruikersruimte.",
 	"deflate-invaliddeflate": "De opgegeven inhoud is onjuist gecomprimeerd",
-	"unprotected-js": "Vanwege veiligheidsredenen kan er geen JavaScript geladen worden vanaf onbeveiligde pagina's. Gelieve alleen JavaScript pagina's aan te maken in de MediaWiki: naamruimte of als een subpagina van een gebruikerspagina.",
 	"userlogout-submit": "Afmelden",
 	"userlogout-continue": "Wilt u zich afmelden?",
 	"userlogout-temp": "Als u vanuit een gedeeld apparaat bewerkingen aanbrengt, zoals een bibliotheek- of schoolcomputer, kunt u deze sessie verlaten om te voorkomen dat andere mensen dit tijdelijke account gebruiken.",
@@ -4121,6 +4120,5 @@
 	"benefit-3-description": "Voorkeuren, waarmee u uw account naar uw hand kunt zetten.",
 	"temp-user-unable-to-acquire": "Het is niet gelukt een gebruikersnaam voor het tijdelijke account te verkrijgen. Probeer het opnieuw.",
 	"table-of-contents-show-button-aria-label": "Inhoudsopgave weergeven",
-	"table-of-contents-hide-button-aria-label": "Inhoudsopgave verbergen",
-	"mypage-disallowed-action": "Om veiligheidsredenen kan de handeling \"$1\" niet worden gebruikt op de pagina Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Inhoudsopgave verbergen"
 }

@@ -3976,7 +3976,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "предложи измена при најава",
 	"mycustomjsredirectprotected": "Немате дозвола да ја уредувате оваа страница со JavaScript бидејќи претставува пренасочување и не води кон вашиот именски простор.",
 	"deflate-invaliddeflate": "Содржината не е соодветно прочистена",
-	"unprotected-js": "JavaScript не може да се вчита од незаштитени страници од безбедносни причини. Создавајте JavaScript само во именскиот простор МедијаВики: или како корисничка потстраница",
 	"userlogout-submit": "Одјава",
 	"userlogout-continue": "Дали сакате да се одјавите?",
 	"userlogout-temp": "Ако уредувате од јавен уред како сметач во библиотека или училиште, можете да излезете од седницата за да спречите да ја користи некој друг.",
@@ -4076,6 +4075,5 @@
 	"benefit-3-description": "Нагодувања со кои можете да го прилагодите вашето доживување.",
 	"temp-user-unable-to-acquire": "Не можев да го добијам корисничкото име за привремена сметка. Обидете се повторно.",
 	"table-of-contents-show-button-aria-label": "Прикажи ја Содржината",
-	"table-of-contents-hide-button-aria-label": "Скриј ја Соодржината",
-	"mypage-disallowed-action": "Од безбедносни пречини „$1“ не може да се користи на страницата Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Скриј ја Соодржината"
 }

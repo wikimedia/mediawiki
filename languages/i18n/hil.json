@@ -3894,7 +3894,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "magsugyot sang pagbag-o sa pag-login",
 	"mycustomjsredirectprotected": "Wala ka sing pahanugot sa pag-edit sini nga pahina sang JavaScript bangod isa ini ka redirect kag wala ini nagatudlo sa sulod sang imo userspace.",
 	"deflate-invaliddeflate": "Ang kaundan nga ginhatag wala gin-deflate sing husto",
-	"unprotected-js": "Para sa mga rason sa seguridad ang JavaScript indi ma-load gikan sa wala maprotektahan nga mga pahina. Palihog maghimo lang sang javascript sa MediaWiki: namespace ukon bilang isa ka User subpage",
 	"userlogout-submit": "Mag-log out",
 	"userlogout-continue": "Gusto mo bala mag log out?",
 	"userlogout-temp": "Kon naga-edit ka sa isa ka gin-ambit nga device pareho sang librarya ukon kompyuter sa eskwelahan, mahimo ka magguwa sa sini nga sesyon agud malikawan ang iban nga mga tawo sa paggamit sini nga temporaryo nga account.",
@@ -3994,6 +3993,5 @@
 	"benefit-3-description": "Mga gusto nga nagatugot sa imo nga i-customize ang imo eksperyensya.",
 	"temp-user-unable-to-acquire": "Indi makakuha sang temporaryo nga username sang account. Palihog tilawi liwat.",
 	"table-of-contents-show-button-aria-label": "Ipakita ang listahan sang mga kaundan",
-	"table-of-contents-hide-button-aria-label": "Itago ang listahan sang mga kaundan",
-	"mypage-disallowed-action": "Para sa mga rason sa seguridad, ang aksyon nga \"$1\" indi magamit sa pahina nga Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Itago ang listahan sang mga kaundan"
 }

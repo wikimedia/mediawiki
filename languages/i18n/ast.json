@@ -3503,7 +3503,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "suxerir cambiu al aniciar sesión",
 	"mycustomjsredirectprotected": "Nun tienes permisu pa editar esta páxina en JavaScript porque ye una redireición que nun apunta dientro del to espaciu d'usuariu.",
 	"deflate-invaliddeflate": "El conteníu dau nun ta comprimíu correutamente",
-	"unprotected-js": "Por razones de seguridá, JavaScript nun puede cargase dende páxines ensin protexer. Crea javascript sólo nel espaciu de nomes MediaWiki: o como subpáxina d'usuariu",
 	"userlogout-continue": "¿Desees zarrar la sesión?",
 	"paramvalidator-baduser": "Valor inválidu «$2» pal parámetru d'usuariu <var>$1</var>.",
 	"paramvalidator-help-type-user": "Tipu: {{PLURAL:$1|1=usuariu|2=llista d'usuarios}}, {{PLURAL:$3|por|por cualquiera ente}} $2",

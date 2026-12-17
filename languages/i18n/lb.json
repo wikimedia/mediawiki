@@ -276,7 +276,7 @@
 	"protectedpagetext": "Dës Säit gouf protegéiert, fir Ännerungen an aner Aktiounen ze verhënneren.",
 	"viewsourcetext": "Dir kënnt de Quelltext vun dëser Säit kucken a kopéieren.",
 	"viewyourtext": "Dir kënnt de Quelltext vun <strong>Ären Ännerungen</strong> op dëser Säit kucken a kopéieren.",
-	"protectedinterface": "Op dëser Säit fannt Dir Text fir de Sprooch-Interface vun der Software op dëser Wiki an dofir ass si gespaart fir Mëssbrauch ze verhënneren.\n\nFir Iwwersetzunge fir all Wikien bäizesetzen oder z'änneren, gitt wgl. op [https://translatewiki.net/ translatewiki.net], de MediaWiki-Lokalisatiouns-Projet.",
+	"protectedinterface": "Op dëser Säit fannt Dir Text fir den Interface vun der Software op dëser Wiki a se ass protegéiert, fir Mëssbrauch ze verhënneren.\n\nFir Iwwersetzunge fir all Wikie bäizesetzen oder z'änneren, benotzt wgl. [https://translatewiki.net/ translatewiki.net], de MediaWiki-Lokalisatiouns-Projet.",
 	"editinginterface": "<strong>Opgepasst:</strong> Dir sidd am Gaang eng Säit z'änneren, déi do ass, fir Interface-Text fir d'Software ze liwweren. \nÄnnerungen op dëser Säit beaflossen d'Ausgesi vum Benotzer-Interface fir aner Benotzer op dëser Wiki.",
 	"translateinterface": "Fir Iwwersetzunge fir all Wikien z'änneren oder dobäizesetze, benotzt wgl.  [https://translatewiki.net/ translatewiki.net], de Projet fir d'Lokalisatioun vu MediaWiki.",
 	"cascadeprotected": "Dës Säit gouf virun Ännerunge protegéiert, well se an déi follgend {{PLURAL:$1|Säit|Säiten}} agebonnen ass, déi mat aktiver „Kaskad“-Optioun protegéiert {{PLURAL:$1|gouf|goufen}}:\n$2",
@@ -3744,6 +3744,5 @@
 	"benefit-2-description": "Eng permanent Lëscht vun de Kontributiounen, déi Dir op dësem Projet gemaach hutt.",
 	"benefit-3-description": "Astellungen, déi et Iech méiglech maache fir Är Erfarung individuell ze gestalten.",
 	"table-of-contents-show-button-aria-label": "Inhaltsverzeechnes weisen",
-	"table-of-contents-hide-button-aria-label": "Inhaltsverzeechnes verstoppen",
-	"mypage-disallowed-action": "Aus Sécherheetsgrënn kann d'Aktioun „$1“ op der Säit Special:MyPage net benotzt ginn."
+	"table-of-contents-hide-button-aria-label": "Inhaltsverzeechnes verstoppen"
 }

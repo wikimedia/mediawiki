@@ -3664,7 +3664,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "невтрхд хүврлтиг санл болһх",
 	"mycustomjsredirectprotected": "Эннь чиглүлгч болн тана кергләчин орн-зәәг зааһад уган төлә JavaScript халхиг ясх зөвшәрл танд уга.",
 	"deflate-invaliddeflate": "Өггдсн контент зокх йосар һарад уга",
-	"unprotected-js": "Аюлго бәәдлиг хаңһахин төләд хамһаллт уга халхас JavaScript-иг ацалҗ болшго. Скриптиг зөвкн MediaWiki-һин нердин орн-зәәд эс гиҗ кергләчин дед халх болһад үүсктн.",
 	"userlogout-continue": "Та һархар бәәнт?",
 	"userlogout-temp": "Та һархд итклтә бәәнт? Та түр-зуурин бүртклдән дәкҗ невтрх болмҗго болхт.",
 	"paramvalidator-baduser": "<var>$1</var> кергләчин параметрин \"$2\" күчн уга утх.",

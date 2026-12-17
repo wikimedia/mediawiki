@@ -4084,7 +4084,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "girişte değişiklik öner",
 	"mycustomjsredirectprotected": "Bu JavaScript sayfasını düzenleme izniniz yok çünkü bir yönlendirme olduğu ve kullanıcı alanınızın içinde işaret etmediği için.",
 	"deflate-invaliddeflate": "Sağlanan içerik doğru bir şekilde söndürülmedi",
-	"unprotected-js": "Güvenlik nedeniyle JavaScript korumasız sayfalardan yüklenemez. Lütfen yalnızca MediaWiki: ad alanında veya bir Kullanıcı alt sayfası olarak JavaScript oluşturun",
 	"userlogout-submit": "Oturumu kapat",
 	"userlogout-continue": "Çıkış yapmak istiyor musunuz?",
 	"userlogout-temp": "Kütüphane ya da okul bilgisayarı gibi paylaşılan bir aygıtta düzenleme yapıyorsanız, diğer kişilerin bu geçici hesabı kullanmasını önlemek için bu oturumdan çıkabilirsiniz.",

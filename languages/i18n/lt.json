@@ -3868,7 +3868,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "siūlyti pakeisti prisijungus",
 	"mycustomjsredirectprotected": "Neturite leidimo redaguoti JavaScript puslapio, nes jis yra nukreipimas, kuris nenukreipia į jūsų naudotojo erdvę.",
 	"deflate-invaliddeflate": "Pateiktas turinys nėra tinkamai suspaustas",
-	"unprotected-js": "Saugumo sumetimais JavaScript negali būti įkeltas iš neapsaugotų puslapių. Prašome sukurti javascript MediaWiki: vardų srityje arba kaip naudotojo polapį.",
 	"userlogout-submit": "Atsijungti",
 	"userlogout-continue": "Ar norite atsijungti?",
 	"userlogout-temp": "Jei redaguojate bendrai naudojamame įrenginyje, pvz., bibliotekos ar mokyklos kompiuteryje, galite išeiti iš šios sesijos, kad kiti asmenys negalėtų naudoti šios laikinos paskyros.",
