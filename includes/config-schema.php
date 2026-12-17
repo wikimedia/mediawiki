@@ -2280,6 +2280,14 @@ return [
 					],
 				],
 				'clearUserWatchlist' => 'MediaWiki\\Watchlist\\ClearUserWatchlistJob',
+				'materializeDeferredBlock' => [
+					'class' => 'MediaWiki\\Block\\MaterializeDeferredBlockJob',
+					'services' => [
+						'DatabaseBlockStore',
+						'DeferredBlockMaterializer',
+					],
+					'needsPage' => false,
+				],
 				'watchlistExpiry' => [
 					'class' => 'MediaWiki\\Watchlist\\WatchlistExpiryJob',
 					'needsPage' => false,

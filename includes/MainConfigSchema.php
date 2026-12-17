@@ -24,6 +24,7 @@ use MediaWiki\Auth\ResetPasswordSecondaryAuthenticationProvider;
 use MediaWiki\Auth\TemporaryPasswordAuthenticationRequest;
 use MediaWiki\Auth\TemporaryPasswordPrimaryAuthenticationProvider;
 use MediaWiki\Auth\ThrottlePreAuthenticationProvider;
+use MediaWiki\Block\MaterializeDeferredBlockJob;
 use MediaWiki\Config\ConfigException;
 use MediaWiki\Content\CssContentHandler;
 use MediaWiki\Content\FallbackContentHandler;
@@ -12119,6 +12120,14 @@ class MainConfigSchema {
 				],
 			],
 			'clearUserWatchlist' => ClearUserWatchlistJob::class,
+			'materializeDeferredBlock' => [
+				'class' => MaterializeDeferredBlockJob::class,
+				'services' => [
+					'DatabaseBlockStore',
+					'DeferredBlockMaterializer',
+				],
+				'needsPage' => false,
+			],
 			'watchlistExpiry' => [
 				'class' => WatchlistExpiryJob::class,
 				// tell the JobFactory not to include the $page parameter in the constructor call

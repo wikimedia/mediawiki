@@ -1102,6 +1102,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\Block\\Hook\\GetUserBlockHook' => __DIR__ . '/includes/Block/Hook/GetUserBlockHook.php',
 	'MediaWiki\\Block\\Hook\\PerformRetroactiveAutoblockHook' => __DIR__ . '/includes/Block/Hook/PerformRetroactiveAutoblockHook.php',
 	'MediaWiki\\Block\\Hook\\SpreadAnyEditBlockHook' => __DIR__ . '/includes/Block/Hook/SpreadAnyEditBlockHook.php',
+	'MediaWiki\\Block\\MaterializeDeferredBlockJob' => __DIR__ . '/includes/Block/MaterializeDeferredBlockJob.php',
 	'MediaWiki\\Block\\MultiblocksException' => __DIR__ . '/includes/Block/MultiblocksException.php',
 	'MediaWiki\\Block\\RangeBlockTarget' => __DIR__ . '/includes/Block/RangeBlockTarget.php',
 	'MediaWiki\\Block\\Restriction\\AbstractRestriction' => __DIR__ . '/includes/Block/Restriction/AbstractRestriction.php',
