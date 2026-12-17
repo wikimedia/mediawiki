@@ -13,6 +13,7 @@ use InvalidArgumentException;
  *
  * @ingroup Installer
  * @since 1.17
+ * @stable to override
  */
 class LocalSettingsGenerator {
 

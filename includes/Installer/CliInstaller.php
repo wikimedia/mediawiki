@@ -23,6 +23,7 @@ use Wikimedia\Message\MessageSpecifier;
  *
  * @ingroup Installer
  * @since 1.17
+ * @stable to override
  */
 class CliInstaller extends Installer {
 	/** @var bool */
