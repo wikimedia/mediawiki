@@ -2,6 +2,95 @@ Change notes from older releases. For current info, see RELEASE-NOTES-1.48.
 
 = MediaWiki 1.47 =
 
+== MediaWiki 1.47.1 ==
+
+This is a security and maintenance release of the MediaWiki 1.47 branch.
+
+=== Changes since 1.47.0 ===
+* Localisation updates.
+* (T192727) User: Don't invalidate bot passwords on email change.
+* (T446667) Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* Rdbms: Handle null server in DatabaseMySQL::mysqlConnect().
+* (T446763) Do not use HttpHeader in PHPVersionCheck.
+* (T446766) mediawiki.api: do not leak headers into later requests.
+* (T423049) ApiSandbox: Break long strings in the result to keep the URL
+  visible.
+* (T441253) RevisionStore: Also cache NS_MODULE rows.
+* (T442121) Language::isMultiByte(): Use preg_match() over mb_strlen().
+* (T444748) Add anchor IDs to Special:Interwiki section headings.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T422447) QueryPage: Pass all qc_* fields from external sources.
+* (T447068) BitmapHandler: Only apply optimizeTransparency to gif.
+* (T446608) Parser: Fix catastrophic backtracking in Parser::handleHeadings.
+* (T443398) REST: Add missing messages for response headers.
+* REST: Add Content-Disposition header.
+* JobQueue: Convert job id to int in sql for JobQueueDB.
+* (T444382) LockManager: Return false from unlockKey() when the lock is not
+  held.
+* (T445253) Upgrade mck89/peast from 1.18.0 to 1.18.3.
+* Upgrade symfony/polyfill-php86 from 1.43.0 to 1.44.1.
+* Upgrade symfony/yaml from 7.4.24 to 7.4.25.
+* (T211943) Link to redirects with redirect=no in the page creation log.
+* Upgrade wikimedia/remex-html from 6.0.0 to 6.0.2.
+* composer.json: Replace away symfony/polyfill-php82 and -php83.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T443207) Upgrading composer/semver (3.5.2 => 3.6.0).
+* ObjectCache: Fix default for host in MemcachedClient.
+* Upgrade wikimedia/ip-utils to 6.0.3.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* Xml: Handle non-string attributes in Xml::elementClean.
+* EditPage: Reduce debug logging for incomplete form.
+* (T447611) Request: Skip ints in WebRequest::normalizeUnicode.
+* (T443755) mediawiki.util: Escape hyphens as \x2d in escapeRegExp().
+* Partially revert "Rdbms: Document LikeMatch and LikeValue better".
+* Session: Use aes-256-ctr directly for secrets.
+* (T447913) apihelp-parse: Use <kbd> instead of wikilink for default title.
+* (T443752) RepoGroup: Keep numeric DB keys in findFiles().
+* (T448053) EditPage: Wrap read-only warning in a warning box.
+* (T446790) mw.message: Add a isDisabled function.
+* api: Replace remaining ApiBase::PARAM_* uses.
+* Language: Simplify CrhConverter by loading exception data later.
+* Language: Optimize loadTables() to avoid repeat services and config.
+* i18n: Remove messages orphaned by code removals since 2023.
+* i18n: Remove messages orphaned by code removals in 2019-2021.
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* EditPage: Clarify LoggerFactory call in EditConstraintFactory wiring.
+* mediawiki.rcfilters: Add help icon for namespaces filter.
+* (T435546) Storage: Improve cache race test coverage.
+* (T442600, CVE-2026-151279) SECURITY: check animatetransform tag to prevent
+  XSS.
+* (T445053, CVE-2026-151288) SECURITY: Send OutputPage headers for hidden
+  redirects.
+* (T445533, CVE-2026-151292) SECURITY: Do not build the API pretty-print link
+  from the request URL.
+* (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
+  site IDs in $wgConf.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
+* (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
+  on Special:Block.
+* (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
+  for tpls in tplargs.
+* (T435212, CVE-2026-151259) SECURITY: Check title-specific upload permission
+  for file redirects.
+* (T442575, CVE-2026-151278) SECURITY: Disallow raw action for other sensitive
+  redirect pages.
+* (T442575, CVE-2026-151278) SECURITY: Add tests for RawAction forbidden
+  &ctype=...
+* (T442797, CVE-2026-151280) SECURITY: DifferenceEngine: Don't reveal if author
+  is the same when it's hidden.
+* (T436399, CVE-2026-151261) SECURITY: EditResultBuilder: Check that reverted
+  edits belong to the same page.
+* (T445510, CVE-2026-151291) SECURITY: SiteConfiguration: Return early from
+  siteFromDB() for unknown wikis.
+* (T442575, T419768, CVE-2026-151278) SECURITY: Don't allow loading unprotected
+  CSS files either.
+
 == MediaWiki 1.47.0 ==
 
 === Changes since MediaWiki 1.47.0-rc.1 ===
@@ -947,6 +1036,144 @@ going to run a public MediaWiki, so you can be notified of security fixes.
 There's usually someone online in #mediawiki on irc.libera.chat.
 
 = MediaWiki 1.46 =
+
+== MediaWiki 1.46.5 ==
+
+This is a security and maintenance release of the MediaWiki 1.46 branch.
+
+=== Changes since 1.46.4 ===
+* Localisation updates.
+* (T446667) Updated phpunit/phpunit from 9.6.38 to 9.6.39.
+* (T445253) build: Upgrade a few dev-only libs.
+* HookContainer: Improve callableToString() for Closures.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446342) Upgrading lcobucci/jwt (5.6.0 => 5.6.2) and allow 5.7.0.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T422447) QueryPage: Pass all qc_* fields from external sources.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* Session: Use aes-256-ctr directly for secrets.
+* (T447913) apihelp-parse: Use <kbd> instead of wikilink for default title.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* (T435546) Storage: Improve cache race test coverage.
+* (T442600, CVE-2026-151279) SECURITY: check animatetransform tag to prevent
+  XSS.
+* (T445053, CVE-2026-151288) SECURITY: Send OutputPage headers for hidden
+  redirects.
+* (T445533, CVE-2026-151292) SECURITY: Do not build the API pretty-print link
+  from the request URL.
+* (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
+  site IDs in $wgConf.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
+* (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
+  on Special:Block.
+* (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
+  for tpls in tplargs.
+* (T435212, CVE-2026-151259) SECURITY: Check title-specific upload permission
+  for file redirects.
+* (T442575, CVE-2026-151278) SECURITY: Disallow raw action for other sensitive
+  redirect pages.
+* (T442575, CVE-2026-151278) SECURITY: Add tests for RawAction forbidden
+  &ctype=...
+* (T442797, CVE-2026-151280) SECURITY: DifferenceEngine: Don't reveal if author
+  is the same when it's hidden.
+* (T436399, CVE-2026-151261) SECURITY: EditResultBuilder: Check that reverted
+  edits belong to the same page.
+* (T445510, CVE-2026-151291) SECURITY: SiteConfiguration: Return early from
+  siteFromDB() for unknown wikis.
+* (T442575, T419768, CVE-2026-151278) SECURITY: Don't allow loading unprotected
+  CSS files either.
+
+== MediaWiki 1.46.4 ==
+
+This is a maintenance release of the MediaWiki 1.46 branch.
+
+=== Changes since 1.46.3 ===
+* Localisation updates.
+* (T444964) ApiParse: Fix 'mobileformat' skin mode hack.
+* (T444485) Skin: Fix array deconstruction failing when not enough elements.
+* (T440885) Rdbms: Fix inverted APCU freshness condition in LoadMonitor.
+* (T445764) Upgrade guzzle/guzzlehttp to 7.16.5.
+* (T443805) Fix null array access and cleanup "revision lengths" code.
+* (T443668) Fix null array access in MediaHandlerFactory and cleanup code.
+* (T437050) MessagesId: Use the default book sources instead of dead links.
+* (T419458) mw.util: Make parseImageUrl() ignore query parameters in all
+  cases.
+* (T376390) mediawiki.util: Improve messageBox method.
+* (T442324) mediawiki.util: Fix parseImageUrl() to support double-dash TMH
+  thumbs.
+* (T428517) User: Use ActorStore on User::load.
+* (T430717) MagicWordFactory: Remove 'isbn' from $mVariableIDs.
+* (T446250) SvgHandler: Put input before -thumbnail in ImageMagick converter.
+* (T446340) Upgrade symfony/*.
+* (T445568) PoolCounterRedis: Assign a session ID to each instance.
+
+== MediaWiki 1.46.3 ==
+
+This is a security and maintenance release of the MediaWiki 1.46 branch.
+
+=== Changes since 1.46.2 ===
+* Localisation updates.
+* (T415330) LocalFile: Use same timestamp for freshness condition in upgradeRow.
+* (T426832) Fix UserGroupManager::getUserAutopromoteGroups with interwiki users.
+* (T426832) Fix newFromUserIdentity calls with interwiki users.
+* (T426246) Media: Remove unused 'quality' param to ThumbnailImage.
+* (T426246) API: Add thumburls property to imageinfo API.
+* (T426246) API: Fix iiprop=thumburls to include fallback for last step.
+* (T426246) API: Apply iiurlparam handler params to imageinfo thumburls.
+* (T426246) ApiUpload: Specify iiprop for nested ApiQueryImageInfo call.
+* (T120386, T440551) Fix incomplete initialization in SpecialMypage.
+* (T441915) Docker: Update to images for PHP 8.3.35.
+* (T440518) Replace deprecated __sleep() with __serialize() in
+  non-serializables.
+* (T441514) MultiHttpClient: Set the default content-length header as a string.
+* (T442979, T443783) Upgrading symfony/yaml (v7.4.12 => v7.4.23).
+* (T56037) FileRepo: Remove extra HTTP request to retreive error message.
+* (T56037) ApiQueryImageInfo: Enable 1-hour CDN caching by default.
+* (T56037) FileRepo: Adopt iiprop=thumburls with CDN caching.
+* Media: Simplify widthStep condition in getSteppedThumbWidth.
+* (T56037) FileRepo: Consolidate metadata and thumburl requests.
+* Language:strongDirRegex: Update for Unicode 18.
+* (T437592) Language: Add fallback to 'en' for invalid language codes.
+* (T438434) Allow a message key with parameters for descriptionmsg.
+* Command: Update comment referencing UnboxedResult::getOutput().
+* (T400736) UrlUtils: Normalize alternative Unicode dot characters in host.
+* (T440942, CVE-2026-132708) (T440943, CVE-2026-132709) (T440946,
+  CVE-2026-132711) (T440947, CVE-2026-132712) SECURITY: Bump parsoid to
+  0.23.3.
+* (T444579) Fix ord() failing when decoding binary EXIF fields.
+* (T432180, CVE-2026-132657) SECURITY: Open redirect in MediaWiki core
+  canonical-URL normalisation (`ActionEntryPoint::tryNormaliseRedirect`).
+* (T435113, CVE-2026-132670) SECURITY: Action API `rvdiffto` bypasses
+  cross-page read authorization.
+* (T437940, CVE-2026-132672) SECURITY: MediaWiki: A page full of unclosed `{{`
+  makes the search-snippet highlighter run for tens of seconds per search hit.
+* (T437941, CVE-2026-132673) SECURITY: MediaWiki: Four credential special pages
+  ignore the `editmyprivateinfo` right they declare, so a user forbidden from
+   changing credentials can change them anyway.
+* (T437944, CVE-2026-132674) SECURITY: MediaWiki: A crafted PNG makes upload
+  metadata extraction backtrack quadratically, burning minutes of CPU per file.
+* (T440498, CVE-2026-132693) SECURITY: Special:OATHManage executes
+  state-changing actions when reauth check fails.
+* (T440511, CVE-2026-132696) SECURITY: GET request to Special:OATHManage can
+  create recovery codes for user without 2FA, locking that user out.
+* (T440809, CVE-2026-132706) SECURITY: prop=pageprops does not check read
+  permission, disclosing content-derived page data.
+* (T440944, CVE-2026-132710) SECURITY: Parsoid `/v3/page/wikitext` discloses
+  RevDel'd / suppressed revision text to anonymous callers.
+* (T441029, CVE-2026-132714) SECURITY: action=userrights shows the name of a
+  hidden user to logged-out users via user=#<id>.
+* (T441090, CVE-2026-132719) SECURITY: Form feed in a Lua-chosen attribute name
+  passes Sanitizer and becomes an event handler (stored XSS via mw.svg,
+  #tag:pre, #tag:gallery).
+* (T442478, CVE-2026-132730) SECURITY: Special:UserRights: Trailing spaces in
+  interwiki DB name allows viewing user groups for users on a private wiki.
+* (T445032, CVE-2026-132736) SECURITY: MediaWiki REST API: Content-Type header
+  is expanded as wikitext before the read check, so anyone can read private
+  wikis.
 
 == MediaWiki 1.46.2 ==
 
@@ -2260,6 +2487,128 @@ going to run a public MediaWiki, so you can be notified of security fixes.
 There's usually someone online in #mediawiki on irc.libera.chat.
 
 = MediaWiki 1.45 =
+
+== MediaWiki 1.45.9 ==
+
+This is a security and maintenance release of the MediaWiki 1.45 branch.
+
+=== Changes since 1.45.8 ===
+* Localisation updates.
+* (T446667) Updated phpunit/phpunit from 9.6.34 to 9.6.39.
+* (T445253) Upgrading seld/jsonlint (1.10.2 => 1.12.1).
+* HookContainer: Improve callableToString() for Closures.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* (T442600, CVE-2026-151279) SECURITY: check animatetransform tag to prevent
+  XSS.
+* (T445053, CVE-2026-151288) SECURITY: Send OutputPage headers for hidden
+  redirects.
+* (T445533, CVE-2026-151292) SECURITY: Do not build the API pretty-print link
+  from the request URL.
+* (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
+  site IDs in $wgConf.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
+* (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
+  on Special:Block.
+* (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
+  for tpls in tplargs.
+* (T435212, CVE-2026-151259) SECURITY: Check title-specific upload permission
+  for file redirects.
+* (T442575, CVE-2026-151278) SECURITY: Disallow raw action for other sensitive
+  redirect pages.
+* (T442575, CVE-2026-151278) SECURITY: Add tests for RawAction forbidden
+  &ctype=...
+* (T442797, CVE-2026-151280) SECURITY: DifferenceEngine: Don't reveal if author
+  is the same when it's hidden.
+* (T436399, CVE-2026-151261) SECURITY: EditResultBuilder: Check that reverted
+  edits belong to the same page.
+* (T445510, CVE-2026-151291) SECURITY: SiteConfiguration: Return early from
+  siteFromDB() for unknown wikis.
+* (T442575, T419768, CVE-2026-151278) SECURITY: Don't allow loading unprotected
+  CSS files either.
+
+== MediaWiki 1.45.8 ==
+
+This is a maintenance release of the MediaWiki 1.45 branch.
+
+=== Changes since 1.45.7 ===
+* Localisation updates.
+* (T444964) ApiParse: Fix 'mobileformat' skin mode hack.
+* (T440885) Rdbms: Fix inverted APCU freshness condition in LoadMonitor.
+* (T445764) Upgrade guzzle/guzzlehttp to 7.16.5.
+* (T443805) Fix null array access and cleanup "revision lengths" code.
+* (T437050) MessagesId: Use the default book sources instead of dead links.
+* (T419458) mw.util: Make parseImageUrl() ignore query parameters in all
+  cases.
+* (T376390) mediawiki.util: Improve messageBox method.
+* (T442324) mediawiki.util: Fix parseImageUrl() to support double-dash TMH
+  thumbs.
+* (T428517) User: Use ActorStore on User::load.
+* (T446250) SvgHandler: Put input before -thumbnail in ImageMagick converter.
+
+== MediaWiki 1.45.7 ==
+
+This is a security and maintenance release of the MediaWiki 1.45 branch.
+
+=== Changes since 1.45.6 ===
+* Localisation updates.
+* (T426246) ApiUpload: Specify iiprop for nested ApiQueryImageInfo call.
+* (T426246) API: Add thumburls property to imageinfo API.
+* (T426246) Media: Remove unused 'quality' param to ThumbnailImage.
+* (T426246) API: Fix iiprop=thumburls to include fallback for last step.
+* (T426246) API: Apply iiurlparam handler params to imageinfo thumburls.
+* (T120386, T440551) Fix incomplete initialization in SpecialMypage.
+* (T441915) Docker: Update to images for PHP 8.3.35.
+* (T442269) Upgrading justinrainbow/json-schema (5.3.1 => 5.3.4).
+* (T441514) MultiHttpClient: Set the default content-length header as a string.
+* (T442979,T443783) Upgrading symfony/yaml (v6.4.40 => v6.4.50).
+* Language:strongDirRegex: Update for Unicode 18.
+* (T437592) Language: Add fallback to 'en' for invalid language codes.
+* (T56037) FileRepo: Remove extra HTTP request to retreive error message.
+* (T56037) ApiQueryImageInfo: Enable 1-hour CDN caching by default.
+* (T56037) FileRepo: Adopt iiprop=thumburls with CDN caching.
+* Media: Simplify widthStep condition in getSteppedThumbWidth.
+* (T56037) FileRepo: Consolidate metadata and thumburl requests.
+* (T438434) Allow a message key with parameters for descriptionmsg.
+* Command: Update comment referencing UnboxedResult::getOutput().
+* (T400736) UrlUtils: Normalize alternative Unicode dot characters in host.
+* (T440942, CVE-2026-132708) (T440943, CVE-2026-132709) (T440946,
+  CVE-2026-132711) (T440947, CVE-2026-132712) SECURITY: Bump parsoid to
+  0.22.6.
+* (T444579) Fix ord() failing when decoding binary EXIF fields.
+* (T432180, CVE-2026-132657) SECURITY: Open redirect in MediaWiki core
+  canonical-URL normalisation (`ActionEntryPoint::tryNormaliseRedirect`).
+* (T435113, CVE-2026-132670) SECURITY: Action API `rvdiffto` bypasses
+  cross-page read authorization.
+* (T437940, CVE-2026-132672) SECURITY: MediaWiki: A page full of unclosed `{{`
+  makes the search-snippet highlighter run for tens of seconds per search hit.
+* (T437941, CVE-2026-132673) SECURITY: MediaWiki: Four credential special pages
+  ignore the `editmyprivateinfo` right they declare, so a user forbidden from
+  changing credentials can change them anyway.
+* (T437944, CVE-2026-132674) SECURITY: MediaWiki: A crafted PNG makes upload
+  metadata extraction backtrack quadratically, burning minutes of CPU per file.
+* (T440498, CVE-2026-132693) SECURITY: Special:OATHManage executes
+  state-changing actions when reauth check fails.
+* (T440511, CVE-2026-132696) SECURITY: GET request to Special:OATHManage can
+  create recovery codes for user without 2FA, locking that user out.
+* (T440809, CVE-2026-132706) SECURITY: prop=pageprops does not check read
+  permission, disclosing content-derived page data.
+* (T441029, CVE-2026-132714) SECURITY: action=userrights shows the name of a
+  hidden user to logged-out users via user=#<id>.
+* (T441090, CVE-2026-132719) SECURITY: Form feed in a Lua-chosen attribute name
+  passes Sanitizer and becomes an event handler (stored XSS via mw.svg,
+  #tag:pre, #tag:gallery).
+* (T442478, CVE-2026-132730) SECURITY: Special:UserRights: Trailing spaces in
+  interwiki DB name allows viewing user groups for users on a private wiki.
+* (T445032, CVE-2026-132736) SECURITY: MediaWiki REST API: Content-Type header
+  is expanded as wikitext before the read check, so anyone can read private
+  wikis.
 
 == MediaWiki 1.45.6 ==
 
@@ -4361,6 +4710,128 @@ going to run a public MediaWiki, so you can be notified of security fixes.
 There's usually someone online in #mediawiki on irc.libera.chat.
 
 = MediaWiki 1.43 =
+
+== MediaWiki 1.43.14 ==
+
+This is a security and maintenance release of the MediaWiki 1.43 branch.
+
+=== Changes since 1.43.13 ===
+* Localisation updates.
+* (T446667) Updated phpunit/phpunit from 9.6.34 to 9.6.39.
+* (T445253) Upgrading seld/jsonlint (1.10.2 => 1.12.1).
+* HookContainer: Improve callableToString() for Closures.
+* (T446581) Docker: Upgrade images to Composer v2.11.3.
+* (T446614) ResourceLoader: Update wikimedia/less.php to 5.5.2.
+* (T446412, T446406) Linker: Skip srcset when doubling the size overflows int.
+* (T446402) Api: Limit imageinfo's urlwidth/urlheight to $wgImageLimits.
+* (T446673) Sanitizer: Avoid hexdec() overflow notice on large hex entities.
+* (T448242) Upgrading guzzlehttp/guzzle (7.16.5 => 7.18.0).
+* (T448653) ResourceLoader: Update wikimedia/minify to 2.13.0.
+* (T442600, CVE-2026-151279) SECURITY: check animatetransform tag to prevent
+  XSS.
+* (T445053, CVE-2026-151288) SECURITY: Send OutputPage headers for hidden
+  redirects.
+* (T445533, CVE-2026-151292) SECURITY: Do not build the API pretty-print link
+  from the request URL.
+* (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
+  site IDs in $wgConf.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
+* (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
+  on Special:Block.
+* (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
+  for tpls in tplargs.
+* (T435212, CVE-2026-151259) SECURITY: Check title-specific upload permission
+  for file redirects.
+* (T442575, CVE-2026-151278) SECURITY: Disallow raw action for other sensitive
+  redirect pages.
+* (T442575, CVE-2026-151278) SECURITY: Add tests for RawAction forbidden
+  &ctype=...
+* (T442797, CVE-2026-151280) SECURITY: DifferenceEngine: Don't reveal if author
+  is the same when it's hidden.
+* (T436399, CVE-2026-151261) SECURITY: EditResultBuilder: Check that reverted
+  edits belong to the same page.
+* (T445510, CVE-2026-151291) SECURITY: SiteConfiguration: Return early from
+  siteFromDB() for unknown wikis.
+* (T442575, T419768, CVE-2026-151278) SECURITY: Don't allow loading unprotected
+  CSS files either.
+
+== MediaWiki 1.43.13 ==
+
+This is a maintenance release of the MediaWiki 1.43 branch.
+
+=== Changes since 1.43.12 ===
+* Localisation updates.
+* (T444964) ApiParse: Fix 'mobileformat' skin mode hack.
+* (T440885) Rdbms: Fix inverted APCU freshness condition in LoadMonitor.
+* (T445764) Upgrade guzzle/guzzlehttp to 7.16.5.
+* (T443805) Fix null array access and cleanup "revision lengths" code.
+* (T437050) MessagesId: Use the default book sources instead of dead links.
+* (T419458) mw.util: Make parseImageUrl() ignore query parameters in all
+  cases.
+* (T376390) mediawiki.util: Improve messageBox method.
+* (T442324) mediawiki.util: Fix parseImageUrl() to support double-dash TMH
+  thumbs.
+* (T428517) User: Use ActorStore on User::load.
+* (T446250) SvgHandler: Put input before -thumbnail in ImageMagick converter.
+
+== MediaWiki 1.43.12 ==
+
+This is a security and maintenance release of the MediaWiki 1.43 branch.
+
+=== Changes since 1.43.11 ===
+* Localisation updates.
+* (T310433) API: imageinfo should take into account vector scaling.
+* (T426246) ApiUpload: Specify iiprop for nested ApiQueryImageInfo call.
+* (T426246) Media: Remove unused 'quality' param to ThumbnailImage.
+* (T426246) API: Add thumburls property to imageinfo API.
+* (T426246) API: Fix iiprop=thumburls to include fallback for last step.
+* (T426246) API: Apply iiurlparam handler params to imageinfo thumburls.
+* (T120386, T440551) Fix incomplete initialization in SpecialMypage.
+* (T441915) Docker: Update to images for PHP 8.3.35.
+* (T442269) Upgrading justinrainbow/json-schema (5.3.1 => 5.3.4).
+* (T441514) MultiHttpClient: Set the default content-length header as a string.
+* (T442979, T443783) Upgrading symfony/yaml (v5.4.52 => v5.4.56).
+* Language:strongDirRegex: Update for Unicode 18.
+* (T437592) Language: Add fallback to 'en' for invalid language codes.
+* (T56037) FileRepo: Remove extra HTTP request to retreive error message.
+* (T56037) ApiQueryImageInfo: Enable 1-hour CDN caching by default.
+* (T56037) FileRepo: Adopt iiprop=thumburls with CDN caching.
+* Media: Simplify widthStep condition in getSteppedThumbWidth.
+* (T56037) FileRepo: Consolidate metadata and thumburl requests.
+* (T438434) Allow a message key with parameters for descriptionmsg.
+* Command: Update comment referencing UnboxedResult::getOutput().
+* (T400736) UrlUtils: Normalize alternative Unicode dot characters in host.
+* (T440942, CVE-2026-132708) (T440943, CVE-2026-132709) (T440947,
+  CVE-2026-132712) SECURITY: Bump parsoid to 0.20.12.
+* (T444579) Fix ord() failing when decoding binary EXIF fields.
+* (T432180, CVE-2026-132657) SECURITY: Open redirect in MediaWiki core
+  canonical-URL normalisation (`ActionEntryPoint::tryNormaliseRedirect`).
+* (T435113, CVE-2026-132670) SECURITY: Action API `rvdiffto` bypasses
+  cross-page read authorization.
+* (T437940, CVE-2026-132672) SECURITY: MediaWiki: A page full of unclosed `{{`
+  makes the search-snippet highlighter run for tens of seconds per search hit.
+* (T437941, CVE-2026-132673) SECURITY: MediaWiki: Four credential special pages
+  ignore the `editmyprivateinfo` right they declare, so a user forbidden from
+  changing credentials can change them anyway.
+* (T437944, CVE-2026-132674) SECURITY: MediaWiki: A crafted PNG makes upload
+  metadata extraction backtrack quadratically, burning minutes of CPU per file.
+* (T440498, CVE-2026-132693) SECURITY: Special:OATHManage executes
+  state-changing actions when reauth check fails.
+* (T440511, CVE-2026-132696) SECURITY: GET request to Special:OATHManage can
+  create recovery codes for user without 2FA, locking that user out.
+* (T440809, CVE-2026-132706) SECURITY: prop=pageprops does not check read
+  permission, disclosing content-derived page data.
+* (T441029, CVE-2026-132714) SECURITY: action=userrights shows the name of a
+  hidden user to logged-out users via user=#<id>.
+* (T441090, CVE-2026-132719) SECURITY: Form feed in a Lua-chosen attribute name
+  passes Sanitizer and becomes an event handler (stored XSS via mw.svg,
+  #tag:pre, #tag:gallery).
+* (T442478, CVE-2026-132730) SECURITY: Special:UserRights: Trailing spaces in
+  interwiki DB name allows viewing user groups for users on a private wiki.
+* (T445032, CVE-2026-132736) SECURITY: MediaWiki REST API: Content-Type header
+  is expanded as wikitext before the read check, so anyone can read private
+  wikis.
 
 == MediaWiki 1.43.11 ==
 
