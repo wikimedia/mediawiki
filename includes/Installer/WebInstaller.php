@@ -29,6 +29,7 @@ use Wikimedia\HtmlArmor\HtmlArmor;
  *
  * @ingroup Installer
  * @since 1.17
+ * @stable to override
  */
 class WebInstaller extends Installer {
 
