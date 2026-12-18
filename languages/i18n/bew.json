@@ -3352,7 +3352,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "saranin penggantian pas masup",
 	"mycustomjsredirectprotected": "Lu kaga' punya ijin bakal mermak ni halaman JavaScript bahna entu pengalihan èn kaga' ngarah ke dalem lu punya ruang pemaké.",
 	"deflate-invaliddeflate": "Isi nyang disediain kaga' bener dikempèsinnya",
-	"unprotected-js": "Bakal alesan keamanan, JavaScript kaga' bisa dipunggah deri halaman nyang kaga' dilindungin. Dimohon cuman keja javascript di MediaWiki: ruang nama atawa sebagé anakhalaman Pemaké",
 	"userlogout-continue": "Lu mau kuar?",
 	"userlogout-temp": "Lu yakin mau kuar? Kaga' bisa lagi dah lu masup liwat rèkening sementara.",
 	"paramvalidator-baduser": "Nilé kaga' aci \"$2\" bakal patokan pemaké <var>$1</var>.",

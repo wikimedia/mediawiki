@@ -3831,7 +3831,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "cadang perubahan di log masuk",
 	"mycustomjsredirectprotected": "Anda tidak mempunyai kebenaran untuk menyunting laman JavaScript ini kerana ia merupakan lencongan dan ia tidak melencong ke ruang nama pengguna anda.",
 	"deflate-invaliddeflate": "Kandungan yang disediakan tidak dikempiskan dengan betul",
-	"unprotected-js": "Atas sebab keselamatan JavaScript tidak boleh dimuatkan daripada laman yang tidak dilindungi. Sila cipta javascript hanya dalam ruang nama MediaWiki: atau sebagai sublaman Pengguna",
 	"userlogout-submit": "Log keluar",
 	"userlogout-continue": "Adakah anda mahu log keluar?",
 	"userlogout-temp": "Jika anda menyunting pada peranti kongsi seperti perpustakaan atau komputer sekolah, anda boleh keluar sesi ini untuk menghalang orang lain daripada menggunakan akaun sementara ini.",
@@ -3930,6 +3929,5 @@
 	"table-of-contents-hide-button-aria-label": "Sembunyikan jadual kandungan",
 	"diff-usergroups": "$1 {{PLURAL:$1|kumpulan pengguna}}",
 	"languageselector-no-results": "Tiada hasil ditemui.",
-	"languageselector-invalid-input": "\"$1\" bukannya bahasa yang sah.",
-	"mypage-disallowed-action": "Atas sebab keselamatan, tindakan \"$1\" tidak boleh digunakan pada laman \"Khas:Laman saya\"."
+	"languageselector-invalid-input": "\"$1\" bukannya bahasa yang sah."
 }

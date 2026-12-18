@@ -3872,7 +3872,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "predlog za zamenjavo ob prijavi",
 	"mycustomjsredirectprotected": "Za urejanje te strani z JavaScriptom nimate dovoljenja, ker je preusmeritev in ne kaže v vaš uporabniški prostor.",
 	"deflate-invaliddeflate": "Dana vsebina ni pravilno stisnjena",
-	"unprotected-js": "Iz varnostnih razlogov JavaScripta ni možno naložiti z nezaščitenih strani. Prosimo, da JavaScript ustvarite samo v imenskem prostoru MediaWiki ali kot uporabniško podstran.",
 	"userlogout-submit": "Odjava",
 	"userlogout-continue": "Se želite odjaviti?",
 	"userlogout-temp": "Če urejate na napravi v skupni rabi, kot je knjižnični ali šolski računalnik, lahko to sejo zaprete, da preprečite drugim osebam uporabo tega začasnega računa.",
@@ -3971,6 +3970,5 @@
 	"table-of-contents-hide-button-aria-label": "Skrij vsebinsko kazalo",
 	"diff-usergroups": "$1 {{PLURAL:$1|uporabniška skupina|uporabniške skupine}}",
 	"languageselector-no-results": "Ni najdenih zadetkov.",
-	"languageselector-invalid-input": "»$1« ni veljaven jezik.",
-	"mypage-disallowed-action": "Iz varnostnih razlogov dejanja »$1« ni mogoče uporabiti na strani Special:MyPage."
+	"languageselector-invalid-input": "»$1« ni veljaven jezik."
 }

@@ -3848,7 +3848,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "lecserélés ajánlása bejelentkezéskor",
 	"mycustomjsredirectprotected": "Nincs jogod szerkeszteni ezt a JavaScript-lapot, mert a lap egy olyan átirányítás, ami nem szerkesztői oldaladra mutat.",
 	"deflate-invaliddeflate": "A megadott tartalom nincs helyesen tömörítve",
-	"unprotected-js": "Biztonsági okokból JavaScript nem tölthető be védtelen lapokról. Kérlek egyedül a MediaWiki névtérben készíts JavaScriptet, vagy szerkesztői allapként.",
 	"userlogout-submit": "Kijelentkezés",
 	"userlogout-continue": "Biztos ki szeretnél jelentkezni?",
 	"userlogout-temp": "Ha egy többek által használt eszközt használsz (pl. könyvtárban vagy iskolában), bezárhatod a munkamenetet, megakadályozva, hogy mások használják ezt az ideiglenes fiókot.",
@@ -3947,6 +3946,5 @@
 	"table-of-contents-hide-button-aria-label": "Tartalomjegyzék elrejtése",
 	"diff-usergroups": "$1 {{PLURAL:$1|felhasználói csoport}}",
 	"languageselector-no-results": "Nincs találat.",
-	"languageselector-invalid-input": "„$1” érvénytelen nyelvkód.",
-	"mypage-disallowed-action": "Biztonsági okokból a(z) „$1” művelet nem használható a Special:MyPage oldalon."
+	"languageselector-invalid-input": "„$1” érvénytelen nyelvkód."
 }

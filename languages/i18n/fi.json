@@ -3914,7 +3914,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "ehdota vaihtamista kirjautuessa",
 	"mycustomjsredirectprotected": "Sinulla ei ole oikeutta muokata tätä JavaScript-sivua koska se on ohjaussivu joka ei johda millekään käyttäjäsivullesi.",
 	"deflate-invaliddeflate": "Annettua sisältöä ei ole tyhjennetty kunnolla",
-	"unprotected-js": "Turvallisuussyistä JavaScriptiä ei voi ladata suojaamattomilta sivuilta. Luo JavaScript-sivuja vain MediaWiki-nimiavaruuteen tai käyttäjän alasivulle.",
 	"userlogout-submit": "Kirjaudu ulos",
 	"userlogout-continue": "Haluatko kirjautua ulos?",
 	"userlogout-temp": "Jos muokkaat jaetulla laitteella, kuten kirjaston tai koulun tietokoneella, voit lopettaa tämän istunnon estääksesi muita ihmisiä käyttämästä tätä tilapäistä tunnusta.",
@@ -4012,6 +4011,5 @@
 	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo",
 	"diff-usergroups": "$1 {{PLURAL:$1| käyttäjäryhmä|käyttäjäryhmää}}",
 	"languageselector-no-results": "Tuloksia ei löytynyt.",
-	"languageselector-invalid-input": "”$1” ei ole kelvollinen kieli.",
-	"mypage-disallowed-action": "Turvallisuussyistä toimintoa ”$1” ei voi käyttää toimintosivulla Special:MyPage."
+	"languageselector-invalid-input": "”$1” ei ole kelvollinen kieli."
 }

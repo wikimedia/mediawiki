@@ -3979,7 +3979,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "اقتراح التغيير عند تسجيل الدخول",
 	"mycustomjsredirectprotected": "ليس لديك صلاحية لتعديل صفحة جافا سكريبت هذه لأنها تحويلة ولا تشير إلى نطاق المستخدمي الخاص بك.",
 	"deflate-invaliddeflate": "المحتوى المقدم لا يتم تفريغه بشكل صحيح",
-	"unprotected-js": "لأسباب تتعلق بالأمان; لا يمكن تحميل جافا سكريبت من الصفحات غير المحمية; الرجاء إنشاء جافا سكريبت فقط في نطاق ميدياويكي: أو كصفحة فرعية للمستخدم",
 	"userlogout-submit": "خروج",
 	"userlogout-continue": "هل تريد تسجيل الخروج؟",
 	"userlogout-temp": "إذا كنت تقوم بالتحرير على جهاز مشترك مثل كمبيوتر مكتبة أو مدرسة، فيمكنك الخروج من هذه الجلسة لمنع الأشخاص الآخرين من استخدام هذا الحساب المؤقت.",
@@ -4078,6 +4077,5 @@
 	"table-of-contents-hide-button-aria-label": "إخفاء جدول المحتويات",
 	"diff-usergroups": "$1 {{PLURAL:$1|مجموعة مستخدمين|مجموعات المستخدمين}}",
 	"languageselector-no-results": "لم يتم العثور على نتائج.",
-	"languageselector-invalid-input": "\" $1 \" ليست لغة صالحة.",
-	"mypage-disallowed-action": "لأسباب أمنية، لا يمكن استخدام الإجراء \" $1 \" على الصفحة Special:MyPage."
+	"languageselector-invalid-input": "\" $1 \" ليست لغة صالحة."
 }

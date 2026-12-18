@@ -3358,7 +3358,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "cangiament sugerì an intrand ant ël sistema",
 	"mycustomjsredirectprotected": "A l'ha pa 'l përmess ëd modifiché sta pàgina 'd JavaScript përchè a l'é na ridiression e a ponta pa ant sò spassi utent.",
 	"deflate-invaliddeflate": "Ël contnù fornì a l'é nen comprimù për da bin",
-	"unprotected-js": "Për dle rason ëd sicurëssa ij JavaScript a peulo pa esse carià da dle pàgine nen protete. Për piasì ch'a crea javascript mach ant lë spassi nominal MediaWiki: o com na sot-pàgina Utent",
 	"userlogout-continue": "Veul-lo seurte dal sistema?",
 	"paramvalidator-baduser": "Valor \"$2\" pa bon për ël paràmetr utent <var>$1</var>.",
 	"paramvalidator-help-type-user": "Sòrt: {{PLURAL:$1|1=utent|2=lista d'utent}}, {{PLURAL:$3|da|da un qualsëssìa ëd}} $2",

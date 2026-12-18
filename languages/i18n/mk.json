@@ -3867,7 +3867,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "предложи измена при најава",
 	"mycustomjsredirectprotected": "Немате дозвола да ја уредувате оваа страница со JavaScript бидејќи претставува пренасочување и не води кон вашиот именски простор.",
 	"deflate-invaliddeflate": "Содржината не е соодветно прочистена",
-	"unprotected-js": "JavaScript не може да се вчита од незаштитени страници од безбедносни причини. Создавајте JavaScript само во именскиот простор МедијаВики: или како корисничка потстраница",
 	"userlogout-submit": "Одјава",
 	"userlogout-continue": "Дали сакате да се одјавите?",
 	"userlogout-temp": "Ако уредувате од јавен уред како сметач во библиотека или училиште, можете да излезете од седницата за да спречите да ја користи некој друг.",
@@ -3966,6 +3965,5 @@
 	"table-of-contents-hide-button-aria-label": "Скриј ја Соодржината",
 	"diff-usergroups": "$1 {{PLURAL:$1|корисничка група|кориснички групи}}",
 	"languageselector-no-results": "Не пронајдов ништо.",
-	"languageselector-invalid-input": "„$1“ не претставува важечки јазик.",
-	"mypage-disallowed-action": "Од безбедносни пречини „$1“ не може да се користи на страницата Special:MyPage."
+	"languageselector-invalid-input": "„$1“ не претставува важечки јазик."
 }

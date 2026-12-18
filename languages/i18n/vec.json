@@ -3798,7 +3798,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerisi de canbiarła al momento de l'acèso",
 	"mycustomjsredirectprotected": "No te ghe el permeso de canbiar sta pàjina JavaScript parché ła xe un rindirisamento e no ła porta drento el to spasio utensa.",
 	"deflate-invaliddeflate": "El contenuto fornìo no'l xe conpreso coretamente col formato deflate",
-	"unprotected-js": "Par razon de sicuresa JavaScript no'l pol èsar cargà da pàjine mìa protete. Crea el JavaScript soło intel namespace MediaWiki: o cofà sotopàjina de l'utensa",
 	"userlogout-submit": "Sai da l'utensa",
 	"userlogout-continue": "Vuto sair da l'utensa?",
 	"userlogout-temp": "Se te si drio far canbiamenti su un dispositivo condivizo, cofà un conpiuter de na bibłioteca o de na scoła, te pol sarar sta sesion par evitar che altre parsone łe dòpara sta utensa tenporanea.",
@@ -3892,6 +3891,5 @@
 	"table-of-contents-hide-button-aria-label": "Scondi l'ìndese",
 	"diff-usergroups": "$1 {{PLURAL:$1|grupo de utense|grupi de utense}}",
 	"languageselector-no-results": "Nisun rizultato catà.",
-	"languageselector-invalid-input": "\"$1\" no'l xe na łengua vàłida.",
-	"mypage-disallowed-action": "Par razon de seguresa, l'asion \"$1\" no ła pol èsar doparada su ła pàjina Special:MyPage."
+	"languageselector-invalid-input": "\"$1\" no'l xe na łengua vàłida."
 }

@@ -3808,7 +3808,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerează schimbarea la conectare",
 	"mycustomjsredirectprotected": "Nu aveți permisiunea de a edita această pagină JavaScript deoarece este o redirecționare și nu se află în spațiul dvs. de utilizator.",
 	"deflate-invaliddeflate": "Conținutul oferit nu este comprimat corect",
-	"unprotected-js": "Din motive de securitate JavaScript nu poate fi încărcat din pagini neprotejate. Vă rugăm să creați cod javascript doar în spatiul de nume MediaWiki: sau ca o subpagină de utilizator",
 	"userlogout-continue": "Doriți să vă deconectați?",
 	"userlogout-temp": "Dacă editați de pe un dispozitiv la care au acces mai multe persoane, precum un computer școlar sau de bibliotecă, puteți să ieșiți din această sesiune pentru a opri alte persoane din utilizarea acestui cont temporar.",
 	"temp-user-logout-confirm-title": "Închideți sesiunea",

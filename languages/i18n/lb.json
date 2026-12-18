@@ -3618,6 +3618,5 @@
 	"table-of-contents-hide-button-aria-label": "Inhaltsverzeechnes verstoppen",
 	"diff-usergroups": "$1 {{PLURAL:$1|Benotzergrupp|Benotzergruppen}}",
 	"languageselector-no-results": "Kee Resultat fonnt.",
-	"languageselector-invalid-input": "„$1“ ass keng gülteg Sprooch.",
-	"mypage-disallowed-action": "Aus Sécherheetsgrënn kann d'Aktioun „$1“ op der Säit Special:MyPage net benotzt ginn."
+	"languageselector-invalid-input": "„$1“ ass keng gülteg Sprooch."
 }

@@ -3750,7 +3750,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "predloži izmjenu pri prijavi",
 	"mycustomjsredirectprotected": "Nemate dopuštenje za uređivanje ove JavaScript stranice jer je ona preusmjerenje i ne vodi do vašeg imenskog prostora.",
 	"deflate-invaliddeflate": "Sadržaj nije ispravno pročišćen",
-	"unprotected-js": "Iz bezbjednosnih razloga nije moguće učitati JavaScript s nezaštićenih stranica. Samo napravite JavaScript u imenskom prostoru MediaWiki: ili kao korisničku podstranicu",
 	"userlogout-submit": "Odjavi me",
 	"userlogout-continue": "Želite se odjaviti?",
 	"userlogout-temp": "Ako uređujete s javnog uređaja, poput računara u biblioteci ili školi, možete prekinuti ovu sesiju i tako spriječiti druge da koriste ovaj privremeni račun.",

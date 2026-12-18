@@ -3677,7 +3677,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "簽到嗰陣建議去改",
 	"mycustomjsredirectprotected": "你冇權編輯呢個JavaScript版，因為佢係個跳轉，而又唔係跳去你個用戶空間。",
 	"deflate-invaliddeflate": "提供嘅內容未有被正常壓縮",
-	"unprotected-js": "基於安全理由，JavaScript唔可以由未保護嘅版載入。請淨係喺MediaWiki: 空間名或者係用戶子頁度開JavaScript。",
 	"userlogout-submit": "簽走",
 	"userlogout-continue": "你係咪想簽走？",
 	"userlogout-temp": "如果你喺圖書館或者學校電腦等嘅共用裝置上面編輯，你可以簽走嚟防止其他人用你呢個臨時戶口。",

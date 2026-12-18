@@ -3861,7 +3861,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "kanikayang gentosin ri kala manjing log",
 	"mycustomjsredirectprotected": "Ragané nénten madué hak aksés antuk nguahin kaca JavaScript krana pinaka kaca pangalihan miwah nénten ngarahin nuju kaca anganggé ragané.",
 	"deflate-invaliddeflate": "Kontén sané kasediayang nénten kasusutang sapatutné",
-	"unprotected-js": "Santukan hawanan kaamanan Javascript ten prasida kamuat saking kaca sané ten kasaibin. Durus wantah ngardi javascript ring genaharan MédiaWiki: utawi dados subkaca Anganggé",
 	"userlogout-submit": "Medal log",
 	"userlogout-continue": "Napiké ragané jagi medal log?",
 	"userlogout-temp": "Ragané yakti jagi medal log? Ragané pacang nénten prasida mawali manjing log nuju akun sauntara ragané.",
@@ -3960,6 +3959,5 @@
 	"table-of-contents-hide-button-aria-label": "Engkebang lis daging sasuratan",
 	"diff-usergroups": "$1 {{PLURAL:$1|sekaa anganggé}}",
 	"languageselector-no-results": "Nénten wénten asil katemuin.",
-	"languageselector-invalid-input": "\"$1\" nénten ja basa sané patut.",
-	"mypage-disallowed-action": "Majalaran antuk kaamanan, parilaksana \"$1\" nénten dados kaanggén ring kaca Khusus:Ulah-aluh."
+	"languageselector-invalid-input": "\"$1\" nénten ja basa sané patut."
 }

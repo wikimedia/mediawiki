@@ -3903,7 +3903,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "khuyên thay khi đăng nhập",
 	"mycustomjsredirectprotected": "Bạn không có quyền sửa trang JavaScript này vì nó là trang đổi hướng và không chỉ đến không gian người dùng của bạn.",
 	"deflate-invaliddeflate": "Nội dung được cung cấp không được giải nén đúng cách",
-	"unprotected-js": "Vì lý do an toàn JavaScript sẽ không được tải tại các trang không được khóa. Xin vui lòng chỉ tạo javascript tại không gian tên MediaWiki: hoặc tại trang con của trang Thành viên",
 	"userlogout-submit": "Đăng xuất",
 	"userlogout-continue": "Bạn có chắc chắn muốn đăng xuất?",
 	"userlogout-temp": "Nếu bạn đang sửa đổi trên thiết bị dùng chung như máy tính ở thư viện hoặc trường học, bạn có thể thoát khỏi phiên này để ngăn người khác sử dụng tài khoản tạm thời này.",
@@ -4002,6 +4001,5 @@
 	"table-of-contents-hide-button-aria-label": "Ẩn mục lục",
 	"diff-usergroups": "$1 {{PLURAL:$1|nhóm người dùng}}",
 	"languageselector-no-results": "Không tìm thấy kết quả.",
-	"languageselector-invalid-input": "“$1” không phải là mã ngôn ngữ hợp lệ.",
-	"mypage-disallowed-action": "Vì lý do bảo mật, bạn không thể thực hiện tác vụ “$1” trên Special:MyPage."
+	"languageselector-invalid-input": "“$1” không phải là mã ngôn ngữ hợp lệ."
 }

@@ -2669,7 +2669,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "girişde üýtgetmegi teklip ediň",
 	"mycustomjsredirectprotected": "Bu JavaScript sahypasyny redaktirlemäge ygtyýaryňyz ýok, sebäbi ol gönükdirme bolup, ulanyjy giňişligiňizi görkezmeýär.",
 	"deflate-invaliddeflate": "Berlen mazmun dogry pozulmaýar",
-	"unprotected-js": "Howpsuzlyk sebäpli JavaScript-i goralmadyk sahypalardan ýükläp bolmaýar. Diňe MediaWiki: at giňişliginde ýa-da Ulanyjy kiçi sahypasynda javascript dörediň",
 	"userlogout-continue": "Çykmak isleýärsiňizmi?",
 	"userlogout-temp": "Çykmak isleýändigiňize ynanýarsyňyzmy? Wagtlaýyn hasabyňyza gaýtadan girip bolmaýar.",
 	"paramvalidator-help-type-user-subtype-name": "ulanyjy ady",

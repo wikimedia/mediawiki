@@ -3924,7 +3924,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "(suggerita modifica all'accesso)",
 	"mycustomjsredirectprotected": "Non si dispone dei permessi necessari a modificare questa pagina JavaScript perché si tratta di un redirect che non punta al proprio spazio utente.",
 	"deflate-invaliddeflate": "Il contenuto fornito non è compresso correttamente",
-	"unprotected-js": "Per motivi di sicurezza, non è possibile caricare JavaScript da pagine non protette. Crea javascript solo nel namespace MediaWiki o come sottopagina Utente",
 	"userlogout-submit": "Esci",
 	"userlogout-continue": "Vuoi davvero uscire?",
 	"userlogout-temp": "Se stai modificando da un dispositivo condiviso, come un computer della biblioteca o della scuola, puoi uscire da questa sessione per impedire ad altre persone di utilizzare questa utenza temporanea.",
@@ -4018,6 +4017,5 @@
 	"table-of-contents-hide-button-aria-label": "Nascondi l'indice",
 	"diff-usergroups": "$1 {{PLURAL:$1|gruppo utente|gruppi utente}}",
 	"languageselector-no-results": "Nessun risultato trovato.",
-	"languageselector-invalid-input": "$1\" non è una lingua valida.",
-	"mypage-disallowed-action": "Per motivi di sicurezza, l'azione \"$1\" non può essere utilizzata sulla pagina Special:MyPage."
+	"languageselector-invalid-input": "$1\" non è una lingua valida."
 }

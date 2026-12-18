@@ -286,7 +286,7 @@
 	"apihelp-paraminfo-param-querymodules": "Lista nazw modułów zapytań (wartość parametrów <var>prop</var>, <var>meta</var> lub <var>list</var>). Użyj <kbd>$1modules=query+foo</kbd> zamiast <kbd>$1querymodules=foo</kbd>.",
 	"apihelp-parse-summary": "Parsuje treść i zwraca wynik pracy parsera.",
 	"apihelp-parse-extended-description": "Zobacz różne moduły prop dla <kbd>[[Special:ApiHelp/query|action=query]]</kbd> aby pozyskać informacje z obecnej wersji strony.\n\nIstnieje kilka możliwości określenia tekstu do parsowania:\n# Określ stronę lub wersję przy użyciu <var>$1page</var>, <var>$1pageid</var> lub <var>$1oldid</var>.\n# Wyraźnie określ treść przy użyciu <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> oraz <var>$1contentmodel</var>.\n# Określ tylko podsumowanie do parsowania. Parametr <var>$1prop</var> powinien zostać pusty.",
-	"apihelp-parse-param-title": "Tytuł strony do której należy tekst. Jeśli pominiesz ten parametr to <var>$1contentmodel</var> musi zostać podany a [[API]] zostanie użyte jako tytuł.",
+	"apihelp-parse-param-title": "Tytuł strony do której należy tekst. Jeśli pominiesz ten parametr to <var>$1contentmodel</var> musi zostać podany a <kbd>API</kbd> zostanie użyte jako tytuł.",
 	"apihelp-parse-param-text": "Tekst do parsowania. Użyj <var>$1title</var> lub <var>$1contentmodel</var> aby kontrolować model zawartości.",
 	"apihelp-parse-param-revid": "ID wersji dla <code><nowiki>{{REVISIONID}}</nowiki></code> i podobnych zmiennych.",
 	"apihelp-parse-param-summary": "Opis zmian do sparsowania.",

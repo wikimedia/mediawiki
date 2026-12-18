@@ -3813,7 +3813,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "прапанаваць змяненне пры ўваходзе",
 	"mycustomjsredirectprotected": "Вы не маеце дазволу на рэдагаванне гэтай старонкі з JavaScript, паколькі яна з’яўляецца перанакіраваннем і не вядзе ў вашу асабістую прастору ўдзельніка.",
 	"deflate-invaliddeflate": "Прадастаўлены кантэнт няправільна спушчаны",
-	"unprotected-js": "З прычынаў бяспекі JavaScript не можа быць загружаны з неабароненых пляцовак. Калі ласка, стварайце javascript выключна ў прасторы назваў MediaWiki: ці як падстаронку ўдзельніка",
 	"userlogout-submit": "Выйсці",
 	"userlogout-continue": "Вы хочаце выйсці?",
 	"userlogout-temp": "Калі вы рэдагуеце на агульнай прыладзе, напрыклад, на камп’ютары ў бібліятэцы ці школе, вы можаце завяршыць гэты сеанс, каб іншыя людзі не змаглі выкарыстоўваць гэты часовы ўліковы запіс.",
@@ -3907,6 +3906,5 @@
 	"table-of-contents-hide-button-aria-label": "Схаваць змест",
 	"diff-usergroups": "$1 {{PLURAL:$1|група ўдзельнікаў|групы ўдзельнікаў|груп удзельнікаў}}",
 	"languageselector-no-results": "Нічога не знойдзена.",
-	"languageselector-invalid-input": "«$1» не з’яўляецца сапраўднай мовай.",
-	"mypage-disallowed-action": "З меркаванняў бяспекі дзеянне «$1» немагчыма выканаць на старонцы Special:MyPage."
+	"languageselector-invalid-input": "«$1» не з’яўляецца сапраўднай мовай."
 }

@@ -3355,7 +3355,6 @@
 	"passwordpolicies-policy-passwordnotincommonlist": "Ni all cyfrinair fod yn y rhestr o 100,000 cyfrinair mwyaf cyffredin.",
 	"passwordpolicies-policyflag-forcechange": "rhaid newid ar ôl mewngofnodi",
 	"passwordpolicies-policyflag-suggestchangeonlogin": "awgrymu newid ar ôl mewngofnodi",
-	"unprotected-js": "Ni ellir llwytho JavaScript o dudalennau heb eu diogelu am resymau diogelwch. Gallwch greu JavaScript ym mharth MediaWiki: neu is-dudalen Defnyddiwr yn unig",
 	"userlogout-submit": "Allgofnodi",
 	"userlogout-continue": "Ydych chi eisiau allgofnodi?",
 	"userlogout-temp": "Os ydych chi'n golygu ar ddyfais a rennir fel cyfrifiadur llyfrgell neu ysgol, gallwch chi adael y sesiwn hon i atal pobl eraill rhag defnyddio'r cyfrif dros dro hwn.",

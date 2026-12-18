@@ -4008,7 +4008,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "ログイン時に変更を提案",
 	"mycustomjsredirectprotected": "この JavaScript ページはリダイレクトであり、リダイレクト先があなたの利用者空間ではないため、あなたにはこのページを編集する権限がありません。",
 	"deflate-invaliddeflate": "提供されたコンテンツが適切に圧縮されていません",
-	"unprotected-js": "セキュリティ上の理由から、JavaScriptは保護されていないページからは読み込みできません。MediaWiki: 名前空間内、利用者下位ページのいずれかでのみjavascriptを作成してください。",
 	"userlogout-submit": "ログアウト",
 	"userlogout-continue": "ログアウトしますか？",
 	"userlogout-temp": "共有デバイス（図書館や学校のコンピューターなど）から編集を行っている場合、このセッションを終了することで、お使いの仮アカウントを他者が使用するのを防ぐことができます。",
@@ -4107,6 +4106,5 @@
 	"table-of-contents-hide-button-aria-label": "目次の非表示",
 	"diff-usergroups": "$1 {{PLURAL:$1|利用者グループ}}",
 	"languageselector-no-results": "見つかりませんでした。",
-	"languageselector-invalid-input": "「$1」は有効な言語ではありません。",
-	"mypage-disallowed-action": "セキュリティ上の理由から、ページ Special:MyPage ではアクション「 $1 」を使用できません。"
+	"languageselector-invalid-input": "「$1」は有効な言語ではありません。"
 }

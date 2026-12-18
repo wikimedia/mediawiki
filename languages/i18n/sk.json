@@ -3916,7 +3916,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "navrhnúť zmenu pri prihlásení",
 	"mycustomjsredirectprotected": "Nemáte oprávnenie upravovať túto stránku s JavaScriptom, pretože je to presmerovanie mimo váš používateľský priestor.",
 	"deflate-invaliddeflate": "Poskytnutý obsah nebol správne skomprimovaný",
-	"unprotected-js": "Z bezpečnostných dôvodov nemožno načítať JavaScript z nechránených stránok. Vytvárajte, prosím, javascriptové skripty len v mennom priestore MediaWiki alebo ako používateľskú podstránku",
 	"userlogout-submit": "Odhlásiť sa",
 	"userlogout-continue": "Chcete sa odhlásiť?",
 	"userlogout-temp": "Ak upravujete na zdieľanom zariadení, napríklad v knižnici alebo na školskom počítači, môžete túto reláciu ukončiť, aby tento dočasný účet nemohli používať iní ľudia.",
@@ -4015,6 +4014,5 @@
 	"table-of-contents-hide-button-aria-label": "Skryť obsah",
 	"diff-usergroups": "$1 {{PLURAL:$1|skupina používateľov|skupiny používateľov|skupín používateľov}}",
 	"languageselector-no-results": "Nenašli sa žiadne výsledky.",
-	"languageselector-invalid-input": "„$1“ nie je platný jazyk.",
-	"mypage-disallowed-action": "Z bezpečnostných dôvodov nemožno na stránke Special:MyPage použiť akciu „$1“."
+	"languageselector-invalid-input": "„$1“ nie je platný jazyk."
 }

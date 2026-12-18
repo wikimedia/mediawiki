@@ -3754,7 +3754,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "لاگ ان ویلے تبدیلی دی تجویز ݙیوو",
 	"mycustomjsredirectprotected": "تہاکوں ایں JavaScript ورقے دی ترمیم دی اجازت کائنی، کیوں جو اے ہک رجوع ہے تے تہاݙے ورتݨ آلے تھاں وچ نشاندہی کائنی کریندا۔",
 	"deflate-invaliddeflate": "فراہم کیتا ڳیا مواد مناسب طریقے نال deflated (کمپریس) کائنی۔",
-	"unprotected-js": "حفاظتی وجوہات دی وجہ توں JavaScript غیر محفوظ ورقیاں توں لوڈ کائنی کیتا ونڄ سڳدا۔ مہربانی کر کے javascript صرف MediaWiki: ناں تھاں وچ یا ورتݨ آلے دے ذیلی ورقے دے طور تے بݨاؤ۔",
 	"userlogout-submit": "لاگ آؤٹ",
 	"userlogout-continue": "بھلا تساں لاگ آؤٹ تھیوݨ چاہندے ہو؟",
 	"userlogout-temp": "جے تساں کہیں سانجھی ڈیوائس جیویں لائبریری یا سکول دے کمپیوٹر تے ترمیم کریندے پئے ہو تاں تساں ایں سیشن کوں ختم کر سڳدے ہو تاکہ ٻئے لوک ایں عارضی کھاتے کوں ورت نہ سڳن۔",
@@ -3848,6 +3847,5 @@
 	"table-of-contents-hide-button-aria-label": "فہرست لُکاؤ",
 	"diff-usergroups": "$1 {{PLURAL:$1|ورتݨ آلا گروہ|ورتݨ آلے گروہ}}",
 	"languageselector-no-results": "کوئی نتیجہ نئیں لبھیا۔",
-	"languageselector-invalid-input": "\"$1\" ہک درست زبان کائنی۔",
-	"mypage-disallowed-action": "حفاظتی وجوہات دی وجہ توں، عمل \"$1\" Special:MyPage ورقے تے ورتیا کائنی ونڄ سڳدا۔"
+	"languageselector-invalid-input": "\"$1\" ہک درست زبان کائنی۔"
 }

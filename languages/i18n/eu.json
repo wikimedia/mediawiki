@@ -3289,7 +3289,6 @@
 	"passwordpolicies-policy-maximalpasswordlength": "Pasahitza ezin da {{PLURAL:$1|karaktere $1|$1 karaktere}} baino luzeagoa izan",
 	"passwordpolicies-policyflag-forcechange": "Saioa hastean aldatzea derrigorrezkoa",
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Aholkuak saioa hastean aldatu",
-	"unprotected-js": "Segurtasun arrazoiengatik JavaScript ezin da babesik gabeko orrialdetan kargatu. Soilik MediaWiki atal hauetan erabili JavaScript: Izen-eremuak edo erabiltzaile orrialdetan",
 	"userlogout-continue": "Saioa itxi nahi al duzu?",
 	"paramvalidator-baduser": "$2 balio baliogabea <var>$1</var> parametro erabilgarriarentzat",
 	"paramvalidator-help-type-user-subtype-name": "lankide izena",
