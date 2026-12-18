@@ -22,12 +22,12 @@ use MediaWikiIntegrationTestCase;
  */
 class HTMLFormTest extends MediaWikiIntegrationTestCase {
 
-	private function newInstance() {
+	private function newInstance( string $displayFormat = 'table' ): HTMLForm {
 		$context = new RequestContext();
 		$out = new OutputPage( $context );
 		$out->setTitle( Title::newMainPage() );
 		$context->setOutput( $out );
-		$form = new HTMLForm( [], $context );
+		$form = HTMLForm::factory( $displayFormat, [], $context );
 		$form->setTitle( Title::makeTitle( NS_MAIN, 'Foo' ) );
 		return $form;
 	}
@@ -95,26 +95,37 @@ class HTMLFormTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( $postHtml . '2' . $postHtml, $form->getPostHtml() );
 	}
 
-	public function testCollapsible() {
-		$form = $this->newInstance();
-		$form->prepareForm()->getHTML( '' );
-		$this->assertContains( 'mediawiki.htmlform', $form->getOutput()->getModules() );
-		$this->assertNotContains( 'jquery.makeCollapsible', $form->getOutput()->getModules() );
+	public static function provideCollapsible(): iterable {
+		yield 'table, not collapsible' => [ 'table', null, false ];
+		yield 'table, collapsible' => [ 'table', true, false ];
+		yield 'codex, collapsible' => [ 'codex', true, false ];
+		yield 'ooui, not collapsible' => [ 'ooui', null, false ];
+		yield 'ooui, collapsible, no legend' => [ 'ooui', true, false, false ];
+		yield 'ooui, collapsible, expanded' => [ 'ooui', false, true ];
+		yield 'ooui, collapsible, collapsed' => [ 'ooui', true, true ];
+	}
 
-		$form = $this->newInstance();
-		$form->setCollapsibleOptions( null );
+	/**
+	 * @dataProvider provideCollapsible
+	 */
+	public function testCollapsible(
+		string $displayFormat, ?bool $collapsedByDefault, bool $expectModule, bool $hasLegend = true
+	): void {
+		$form = $this->newInstance( $displayFormat );
+		if ( $hasLegend ) {
+			$form->setWrapperLegend( 'Legend' );
+		}
+		if ( $collapsedByDefault !== null ) {
+			$form->setCollapsibleOptions( $collapsedByDefault );
+		}
 		$form->prepareForm()->getHTML( '' );
-		$this->assertContains( 'jquery.makeCollapsible', $form->getOutput()->getModules() );
-
-		$form = $this->newInstance();
-		$form->setCollapsibleOptions( false );
-		$form->prepareForm()->getHTML( '' );
-		$this->assertContains( 'jquery.makeCollapsible', $form->getOutput()->getModules() );
-
-		$form = $this->newInstance();
-		$form->setCollapsibleOptions( true );
-		$form->prepareForm()->getHTML( '' );
-		$this->assertContains( 'jquery.makeCollapsible', $form->getOutput()->getModules() );
+		$modules = $form->getOutput()->getModules();
+		$this->assertContains( 'mediawiki.htmlform', $modules );
+		if ( $expectModule ) {
+			$this->assertContains( 'jquery.makeCollapsible', $modules );
+		} else {
+			$this->assertNotContains( 'jquery.makeCollapsible', $modules );
+		}
 	}
 
 	public function testGetErrorsOrWarningsWithRawParams() {
