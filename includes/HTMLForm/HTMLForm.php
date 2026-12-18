@@ -1254,11 +1254,6 @@ class HTMLForm extends ContextSource {
 			'mediawiki.codex.messagebox.styles'
 		] );
 
-		if ( $this->mCollapsible ) {
-			// Preload jquery.makeCollapsible for mediawiki.htmlform
-			$this->getOutput()->addModules( 'jquery.makeCollapsible' );
-		}
-
 		$headerHtml = $this->getHeaderHtml();
 		$footerHtml = $this->getFooterHtml();
 		$html = $this->getErrorsOrWarnings( $submitResult, 'error' )

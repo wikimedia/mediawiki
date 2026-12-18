@@ -283,6 +283,10 @@ class OOUIHTMLForm extends HTMLForm {
 	/** @inheritDoc */
 	public function wrapForm( $html ) {
 		if ( is_string( $this->mWrapperLegend ) ) {
+			if ( $this->mCollapsible ) {
+				// Preload jquery.makeCollapsible for CollapsibleFieldsetLayout handling in mediawiki.htmlform
+				$this->getOutput()->addModules( 'jquery.makeCollapsible' );
+			}
 			$phpClass = $this->mCollapsible ? CollapsibleFieldsetLayout::class : \OOUI\FieldsetLayout::class;
 			$content = new $phpClass( [
 				'label' => $this->mWrapperLegend,
