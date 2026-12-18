@@ -38,6 +38,8 @@ This is a security and maintenance release of the MediaWiki 1.43 branch.
   from the request URL.
 * (T445510, CVE-2026-151291) SECURITY: Enforce ASCII alnum + underscore for
   site IDs in $wgConf.
+* (T445812, CVE-2026-151294) SECURITY: Add new user right for adding users to
+  groups.
 * (T442527, CVE-2026-151277) SECURITY: Check view permissions for BlockTarget
   on Special:Block.
 * (T441034, CVE-2026-151274) SECURITY: Preprocessor: Set nesting depth limits
