@@ -21,7 +21,7 @@
 	},
 	"prefer-stable": true,
 	"require": {
-		"composer/semver": "3.6.1",
+		"composer/semver": "3.6.2",
 		"ext-calendar": "*",
 		"ext-ctype": "*",
 		"ext-dom": "*",
