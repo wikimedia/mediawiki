@@ -167,7 +167,6 @@
 	"internalerror": "Pangsulodlon nga diperensiya",
 	"internalerror_info": "Pangsulodlon nga diperensiya:  $1",
 	"filecopyerror": "Indi makopya ang file nga \"$1\" pakadto sa \"$2\".",
-	"filerenameerror": "Indi mapangalanan liwat ang file nga \"$1\" pakadto sa \"$2\".",
 	"filedeleteerror": "Indi mapanas ang file nga \"$1\".",
 	"directorycreateerror": "Indi maka-ubra sang direktoryo nga \"$1\".",
 	"filenotfound": "Indi makita sang file nga \"$1\".",

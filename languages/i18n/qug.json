@@ -154,7 +154,6 @@
 	"internalerror": "Antawa ukupi pantay tiyarka",
 	"internalerror_info": "Antawa ukupi pantay tiyarka: $1",
 	"filecopyerror": "$1-ta $2-man ishkachanata na atirkanchikchu",
-	"filerenameerror": "$1-man $2 shutita karana na atirkanchikchu",
 	"filedeleteerror": "\"$1\" archivuta pichanata na atirkanchikchu.",
 	"directorycreateerror": "$1 allichina ukuta na wachachinata atirkanchikchu",
 	"filenotfound": "\"$1\" archivuta tarinata na atirkanchikchu.",

@@ -173,7 +173,6 @@
 	"internalerror": "Puloguramu ey'oku wiki efunye kirimya munda mwayo",
 	"internalerror_info": "Puloguramu ey'oku wiki efunye kirimya munda mwayo: $1",
 	"filecopyerror": "Nnemedwa okuteeka kkopi ya fayiro \"$1\" mu \"$2\".",
-	"filerenameerror": "Fayiro \"$1\" nnemedwa okugikyusa erinnya lifuuke \"$2\".",
 	"filedeleteerror": "Nnemedwa okugyawo fayiro \"$1\".",
 	"directorycreateerror": "Nnemedwa okukolawo etterekero \"$1\".",
 	"filenotfound": "Fayiro \"$1\" embuze.",

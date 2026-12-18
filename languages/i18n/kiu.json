@@ -175,7 +175,6 @@
 	"internalerror": "Xeta zerrey",
 	"internalerror_info": "Xeta zerrey: $1",
 	"filecopyerror": "Dosya \"$1\"i kopya nêbiye be dosya \"$2\".",
-	"filerenameerror": "Namê dosya \"$1\"i nêvuriya be dosya \"$2\".",
 	"filedeleteerror": "Dosya \"$1\"i nêesteriye.",
 	"directorycreateerror": "İndeksê \"$1\"i nêvıraşt.",
 	"filenotfound": "Dosya \"$1\"i nêvêniye.",

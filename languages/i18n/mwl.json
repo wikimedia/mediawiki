@@ -162,7 +162,6 @@
 	"internalerror": "Erro anterno",
 	"internalerror_info": "Erro anterno: $1",
 	"filecopyerror": "Nun fui possible copiar l fexeiro \"$1\" pa \"$2\".",
-	"filerenameerror": "Nun fui possible renomear l fexeiro \"$1\" pa \"$2\".",
 	"filedeleteerror": "Nun fui possible apagar l fexeiro \"$1\".",
 	"directorycreateerror": "Nun fui possible criar la diretorie \"$1\".",
 	"filenotfound": "Nun fui possible achar l fexeiro \"$1\".",

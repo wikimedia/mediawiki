@@ -139,7 +139,6 @@
 	"internalerror": "Fowtu na inisey",
 	"internalerror_info": "Fowtu na inisey: $1",
 	"filecopyerror": "No ben man kopi a file “$1” go na “$2”.",
-	"filerenameerror": "No ben man kenki a nen fu file “$1” go na “$2”.",
 	"filedeleteerror": "No ben man puru a file “$1”.",
 	"directorycreateerror": "No ben man meki a map “$1”.",
 	"filenotfound": "Ne ben man feni a file “$1”.",

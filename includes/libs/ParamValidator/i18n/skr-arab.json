@@ -29,8 +29,8 @@
 	"paramvalidator-badvalue-enumnotmulti": "پیرامیٹر \"$1\" کیتے اݨ سنڄاݨی قدر: $2۔",
 	"paramvalidator-deprecated-value": "پیرامیٹر \"$1\" ول قدر \"$2\" پراݨی تھی ڳئی ہے۔",
 	"paramvalidator-emptystring": "خالی تند",
-	"paramvalidator-maxbytes": "پیرامیٹر \"$1\" دی قدر $3 {{PLURAL:$3|بائٹ|بائٹ}} توں لمبی کائنی تھی سڳدی (ہئی $4)۔",
-	"paramvalidator-maxchars": "پیرامیٹر \"$1\" دی قدر $3 {{PLURAL:$3|حرف|حرف}} توں لمبی کائنی تھی سڳدی (ہئی $4)۔",
+	"paramvalidator-maxbytes": "پیرامیٹر \"$1\" دی قدر $3 {{PLURAL:$3|بائٹ}} توں لمبی کائنی تھی سڳدی ($4 ہئی)۔",
+	"paramvalidator-maxchars": "پیرامیٹر \"$1\" دی قدر $3 {{PLURAL:$3|حرف}} توں لمبی کائنی تھی سڳدی ($4 ہئی)۔",
 	"paramvalidator-missingparam": "\"$1\" پیرامیٹر مقرر کرݨا چاہیدا ہے۔",
 	"paramvalidator-notmulti": "پیرامیٹر \"$1\" صرف ہک قدر قبول کریندے۔ U+001F کئی قدر علیحدگی صرف کئی قدر آلے پیرامیٹرز کیتے ورتی ونڄ سڳدی ہے۔",
 	"paramvalidator-multivalue-must-be-array": "کئی قدراں آلا پیرامیٹر \"$1\" ایرے دے طور تے ݙیوݨا چاہیدا ہے۔",
@@ -61,8 +61,8 @@
 	"paramvalidator-help-type-number-minmax": "{{PLURAL:$1|1=قدر|2=قیمتاں}} $2 تے $3 دے وچکار ہووݨیاں چاہیدیاں۔",
 	"paramvalidator-help-type-number-min": "{{PLURAL:$1|1=قدر|2=قیمتاں}} $2 توں گھٹ کائنی تھی سڳدیاں۔",
 	"paramvalidator-help-type-presenceboolean": "قسم: بولین",
-	"paramvalidator-help-type-string-maxbytes": "$1 {{PLURAL:$1|بائٹ|بائٹ}} توں لمبا کائنی تھی سڳدا۔",
-	"paramvalidator-help-type-string-maxchars": "$1 {{PLURAL:$1|حرف|حرف}} توں لمبا کائنی تھی سڳدا۔",
+	"paramvalidator-help-type-string-maxbytes": "$1 {{PLURAL:$1|بائٹ}} توں لمبا کائنی تھی سڳدا۔",
+	"paramvalidator-help-type-string-maxchars": "$1 {{PLURAL:$1|حرف}} توں لمبا کائنی تھی سڳدا۔",
 	"paramvalidator-help-type-timestamp": "قسم: {{PLURAL:$1|1=ویلہ مہر|2=ویلہ مہراں دی تندیر}}",
 	"paramvalidator-help-type-upload": "multipart/form-data ورت کے ہک فائل اپ لوڈ دے طور تے پوسٹ کیتا ونڄݨا چاہیدا ہے۔"
 }

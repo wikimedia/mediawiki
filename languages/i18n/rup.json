@@ -175,7 +175,6 @@
 	"internalerror": "Sfalmâ di nuntru",
 	"internalerror_info": "Sfalmâ di nuntru: $1",
 	"filecopyerror": "Fișierlu \"$1\" nu putu s-hibâ copiatu \"$2\".",
-	"filerenameerror": "Fișierlu \"$1\" nu putu s-hibâ mutatu \"$2\".",
 	"filedeleteerror": "Fișierlu \"$1\" nu si putu s-hibâ aștersu.",
 	"directorycreateerror": "Nu s-poati si s-facâ directorlu \"$1\".",
 	"directoryreadonlyerror": "Directorlu \"$1\" easti mași trâ adghivâsiri.",

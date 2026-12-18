@@ -191,7 +191,6 @@
 	"internalerror": "Intern fejl",
 	"internalerror_info": "Intern fejl: $1",
 	"filecopyerror": "Ku ett kopiiir fili \"$1\" te \"$2\".",
-	"filerenameerror": "Ku ett omdøb fili \"$1\" te \"$2\".",
 	"filedeleteerror": "Ku ett slett fili \"$1\".",
 	"directorycreateerror": "Ku ett oprett mappen \"$1\".",
 	"filenotfound": "Ku ett finj fili \"$1\".",

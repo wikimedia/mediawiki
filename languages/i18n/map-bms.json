@@ -201,7 +201,6 @@
 	"internalerror_info": "Kasalahan internal: $1",
 	"internalerror-fatal-exception": "pengecualiane fatal tipe \"$1\"",
 	"filecopyerror": "Ora teyeng nyalin berkas \"$1\" maring \"$2\".",
-	"filerenameerror": "Ora teyeng ngowahi jeneng berkas sekang \"$1\" dadi \"$2\".",
 	"filedeleteerror": "Ora teyeng mbusak berkas \"$1\".",
 	"directorycreateerror": "Ora teyeng nggawé dirèktori \"$1\".",
 	"directoryreadonlyerror": "Direktori \"$1\" mung diwaca thok.",

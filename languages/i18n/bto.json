@@ -151,7 +151,6 @@
 	"internalerror": "Panloog na sala",
 	"internalerror_info": "Panloog na sala: $1",
 	"filecopyerror": "Diri makopya a \"$1\" sa \"$2\".",
-	"filerenameerror": "Diri mabalyowan a ngaran ka file na \"$1\" sa \"$2\".",
 	"filedeleteerror": "Diri mapura a file na \"$1\".",
 	"directorycreateerror": "Diri magibo a direktoryong \"$1\".",
 	"filenotfound": "Diri maturakan a file na \"$1\".",
