@@ -10,6 +10,7 @@ use MediaWiki\Tests\ChangeTags\RestrictedTagTestTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\User\UserIdentityValue;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
  * @covers \MediaWiki\Api\ApiQueryLogEvents
@@ -63,8 +64,10 @@ class ApiQueryLogEventsTest extends ApiTestCase {
 
 		// Fabricate 3 block log entries and tag the second block,
 		// to ensure that `leids` works independently of tag filters
+		$fakeTime = 1735689600;
 		$blockUserFactory = $services->getBlockUserFactory();
 		for ( $i = 1; $i <= 3; $i++ ) {
+			ConvertibleTimestamp::setFakeTime( $fakeTime + $i );
 			$tags = $i === 2 ? [ 'test' ] : null;
 			$blockStatus = $blockUserFactory->newBlockUser(
 				$badActor->getName(),
