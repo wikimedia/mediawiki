@@ -184,12 +184,13 @@ function init() {
 	// call will do that and add the -loading class right back.
 	$( document.body ).removeClass( 'mw-rcfilters-ui-loading' );
 
-	// Restricted tags the user may view are sent per-request, outside the
-	// publicly cached module (empty for most users).
+	// Restricted tags the user may view, and unused tags requested in the URL's
+	// tagfilter parameter, are sent per-request, outside the publicly cached
+	// module (empty for most requests).
 	let changeTags = require( './config.json' ).RCFiltersChangeTags;
-	const restrictedTags = mw.config.get( 'wgStructuredChangeFiltersRestrictedTags' ) || [];
-	if ( restrictedTags.length ) {
-		changeTags = changeTags.concat( restrictedTags )
+	const extraTags = mw.config.get( 'wgStructuredChangeFiltersExtraTags' ) || [];
+	if ( extraTags.length ) {
+		changeTags = changeTags.concat( extraTags )
 			.sort( ( a, b ) => a.label.localeCompare( b.label ) );
 	}
 

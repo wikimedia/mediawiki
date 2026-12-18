@@ -223,14 +223,24 @@ class SpecialRecentChangesTest extends AbstractChangesListSpecialPageTestCase {
 	}
 
 	/** @dataProvider provideChangeTagFiltersConfig */
-	public function testChangeTagFiltersConfig( array $authorityRights, ?array $expectedConfigValue ): void {
+	public function testChangeTagFiltersConfig(
+		array $authorityRights,
+		?string $tagFilter,
+		?array $expectedConfigValue
+	): void {
 		$this->setTemporaryHook(
 			'ListDefinedTags',
 			static function ( array &$tags ) {
 				$tags[] = 'mw-private-test';
+				// Defined, but never applied to a change (T449670)
+				$tags[] = 'unused-test';
+				$tags[] = 'mw-private-unused-test';
 			}
 		);
-		$this->setRestrictedTags( [ 'mw-private-test' => 'patrol' ] );
+		$this->setRestrictedTags( [
+			'mw-private-test' => 'patrol',
+			'mw-private-unused-test' => 'patrol',
+		] );
 
 		$editStatus = $this->editPage( $this->getNonexistingTestPage(), 'test' );
 		$this->assertStatusGood( $editStatus );
@@ -244,6 +254,7 @@ class SpecialRecentChangesTest extends AbstractChangesListSpecialPageTestCase {
 		$context = RequestContext::getMain();
 		$context->setAuthority( $this->mockRegisteredAuthorityWithPermissions( $authorityRights ) );
 		$context->setLanguage( 'qqx' );
+		$context->setRequest( new FauxRequest( $tagFilter === null ? [] : [ 'tagfilter' => $tagFilter ] ) );
 
 		( new SpecialPageExecutor() )->executeSpecialPage(
 			$this->getPage(),
@@ -257,31 +268,74 @@ class SpecialRecentChangesTest extends AbstractChangesListSpecialPageTestCase {
 
 		$jsConfigVars = $context->getOutput()->getJsConfigVars();
 		if ( $expectedConfigValue === null ) {
-			$this->assertArrayNotHasKey( 'wgStructuredChangeFiltersRestrictedTags', $jsConfigVars );
+			$this->assertArrayNotHasKey( 'wgStructuredChangeFiltersExtraTags', $jsConfigVars );
 		} else {
-			$this->assertArrayHasKey( 'wgStructuredChangeFiltersRestrictedTags', $jsConfigVars );
+			$this->assertArrayHasKey( 'wgStructuredChangeFiltersExtraTags', $jsConfigVars );
 			$this->assertSame(
 				$expectedConfigValue,
-				$jsConfigVars['wgStructuredChangeFiltersRestrictedTags'],
+				$jsConfigVars['wgStructuredChangeFiltersExtraTags'],
 			);
 		}
 	}
 
 	public static function provideChangeTagFiltersConfig(): array {
+		$restrictedTag = [
+			'name' => 'mw-private-test',
+			'label' => '(tag-mw-private-test)',
+			'description' => '(tag-mw-private-test-description)',
+			'helpLink' => null,
+			'cssClass' => 'mw-tag-mw-private-test',
+		];
+		$unusedTag = [
+			'name' => 'unused-test',
+			'label' => '(tag-unused-test)',
+			'description' => '(tag-unused-test-description)',
+			'helpLink' => null,
+			'cssClass' => 'mw-tag-unused-test',
+		];
+		$restrictedUnusedTag = [
+			'name' => 'mw-private-unused-test',
+			'label' => '(tag-mw-private-unused-test)',
+			'description' => '(tag-mw-private-unused-test-description)',
+			'helpLink' => null,
+			'cssClass' => 'mw-tag-mw-private-unused-test',
+		];
 		return [
 			'User can see the restricted tag' => [
 				'authorityRights' => [ 'patrol' ],
-				'expectedConfigValue' => [
-					[
-						'name' => 'mw-private-test',
-						'label' => '(tag-mw-private-test)',
-						'description' => '(tag-mw-private-test-description)',
-						'helpLink' => null,
-						'cssClass' => 'mw-tag-mw-private-test',
-					]
-				],
+				'tagFilter' => null,
+				'expectedConfigValue' => [ $restrictedTag ],
 			],
-			'User cannot see the restricted tag' => [ 'authorityRights' => [], 'expectedConfigValue' => null ],
+			'User cannot see the restricted tag' => [
+				'authorityRights' => [],
+				'tagFilter' => null,
+				'expectedConfigValue' => null,
+			],
+			'Used public tag in tagfilter is already in the public list' => [
+				'authorityRights' => [],
+				'tagFilter' => 'mw-reverted',
+				'expectedConfigValue' => null,
+			],
+			'Unused tag in tagfilter is included' => [
+				'authorityRights' => [],
+				'tagFilter' => 'unused-test',
+				'expectedConfigValue' => [ $unusedTag ],
+			],
+			'Undefined tag in tagfilter is not included' => [
+				'authorityRights' => [],
+				'tagFilter' => 'undefined-test',
+				'expectedConfigValue' => null,
+			],
+			'Unused restricted tag in tagfilter is not included if user cannot see it' => [
+				'authorityRights' => [],
+				'tagFilter' => 'mw-private-unused-test',
+				'expectedConfigValue' => null,
+			],
+			'Unused tags in tagfilter are included alongside restricted tags' => [
+				'authorityRights' => [ 'patrol' ],
+				'tagFilter' => 'unused-test|mw-reverted|undefined-test|mw-private-unused-test',
+				'expectedConfigValue' => [ $restrictedTag, $restrictedUnusedTag, $unusedTag ],
+			],
 		];
 	}
 }

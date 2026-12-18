@@ -682,9 +682,9 @@ abstract class ChangesListSpecialPage extends SpecialPage {
 			$out->addJsConfigVars( 'wgStructuredChangeFilters', $jsData['groups'] );
 			$out->addJsConfigVars( 'wgStructuredChangeFiltersMessages', $messages );
 			$out->addJsConfigVars( 'wgStructuredChangeFiltersCollapsedState', $collapsed );
-			$restrictedTags = $this->getViewableRestrictedChangeTags();
-			if ( $restrictedTags ) {
-				$out->addJsConfigVars( 'wgStructuredChangeFiltersRestrictedTags', $restrictedTags );
+			$extraTags = $this->getPerRequestChangeTags();
+			if ( $extraTags ) {
+				$out->addJsConfigVars( 'wgStructuredChangeFiltersExtraTags', $extraTags );
 			}
 
 			$out->addJsConfigVars(
@@ -721,35 +721,49 @@ abstract class ChangesListSpecialPage extends SpecialPage {
 	}
 
 	/**
-	 * Returns the list of rights-restricted change tags that the user can see (restricted tags are those starting with
-	 * {@link ChangeTagsStore::PRIVATE_TAG_PREFIX}). Return array can be sent as a JS configuration variable to
-	 * the client for use.
+	 * Returns the change tags that the frontend needs but that are not in the publicly cached
+	 * ResourceLoader module list (`RCFiltersChangeTags`). These are:
+	 * - rights-restricted change tags that the user can see (restricted tags are those starting with
+	 *   {@link ChangeTagsStore::PRIVATE_TAG_PREFIX})
+	 * - tags requested via the `tagfilter` URL parameter that are defined but left out of the public
+	 *   list because they have never been used (T449670). Without these, the frontend does not know
+	 *   about the tag and drops it from the URL and the active filters.
+	 *
+	 * Return array can be sent as a JS configuration variable to the client for use.
 	 */
-	private function getViewableRestrictedChangeTags(): array {
+	private function getPerRequestChangeTags(): array {
 		$services = MediaWikiServices::getInstance();
 		$changeTagsFormatter = $services->getChangeTagsFormatter();
 		$changeTagsStore = $services->getChangeTagsStore();
 
-		// First check if the user can see any restricted tags using the less expensive ::getChangeTagListSummary
-		$changeTagsSummary = $changeTagsFormatter->getChangeTagListSummary(
-			$this->getContext(),
-			$this->getAuthority()
+		// First work out which tags are needed using the less expensive ::getChangeTagListSummary
+		$activeTagNames = array_column(
+			$changeTagsFormatter->getChangeTagListSummary( $this->getContext(), $this->getAuthority() ),
+			'name'
 		);
-		$restrictedTagNames = array_fill_keys(
-			array_filter(
-				array_column( $changeTagsSummary, 'name' ),
-				static fn ( string $tagName ) => $changeTagsStore->isRestrictedTag( $tagName )
-			),
-			true
+		$restrictedTagNames = array_filter(
+			$activeTagNames,
+			static fn ( string $tagName ) => $changeTagsStore->isRestrictedTag( $tagName )
 		);
-		if ( !$restrictedTagNames ) {
+		$requestedInactiveTagNames = array_diff(
+			explode( '|', $this->getRequest()->getText( 'tagfilter' ) ),
+			$activeTagNames,
+			[ '' ]
+		);
+		$wantedTagNames = array_fill_keys( array_merge( $restrictedTagNames, $requestedInactiveTagNames ), true );
+		if ( !$wantedTagNames ) {
 			return [];
 		}
 
-		// Now call the more expensive ::getChangeTagList to get the list for the frontend
+		// Now call the more expensive ::getChangeTagList to get the list for the frontend.
+		// Only include tags with 0 hits if one of those was requested, since that list is larger.
 		return array_values( array_filter(
-			$changeTagsFormatter->getChangeTagList( $this->getContext(), $this->getAuthority() ),
-			static fn ( array $tagInfo ) => isset( $restrictedTagNames[$tagInfo['name']] )
+			$changeTagsFormatter->getChangeTagList(
+				$this->getContext(),
+				$this->getAuthority(),
+				!$requestedInactiveTagNames
+			),
+			static fn ( array $tagInfo ) => isset( $wantedTagNames[$tagInfo['name']] )
 		) );
 	}
 
