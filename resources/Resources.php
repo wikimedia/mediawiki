@@ -2415,7 +2415,6 @@ return [
 				'name' => 'icons.json',
 				'callback' => 'MediaWiki\\ResourceLoader\\CodexModule::getIcons',
 				'callbackParam' => [
-					'cdxIconCancel',
 					'cdxIconEdit',
 					'cdxIconTrash',
 					'cdxIconSearch',
