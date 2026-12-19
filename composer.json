@@ -96,7 +96,6 @@
 		"ergebnis/phpunit-slow-test-detector": "2.29.0",
 		"ext-simplexml": "*",
 		"fig/log-test": "1.2.1",
-		"hamcrest/hamcrest-php": "^2.0",
 		"mediawiki/mediawiki-codesniffer": "52.0.2",
 		"mediawiki/mediawiki-phan-config": "0.20.0",
 		"mediawiki/minus-x": "2.0.1",
@@ -107,8 +106,7 @@
 		"psy/psysh": "^0.12.19",
 		"seld/jsonlint": "1.12.2",
 		"wikimedia/alea": "1.0.1",
-		"wikimedia/testing-access-wrapper": "4.0.0",
-		"wmde/hamcrest-html-matchers": "^1.0.0"
+		"wikimedia/testing-access-wrapper": "4.0.0"
 	},
 	"replace": {
 		"krinkle/intuition": "2.3.99",
@@ -146,12 +144,6 @@
 		"psr-4": {
 			"MediaWiki\\Composer\\": "includes/Composer"
 		}
-	},
-	"autoload-dev": {
-		"files": [
-			"vendor/hamcrest/hamcrest-php/hamcrest/Hamcrest.php",
-			"vendor/wmde/hamcrest-html-matchers/src/functions.php"
-		]
 	},
 	"scripts": {
 		"mw-install:sqlite": "@php maintenance/run.php install --server=http://localhost:4000 --dbtype sqlite --with-developmentsettings --dbpath cache/ --scriptpath= --pass adminpassword MediaWiki Admin",

@@ -213,6 +213,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 ===== Removed development-only external libraries =====
 
+* Removed giorgiosironi/eris
+* Removed hamcrest/hamcrest-php
+* Removed wmde/hamcrest-html-matchers
 * …
 
 === Bug fixes in 1.48 ===
@@ -270,6 +273,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   has been removed.
 * MediaWikiIntegrationTestCase::assertArraySubmapSame(), deprecated since 1.47,
   has been removed.
+* Trait HamcrestPHPUnitIntegration has been removed,
+  because the hamcrest integration for tests was removed.
 * The EditPageBeforeConflictDiff hook, deprecated since 1.47, has
   been removed.
 * SpecialVersion::getExtensionTypeName(), deprecated since 1.47, has
