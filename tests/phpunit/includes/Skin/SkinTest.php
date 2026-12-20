@@ -904,6 +904,7 @@ class SkinTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValues( [
 			MainConfigNames::UploadNavigationUrl => false,
 			MainConfigNames::EnableUploads => false,
+			MainConfigNames::EnableUserEmail => true,
 		] );
 		$foo1 = new class( 'foo' ) extends Skin {
 			public function outputPage() {
@@ -918,7 +919,7 @@ class SkinTest extends MediaWikiIntegrationTestCase {
 		$context = RequestContext::newExtraneousContext(
 			Title::makeTitle( NS_SPECIAL, 'Contributions/' . $tempUser->getName() )
 		);
-		$context->setUser( $this->getTestSysop()->getUser() );
+		$context->setUser( $this->getMutableUserWithConfirmedEmail( [ 'sysop' ] ) );
 		$foo1->setContext( $context );
 		$foo1->setRelevantUser( $tempUser );
 		$foo1->getOutput()->setArticleRelated( false );
@@ -927,6 +928,57 @@ class SkinTest extends MediaWikiIntegrationTestCase {
 		$this->assertArrayEquals(
 			[ 'contributions', 'log', 'blockip', 'mute', 'print' ],
 			array_keys( $foo1->buildSidebar()['TOOLBOX'] )
+		);
+	}
+
+	private function getMutableUserWithConfirmedEmail( array $groups = [] ): User {
+		$user = $this->getMutableTestUser( $groups )->getUser();
+		$user->setEmail( 'mute-link-test@example.org' );
+		$user->confirmEmail();
+		$user->saveSettings();
+		return $user;
+	}
+
+	public static function provideBuildSidebarMuteLink(): array {
+		return [
+			'User email enabled and the viewer has a confirmed email' => [ true, true, true ],
+			'User email disabled' => [ false, true, false ],
+			'Viewer has no confirmed email' => [ true, false, false ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideBuildSidebarMuteLink
+	 */
+	public function testBuildSidebarMuteLink(
+		bool $enableUserEmail, bool $viewerHasConfirmedEmail, bool $expectMuteLink
+	) {
+		// T228932: Only link to Special:Mute when it can show its form
+		$this->clearHook( 'SidebarBeforeOutput' );
+		$this->overrideConfigValues( [
+			MainConfigNames::UploadNavigationUrl => false,
+			MainConfigNames::EnableUploads => false,
+			MainConfigNames::EnableUserEmail => $enableUserEmail,
+		] );
+		$skin = new class extends Skin {
+			public function outputPage() {
+			}
+		};
+
+		$target = $this->getTestUser()->getUser();
+		$context = RequestContext::newExtraneousContext(
+			Title::makeTitle( NS_SPECIAL, 'Contributions/' . $target->getName() )
+		);
+		$context->setUser( $viewerHasConfirmedEmail ?
+			$this->getMutableUserWithConfirmedEmail() :
+			$this->getMutableTestUser()->getUser()
+		);
+		$skin->setContext( $context );
+		$skin->setRelevantUser( $target );
+
+		$this->assertSame(
+			$expectMuteLink,
+			array_key_exists( 'mute', $skin->buildSidebar()['TOOLBOX'] )
 		);
 	}
 

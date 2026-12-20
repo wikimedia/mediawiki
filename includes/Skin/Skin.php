@@ -1420,7 +1420,13 @@ abstract class Skin extends ContextSource {
 			}
 
 			if ( $user->isRegistered() ) {
-				if ( $this->getUser()->isNamed() ) {
+				// Special:Mute shows an error instead of its form when user email is
+				// disabled or the viewer has no confirmed email address (T228932)
+				if (
+					$this->getUser()->isNamed() &&
+					$this->getConfig()->get( MainConfigNames::EnableUserEmail ) &&
+					$this->getUser()->isEmailConfirmed()
+				) {
 					$nav_urls['mute'] = [
 						'text' => $this->msg( 'mute-preferences' )->text(),
 						'href' => SkinComponentUtils::makeSpecialUrlSubpage( 'Mute', $target )
