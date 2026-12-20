@@ -362,9 +362,18 @@ class LocalFileRestoreBatch {
 					->caller( __METHOD__ )->execute();
 			}
 			if ( $migrationStage & SCHEMA_COMPAT_WRITE_NEW ) {
+				// The file row may still have the type of another version (T430442)
+				$fileTypeId = $this->file->acquireFileTypeId(
+					$insertCurrent['img_media_type'],
+					$insertCurrent['img_major_mime'],
+					$insertCurrent['img_minor_mime']
+				);
 				$dbw->newUpdateQueryBuilder()
 					->update( 'file' )
-					->set( [ 'file_deleted' => 0 ] )
+					->set( [
+						'file_deleted' => 0,
+						'file_type' => $fileTypeId,
+					] )
 					->where( [ 'file_id' => $this->file->acquireFileIdFromName() ] )
 					->caller( __METHOD__ )->execute();
 			}

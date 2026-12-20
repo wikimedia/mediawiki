@@ -25,6 +25,7 @@ use MediaWiki\WikiMap\WikiMap;
 use PHPUnit\Framework\Assert;
 use Wikimedia\ArrayUtils\ArrayUtils;
 use Wikimedia\FileBackend\FSFileBackend;
+use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -1103,6 +1104,123 @@ class LocalFileTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'BITMAP', $rows[1]->fa_media_type );
 		$this->assertSame( 'image', $rows[1]->fa_major_mime );
 		$this->assertSame( 'png', $rows[1]->fa_minor_mime );
+	}
+
+	public static function provideFileTypeFollowsCurrentVersion() {
+		foreach ( [
+			'write both, read old' => SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_OLD,
+			'write both, read new' => SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_NEW,
+			'new' => SCHEMA_COMPAT_NEW,
+		] as $stageName => $stage ) {
+			yield "reupload, $stageName" => [ $stage, false ];
+			yield "upload over deleted file, $stageName" => [ $stage, true ];
+		}
+	}
+
+	/**
+	 * @dataProvider provideFileTypeFollowsCurrentVersion
+	 * @covers \MediaWiki\FileRepo\File\LocalFile::recordUpload3
+	 */
+	public function testFileTypeFollowsCurrentVersion( int $migrationStage, bool $deleteFirst ) {
+		$this->overrideConfigValue( MainConfigNames::FileSchemaMigrationStage, $migrationStage );
+		$repo = $this->getLocalRepoForUpload();
+		$title = Title::makeTitle( NS_FILE, 'Test.png' );
+		$user = $this->getTestUser()->getUser();
+
+		$file = new LocalFile( $title, $repo );
+		$this->assertStatusGood( $file->upload(
+			__DIR__ . '/../../../data/media/greyscale-png.png', 'comment', 'page text', 0, false, false, $user
+		) );
+		if ( $deleteFirst ) {
+			$this->assertStatusGood( $file->deleteFile( 'reason', $user ) );
+			$file = new LocalFile( $title, $repo );
+		}
+		// Reuse the object, so a type id cached by the first upload would be reused
+		$this->assertStatusGood( $file->upload(
+			__DIR__ . '/../../../data/media/test.jpg', 'comment', 'page text', 0, false, false, $user
+		) );
+
+		$row = $this->getDb()->newSelectQueryBuilder()
+			->select( [ 'ft_media_type', 'ft_major_mime', 'ft_minor_mime' ] )
+			->from( 'file' )
+			->join( 'filetypes', null, 'file_type = ft_id' )
+			->where( [ 'file_name' => 'Test.png' ] )
+			->caller( __METHOD__ )->fetchRow();
+		$this->assertSame(
+			[ 'BITMAP', 'image', 'jpeg' ],
+			[ $row->ft_media_type, $row->ft_major_mime, $row->ft_minor_mime ]
+		);
+		$this->assertSame( 'image/jpeg', ( new LocalFile( $title, $repo ) )->getMimeType() );
+	}
+
+	public static function provideRestoreSetsFileTypeOfCurrentVersion() {
+		$stages = [
+			'write both, read old' => SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_OLD,
+			'write both, read new' => SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_NEW,
+			'new' => SCHEMA_COMPAT_NEW,
+		];
+		// T430442: history split. Only while reading old, as reading new archives
+		// old versions with the type of the file.
+		yield 'restore only the old version, write both, read old' => [
+			SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_OLD,
+			SCHEMA_COMPAT_WRITE_BOTH | SCHEMA_COMPAT_READ_OLD,
+			true
+		];
+		foreach ( $stages as $stageName => $stage ) {
+			if ( $stage & SCHEMA_COMPAT_WRITE_OLD ) {
+				// Restore creates the file row
+				yield "deleted before migration, $stageName" => [ SCHEMA_COMPAT_OLD, $stage, false ];
+			}
+		}
+	}
+
+	/**
+	 * @dataProvider provideRestoreSetsFileTypeOfCurrentVersion
+	 * @covers \MediaWiki\FileRepo\File\LocalFileRestoreBatch
+	 */
+	public function testRestoreSetsFileTypeOfCurrentVersion(
+		int $stageBeforeRestore, int $restoreStage, bool $restoreOnlyOldVersion
+	) {
+		$this->overrideConfigValue( MainConfigNames::FileSchemaMigrationStage, $stageBeforeRestore );
+		$repo = $this->getLocalRepoForUpload();
+		$title = Title::makeTitle( NS_FILE, 'Test.png' );
+		$user = $this->getTestUser()->getUser();
+		foreach ( [ 'test.jpg', 'greyscale-png.png' ] as $src ) {
+			$file = new LocalFile( $title, $repo );
+			$this->assertStatusGood( $file->upload(
+				__DIR__ . "/../../../data/media/$src", 'comment', 'page text', 0, false, false, $user
+			) );
+		}
+		$this->assertStatusGood( ( new LocalFile( $title, $repo ) )->deleteFile( 'reason', $user ) );
+		$this->runDeferredUpdates();
+
+		$this->overrideConfigValue( MainConfigNames::FileSchemaMigrationStage, $restoreStage );
+		$versions = [];
+		if ( $restoreOnlyOldVersion ) {
+			$versions[] = (int)$this->getDb()->newSelectQueryBuilder()
+				->select( 'fa_id' )
+				->from( 'filearchive' )
+				->where( [ 'fa_name' => 'Test.png', $this->getDb()->expr( 'fa_archive_name', '!=', null ) ] )
+				->caller( __METHOD__ )->fetchField();
+		}
+		// Like UndeletePage
+		$file = new LocalFile( $title, $repo );
+		$file->load( IDBAccessObject::READ_LATEST );
+		$this->assertStatusGood( $file->restore( $versions ) );
+
+		$expected = $restoreOnlyOldVersion ? 'jpeg' : 'png';
+		$row = $this->getDb()->newSelectQueryBuilder()
+			->select( [ 'file_deleted', 'ft_major_mime', 'ft_minor_mime' ] )
+			->from( 'file' )
+			->join( 'filetypes', null, 'file_type = ft_id' )
+			->where( [ 'file_name' => 'Test.png' ] )
+			->caller( __METHOD__ )->fetchRow();
+		$this->assertSame( [ 0, 'image', $expected ],
+			[ (int)$row->file_deleted, $row->ft_major_mime, $row->ft_minor_mime ] );
+		// Skip the cache, which is not purged in tests
+		$file = new LocalFile( $title, $repo );
+		$file->load( IDBAccessObject::READ_LATEST );
+		$this->assertSame( "image/$expected", $file->getMimeType() );
 	}
 
 	public static function providePurgeCache() {

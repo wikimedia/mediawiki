@@ -852,31 +852,35 @@ class LocalFile extends File {
 	}
 
 	protected function getFileTypeId(): int {
-		if ( $this->fileTypeId ) {
-			return $this->fileTypeId;
+		if ( !$this->fileTypeId ) {
+			[ $major, $minor ] = self::splitMime( $this->mime );
+			$this->fileTypeId = $this->acquireFileTypeId( $this->getMediaType(), $major, $minor );
 		}
-		[ $major, $minor ] = self::splitMime( $this->mime );
+		return $this->fileTypeId;
+	}
+
+	/** @internal For use by LocalFileRestoreBatch */
+	public function acquireFileTypeId( string $mediaType, string $majorMime, string $minorMime ): int {
 		$dbw = $this->repo->getPrimaryDB();
 		$id = $dbw->newSelectQueryBuilder()
 			->select( 'ft_id' )
 			->from( 'filetypes' )
 			->where( [
-				'ft_media_type' => $this->getMediaType(),
-				'ft_major_mime' => $major,
-				'ft_minor_mime' => $minor,
+				'ft_media_type' => $mediaType,
+				'ft_major_mime' => $majorMime,
+				'ft_minor_mime' => $minorMime,
 			] )
 			->caller( __METHOD__ )
 			->fetchField();
 		if ( $id ) {
-			$this->fileTypeId = $id;
-			return $id;
+			return (int)$id;
 		}
 		$dbw->newInsertQueryBuilder()
 			->insertInto( 'filetypes' )
 			->row( [
-				'ft_media_type' => $this->getMediaType(),
-				'ft_major_mime' => $major,
-				'ft_minor_mime' => $minor,
+				'ft_media_type' => $mediaType,
+				'ft_major_mime' => $majorMime,
+				'ft_minor_mime' => $minorMime,
 			] )
 			->caller( __METHOD__ )->execute();
 
@@ -884,8 +888,6 @@ class LocalFile extends File {
 		if ( !$id ) {
 			throw new RuntimeException( 'File entry could not be inserted' );
 		}
-
-		$this->fileTypeId = $id;
 		return $id;
 	}
 
@@ -2019,6 +2021,8 @@ class LocalFile extends File {
 		}
 		$latestFileRevId = null;
 		if ( $this->migrationStage & SCHEMA_COMPAT_WRITE_NEW ) {
+			// The MIME type may have changed since the type id was cached
+			$this->fileTypeId = 0;
 			if ( $reupload ) {
 				$latestFileRevId = $dbw->newSelectQueryBuilder()
 					->select( 'fr_id' )
@@ -2046,7 +2050,10 @@ class LocalFile extends File {
 				->caller( __METHOD__ )->execute();
 			$dbw->newUpdateQueryBuilder()
 				->update( 'file' )
-				->set( [ 'file_latest' => $dbw->insertId() ] )
+				->set( [
+					'file_latest' => $dbw->insertId(),
+					'file_type' => $this->getFileTypeId(),
+				] )
 				->where( [ 'file_id' => $this->getFileIdFromName() ] )
 				->caller( __METHOD__ )->execute();
 		}
