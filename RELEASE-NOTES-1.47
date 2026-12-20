@@ -11,6 +11,35 @@ THIS IS NOT A RELEASE YET
 
 === Changes since 1.47.1 ===
 * Localisation updates.
+* ResourceLoader: Improve many generic array type hints.
+* (T448042) Output: Determine thumbsize class based on default thumbnail
+  size.
+* (T446929) LinkAlwaysKnownLookup: Warn once per 50 lookups.
+* (T449580) Upgrading guzzlehttp/guzzle (7.18.0 => 7.19.1).
+* Add message for exif-capturesoftware (GPano metadata).
+* (T444639) ParsoidLanguageConverter: Give title conversion a valid variant.
+* (T373127) ContributionsSpecialPage: Only offer to change local blocks.
+* (T440777) updateSpecialPages: Error if special page cannot be found.
+* (T448077) jquery.spinner: Make the spinner look like the Codex
+  ProgressIndicator.
+* (T414521) messagePoster: Allow a separate edit summary in
+  WikitextMessagePoster.
+* (T444437) SpecialMyLanguage: Add prefix search for sub-pages.
+* (T429246) Special:Block: Don't show an empty partial block as sitewide.
+* SpecialSearch: Send the X-Search-ID header.
+* (T426894) ApiEditPage: Restore $wgRequest in finally block.
+* (T448941) Maintenance: Fix BackfillInterwikiRightsLog following renames.
+* (T446330) session: Log security context for session writes.
+* request: Make WebRequest::getSecurityLogContext() accept anons.
+* request: Handle not-safe-to-load users in getSecurityLogContext().
+* (T443752) SpecialSearch: Get the thumbnails of all results in one call.
+* (T444570) SpecialPageSuggester: Keep suggesting a special page after a slash.
+* (T282574) ApiBlock: Skip missing pages in pagerestrictions with a warning.
+* installer: Mark overridable classes as stable to override.
+* (T449569) installer: Allow overrides to customise $wgCacheDirectory.
+* Upgrading wikimedia/css-sanitizer (v6.2.1 => v6.2.3).
+* Upgrading wikimedia/parsoid (v0.24.2 => v0.24.3).
+* Upgrading wikimedia/utfnormal (4.0.0 => 5.0.0).
 
 == MediaWiki 1.47.1 ==
 
