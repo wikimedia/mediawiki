@@ -11,6 +11,19 @@ THIS IS NOT A RELEASE YET
 
 === Changes since 1.46.5 ===
 * Localisation updates.
+* (T448042) Output: Determine thumbsize class based on default thumbnail
+  size.
+* (T449580) Upgrading guzzlehttp/guzzle (7.18.0 => 7.19.1).
+* (T192727) Invalidate emailed temporary passwords on email address change.
+* (T441567) SpecialConfirmEmail: Show success message if email is already
+  confirmed.
+* (T444898, T205703) SpecialConfirmEmail: Distinguish already confirmed from
+  newly confirmed.
+* (T192727) User: Don't invalidate bot passwords on email change.
+* Add message for exif-capturesoftware (GPano metadata).
+* Xml: Handle non-string attributes in Xml::elementClean.
+* Request: Skip ints in WebRequest::normalizeUnicode.
+* Upgrading wikimedia/utfnormal (4.0.0 => 4.1.0).
 
 == MediaWiki 1.46.5 ==
 
