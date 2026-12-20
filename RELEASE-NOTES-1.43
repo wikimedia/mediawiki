@@ -13,6 +13,22 @@ THIS IS NOT A RELEASE YET
 
 === Changes since 1.43.13 ===
 * Localisation updates.
+* (T449580) Upgrading guzzlehttp/guzzle (7.18.0 => 7.19.1).
+* (T192727) Invalidate emailed temporary passwords on email address change.
+* (T441567) SpecialConfirmEmail: Show success message if email is already
+  confirmed.
+* (T378736) Use User::getInstanceForUpdate to update user on
+  SpecialEmailInvalidate.
+* (T405231) Replace User::getInstanceForUpdate().
+* (T411804) Fetch user from primary DB when saving settings.
+* (T58074) User: Make email confirmation methods public.
+* (T444898, T205703) SpecialConfirmEmail: Distinguish already confirmed from
+  newly confirmed.
+* (T192727) User: Don't invalidate bot passwords on email change.
+* Add message for exif-capturesoftware (GPano metadata).
+* Xml: Handle non-string attributes in Xml::elementClean.
+* Request: Skip ints in WebRequest::normalizeUnicode.
+* Upgrading wikimedia/utfnormal (4.0.0 => 4.1.0).
 
 == MediaWiki 1.43.14 ==
 
