@@ -584,10 +584,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 				// phab:T443066
 				//
 				'mw-editable',
-				//
-				// phab:T444332
-				//
-				'minerva--history-page-action-enabled'
 			],
 			static function ( $data ) {
 				//
@@ -651,10 +647,6 @@ class LoggedInUserCacheabilityTest extends MediaWikiIntegrationTestCase {
 			$skinAnon,
 			$skinTmp,
 			[
-				//
-				// phab:T444332
-				//
-				'minerva--history-page-action-enabled',
 				//
 				// phab:T443066
 				//
