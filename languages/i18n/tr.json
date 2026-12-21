@@ -3090,6 +3090,7 @@
 	"scarytranscludefailed-httpstatus": "[$1 için şablon alımı başarısız oldu: HTTP $2]",
 	"scarytranscludetoolong": "[URL çok uzun]",
 	"editedwhiledeleting": "Silmekte olduğunuz sayfa düzenlendi. Lütfen silme işlemini yeniden onaylayın.",
+	"edit-constraint-confirmrecreate-warning": "[[Kullanıcı:$1|$1]] ([[Kullanıcı mesaj:$1|mesaj]]), değişiklik yapmaya başlamanızdan önce bu sayfayı şu gerekçeyle {{GENDER:$1|sildi}}:\n: <em>$2</em>",
 	"unit-pixel": "px",
 	"confirm-purge-title": "Bu sayfayı temizle",
 	"confirm_purge_button": "Tamam",

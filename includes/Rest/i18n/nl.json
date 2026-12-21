@@ -182,6 +182,8 @@
 	"rest-param-desc-pagehistory-filter": "Gebruik een filter om alleen revisies te retourneren die zijn getagd als (teruggedraaid, anoniem, robot, klein). Accepteert één filter per aanvraag.",
 	"rest-param-desc-search-q": "Zoektermen",
 	"rest-param-desc-search-limit": "Maximaal aantal te retourneren zoekresultaten, tussen 1 en 100. Standaard: 50",
+	"rest-param-desc-skin-name": "Naam vormgeving",
+	"rest-param-desc-skin-fragment-name": "Naam paginafragment",
 	"rest-param-desc-transform-from": "Transformeren van",
 	"rest-param-desc-transform-format": "Formaat voor transformeren",
 	"rest-param-desc-transform-title": "Titel voor transformeren",

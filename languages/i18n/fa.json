@@ -3091,7 +3091,7 @@
 	"confirm-unwatch-top": "این صفحه از فهرست پیگیری‌‌تان حذف شود؟",
 	"confirm-rollback-button": "باشد",
 	"confirm-rollback-top": "خنثی‌سازی ویرایش‌های این صفحه؟",
-	"confirm-rollback-bottom": "این عمل به سرعت تغییرات انتخاب‌شده در صفحه را واگردانی خواهد کرد.",
+	"confirm-rollback-bottom": "این کنش به‌سرعت تغییرات انتخاب‌شده در صفحه را واگردانی خواهد کرد.",
 	"confirm-mcrrestore-title": "بازیابی نسخه",
 	"confirm-mcrundo-title": "خنثی کردن تغییرات",
 	"mcrundofailed": "واگردانی ناموفق بود",

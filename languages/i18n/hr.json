@@ -2674,7 +2674,7 @@
 	"watchlistedit-normal-done": "{{PLURAL:$1|1=Jedna je stranica uklonjena|$1 stranica uklonjena je|$1 stranice uklonjene su|$1 stranica uklonjeno je}} iz Vašeg popisa praćenja:",
 	"watchlistedit-search-label": "Pretraga:",
 	"watchlistedit-search-placeholder": "Pretraga stranica u popisu praćenja",
-	"watchlistedit-raw-title": "Uredi popis praćenja",
+	"watchlistedit-raw-title": "Uređivanje popisa praćenja",
 	"watchlistedit-raw-legend": "Uredi popis praćenja",
 	"watchlistedit-raw-explain": "Ispod su prikazane stranice na Vašem popisu praćenja. Na popis možete dodavati nove stranice ili brisati postojeće. U svakom je retku ime jedne stranice.\nKad završite, pritisnite tipku \"{{int:Watchlistedit-raw-submit}}\". Možete se prebaciti i na [[Special:EditWatchlist|uobičajeni uređivač]] s kvačicama za označivanje.",
 	"watchlistedit-raw-titles": "Imena stranica:",

@@ -1936,6 +1936,7 @@
 	"listusers-submit": "Pokaż",
 	"listusers-noresult": "Nie znaleziono żadnego użytkownika.",
 	"listusers-blocked": "({{GENDER:$1|zablokowany|zablokowana|zablokowany}})",
+	"listusers-blocked-partial": "(częściowo {{GENDER:$1|zablokowany|zablokowana|zablokowany}})",
 	"activeusers": "Lista aktywnych użytkowników",
 	"activeusers-intro": "Poniżej znajduje się lista użytkowników, którzy byli aktywni w ciągu {{PLURAL:$1|ostatniego dnia|ostatnich $1 dni}}.",
 	"activeusers-count": "w ciągu {{PLURAL:$3|ostatniego dnia|ostatnich $3 dni}} {{GENDER:$2|wykonał|wykonała|z tego konta wykonano}} $1 {{PLURAL:$1|operację|operacje|operacji}}",
@@ -4032,7 +4033,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerowana zmiana po zalogowaniu",
 	"mycustomjsredirectprotected": "Nie masz uprawnień do edytowania tej strony JavaScript ponieważ jest ona przekierowaniem i nie wchodzi w skład twojej przestrzeni użytkownika.",
 	"deflate-invaliddeflate": "Dostarczona zawartość nie jest poprawnie skompresowana",
-	"unprotected-js-css": "Ze względów bezpieczeństwa kod JavaScript nie może zostać załadowany z niezabezpieczonych stron. Prosimy dodawać JavaScript i CSS w przestrzeni nazw MediaWiki lub jako podstronę strony użytkownika.",
+	"unprotected-js-css": "Ze względów bezpieczeństwa kod JavaScriptu nie może zostać załadowany z niezabezpieczonych stron. Prosimy dodawać JavaScripta i CSS w przestrzeni nazw MediaWiki lub jako podstronę strony użytkownika.",
 	"userlogout-submit": "Wyloguj",
 	"userlogout-continue": "Chcesz się wylogować?",
 	"userlogout-temp": "Jeżeli edytujesz z urządzenia, do którego mają dostęp inni, takiego jak komputer w szkole lub bibliotece, możesz opuścić sesję, aby inni nie mogli korzystać z tego konta tymczasowego.",
@@ -4127,6 +4128,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|grupa|grupy|grup}} użytkowników",
 	"languageselector-no-results": "Brak wyników.",
 	"languageselector-invalid-input": "„$1” nie jest poprawnym językiem.",
-	"special-disallowed-raw-action": "Ze względów bezpieczeństwa, akcja „raw” nie może zostać użyta na tej stronie specjalnej.",
+	"special-disallowed-raw-action": "Ze względów bezpieczeństwa akcja „raw” nie może zostać użyta na tej stronie specjalnej.",
 	"import-upload-reauth-reupload": "Twoja tożsamość została zweryfikowana. Wybierz ponownie plik do zaimportowania i prześlij go jeszcze raz."
 }

@@ -4275,5 +4275,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|groupe d'utilisateurs|groupes d'utilisateurs}}",
 	"languageselector-no-results": "Aucun résultat trouvé.",
 	"languageselector-invalid-input": "« $1 » n’est pas une langue valide.",
+	"special-disallowed-raw-action": "Pour des raisons de sécurité, l'action « raw » ne peut pas être utilisée sur cette page spéciale.",
 	"import-upload-reauth-reupload": "Votre identité à été vérifiée. Veuillez sélectionner à nouveau votre fichier à importer et le soumettre une nouvelle fois."
 }

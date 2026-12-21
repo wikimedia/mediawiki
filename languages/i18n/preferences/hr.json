@@ -116,7 +116,7 @@
 	"prefs-custom-js": "Prilagođen JavaScript",
 	"prefs-skin-prefs": "Postavke izgleda",
 	"prefs-skin-responsive": "Omogući responzivne mrežne stranice",
-	"prefs-help-skin-responsive": "Prilagođava izgled veličini zaslona na mobilnom uređaju.",
+	"prefs-help-skin-responsive": "Prilagođava izgled veličini zaslona na mobilnom uređaju kad je to moguće.",
 	"prefs-dateformat": "Oblik datuma",
 	"datedefault": "podrazumijevan",
 	"prefs-timeoffset": "Vremenska razlika",
