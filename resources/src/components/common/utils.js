@@ -2,6 +2,7 @@
 
 /**
  * Plain JavaScript helpers for the shared MediaWiki Vue components.
+ *
  * @internal
  * @ignore
  */

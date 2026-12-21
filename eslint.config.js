@@ -34,6 +34,7 @@ const rootDirs = {
 	resourcesSrc: [ 'resources/src/**', 'mw-config/**', 'tests/phpunit/data/**' ],
 	startup: [ 'resources/src/startup/**' ],
 	vue: [ 'resources/src/vue/**' ],
+	mwComponents: [ 'resources/src/components/**' ],
 	mediawikiTitle: [ 'maintenance/mediawiki.Title/**' ],
 	apiTesting: [ 'tests/api-testing/**' ],
 	jest: [ 'tests/jest/**' ],
@@ -121,7 +122,7 @@ module.exports = defineConfig( [
 	// Browser code
 	{
 		files: rootDirs.resourcesSrc,
-		ignores: [ ...rootDirs.startup, ...rootDirs.vue ],
+		ignores: [ ...rootDirs.startup, ...rootDirs.vue, ...rootDirs.mwComponents ],
 		...resourcesConfig
 	},
 	{
@@ -179,6 +180,39 @@ module.exports = defineConfig( [
 				'last 2 chrome versions, last 2 firefox versions, last 2 opera versions, last 2 edge versions, safari >= 14, iOS >= 14'
 			],
 			'max-len': 'off'
+		}
+	},
+	{
+		// Shared MediaWiki Vue components, which CodexModule serves
+		files: rootDirs.mwComponents,
+		extends: [ wikimedia( 'client', 'mediawiki', 'vue3/es2019' ) ],
+		languageOptions: {
+			sourceType: 'module',
+			globals: {
+				require: 'readonly',
+				module: 'readonly'
+			}
+		},
+		rules: {
+			'jsdoc/no-undefined-types': [ 'warn', {
+				definedTypes: [
+					'jQuery.Promise'
+				]
+			} ]
+		},
+		settings: {
+			jsdoc: {
+				preferredTypes: {
+					MenuItemData: 'MenuItemData'
+				}
+			}
+		}
+	},
+	{
+		// The vue3 config sets the Vue plugin only for .vue files
+		files: rootDirs.mwComponents.map( ( dir ) => `${ dir }/*.vue` ),
+		rules: {
+			'vue/component-name-in-template-casing': [ 'error', 'kebab-case' ]
 		}
 	},
 
