@@ -44,6 +44,10 @@ class LegacyHandlerTest extends \MediaWikiUnitTestCase {
 	}
 
 	public function testUdpUriParsing() {
+		if ( !extension_loaded( 'sockets' ) ) {
+			$this->markTestSkipped( 'This test requires the sockets extension' );
+		}
+
 		$handler = new LegacyHandler( 'udp://127.0.0.1:8420/myprefix' );
 		$w = TestingAccessWrapper::newFromObject( $handler );
 		$w->openSink();
@@ -57,6 +61,10 @@ class LegacyHandlerTest extends \MediaWikiUnitTestCase {
 	}
 
 	public function testUdpUriWithoutPrefix() {
+		if ( !extension_loaded( 'sockets' ) ) {
+			$this->markTestSkipped( 'This test requires the sockets extension' );
+		}
+
 		$handler = new LegacyHandler( 'udp://127.0.0.1:8420' );
 		$w = TestingAccessWrapper::newFromObject( $handler );
 		$w->openSink();
@@ -69,12 +77,18 @@ class LegacyHandlerTest extends \MediaWikiUnitTestCase {
 	public function testUdpUriMissingHostThrows() {
 		$handler = TestingAccessWrapper::newFromObject( new LegacyHandler( 'udp://:8420' ) );
 		$this->expectException( UnexpectedValueException::class );
+		if ( !extension_loaded( 'sockets' ) ) {
+			$this->markTestSkipped( 'This test requires the sockets extension' );
+		}
 		$handler->openSink();
 	}
 
 	public function testUdpUriMissingPortThrows() {
 		$handler = TestingAccessWrapper::newFromObject( new LegacyHandler( 'udp://127.0.0.1' ) );
 		$this->expectException( UnexpectedValueException::class );
+		if ( !extension_loaded( 'sockets' ) ) {
+			$this->markTestSkipped( 'This test requires the sockets extension' );
+		}
 		$handler->openSink();
 	}
 
@@ -104,6 +118,10 @@ class LegacyHandlerTest extends \MediaWikiUnitTestCase {
 	}
 
 	public function testUdpUriDetectsIpv6() {
+		if ( !extension_loaded( 'sockets' ) ) {
+			$this->markTestSkipped( 'This test requires the sockets extension' );
+		}
+
 		$handler = new LegacyHandler( 'udp://[::1]:8420/pfx' );
 		$w = TestingAccessWrapper::newFromObject( $handler );
 		$w->openSink();

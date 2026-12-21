@@ -11,6 +11,7 @@ use MediaWiki\Logger\LegacyLogger;
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\Level;
 use Monolog\LogRecord;
+use RuntimeException;
 use Socket;
 use UnexpectedValueException;
 use Wikimedia\ScopedCallback;
@@ -122,6 +123,10 @@ class LegacyHandler extends AbstractProcessingHandler {
 		$scopedErrorHandlerRestore = new ScopedCallback( restore_error_handler( ... ) );
 
 		if ( str_starts_with( $this->uri, 'udp:' ) ) {
+			if ( !extension_loaded( 'sockets' ) ) {
+				throw new RuntimeException( "PHP 'sockets' extension is required for 'udp:' logging" );
+			}
+
 			$parsed = parse_url( $this->uri );
 			if ( !isset( $parsed['host'] ) ) {
 				throw new UnexpectedValueException( sprintf(
