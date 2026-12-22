@@ -339,7 +339,7 @@ class FullSearchResultWidget implements SearchResultWidget {
 	 * Without this, each result calls the provider, and the
 	 * SearchResultProvideThumbnail hook handlers cannot batch their queries.
 	 *
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.2)
 	 * @param SearchResult[] $results
 	 */
 	public function preloadThumbnails( array $results ): void {

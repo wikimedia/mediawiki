@@ -82,7 +82,7 @@ abstract class LCStore {
 	 * This is equivalent to calling set( "messages:$key", $value ) for each
 	 * message. Subclasses can override this to avoid the per-message overhead.
 	 *
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1)
 	 * @param array $messages Message values by message key
 	 */
 	public function setMessages( array $messages ): void {

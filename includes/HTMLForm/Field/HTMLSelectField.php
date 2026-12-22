@@ -111,7 +111,7 @@ class HTMLSelectField extends HTMLFormField {
 	 * Get the 'cssclass' value to add to the select element.
 	 *
 	 * @stable to override
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.2)
 	 * @return string
 	 */
 	protected function getSelectClass(): string {

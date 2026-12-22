@@ -525,7 +525,7 @@ abstract class HTMLFormField implements MessageLocalizer {
 	/**
 	 * Get the id of the element that the label points to.
 	 * @stable to override
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.2)
 	 *
 	 * @return string
 	 */

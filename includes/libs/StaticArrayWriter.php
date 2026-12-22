@@ -18,7 +18,7 @@ class StaticArrayWriter {
 	 * the output of var_export() as-is. This is much faster for large arrays,
 	 * and meant for generated files that are not read by humans, such as caches.
 	 *
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1)
 	 */
 	public const UNFORMATTED = 1;
 
@@ -35,7 +35,7 @@ class StaticArrayWriter {
 	 * Create a PHP file that returns the array.
 	 *
 	 * @since 1.35
-	 * @since 1.48 Added $flags parameter
+	 * @since 1.48 (also backported to 1.47.1) Added $flags parameter
 	 * @param array $data Array with keys/values to export
 	 * @param string $header
 	 * @param int $flags Bitfield of StaticArrayWriter::UNFORMATTED
@@ -55,7 +55,7 @@ class StaticArrayWriter {
 	 * from the file path.
 	 *
 	 * @since 1.37
-	 * @since 1.48 Added $flags parameter
+	 * @since 1.48 (also backported to 1.47.1) Added $flags parameter
 	 * @param array $data
 	 * @param array{header:string,namespace:string,class:string,const:string} $layout
 	 * @param int $flags Bitfield of StaticArrayWriter::UNFORMATTED
