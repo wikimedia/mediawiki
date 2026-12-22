@@ -72,7 +72,7 @@ abstract class ParameterizedPassword extends Password {
 	}
 
 	public function needsUpdate(): bool {
-		return $this->params !== $this->getDefaultParams();
+		return array_map( 'strval', $this->params ) !== array_map( 'strval', $this->getDefaultParams() );
 	}
 
 	public function toString(): string {
