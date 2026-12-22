@@ -5,6 +5,7 @@ use MediaWiki\Password\Pbkdf2PasswordUsingOpenSSL;
 /**
  * @group large
  * @covers \MediaWiki\Password\AbstractPbkdf2Password
+ * @covers \MediaWiki\Password\ParameterizedPassword
  * @covers \MediaWiki\Password\Pbkdf2PasswordUsingOpenSSL
  */
 class Pbkdf2PasswordUsingOpenSSLTest extends Pbkdf2PasswordTestCase {
