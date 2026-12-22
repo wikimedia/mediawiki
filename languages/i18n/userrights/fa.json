@@ -169,7 +169,7 @@
 	"right-userrights": "ویرایش همهٔ اختیارات کاربری",
 	"right-userrights-interwiki": "ویرایش اختیارات کاربری کاربران در ویکی‌های دیگر",
 	"right-ignore-restricted-groups": "گذر از شرایط ویرایش گروه‌های کاربری خاص دارای محدودیت",
-	"right-siteadmin": "قفل‌کردن و بازکردن پایگاه‌های داده",
+	"right-siteadmin": "قفل‌کردن و بازکردن پایگاه‌داده",
 	"right-override-export-depth": "برون‌بری صفحه‌ها شامل صفحه‌های پیوند شده تا عمق ۵",
 	"right-sendemail": "ارسال ایمیل به کاربران دیگر",
 	"right-managechangetags": "ایجاد و غیرفعال کردن [[Special:Tags|برچسب‌ها]]",

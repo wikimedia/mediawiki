@@ -1930,6 +1930,7 @@
 	"listusers-submit": "보기",
 	"listusers-noresult": "사용자를 찾을 수 없습니다.",
 	"listusers-blocked": "(차단됨)",
+	"listusers-blocked-partial": "(부분적으로 차단됨)",
 	"activeusers": "활동 중인 사용자 목록",
 	"activeusers-intro": "다음은 최근 $1{{PLURAL:$1|일}} 동안 활동한 사용자의 목록입니다.",
 	"activeusers-count": "최근 {{PLURAL:$3|$3일}} 사이의 {{PLURAL:$1|활동}} $1회",

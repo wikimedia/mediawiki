@@ -420,5 +420,6 @@
 	"exif-digitalsourcetype-virtualrecording": "생성형 AI 및/또는 캡쳐된 요소를 기반으로 한 가상 이벤트의 실시간 녹화",
 	"exif-digitalsourcetype-composite": "일부가 생성형 AI일 수도 있고 아닐 수도 있는, 여러 요소의 혼합 또는 복합체",
 	"exif-digitalsourcetype-compositecapture": "모두 실제 세계를 포착한, 여러 요소의 혼합 또는 복합체",
-	"exif-digitalsourcetype-compositesynthetic": "적어도 하나가 생성형 AI인, 여러 요소의 혼합 또는 복합체"
+	"exif-digitalsourcetype-compositesynthetic": "적어도 하나가 생성형 AI인, 여러 요소의 혼합 또는 복합체",
+	"exif-capturesoftware": "파노라마 촬영에 사용된 소프트웨어"
 }
