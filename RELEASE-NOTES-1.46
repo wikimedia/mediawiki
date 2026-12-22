@@ -7,7 +7,7 @@ PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
 == MediaWiki 1.46.6 ==
 
-THIS IS NOT A RELEASE YET
+This is a maintenance release of the MediaWiki 1.46 branch.
 
 === Changes since 1.46.5 ===
 * Localisation updates.
@@ -33,6 +33,9 @@ THIS IS NOT A RELEASE YET
   login now takes about seven times (PBKDF2) or eight times (bcrypt) as much
   CPU time for hashing, around 0.1 seconds per login for PBKDF2 on current
   hardware. Wikis that need the old values can set them in $wgPasswordConfig.
+* PHPVersionCheck: Make the upper bound of known-bad ranges inclusive.
+* Password: Compare parameters as strings in needsUpdate().
+* Password: Use the configured type name in Argon2Password::toString().
 
 == MediaWiki 1.46.5 ==
 
