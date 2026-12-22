@@ -11,6 +11,7 @@ namespace MediaWiki\Api;
 use MediaWiki\Auth\AuthenticationResponse;
 use MediaWiki\Auth\AuthManager;
 use MediaWiki\Auth\CreateFromLoginAuthenticationRequest;
+use MediaWiki\User\UserFactory;
 use MediaWiki\Utils\UrlUtils;
 use Wikimedia\ParamValidator\ParamValidator;
 
@@ -26,6 +27,7 @@ class ApiClientLogin extends ApiBase {
 		string $action,
 		private readonly AuthManager $authManager,
 		private readonly UrlUtils $urlUtils,
+		private readonly UserFactory $userFactory,
 	) {
 		parent::__construct( $main, $action, 'login' );
 	}
@@ -93,6 +95,10 @@ class ApiClientLogin extends ApiBase {
 				}
 			}
 			$res = $this->authManager->beginAuthentication( $reqs, $params['returnurl'] );
+		}
+
+		if ( $res->status === AuthenticationResponse::PASS ) {
+			$this->userFactory->newFromName( $res->username )?->debouncedDBTouch();
 		}
 
 		// Remove CreateFromLoginAuthenticationRequest from $res->neededRequests.

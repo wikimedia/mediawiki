@@ -90,6 +90,7 @@ class ApiMain extends ApiBase {
 			'services' => [
 				'AuthManager',
 				'UrlUtils',
+				'UserFactory',
 			],
 		],
 		'logout' => [
