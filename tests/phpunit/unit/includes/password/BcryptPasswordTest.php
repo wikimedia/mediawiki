@@ -42,4 +42,26 @@ class BcryptPasswordTest extends PasswordTestCase {
 		];
 		// phpcs:enable
 	}
+
+	public static function provideNeedsUpdate() {
+		// The cost may be configured as a string or as an int
+		yield 'Same cost as int' => [ false, 4 ];
+		yield 'Same cost as string' => [ false, '4' ];
+		yield 'Higher cost' => [ true, 5 ];
+	}
+
+	/**
+	 * @dataProvider provideNeedsUpdate
+	 */
+	public function testNeedsUpdate( bool $expected, int|string $cost ) {
+		$stored = $this->passwordFactory->newFromType( 'bcrypt' );
+		$stored->crypt( 'password' );
+
+		$this->passwordFactory->register( 'bcrypt', [
+			'class' => BcryptPassword::class,
+			'cost' => $cost,
+		] );
+		$reloaded = $this->passwordFactory->newFromCiphertext( $stored->toString() );
+		$this->assertSame( $expected, $reloaded->needsUpdate() );
+	}
 }
