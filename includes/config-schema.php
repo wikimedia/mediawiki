@@ -1054,12 +1054,12 @@ return [
 				],
 				'bcrypt' => [
 					'class' => 'MediaWiki\\Password\\BcryptPassword',
-					'cost' => 9,
+					'cost' => 12,
 				],
 				'pbkdf2' => [
 					'class' => 'MediaWiki\\Password\\Pbkdf2PasswordUsingOpenSSL',
 					'algo' => 'sha512',
-					'cost' => '30000',
+					'cost' => '220000',
 					'length' => '64',
 				],
 				'argon2' => [
