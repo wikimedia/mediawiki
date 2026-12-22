@@ -67,7 +67,7 @@ class Argon2Password extends Password {
 	 * @inheritDoc
 	 */
 	public function toString(): string {
-		$res = ":argon2:{$this->hash}";
+		$res = ":{$this->getType()}:{$this->hash}";
 		$this->assertIsSafeSize( $res );
 		return $res;
 	}
