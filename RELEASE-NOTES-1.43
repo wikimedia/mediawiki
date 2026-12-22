@@ -29,6 +29,15 @@ THIS IS NOT A RELEASE YET
 * Xml: Handle non-string attributes in Xml::elementClean.
 * Request: Skip ints in WebRequest::normalizeUnicode.
 * Upgrading wikimedia/utfnormal (4.0.0 => 4.1.0).
+* (T447218) ParserOutput: Skip invalid image names in collectMetadata().
+* (T449975) The default password hashing costs in $wgPasswordConfig have been
+  raised to match current recommendations: "pbkdf2" (the default
+  $wgPasswordDefault) now uses 220,000 rounds of PBKDF2-HMAC-SHA512 instead of
+  30,000, and "bcrypt" uses cost 12 instead of 9. Existing password hashes keep
+  working and are rehashed with the new settings when users next log in. Each
+  login now takes about seven times (PBKDF2) or eight times (bcrypt) as much
+  CPU time for hashing, around 0.1 seconds per login for PBKDF2 on current
+  hardware. Wikis that need the old values can set them in $wgPasswordConfig.
 
 == MediaWiki 1.43.14 ==
 
