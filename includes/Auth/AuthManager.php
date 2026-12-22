@@ -1379,7 +1379,7 @@ class AuthManager implements LoggerAwareInterface {
 	 * so it can be used to decide whether to show a form. To authorize the account
 	 * creation action use {@link self::authorizeCreateAccount} instead.
 	 *
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1)
 	 * @param Authority $creator
 	 * @return StatusValue
 	 */

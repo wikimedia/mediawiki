@@ -292,7 +292,7 @@ abstract class LoginSignupSpecialPage extends AuthManagerSpecialPage {
 	 * to show a custom error page instead of an exception.
 	 *
 	 * @stable to override
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1)
 	 * @return bool False if the method shows an error page and the page must stop
 	 */
 	protected function checkPermissionsOrShowError(): bool {

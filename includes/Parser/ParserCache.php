@@ -189,7 +189,7 @@ class ParserCache {
 	 * process last looked, for example after waiting on PoolCounter.
 	 *
 	 * @internal For use by ParserOutputAccess
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1)
 	 * @param PageRecord $page
 	 */
 	public function clearProcessCache( PageRecord $page ): void {
