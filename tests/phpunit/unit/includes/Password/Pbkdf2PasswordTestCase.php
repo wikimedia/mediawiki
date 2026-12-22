@@ -28,6 +28,31 @@ abstract class Pbkdf2PasswordTestCase extends PasswordTestCase {
 		];
 	}
 
+	public static function provideNeedsUpdate() {
+		// Config values may be given as strings or as ints
+		yield 'Same params as strings' => [ false, '1000', '128' ];
+		yield 'Same params as ints' => [ false, 1000, 128 ];
+		yield 'More rounds' => [ true, 2000, 128 ];
+		yield 'Different length' => [ true, '1000', '64' ];
+	}
+
+	/**
+	 * @dataProvider provideNeedsUpdate
+	 */
+	public function testNeedsUpdate( bool $expected, int|string $cost, int|string $length ) {
+		$stored = $this->passwordFactory->newFromType( 'pbkdf2' );
+		$stored->crypt( 'password' );
+
+		$this->passwordFactory->register( 'pbkdf2', [
+			'class' => static::getPbkdf2PasswordClass(),
+			'algo' => 'sha256',
+			'cost' => $cost,
+			'length' => $length,
+		] );
+		$reloaded = $this->passwordFactory->newFromCiphertext( $stored->toString() );
+		$this->assertSame( $expected, $reloaded->needsUpdate() );
+	}
+
 	public function testCryptThrowsOnInvalidAlgo() {
 		$factory = new PasswordFactory();
 		$class = static::getPbkdf2PasswordClass();
