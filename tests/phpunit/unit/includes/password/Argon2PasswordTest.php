@@ -85,4 +85,17 @@ class Argon2PasswordTest extends PasswordTestCase {
 			[ true, ':argon2:$argon2i$v=19$m=1024,t=2,p=666$<whatever>' ],
 		];
 	}
+
+	public function testToStringUsesConfiguredType() {
+		$this->passwordFactory->register( 'argon2-custom', static::getTypeConfigs()['argon2'] );
+		$this->passwordFactory->setDefaultType( 'argon2-custom' );
+
+		$hash = $this->passwordFactory->newFromPlaintext( 'password' )->toString();
+		$this->assertStringStartsWith( ':argon2-custom:$argon2i$', $hash );
+
+		$reloaded = $this->passwordFactory->newFromCiphertext( $hash );
+		$this->assertSame( 'argon2-custom', $reloaded->getType() );
+		$this->assertTrue( $reloaded->verify( 'password' ) );
+		$this->assertFalse( $this->passwordFactory->needsUpdate( $reloaded ) );
+	}
 }
