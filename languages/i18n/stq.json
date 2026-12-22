@@ -1718,7 +1718,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} kuud ju Bestäätigengs-E-Mail nit an die ferseende.\nWröich ju E-Mail-Adresse ap uungultige Teekene.\n\nTouräächmäldenge fon dän Mailserver: $1",
 	"confirmemail_invalid": "Uungultigen Bestäätigengscode. Eventuell is die Code al wier uungultich wuuden.",
 	"confirmemail_needlogin": "Du moast die $1, uum dien E-Mail-Adresse tou bestäätigjen.",
-	"confirmemail_success": "Dien E-Mail-Adresse wuude mäd Ärfoulch bestäätiged. Du koast die nu [[Special:UserLogin|ienlogje]].",
 	"confirmemail_loggedin": "Dien E-Mail-Adresse wuude mäd Ärfoulch bestäätiged.",
 	"confirmemail_subject": "[{{SITENAME}}] - Bestäätigenge fon ju E-Mail-Adresse",
 	"confirmemail_body": "Moin,\n\nwäl mäd ju IP-Adresse $1, woarskienelk du sälwen, häd dät Benutserkonto \"$2\" in {{SITENAME}} registrierd.\n\nUum ju E-Mail-Funktion foar {{SITENAME}} (wier) tou aktivierjen un uum tou bestäätigjen, dät dit Benutserkonto wuddelk tou dien E-Mail-Adresse un deermäd tou die heert, eepenje ju foulgjende Web-Adresse:\n\n$3\n\nSkuul ju foarstoundende Adresse in dien E-Mail-Program uur moorere Riegen gunge, moast du ju eventuell mäd de Hounde in ju Adressriege fon din Web-Browser ienföigje.\n\nWan du dät naamde Benutserkonto *nit* registrierd hääst, foulgje dissen Link, uum dän Bestäätigengsprozess outoubreeken:\n\n$5\n\nDisse Bestäätigengscode is gultich bit $4.",

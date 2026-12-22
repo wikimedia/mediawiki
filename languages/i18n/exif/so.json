@@ -386,5 +386,6 @@
 	"exif-croppedarealeftpixels": "Jaridda bidix ee panorama",
 	"exif-croppedareatoppixels": "Jaridda sare ee panorama",
 	"exif-initialcameradolly": "Qalabka kamarada ee bilowga ah",
-	"exif-stitchingsoftware": "Software isku xirid sawirro"
+	"exif-stitchingsoftware": "Software isku xirid sawirro",
+	"exif-capturesoftware": "Barnaamijka loo adeegsaday qaadista sawirka muuqaal ballaaran"
 }

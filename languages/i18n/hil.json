@@ -3040,8 +3040,10 @@
 	"confirmemail_invalid": "Indi balido nga kodigo sang kumpirmasyon.\nAng kodigo mahimo nga nag-expire.",
 	"confirmemail_invalid_format": "Indi balido nga kodigo sang kumpirmasyon.\nTan-awa ang imo email, ang link sang kumpirmasyon mahimo nga gin-utod sang imo kliyente sa email.",
 	"confirmemail_needlogin": "Palihog $1 para makumpirmar ang imo email address.",
-	"confirmemail_success": "Nakumpirma na ang imo email address.\nMahimo ka na karon [[Special:UserLogin|magsulod]] kag mag-enjoy sang wiki.",
 	"confirmemail_loggedin": "Ang imo email address nakumpirma na.",
+	"confirmemail_alreadydone": "Ang imo email address nakumpirma na gamit ini nga link.",
+	"confirmemail_other": "Ang email address para sa user <strong>$1</strong> nakumpirma na.",
+	"confirmemail_alreadydone_other": "Ang email address para sa user <strong>$1</strong> nakumpirma na gamit ini nga link.",
 	"confirmemail_subject": "{{SITENAME}} kumpirmasyon sang email address",
 	"confirmemail_body": "May isa ka tawo, ayhan ikaw, gikan sa IP address $1 ,\nnakarehistro sang isa ka account \" $2 \" nga may sini nga email address sa {{SITENAME}}.\n\nAgod makumpirmar nga ini nga account imo gid kag ma-activate ang\nemail features sa {{SITENAME}}, buksi ini nga link sa imo browser:\n\n $3 \n\nKon *wala* mo ginparehistro ang account, sunda ini nga link\nagod kanselahon ang kumpirmasyon sang email address:\n\n $5 \n\nIni nga code sang kumpirmasyon maga-expire sa $4 .",
 	"confirmemail_body_changed": "May isa, ayhan ikaw, gikan sa IP address $1,\nnagbag-o sang email address sang account nga \"$2\" sa sini nga address sa {{SITENAME}}.\n\nPara makumpirmar nga ini nga account imo gid kag i-reactivate\nmga bahin sang email sa {{SITENAME}}, buksi ini nga link sa imo browser:\n\n$3\n\nKon ang account *indi* imo, sunda ini nga link\nsa pagkanselar sang kumpirmasyon sang email address:\n\n$5\n\nIni nga code sang kumpirmasyon maga-expire sa $4.",
@@ -3873,7 +3875,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "magsugyot sang pagbag-o sa pag-login",
 	"mycustomjsredirectprotected": "Wala ka sing pahanugot sa pag-edit sini nga pahina sang JavaScript bangod isa ini ka redirect kag wala ini nagatudlo sa sulod sang imo userspace.",
 	"deflate-invaliddeflate": "Ang kaundan nga ginhatag wala gin-deflate sing husto",
-	"unprotected-js": "Para sa mga rason sa seguridad ang JavaScript indi ma-load gikan sa wala maprotektahan nga mga pahina. Palihog maghimo lang sang javascript sa MediaWiki: namespace ukon bilang isa ka User subpage",
 	"userlogout-continue": "Gusto mo bala mag log out?",
 	"userlogout-temp": "Sigurado ka bala nga gusto mo mag-log out? Wala na sing paagi nga makabalik sa imo temporaryo nga account.",
 	"paramvalidator-baduser": "Indi balido nga balor \" $2 \" para sa parameter sang user <var>$1</var> .",
@@ -3962,6 +3963,5 @@
 	"benefit-3-description": "Mga gusto nga nagatugot sa imo nga i-customize ang imo eksperyensya.",
 	"temp-user-unable-to-acquire": "Indi makakuha sang temporaryo nga username sang account. Palihog tilawi liwat.",
 	"table-of-contents-show-button-aria-label": "Ipakita ang listahan sang mga kaundan",
-	"table-of-contents-hide-button-aria-label": "Itago ang listahan sang mga kaundan",
-	"mypage-disallowed-action": "Para sa mga rason sa seguridad, ang aksyon nga \"$1\" indi magamit sa pahina nga Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Itago ang listahan sang mga kaundan"
 }

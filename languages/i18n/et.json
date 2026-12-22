@@ -3121,7 +3121,6 @@
 	"confirmemail_invalid": "Vigane kinnituskood, kinnituskood võib olla aegunud.",
 	"confirmemail_invalid_format": "Vigane kinnituskood.\nKontrolli enda e-posti, sinu e-posti klient võis kinnituskoodi lühendada.",
 	"confirmemail_needlogin": "Pead oma e-posti aadressi kinnitamiseks $1.",
-	"confirmemail_success": "Sinu e-posti aadress on kinnitatud.\nVõid nüüd [[Special:UserLogin|sisse logida]].",
 	"confirmemail_loggedin": "Sinu e-posti aadress on nüüd kinnitatud.",
 	"confirmemail_subject": "{{GRAMMAR:genitive|{{SITENAME}}}} e-posti aadressi kinnitamine",
 	"confirmemail_body": "Keegi IP-aadressilt $1, ilmselt sa ise,\nregistreeris selle e-posti aadressiga {{GRAMMAR:inessive|{{SITENAME}}}} konto \"$2\".\n\nKinnitamaks, et kasutajakonto tõepoolest kuulub sulle ning et aktiveerida e-posti teenused, ava brauseris järgmine link:\n\n$3\n\nKui sa *pole* kontot registreerinud, ava järgmine link,\net e-posti aadressi kinnitus tühistada:\n\n$5\n\nKinnituskoodi aegumistähtaeg: $4.",
@@ -3984,7 +3983,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "soovita muutmist sisselogimisel",
 	"mycustomjsredirectprotected": "Sul pole õigust seda JavaScripti lehekülge redigeerida, sest see on ümbersuunamine ja see ei viita sinu kasutajaruumi.",
 	"deflate-invaliddeflate": "Ette antud sisu ei ole õigesti vähendatud",
-	"unprotected-js": "Turvalisuse huvides ei saa JavaScripti laadida kaitsmata lehekülgedelt. Palun koosta JavaScripti ainult nimeruumis MediaWiki või kasutajate nimeruumi alamleheküljel.",
 	"userlogout-continue": "Kas soovid välja logida?",
 	"userlogout-temp": "Kas oled kindel, et soovid välja logida? Sinu ajutisele kontole pole hiljem enam võimalik sisse logida.",
 	"paramvalidator-baduser": "Kasutajaparameetri <var>$1</var> vigane väärtus \"$2\".",
@@ -4075,6 +4073,5 @@
 	"benefit-3-description": "Eelistused, mille abil saad kasutajakogemust kohandada.",
 	"temp-user-unable-to-acquire": "Ei õnnestunud ajutise konto kasutajanime hankida. Palun proovi uuesti.",
 	"table-of-contents-show-button-aria-label": "Näita sisukorda",
-	"table-of-contents-hide-button-aria-label": "Peida sisukord",
-	"mypage-disallowed-action": "Turbekaalutlusel ei ole toiming \"$1\" leheküljel Special:MyPage lubatud."
+	"table-of-contents-hide-button-aria-label": "Peida sisukord"
 }

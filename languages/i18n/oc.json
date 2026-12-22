@@ -2691,7 +2691,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} pòt pas mandar lo corrièr de confirmacion.\nVerificatz se vòstra adreça conten pas de caractèrs interdiches.\n\nRetorn del programa de corrièr : $1",
 	"confirmemail_invalid": "Còdi de confirmacion incorrècte. Benlèu que lo còdi a expirat.",
 	"confirmemail_needlogin": "Vos cal vos $1 per confirmar vòstra adreça de corrièr electronic.",
-	"confirmemail_success": "Vòstra adreça de corrièr electronic es confirmada. Ara, vos podètz connectar e aprofechar del wiki.",
 	"confirmemail_loggedin": "Ara, vòstra adreça es confirmada",
 	"confirmemail_subject": "Confirmacion d’adreça de corrièr electronic per {{SITENAME}}",
 	"confirmemail_body": "Qualqu’un, probablament vos,e amb l’adreça IP $1, a enregistrat un compte « $2 » amb aquesta adreça de corrièr electronic sul site {{SITENAME}}.\n\nPer confirmar qu'aqueste compte vos aparten vertadièrament e activar las foncions de messatjariá sus {{SITENAME}}, seguissètz lo ligam çaijós dins vòstre navigador :\n\n$3\n\nSe s’agís pas de vos, dobriscatz pas lo ligam.\nAqueste còdi de confirmacion expirarà lo $4, seguissètz l’autre ligam çaijós dins vòstre navigador :\n\n$5\n\nAqueste còdi de confirmacion expirarà lo $4.",

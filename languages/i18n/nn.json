@@ -2784,7 +2784,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} klarte ikkje å sende stadfestingsmelding.\nSjekk e-postadressa for ugyldige teikn.\n\nE-postsendaren gav denne meldinga: $1",
 	"confirmemail_invalid": "Feil stadfestingskode. Koden er kanskje for forelda.",
 	"confirmemail_needlogin": "Du må $1 for å stadfeste e-postadressa di.",
-	"confirmemail_success": "E-postadressa di er stadfest. Du kan no logge inn og kose deg med {{SITENAME}}.",
 	"confirmemail_loggedin": "E-postadressa di er stadfest.",
 	"confirmemail_subject": "Stadfesting av e-postadresse frå {{SITENAME}}",
 	"confirmemail_body": "Nokon, truleg du, frå IP-adressa $1, har registrert kontoen «$2» med di e-postadresse på {{SITENAME}}.\n\nFor å stadfeste at denne kontoen faktisk høyrer til deg og for å slå på\nfunksjonar tilknytt e-post på {{SITENAME}} må du opne denne lenkja i nettlesaren din:\n\n$3\n\nDersom dette *ikkje* er deg, følg denne lenkja for avbryte stadfestinga av e-postadressa:\n\n$5\n\nDenne stadfestingskoden vert forelda $4.",

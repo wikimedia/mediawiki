@@ -3126,8 +3126,10 @@
 	"confirmemail_invalid": "Kod pengesahan tidak sah. Kod tersebut mungkin sudah luput.",
 	"confirmemail_invalid_format": "Kod pengesahan tidak sah.\nSemak emel anda, pautan pengesahan mungkin telah dipendekkan oleh klien emel anda.",
 	"confirmemail_needlogin": "Anda perlu $1 terlebih dahulu untuk mengesahkan alamat e-mel anda.",
-	"confirmemail_success": "Alamat e-mel anda telah disahkan. Sekarang anda boleh melog masuk dan berseronok di wiki ini.",
 	"confirmemail_loggedin": "Alamat e-mel anda telah disahkan.",
+	"confirmemail_alreadydone": "Alamt e-mel anda telah disahkan menggunakan pautan ini.",
+	"confirmemail_other": "Alamat e-mel pengguna <strong>$1</strong> kini telah disahkan.",
+	"confirmemail_alreadydone_other": "Alamat e-mel untuk pengguna <strong>$1</strong> telah disahkan menggunakan pautan ini.",
 	"confirmemail_subject": "Pengesahan alamat e-mel di {{SITENAME}}",
 	"confirmemail_body": "Seseorang, barangkali anda, dari alamat IP $1, telah mendaftarkan akaun \"$2\" dengan alamat e-mel ini di {{SITENAME}}.\n\nUntuk mengesahkan bahawa akaun ini milik anda dan untuk mengaktifkan kemudahan e-mel di {{SITENAME}}, sila buka pautan ini dalam pelayar web anda:\n\n$3\n\nJika anda tidak mendaftar di {{SITENAME}} (atau anda telah mendaftar menggunakan alamat e-mel lain), ikuti pautan ini untuk membatalkan pengesahan alamat e-mel:\n\n$5\n\nKod pengesahan ini akan luput pada $4.",
 	"confirmemail_body_changed": "Seseorang, barangkali anda, dari alamat IP $1, telah menukarkan alamat e-mel bagi akaun \"$2\" menjadi alamat e-mel ini di {{SITENAME}}.\n\nUntuk mengesahkan bahawa akaun ini milik anda dan untuk mengaktifkan semula kemudahan e-mel di {{SITENAME}}, sila buka pautan ini dalam pelayar web anda:\n\n$3\n\nJika akaun ini *bukan* milik anda, ikuti pautan ini untuk membatalkan pengesahan alamat e-mel:\n\n$5\n\nKod pengesahan ini akan luput pada $4.",
@@ -3991,7 +3993,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "cadang perubahan di log masuk",
 	"mycustomjsredirectprotected": "Anda tidak mempunyai kebenaran untuk menyunting laman JavaScript ini kerana ia merupakan lencongan dan ia tidak melencong ke ruang nama pengguna anda.",
 	"deflate-invaliddeflate": "Kandungan yang disediakan tidak dikempiskan dengan betul",
-	"unprotected-js": "Atas sebab keselamatan JavaScript tidak boleh dimuatkan daripada laman yang tidak dilindungi. Sila cipta javascript hanya dalam ruang nama MediaWiki: atau sebagai sublaman Pengguna",
+	"unprotected-js-css": "Atas sebab keselamatan, JavaScript dan CSS tidak boleh dimuatkan dari laman yang tidak dilindungi. Sila hanya cipta laman JavaScript dan CSS dalam ruang nama MediaWiki: atau sebagai sublaman Pengguna.",
 	"userlogout-continue": "Adakah anda mahu log keluar?",
 	"userlogout-temp": "Adakah anda pasti mahu log keluar? Tiada cara untuk log masuk semula ke akaun sementara anda.",
 	"paramvalidator-baduser": "Nilai tidak sah \"$2\" untuk parameter pengguna <var>$1</var> .",
@@ -4083,5 +4085,5 @@
 	"temp-user-unable-to-acquire": "Tidak dapat memperoleh nama pengguna akaun sementara. Sila cuba lagi.",
 	"table-of-contents-show-button-aria-label": "Tunjukkan jadual kandungan",
 	"table-of-contents-hide-button-aria-label": "Sembunyikan jadual kandungan",
-	"mypage-disallowed-action": "Atas sebab keselamatan, tindakan \"$1\" tidak boleh digunakan pada laman \"Khas:Laman saya\"."
+	"special-disallowed-raw-action": "Atas sebab keselamatan, tindakan \"mentah\" tidak boleh digunakan pada laman khas ini."
 }

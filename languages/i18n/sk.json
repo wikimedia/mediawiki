@@ -3137,8 +3137,8 @@
 	"confirmemail_invalid": "Neplatný potvrdzovací kód. Kód možno vypršal.",
 	"confirmemail_invalid_format": "Neplatný potvrdzovací kód.\nSkontrolujte si e-mail, potvrdzovací odkaz mohol byť skrátený vaším e-mailovým klientom.",
 	"confirmemail_needlogin": "Musíte sa $1 na potvrdenie vašej e-mailovaj adresy.",
-	"confirmemail_success": "Vaša e-mailová adresa bola potvrdená. Môžete sa prihlásiť a využívať wiki.",
 	"confirmemail_loggedin": "Vaša e-mailová adresa bola potvrdená.",
+	"confirmemail_alreadydone": "Vaša e-mailová adresa už bola pomocou tohto odkazu potvrdená.",
 	"confirmemail_subject": "{{SITENAME}} – potvrdenie e-mailovej adresy",
 	"confirmemail_body": "Niekto, pravdepodobne vy z IP adresy $1, zaregistroval účet\n„$2“ s touto e-mailovou adresou na {{GRAMMAR:lokál|{{SITENAME}}}}.\n\nPre potvrdenie, že tento účet skutočne patrí vám a pre aktivovanie\ne-mailových funkcií na {{GRAMMAR:lokál|{{SITENAME}}}}, otvorte tento odkaz vo vašom prehliadači:\n\n$3\n\nAk ste to *neboli* vy, otvorte tento odkaz,\nčím zrušíte potvrdenie e-mailovej adresy:\n\n$5\n\nTento potvrdzovací kód vyprší $4.",
 	"confirmemail_body_changed": "Niekto, pravdepodobne vy, z IP adresy $1,\nzmenil e-mailovú adresu účtu „$2“ na túto adresu na {{GRAMMAR:lokál|{{SITENAME}}}}.\n\nAby ste potvrdili, že tento účet skutočne patrí vám a znova\naktivovali funkcie emailu na{{GRAMMAR:lokál|{{SITENAME}}}},\notvorte nasledovný odkaz v prehliadači:\n\n$3\n\nAk vám účet *nepatrí*, otvorte namiesto toho tento odkaz,\nktorý zruší potvrdenie emailovej adresy:\n\n$5\n\nPlatnosť tohoto potvrdzovacieho kódu vyprší $4.",
@@ -4039,7 +4039,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "navrhnúť zmenu pri prihlásení",
 	"mycustomjsredirectprotected": "Nemáte oprávnenie upravovať túto stránku s JavaScriptom, pretože je to presmerovanie mimo váš používateľský priestor.",
 	"deflate-invaliddeflate": "Poskytnutý obsah nebol správne skomprimovaný",
-	"unprotected-js": "Z bezpečnostných dôvodov nemožno načítať JavaScript z nechránených stránok. Vytvárajte, prosím, javascriptové skripty len v mennom priestore MediaWiki alebo ako používateľskú podstránku",
 	"userlogout-continue": "Chcete sa odhlásiť?",
 	"paramvalidator-baduser": "Neplatná hodnota „$2“ pre používateľský parameter <var>$1</var>.",
 	"paramvalidator-help-type-user": "Typ: {{PLURAL:$1|1=používateľ|2=zoznam používateľov}}, {{PLURAL:$3|podľa|podľa ľubovoľného z}} $2",
@@ -4126,6 +4125,5 @@
 	"benefit-3-description": "Nastavenia, ktorými si prispôsobíte svoje prostredie.",
 	"temp-user-unable-to-acquire": "Nepodarilo sa získať používateľské meno dočasného účtu. Skúste to znova.",
 	"table-of-contents-show-button-aria-label": "Zobraziť obsah",
-	"table-of-contents-hide-button-aria-label": "Skryť obsah",
-	"mypage-disallowed-action": "Z bezpečnostných dôvodov nemožno na stránke Special:MyPage použiť akciu „$1“."
+	"table-of-contents-hide-button-aria-label": "Skryť obsah"
 }

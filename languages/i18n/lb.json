@@ -2477,7 +2477,7 @@
 	"cant-see-hidden-user": "De Benotzer, deen Dir versicht ze spären, ass scho gespaart a verstoppt. Well Dir d'Recht ''Hideuser'' net hutt, kënnt Dir dëse Benotzer net gesinn an dem Benotzer seng Spär net änneren.",
 	"cant-block-nonexistent-page": "Dir kënnt e Benotzer net fir $1 spären, well et dës Säit net gëtt",
 	"ipbblocked": "Dir kënnt keng aner Benotzer spären oder entspären, well Dir selwer gespaart sidd.",
-	"ipbnounblockself": "Dir sidd net berechtegt Iech selwer z'entspären.",
+	"ipbnounblockself": "Dir sidd net berechtegt, Iech selwer z'entspären.",
 	"lockdb": "Datebank spären",
 	"unlockdb": "Spär vun der Datebank ophiewen",
 	"lockdbtext": "Wann d'Datebank gespaart ass, ka kee Benotzer Säiten änneren, seng Astellungen änneren, seng Iwwerwaachungslëscht änneren, an all aner Aarbecht, déi op d'Datebank zeréckgräift.\nWgl. confirméiert, datt Dir dëst wierklech maache wëllt, an datt dir d'Spär ewechhuelt soubal d'Maintenance-Aarbechten eriwwer sinn.",
@@ -2924,7 +2924,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} konnt är Confirmatiouns-E-Mail net schécken.\nIwwerpréift wgl. är E-Mail-Adress op ongülteg Zeechen.\n\nRéckmeldung vum Mailserver: $1",
 	"confirmemail_invalid": "Ongültege Confirmatiouns-Code.\nEventuell ass de Code ofgelaf.",
 	"confirmemail_needlogin": "Dir musst Iech $1, fir Är E-Mail-Adress ze confirméieren.",
-	"confirmemail_success": "Är E-Mail-Adress gouf confirméiert.\nDir kënnt Iech elo [[Special:UserLogin|aloggen]] an a vollem Ëmfang vun der Wiki profitéieren.",
 	"confirmemail_loggedin": "Är E-Mail-Adress gouf elo confirméiert.",
 	"confirmemail_subject": "Confirmatioun vun der E-Mail-Adress fir {{SITENAME}}",
 	"confirmemail_body": "E Benotzer, waarscheinlech Dir selwer, hutt mat der IP Adress $1 de Benotzerkont \"$2\" um Site {{SITENAME}} opgemaach.\n\nFir ze bestätegen, datt dee Kont Iech wierklech gehéiert a fir d'E-Mail-Funktiounen um Site {{SITENAME}} z'aktivéieren, maacht wgl. dëse Link an ärem Browser op:\n$3\n\nWann Dir dëse Benotzerkont *net* opgemaach hutt, maacht wgl. dëse Link an ärem Browser op fir d'E-Mailconfirmation z'annulléieren:\n\n$5\n\nSollt et sech net ëm Äre Benotzerkont handelen, da maacht de Link *net* op. De Confirmatiounscode ass gëlteg bis de(n) $4.",
@@ -3589,7 +3588,7 @@
 	"log-action-filter-patrol-autopatrol": "Automatesch Kontroll",
 	"log-action-filter-protect-protect": "Protektioun",
 	"log-action-filter-protect-modify": "Protektiounsännerung",
-	"log-action-filter-protect-unprotect": "Spär ophiewen",
+	"log-action-filter-protect-unprotect": "Protektioun ophiewen",
 	"log-action-filter-protect-move_prot": "Geréckelt Protektioun",
 	"log-action-filter-rights-rights": "Manuell Ännerung",
 	"log-action-filter-rights-autopromote": "Automatesch Ännerung",
@@ -3781,6 +3780,5 @@
 	"benefit-2-description": "Eng permanent Lëscht vun de Kontributiounen, déi Dir op dësem Projet gemaach hutt.",
 	"benefit-3-description": "Astellungen, déi et Iech méiglech maache fir Är Erfarung individuell ze gestalten.",
 	"table-of-contents-show-button-aria-label": "Inhaltsverzeechnes weisen",
-	"table-of-contents-hide-button-aria-label": "Inhaltsverzeechnes verstoppen",
-	"mypage-disallowed-action": "Aus Sécherheetsgrënn kann d'Aktioun „$1“ op der Säit Special:MyPage net benotzt ginn."
+	"table-of-contents-hide-button-aria-label": "Inhaltsverzeechnes verstoppen"
 }

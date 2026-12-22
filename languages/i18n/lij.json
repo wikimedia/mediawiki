@@ -3109,8 +3109,10 @@
 	"confirmemail_invalid": "Còdice de confèrma no vàlido. O còdice o poriæ êse deschéito.",
 	"confirmemail_invalid_format": "Còdice de confèrma no vàlido.\nContròlla a tò e-mail, o ligàmme de confòrma o poriæ êse stæto tagiòu da-o tò client de pòsta eletrònica.",
 	"confirmemail_needlogin": "L'é necesâio $1 confermâ o tò indirìsso e-mail.",
-	"confirmemail_success": "L'indirìsso e-mail o l'é stæto confermòu. Òua ti peu [[Special:UserLogin|intrâ]] e gödîte a wiki.",
 	"confirmemail_loggedin": "L'indirìsso e-mail o l'é stæto confermòu.",
+	"confirmemail_alreadydone": "O teu indirìsso email o l'é za stæto confermòu pe mêzo de sto ligàmme chi.",
+	"confirmemail_other": "L'indirìsso email de l'uténte <strong>$1</strong> o l'é stæto confermòu.",
+	"confirmemail_alreadydone_other": "L'indirìsso email de l'uténte <strong>$1</strong> o l'é za stæto confermòu pe mêzo de sto ligàmme chi.",
 	"confirmemail_subject": "{{SITENAME}}: domànda de confèrma de l'indirìsso",
 	"confirmemail_body": "Quarchedùn, fòscia ti mæximo da l'indirìsso IP $1, o l'à registròu l'uténsa \"$2\" in sce {{SITENAME}} indicàndo st'indirìsso e-mail chi.\n\nPe confermâ che l'uténsa a t'apartêgne davéi e ativâ e fonçioìn relatîve a-o mandâ di e-mail in sce {{SITENAME}}, àrvi o ligàmmo aprêuvo co-o tò navegatô:\n\n$3\n\nSe *no* t'ê stæto ti a registrâ l'uténsa, væ aprêuvo a sto ligàmme chi p'anulâ a confèrma de l'indirìsso e-mail:\n\n$5\n\nQuésto còdiçe de confèrma o descaziâ in mòddo outomàtico a $4.",
 	"confirmemail_body_changed": "Quarchedùn, fòscia ti mæximo da l'indirìsso IP $1, o l'à modificòu l'indirìsso e-mail de l'uténsa \"$2\" in sce {{SITENAME}} indicàndo st'indirìsso e-mail chi.\n\nPe confermâ che l'uténsa a t'apartêgne davéi e ativâ e fonçioìn relatîve a-o mandâ di e-mail in sce {{SITENAME}}, àrvi o ligàmmo aprêuvo co-o tò navegatô:\n\n$3\n\nSe *no* t'ê stæto ti a registrâ l'uténsa, væ aprêuvo a sto ligàmme chi p'anulâ a confèrma de l'indirìsso e-mail:\n\n$5\n\nQuésto còdiçe de confèrma o descaziâ in mòddo outomàtico a $4.",
@@ -3962,7 +3964,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerî modìfica a l'intrâ",
 	"mycustomjsredirectprotected": "No ti gh'æ i outorizaçioìn necesâie pe modificâ sta pàgina JavaScript chi percöse se tràtta de 'n rindirìsso ch'o no l'apónta into tò spàçio uténte.",
 	"deflate-invaliddeflate": "O contegnûo fornîo o no l'é conprèsso coretaménte",
-	"unprotected-js": "Pe de raxoìn de seguéssa, no l'é poscìbile caregâ di JavaScript da de pàgine no protètte. Pe piâxéi, crêa di JavaScript sôlo che into namespace MediaWiki ò cómme sotopàgina Uténte",
 	"userlogout-continue": "Ti veu pròpio sciortî?",
 	"userlogout-temp": "T'ê segûo de voéi sciortî? No saiâ poscìbile conétise tórna con l'uténsa tenporània.",
 	"paramvalidator-baduser": "Valô \"$2\" non vàlido pò-u paràmetro uténte <var>$1</var>.",
@@ -4053,6 +4054,5 @@
 	"benefit-3-description": "Preferénse che te perméttan de personalizâ a tò espertîxe.",
 	"temp-user-unable-to-acquire": "No l'é stæto poscìbile òtegnî 'n nómme uténte tenporànio. Pe piâxéi, prêuva tórna.",
 	"table-of-contents-show-button-aria-label": "Móstra l'ìndice",
-	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice",
-	"mypage-disallowed-action": "Pe de raxoìn de seguréssa, l'açión \"$1\" a no se peu fâ inta pàgina Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice"
 }

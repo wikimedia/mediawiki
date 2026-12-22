@@ -3132,7 +3132,6 @@
 	"confirmemail_invalid": "Ógildur staðfestingarkóði.\nKóðinn kann að hafa fyrnst.",
 	"confirmemail_invalid_format": "Ógildur staðfestingakóði.\nAthugaðu tölvupóstinn þinn. Staðfestingarhlekkurinn gæti hafa verið styttur sjálfkrafa af tölvupóstforritinu þínu.",
 	"confirmemail_needlogin": "Vinsamlegast $1 til að staðfesta tölvupóstfangið þitt.",
-	"confirmemail_success": "Tölvupóstfangið þitt hefur verið staðfest.\nÞú getur núna [[Special:UserLogin|skráð þig inn]] og notið wiki.",
 	"confirmemail_loggedin": "Tölvupóstfangið þitt hefur nú verið staðfest.",
 	"confirmemail_subject": "{{SITENAME}}-staðfesting tölvupóstfangs",
 	"confirmemail_body": "Einhver, líklega þú, frá IP-staðfanginu $1, hefur skráð aðganginn „$2“ með þessu tölvupóstfangi á {{SITENAME}}.\n\nTil að staðfesta að þessi aðgangur tilheyri í raun þér og virkja tölvupóstfangseiginleika á {{SITENAME}}, opnaðu þennan tengil í vafranum þínum:\n\n$3\n\nEf þú skráðir *ekki* þennan aðgang, fylgdu þessum tengli til að hætta við staðfestingu tölvupóstfangsins:\n\n$5\n\nÞessi staðfestingarkóði mun fyrnast $4.",

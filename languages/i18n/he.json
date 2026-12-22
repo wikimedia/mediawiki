@@ -3182,7 +3182,6 @@
 	"confirmemail_invalid": "קוד האימות שגוי.\nייתכן שפג תוקפו.",
 	"confirmemail_invalid_format": "קוד אישור בלתי־תקין.\nנא לבדוק את הדוא\"ל שלך, ייתכן שקישור האישור נחתך על־ידי לקוח הדוא\"ל שלך.",
 	"confirmemail_needlogin": "נדרשת $1 כדי לאמת את כתובת הדוא\"ל שלך.",
-	"confirmemail_success": "כתובת הדוא\"ל שלך אושרה.\nכעת באפשרותך [[Special:UserLogin|להיכנס לחשבון שלך]] וליהנות מהאתר.",
 	"confirmemail_loggedin": "כתובת הדוא\"ל שלך אושרה כעת.",
 	"confirmemail_subject": "קוד אימות דוא\"ל מ{{grammar:תחילית|{{SITENAME}}}}",
 	"confirmemail_body": "מישהו, כנראה עצמך (מכתובת ה־IP הזאת: $1),\nיצר חשבון בשם \"$2\" עם כתובת הדוא\"ל הזאת באתר {{SITENAME}}.\n\nכדי לאמת שהחשבון הזה באמת שייך לך ולהפעיל את שירותי הדוא\"ל באתר, נא לפתוח את הכתובת הבאה בדפדפן שלך:\n\n$3\n\nאם *לא* יצרת את החשבון, נא להשתמש בקישור הבא כדי לבטל את אימות כתובת הדוא\"ל:\n\n$5\n\nקוד האימות יפוג ב־$4.",
@@ -4117,7 +4116,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "להציע שינוי בעת כניסה לחשבון",
 	"mycustomjsredirectprotected": "אין לך הרשאה לערוך את דף ה־JavaScript הזה, כיוון שהוא הפניה לדף שנמצא מחוץ למרחב המשתמש שלך.",
 	"deflate-invaliddeflate": "התוכן שהועבר אינו דחוס כנדרש",
-	"unprotected-js": "מסיבות אבטחה, לא ניתן לטעון JavaScript מדפים שאינם מוגנים. נא לכתוב JavaScript רק במרחב השם \"מדיה ויקי:\" או בדפי־משנה של דף המשתמש.",
 	"userlogout-continue": "האם ברצונך לצאת מהחשבון?",
 	"userlogout-temp": "האם ברצונך באמת לצאת? לא תהיה דרך להיכנס חזרה לחשבון הזמני שלך.",
 	"paramvalidator-baduser": "ערך \"$2\" בלתי־תקין עבור פרמטר המשתמש <var>$1</var>.",
@@ -4208,6 +4206,5 @@
 	"benefit-3-description": "העדפות שמאפשרות לך להתאים אישית את החוויה שלך.",
 	"temp-user-unable-to-acquire": "לא ניתן לקבל שם חשבון חולף. נא לנסות שוב.",
 	"table-of-contents-show-button-aria-label": "להציג את תוכן העניינים",
-	"table-of-contents-hide-button-aria-label": "להסתיר את תוכן העניינים",
-	"mypage-disallowed-action": "מסיבות אבטחה, לא ניתן להשתמש בפעולה \"$1\" בדף Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "להסתיר את תוכן העניינים"
 }

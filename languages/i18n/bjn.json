@@ -2239,7 +2239,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} kada kulihan mangirim suril payakinan Pian.\nMuhun pariksa alamat suril Pian matan karaktir kada sah.\n\nMailer mambulikakan: $1",
 	"confirmemail_invalid": "Kudi payakinan kada sah.\nSi kudi pinanya sudah kadaluarsa.",
 	"confirmemail_needlogin": "Pian parlu $1 hagan mayakinakan alamat suril Pian.",
-	"confirmemail_success": "Alamat suril Pian sudah diyakinakan.\nRahatan ni Pian kawa [[Special:UserLogin|babuat log]] wan bahimung wiki.",
 	"confirmemail_loggedin": "Alamat suril Pian rahatan ni sudah diyakinakan.",
 	"confirmemail_subject": "{{SITENAME}} alamat suril payakinan",
 	"confirmemail_body": "Sasaurang, pinanya Pian, malan alamat IP $1,\nsudah mandaptarakan sabuah akun \"$2\" awan alamat suril ngini pada {{SITENAME}}.\n\nHagan mayakinakan bahwasa akun ngini bujur ampun Pian wan ma-aktip-akan\npipitur suril pada {{SITENAME}}, ungkai tautan ngini ka panjalajah Pian;\n\n$3\n\nAmun Pian *kada* mandaptarakan si akun, umpati tautan ngini\nhagan mawalangi payakinan alamat suril:\n\n$5\n\nKudi payakinan ngini akan kadaluarsa pada $4.",

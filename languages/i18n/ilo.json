@@ -2696,7 +2696,6 @@
 	"confirmemail_sendfailed": "Ti {{SITENAME}} ket saan a makaipatulod ti pammasingked a surat.\nPangngaasi a kitaem ti esurat a pagtaengam para kadagiti imbalido a karakter.\n\nInsubli ti nangisurat: $1",
 	"confirmemail_invalid": "Imbalido a kodigo ti pammasingked.\nMabalin a nagpaso daytoy a kodigo.",
 	"confirmemail_needlogin": "Masapulmo ti $1 tapno mapasingkedan ti esurat a pagtaengam.",
-	"confirmemail_success": "Napasingkedanen ti esurat a pagtaengam.\nMabalinmo tattan ti [[Special:UserLogin|sumrek]] ken nanamen ti wiki.",
 	"confirmemail_loggedin": "Napasingkedanen ti esurat a pagtaengam.",
 	"confirmemail_subject": "Pammasingked ti adres ti esurat ti {{SITENAME}}",
 	"confirmemail_body": "Addaan, baka sika, ti naggapu ti adres ti IP ti $1,\nket nagrehistro ti pakabilangan \"$2\" iti daytoy nga adres ti esurat iti {{SITENAME}}\n\nTapno mapasingkedan a daytoy a pakabilangan ket kukuam ken ti \npinagpabalin ti esurat a kita iti {{SITENAME}}, lukatam daytoy a silpo dita pabasabasam:\n\n$3\n\nNo *saanmo* nga inrehistro ti pakabilangam, surotem daytoy a silpo\nta pasardengem ti panagpasingked ti adres ti esuratmo:\n\n$5\n\nDaytoy a kodigo ti pammasingked ket agpaso intono $4.",

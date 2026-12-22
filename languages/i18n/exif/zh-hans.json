@@ -408,5 +408,6 @@
 	"exif-croppedarealeftpixels": "全景左侧裁剪",
 	"exif-croppedareatoppixels": "全景顶部裁剪",
 	"exif-initialcameradolly": "初始相机位置",
-	"exif-stitchingsoftware": "拼接软件"
+	"exif-stitchingsoftware": "拼接软件",
+	"exif-capturesoftware": "用于拍摄全景照片的软件"
 }

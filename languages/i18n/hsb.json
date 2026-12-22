@@ -2747,7 +2747,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} njemóžeše twoje potwjerdźensku e-mejlku pósłać. Přepytaj prošu swoju e-mejlowu adresu za njepłaćiwymi znamješkami.\n\nE-mejlowy program je wróćił: $1",
 	"confirmemail_invalid": "Njepłaćiwy wobkrućacy kod. Kod je snano spadnył.",
 	"confirmemail_needlogin": "Dyrbiš so $1, zo by e-mejlowu adresu wobkrućić móhł.",
-	"confirmemail_success": "Twoja e-mejlowa adresa bu wobkrućena. Móžeš so nětko přizjewić.",
 	"confirmemail_loggedin": "Twoja e-mejlowa adresu bu nětko wobkrućena.",
 	"confirmemail_subject": "{{SITENAME}} – wobkrućenje e-mejloweje adresy",
 	"confirmemail_body": "Něchtó, najskerje ty z IP-adresu $1, je wužiwarske konto \"$2\" z tutej e-mejlowej adresu we {{GRAMMAR:lokatiw|{{SITENAME}}}} zregistrował.\n\nZo by so wobkrućiło, zo tute konto woprawdźe tebi słuša a zo bychu so e-mejlowe funkcije we {{GRAMMAR:lokatiw|{{SITENAME}}}} zaktiwizowali, wočiń tutón wotkaz w swojim wobhladowaku:\n\n$3\n\nJeli *njej*sy konto zregistrował, slěduj wotkaz, zo by wobkrućenje e-mejloweje adresy přetorhnył:\n\n$5\n\nTute wobkrućenski kod spadnje $4.",

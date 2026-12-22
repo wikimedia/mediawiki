@@ -2674,7 +2674,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} nuk mundi të dërgonte email-in tënd të konfirmimit.\nTë lutem, kontrollo adresën tënde të email-it për karaktere të pavlefshme.\n\nPostuesi ktheu këtë mesazh: $1",
 	"confirmemail_invalid": "Kodi i shifrimit të vërtetimit është gabim ose ka skaduar.",
 	"confirmemail_needlogin": "Ju duhet të $1 për ta konfirmuar email-adresën",
-	"confirmemail_success": "Adresa juaj është vërtetuar. Mund të hyni brënda dhe të përdorni wiki-n.",
 	"confirmemail_loggedin": "Adresa juaj është vërtetuar.",
 	"confirmemail_subject": "Vërtetim adrese nga {{SITENAME}}",
 	"confirmemail_body": "Dikush, ndoshta ti, nga adresa IP $1,\nka regjistruar një llogari \"$2\" me këtë adresë email-i në {{SITENAME}}.\n\nPër të konfirmuar që kjo llogari të përket vërtet ty dhe për të aktivizuar funksionet e\nemail-it në {{SITENAME}}, hap këtë lidhje në shfletuesin tuaj:\n\n$3 \n\nNëse *nuk* e ke regjistruar ti llogarinë, ndiq këtë lidhje\npër të anuluar konfirmimin e adresës së email-it:\n\n$5 \n\nKy kod konfirmimi do të skadojë në $4.",

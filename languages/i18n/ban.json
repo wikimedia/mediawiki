@@ -3115,7 +3115,6 @@
 	"confirmemail_invalid": "Kode konfirmasi iwang. Kode minab sampun kadaluwarsa",
 	"confirmemail_invalid_format": "Kode konfirmasi ten patut.\nTuréksa rerepél ragané, pranala konfirmasi minab kacadangin olih klien rerepél ragané.",
 	"confirmemail_needlogin": "Durus $1 antuk ngapastika alamat rerepél ragané",
-	"confirmemail_success": "Alamat rerepél ragané sampun kakonfirmasi.\nMangkin ragané prasida [[Special:UserLogin|manjing log]] miwah ngawitin nganggén wiki.",
 	"confirmemail_loggedin": "Alamat rerepél ragané sampun kakonfirmasi.",
 	"confirmemail_subject": "Konfirmasi alamat rerepél {{SITENAME}}",
 	"confirmemail_body": "Wenten jadma, minab ragané, saking alamat IP $1, sampun ngadaftarang akun \"$2\" antuk alamat rerepél puniki ring {{SITENAME}}.\n\nAntuk ngapidartayang pinaka akun puniki beneh kadruénang olih ragané jangkep nguripang pawigunaan rerepél ring {{SITENAME}}, sarengin pranala puniki ring peramban web ragané:\n\n$3\n\nPinaka ragané marasa *nénten naénin* ngadaftar, sampunang nyarengin pranala ring duur.\nKlik ring pranala puniki antuk ngawangdé konfirmasi alamat rerepél:\n\n$5\n\nKode konfirmasi puniki pacang kadaluwarsa ring $4.",
@@ -4069,7 +4068,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "kanikayang gentosin ri kala manjing log",
 	"mycustomjsredirectprotected": "Ragané nénten madué hak aksés antuk nguahin kaca JavaScript krana pinaka kaca pangalihan miwah nénten ngarahin nuju kaca anganggé ragané.",
 	"deflate-invaliddeflate": "Kontén sané kasediayang nénten kasusutang sapatutné",
-	"unprotected-js": "Santukan hawanan kaamanan Javascript ten prasida kamuat saking kaca sané ten kasaibin. Durus wantah ngardi javascript ring genaharan MédiaWiki: utawi dados subkaca Anganggé",
 	"userlogout-continue": "Napiké ragané jagi medal log?",
 	"userlogout-temp": "Napiké ragané jagi medal log? Ragané pacang nénten prasida mawali manjing log nuju akun sauntara ragané.",
 	"paramvalidator-baduser": "Aji tan patit \"$2\" antuk paraméter sang anganggé <var>$1</var>.",
@@ -4160,6 +4158,5 @@
 	"benefit-3-description": "Preferensi sané ngamersidayang ragané ngostumisasi pangalaman ragané.",
 	"temp-user-unable-to-acquire": "Nénten prasida ngamolihang wasta panganggé akun sauntara. Durus sobyahang malih.",
 	"table-of-contents-show-button-aria-label": "Sinahang lis daging sasuratan",
-	"table-of-contents-hide-button-aria-label": "Engkebang lis daging sasuratan",
-	"mypage-disallowed-action": "Majalaran antuk kaamanan, parilaksana \"$1\" nénten dados kaanggén ring kaca Khusus:Ulah-aluh."
+	"table-of-contents-hide-button-aria-label": "Engkebang lis daging sasuratan"
 }

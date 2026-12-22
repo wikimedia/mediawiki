@@ -3153,8 +3153,10 @@
 	"confirmemail_invalid": "Nem megfelelő kód.\nLehet, hogy a kód felhasználhatósági ideje lejárt.",
 	"confirmemail_invalid_format": "Érvénytelen megerősítő kód.\nEllenőrizd az e-mailed, előfordulhat, hogy a megerősítő linket az e-mail-kliensed csonkolta.",
 	"confirmemail_needlogin": "$1 az e-mail-címed megerősítéséhez.",
-	"confirmemail_success": "Az e-mail-címed megerősítve. Most már [[Special:UserLogin|beléphetsz a wikibe]].",
 	"confirmemail_loggedin": "Az e-mail-címed megerősítve.",
+	"confirmemail_alreadydone": "Az e-mail-címedet már megerősítetted ezzel a hivatkozással.",
+	"confirmemail_other": "<strong>$1</strong> felhasználó e-mail-címe sikeresen megerősítve.",
+	"confirmemail_alreadydone_other": "<strong>$1</strong> felhasználó e-mail-címét már megerősítették ezzel a hivatkozással.",
 	"confirmemail_subject": "[{{SITENAME}}] E-mail-cím megerősítése",
 	"confirmemail_body": "Valaki, valószínűleg te, ezzel az e-mail-címmel regisztrált\n„$2” néven a(z) {{SITENAME}} wikin, a(z) $1 IP-címről.\n\nAnnak érdekében, hogy megerősítsd, ez az azonosító valóban hozzád tartozik,\nés aktiváld az e-mail-címedet, nyisd meg az alábbi linket a böngésződben:\n\n$3\n\nHa ez *nem* te vagy, kattints erre a linkre az\ne-mail-cím megerősíthetőségének visszavonásához:\n\n$5\n\nA megerősítésre szánt kód felhasználhatósági idejének lejárata: $4.",
 	"confirmemail_body_changed": "Valaki (vélhetően te, a(z) $1 IP-címről) megváltoztatta a(z) „$2” felhasználói fiók email címét a(z) {{SITENAME}} wikin erre a címre.\n\nAnnak érdekében, hogy megerősítsd, ez az azonosító valóban hozzád tartozik,\nés hogy újra aktiváld az e-mail-címedet, nyisd meg az alábbi linket a böngésződben:\n\n$3\n\nHa ez *nem* te vagy, kattints erre a linkre az\ne-mail-cím megerősíthetőségének visszavonásához:\n\n$5\n\nA megerősítésre szánt kód felhasználhatósági idejének lejárata: $4.",
@@ -4005,7 +4007,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "lecserélés ajánlása bejelentkezéskor",
 	"mycustomjsredirectprotected": "Nincs jogod szerkeszteni ezt a JavaScript-lapot, mert a lap egy olyan átirányítás, ami nem szerkesztői oldaladra mutat.",
 	"deflate-invaliddeflate": "A megadott tartalom nincs helyesen tömörítve",
-	"unprotected-js": "Biztonsági okokból JavaScript nem tölthető be védtelen lapokról. Kérlek egyedül a MediaWiki névtérben készíts JavaScriptet, vagy szerkesztői allapként.",
 	"userlogout-continue": "Biztos ki szeretnél jelentkezni?",
 	"userlogout-temp": "Biztosan ki akarsz jelentkezni? Nem lesz lehetőséged újra bejelentkezni ebbe az ideiglenes fiókba.",
 	"paramvalidator-baduser": "Érvénytelen „$2” érték a(z) <var>$1</var> felhasználóparaméternek.",
@@ -4096,6 +4097,5 @@
 	"benefit-3-description": "Beállítások, amelyek lehetővé teszik a felhasználói élmény testreszabását.",
 	"temp-user-unable-to-acquire": "Nem sikerült az ideiglenes felhasználói fiókhoz felhasználói nevet szerezni. Kérlek próbáld újra.",
 	"table-of-contents-show-button-aria-label": "Tartalomjegyzék megjelenítése",
-	"table-of-contents-hide-button-aria-label": "Tartalomjegyzék elrejtése",
-	"mypage-disallowed-action": "Biztonsági okokból a(z) „$1” művelet nem használható a Special:MyPage oldalon."
+	"table-of-contents-hide-button-aria-label": "Tartalomjegyzék elrejtése"
 }

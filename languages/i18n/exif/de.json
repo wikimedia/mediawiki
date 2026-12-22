@@ -396,5 +396,6 @@
 	"exif-croppedarealeftpixels": "Panorama Beschnitt links",
 	"exif-croppedareatoppixels": "Panorama Beschnitt oben",
 	"exif-initialcameradolly": "Erste Kamerafahrt",
-	"exif-stitchingsoftware": "Stitching-Software"
+	"exif-stitchingsoftware": "Stitching-Software",
+	"exif-capturesoftware": "Zur Aufnahme von Panoramabildern verwendete Software"
 }

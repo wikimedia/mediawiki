@@ -3256,8 +3256,10 @@
 	"confirmemail_invalid": "無效的確認碼，該代碼可能已經過期。",
 	"confirmemail_invalid_format": "確認碼無效。請檢查您的郵件，確認連結可能是被您的信箱錯誤截斷了。",
 	"confirmemail_needlogin": "請$1以確認您的電子郵件地址。",
-	"confirmemail_success": "您的電子郵件已經被確認。您現在可以[[Special:UserLogin|登入]]並且享受此網站了。",
 	"confirmemail_loggedin": "已確認您的電子郵件地址。",
+	"confirmemail_alreadydone": "您的電子郵件地址已透過此連結確認。",
+	"confirmemail_other": "使用者<strong>$1</strong>的電子郵件地址已確認。",
+	"confirmemail_alreadydone_other": "使用者<strong>$1</strong>的電子郵件地址已透過此連結確認。",
 	"confirmemail_subject": "{{SITENAME}}電子郵件地址確認",
 	"confirmemail_body": "不明人士（可能是您自己，來自IP位址 $1）已在{{SITENAME}}註冊了一個帳號「$2」並使用了此電子郵件地址。\n\n請確認這個帳號是屬於您的，並使用瀏覽器開啟下方連結以開啟在{{SITENAME}}上的電子郵件功能：\n\n$3\n\n若您*未*註冊此帳號，請開啟下方連結取消電子郵件確認：\n\n$5\n\n此確認代碼會於$4過期。",
 	"confirmemail_body_changed": "不明人士 (可能是您自己，來自 IP 位址 $1)  已將在{{SITENAME}}帳號 \"$2\" 的電子郵件地址更改至此。\n\n請確認這個帳號是屬於您的，並使用瀏覽器開啟下方連結以開啟在{{SITENAME}}上的電子郵件功能：\n\n$3\n\n若您 *未* 註冊此帳號，\n請開啟下方連結取消電子郵件確認：\n\n$5\n\n此確認代碼會於 $4 過期。",
@@ -4120,7 +4122,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "建議在登入時更改",
 	"mycustomjsredirectprotected": "您無權編輯此JavaScript頁面，因為它是重新導向，且不是重新導向到您的用戶空間。",
 	"deflate-invaliddeflate": "提供的內容未被正常的壓縮",
-	"unprotected-js": "基於安全因素，JavaScript 不能從未保護的頁面來載入。請僅在 MediaWiki:命名空間或使用者子頁面中建立 JavaScript。",
+	"unprotected-js-css": "基於安全因素，JavaScript及CSS不能從未保護的頁面來載入。請僅在 MediaWiki:命名空間或使用者子頁面中建立JavaScript及CSS頁面。",
 	"userlogout-continue": "您想要登出嗎？",
 	"userlogout-temp": "你確定要登出嗎？將無法重新登入到你的臨時帳號。",
 	"paramvalidator-baduser": "用於使用者參數 <var>$1</var> 的值「$2」無效。",
@@ -4212,5 +4214,5 @@
 	"temp-user-unable-to-acquire": "無法取得臨時帳號的使用者名稱，請再試一次。",
 	"table-of-contents-show-button-aria-label": "顯示目次",
 	"table-of-contents-hide-button-aria-label": "隱藏目次",
-	"mypage-disallowed-action": "出於安全原因，Special:MyPage頁面不能使用操作「$1」。"
+	"special-disallowed-raw-action": "出於安全原因，此特殊頁面不能使用操作「raw」。"
 }

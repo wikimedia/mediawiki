@@ -3190,8 +3190,10 @@
 	"confirmemail_invalid": "Varmennuskoodi ei kelpaa. Koodi on voinut vanhentua.",
 	"confirmemail_invalid_format": "Virheellinen vahvistuskoodi.\nTarkista sähköpostisi, sähköpostiohjelmasi on saattanut katkaista vahvistuslinkin.",
 	"confirmemail_needlogin": "Sinun täytyy $1, jotta voisit varmistaa sähköpostiosoitteesi.",
-	"confirmemail_success": "Sähköpostiosoitteesi on nyt varmennettu.\nVoit [[Special:UserLogin|kirjautua sisään]].",
 	"confirmemail_loggedin": "Sähköpostiosoitteesi on nyt varmennettu.",
+	"confirmemail_alreadydone": "Sähköpostiosoitteesi on jo vahvistettu tällä linkillä.",
+	"confirmemail_other": "Käyttäjän <strong>$1</strong> sähköpostiosoite on nyt vahvistettu.",
+	"confirmemail_alreadydone_other": "Käyttäjän <strong>$1</strong> sähköpostiosoite on jo vahvitettu tällä linkillä.",
 	"confirmemail_subject": "{{GRAMMAR:genitive|{{SITENAME}}}} sähköpostiosoitteen varmennus",
 	"confirmemail_body": "Joku IP-osoitteesta $1 on rekisteröinyt {{GRAMMAR:inessive|{{SITENAME}}}} tunnuksen $2 tällä sähköpostiosoitteella.\n\nVarmenna, että tämä tunnus kuuluu sinulle avaamalla seuraava linkki selaimellasi:\n\n$3\n\nJos et ole rekisteröinyt tätä tunnusta, peruuta sähköpostiosoitteen varmennus avaamalla seuraava linkki:\n\n$5\n\nVarmennuskoodi vanhenee $4.",
 	"confirmemail_body_changed": "Joku IP-osoitteesta $1 on vaihtanut {{GRAMMAR:inessive|{{SITENAME}}}} tunnuksen $2 sähköpostiosoitteeksi tämän osoitteen.\n\nVarmenna, että tämä tunnus kuuluu sinulle ja uudelleenaktivoi sähköpostitoiminnot avaamalla seuraava linkki selaimellasi:\n\n$3\n\nJos tunnus ei kuulu sinulle, peruuta sähköpostiosoitteen varmennus avaamalla seuraava linkki:\n\n$5\n\nVarmennuskoodi vanhenee $4.",
@@ -4072,7 +4074,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "ehdota vaihtamista kirjautuessa",
 	"mycustomjsredirectprotected": "Sinulla ei ole oikeutta muokata tätä JavaScript-sivua koska se on ohjaussivu joka ei johda millekään käyttäjäsivullesi.",
 	"deflate-invaliddeflate": "Annettua sisältöä ei ole tyhjennetty kunnolla",
-	"unprotected-js": "Turvallisuussyistä JavaScriptiä ei voi ladata suojaamattomilta sivuilta. Luo JavaScript-sivuja vain MediaWiki-nimiavaruuteen tai käyttäjän alasivulle.",
 	"userlogout-continue": "Haluatko kirjautua ulos?",
 	"userlogout-temp": "Haluatko varmasti kirjautua ulos? Et voi kirjautua takaisin tilapäiselle tunnuksellesi.",
 	"paramvalidator-baduser": "Virheellinen arvo ”$2” käyttäjäparametrille <var>$1</var>.",
@@ -4162,6 +4163,5 @@
 	"benefit-3-description": "Asetukset, joiden avulla voit mukauttaa kokemustasi.",
 	"temp-user-unable-to-acquire": "Tilapäisen tunnuksen käyttäjänimen hankkiminen ei onnistunut. Yritä uudelleen.",
 	"table-of-contents-show-button-aria-label": "Näytä sisällysluettelo",
-	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo",
-	"mypage-disallowed-action": "Turvallisuussyistä toimintoa ”$1” ei voi käyttää toimintosivulla Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Piilota sisällysluettelo"
 }

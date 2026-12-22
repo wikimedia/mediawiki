@@ -2720,8 +2720,10 @@
 	"confirmemail_invalid": "Koodhka xaqiijinta waa khalad.\nKoodhku waxa laga yaabaa inuu dhacay.",
 	"confirmemail_invalid_format": "Koodhka xaqiijinta waa khalad.\nHubi iimaylkaaga, waxaa laga yaabaa in xiriirka xaqiijinta uu si aan dhammeystirnayn ugu yimid barnaamijkaaga iimaylka.",
 	"confirmemail_needlogin": "Fadlan $1 si aad u xaqiijiso ciwaanka iimaylkaaga.",
-	"confirmemail_success": "Ciwaanka iimaylkaaga waa la xaqiijiyay.\nHadda waxaad [[Special:UserLogin|soo gali kartaa]] oo aad ku raaxaysan kartaa wiki-ga.",
 	"confirmemail_loggedin": "Ciwaanka iimaylkaaga hadda waa la xaqiijiyay.",
+	"confirmemail_alreadydone": "Cinwaankaaga iimaylka horay ayaa loo xaqiijiyay iyadoo la adeegsanayo xiriiriyahan.",
+	"confirmemail_other": "Cinwaanka iimaylka ee isticmaalaha <strong>$1</strong> hadda waa la xaqiijiyay.",
+	"confirmemail_alreadydone_other": "Cinwaanka iimaylka ee isticmaalaha <strong>$1</strong> horay ayaa loo xaqiijiyay iyadoo la adeegsanayo xiriiriyahan.",
 	"confirmemail_subject": "Xaqiijinta ciwaanka iimaylka ee {{SITENAME}}",
 	"confirmemail_body": "Qof, oo laga yaabo inaad adiga tahay, kana yimid IP-ga $1,\nayaa ka diiwaan geliyay akoon \"$2\" oo leh ciwaankan iimaylka ee {{SITENAME}}.\n\nSi aad u xaqiijiso in akoonkan runtii adiga leeyahay oo aad u hawlgeliso\nadeegyada iimaylka ee {{SITENAME}}, ka fur xiriirkan browser-kaaga:\n\n$3\n\nHaddii aadan *adigu* diiwaan gelin akoonkan, raac xiriirkan\nsi aad u joojiso xaqiijinta ciwaanka iimaylka:\n\n$5\n\nKoodhkan xaqiijinta waxa uu dhacayaa $4.",
 	"confirmemail_body_changed": "Qof, oo laga yaabo inaad adiga tahay, kana yimid IP-ga $1,\nayaa beddelay ciwaanka iimaylka ee akoonka \"$2\" kuna beddelay ciwaankan ee {{SITENAME}}.\n\nSi aad u xaqiijiso in akoonkan runtii adiga leeyahay oo aad dib u hawlgeliso\nadeegyada iimaylka ee {{SITENAME}}, ka fur xiriirkan browser-kaaga:\n\n$3\n\nHaddii akoonku uusan *adiga* kuu ahayn, raac xiriirkan\nsi aad u joojiso xaqiijinta ciwaanka iimaylka:\n\n$5\n\nKoodhkan xaqiijinta waxa uu dhacayaa $4.",
@@ -3533,7 +3535,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Soo jeedi in la beddelo marka la soo galo",
 	"mycustomjsredirectprotected": "Ma haysatid oggolaansho aad wax kaga beddesho boggan JavaScript-ka ah sababtoo ah waa u sii toosin oo kuma toosin bogaggaaga isticmaalaha.",
 	"deflate-invaliddeflate": "Waxyaabaha la bixiyay si sax ah looma furfurin",
-	"unprotected-js": "Sababo amni awgood, JavaScript lagama soo shubi karo bogag aan la ilaalin. Fadlan JavaScript ku samee kaliya meel magac MediaWiki: ama bog-hoosaadka isticmaale",
+	"unprotected-js-css": "Sababo amni awgood, JavaScript iyo CSS lagama soo rari karo bogag aan la ilaalin. Fadlan ku abuur bogagga JavaScript iyo CSS oo keliya meel magac ee MediaWiki: ama bog-hoosaad isticmaale.",
 	"userlogout-continue": "Ma doonaysaa inaad ka baxdo?",
 	"paramvalidator-baduser": "Qiime aan sax ahayn “$2” oo loogu talagalay halbeegga isticmaalaha <var>$1</var>.",
 	"paramvalidator-help-type-user": "Nooc: {{PLURAL:$1|1=isticmaale|2=liiska isticmaalayaasha}}, {{PLURAL:$3|mid ka mid ah}} $2",
@@ -3617,5 +3619,5 @@
 	"temp-user-unable-to-acquire": "Lama helin magac koonto ku-meelgaar ah. Fadlan mar kale isku day.",
 	"table-of-contents-show-button-aria-label": "Muuji jadwalka waxyaabaha ku jira",
 	"table-of-contents-hide-button-aria-label": "Qari tusmada waxyaabaha ku jira",
-	"mypage-disallowed-action": "Sababo amni awgood, ficilka \"$1\" laguma isticmaali karo bogga Special:MyPage."
+	"special-disallowed-raw-action": "Sababo amni awgood, ficilka \"raw\" laguma isticmaali karo boggan gaarka ah."
 }

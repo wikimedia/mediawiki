@@ -3155,7 +3155,6 @@
 	"confirmemail_invalid": "Ugyldig bekreftelseskode. Koden kan ha utløpt.",
 	"confirmemail_invalid_format": "Ugyldig bekreftelseskode.\nSjekk e-posten din; bekreftelseslenka kan ha blitt forkortet av e-postklienten.",
 	"confirmemail_needlogin": "Du må $1 for å bekrefte e-postadressen din.",
-	"confirmemail_success": "E-postadressen din har blitt bekreftet. Du kan nå [[Special:UserLogin|logge inn]] og bruke wikien.",
 	"confirmemail_loggedin": "E-postadressen din er bekreftet.",
 	"confirmemail_subject": "Bekreftelsesmelding fra {{SITENAME}}",
 	"confirmemail_body": "Noen, antageligvis deg, har registrert kontoen «$2» på {{SITENAME}}, fra IP-adressen $1.\n\nFor å bekrefte at denne kontoen tilhører deg og for å aktivere e-posttjenester på {{SITENAME}}, åpne følgende lenke i nettleseren din:\n\n$3\n\nOm du *ikke* registrerte kontoen, følg denne lenken for å avbryte bekreftelse av e-postadresse:\n\n$5\n\nDenne bekreftelseskoden utgår $4.",
@@ -4041,7 +4040,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "foreslå endring ved innlogging",
 	"mycustomjsredirectprotected": "Du har ikke tillatelse til å redigere denne JavaScript-siden fordi den er en omdirigering og ikke peker til en annen side i ditt brukernavnerom.",
 	"deflate-invaliddeflate": "Det gitte innholdet er ikke riktig komprimert",
-	"unprotected-js": "Av sikkerhetsårsaker kan ikke JavaScript lastes fra ubeskyttede sider. Bare skap JavaScript i MediaWiki-navnerommet eller som en brukerunderside",
 	"userlogout-continue": "Ønsker du å logge ut?",
 	"userlogout-temp": "Er du sikker på at du vil logge ut? Det er ingen måte å logge inn på den midlertidige kontoen din igjen.",
 	"paramvalidator-baduser": "Ugyldig verdi «$2» for parameteren <var>$1</var>.",
@@ -4132,6 +4130,5 @@
 	"benefit-3-description": "Innstillinger som lar deg tilpasse brukeropplevelsen din.",
 	"temp-user-unable-to-acquire": "Kunne ikke hente brukernavn for midlertidig konto. Prøv gjerne på nytt.",
 	"table-of-contents-show-button-aria-label": "Vis innholdsfortegnelsen",
-	"table-of-contents-hide-button-aria-label": "Skjul innholdsfortegnelsen",
-	"mypage-disallowed-action": "Av sikkerhetshensyn kan ikke handlingen «$1» utføres på siden Spesial:MinSide."
+	"table-of-contents-hide-button-aria-label": "Skjul innholdsfortegnelsen"
 }

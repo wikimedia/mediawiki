@@ -2074,7 +2074,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} haikufaulu kutuma barua pepe ya kuyakinisha kwako.\nTafadhali uhakikishe kwamba hakuna ishara batili katika anwani yako ya barua pepe.\n\nHuduma ya barua pepe inasema: $1",
 	"confirmemail_invalid": "Ishara za kuyakinisha ni batili.\nHuenda zimepitwa na wakati.",
 	"confirmemail_needlogin": "Unahitajika $1 kuthibitisha anwani ya barua pepe yako.",
-	"confirmemail_success": "Barua pepe yako imethibitishwa.\nSasa unaweza [[Special:UserLogin|kuingia]] na kuifurahia {{SITENAME}}.",
 	"confirmemail_loggedin": "Anwani ya barua pepe yako imethibishwa sasa.",
 	"confirmemail_subject": "Barua pepe ya uthibitisho ya {{SITENAME}}",
 	"confirmemail_body": "Kuna mtu, huenda ikawa wewe, kutoka anwani ya IP $1, amesajili akaunti \"$2\" na anwani ya barua pepe hii kwenye {{SITENAME}}.\n\nKuthibitisha ya kwamba akaunti hii inamilikiwa na wewe, unatakiwa kuwezesha njia ya barua pepe kwenye  {{SITENAME}}, fungua kiungo hiki katika kivinjari chako:\n\n$3\n\nna kama *huja* sajili akaunti hii, fuata kiungo hiki ili kubatilisha uthibitisho wa anwani ya barua pepe:\n\n$5\n\nMsimbo huu wa uthibitisho utaishia mnamo $4.",

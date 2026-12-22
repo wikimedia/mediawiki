@@ -2940,8 +2940,10 @@
 	"confirmemail_invalid": "Codice de conferma mìa valido. El codice el podarìa èssar scadùo.",
 	"confirmemail_invalid_format": "Còdaze de conferma mìa vàłido.\nControła ła to email: el łigamento de conferma el podaria èsar stà taià dal programa de posta ełetrònega.",
 	"confirmemail_needlogin": "Xè necessario $1 par confermare el proprio indirisso e-mail.",
-	"confirmemail_success": "El to indirisso email l'è stado confermà. Ora te podi loggarte e gòderte la wiki.",
 	"confirmemail_loggedin": "El to indirisso email el xè stà confermà.",
+	"confirmemail_alreadydone": "El to indiriso email el xe za stà confermà co sto łigamento.",
+	"confirmemail_other": "L'indiriso email de l'utensa <strong>$1</strong> el xe stà confermà.",
+	"confirmemail_alreadydone_other": "L'indiriso email de l'utensa <strong>$1</strong> el xe za stà confermà co sto łigamento.",
 	"confirmemail_subject": "{{SITENAME}}: e-mail par la conferma de l'indirisso",
 	"confirmemail_body": "Qualcheduni, probabilmente ti stesso da l'indirizo IP $1, el ga registrà n'account \"$2\" con sto indirizo e-mail su {{SITENAME}}.\n\nPar confermar che sto account el xe veramente tuo e poder ativar le funzion relative a l'e-mail su {{SITENAME}}, verzi sto colegamento col to browser:\n\n$3\n\nSe l'account *no* te lo ghè registrà ti, verzi st'altro colegamento par anular la conferma de l'indirizo:\n\n$5\n\nEl codice de conferma el scadrà in automatico a le $4.",
 	"confirmemail_body_changed": "Qualcheduni, probabilmente ti steso da l'indiriso IP $1 el ga rejistrà n'acount \"$2\" con sto indiriso e-mail  so {{SITENAME}}.\nPar confermare che sto acount el xè veramente tuo e poder ativar łe funsion rełative a l'e-mail so {{SITENAME}} verzi sto cołegamento nel to browser:\n$3\nSe l'acount *no* te o ghe rejistrà ti, verzi st'altro cołegamento par anułar ła conferma de l'indiriso e-mail:\n$5\nEl codexe de conferma el scadrà en automatego a łe $4.",
@@ -3776,7 +3778,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerisi de canbiarła al momento de l'acèso",
 	"mycustomjsredirectprotected": "No te ghe el permeso de canbiar sta pàjina JavaScript parché ła xe un rindirisamento e no ła porta drento el to spasio utensa.",
 	"deflate-invaliddeflate": "El contenuto fornìo no'l xe conpreso coretamente col formato deflate",
-	"unprotected-js": "Par razon de sicuresa JavaScript no'l pol èsar cargà da pàjine mìa protete. Crea el JavaScript soło intel namespace MediaWiki: o cofà sotopàjina de l'utensa",
 	"userlogout-continue": "Vuto sair da l'utensa?",
 	"paramvalidator-baduser": "Vałor \"$2\" mìa vàłido par el parametro de l'utensa <var>$1</var>.",
 	"paramvalidator-help-type-user": "Tipo: {{PLURAL:$1|1=utensa|2=lista de utense}}, {{PLURAL:$3|par|par uno cualsiasi de}} $2",
@@ -3859,6 +3860,5 @@
 	"log-unsafe-logentry": "(Sta voze del rejistro no ła pol èsar mostrada, parché i so paràmetri i contien dati seriałixai mìa seguri.)",
 	"temp-user-unable-to-acquire": "Inposìbiłe otègnar un nome de utensa tenporanea. Proa de novo.",
 	"table-of-contents-show-button-aria-label": "Mostra l'ìndese",
-	"table-of-contents-hide-button-aria-label": "Scondi l'ìndese",
-	"mypage-disallowed-action": "Par razon de seguresa, l'asion \"$1\" no ła pol èsar doparada su ła pàjina Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Scondi l'ìndese"
 }

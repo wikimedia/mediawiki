@@ -3375,7 +3375,6 @@
 	"confirmemail_invalid": "Código de confirmación incorrecto.\nEl código debe haber expirado.",
 	"confirmemail_invalid_format": "Código de confirmación no válido.\nRevisa tu correo electrónico, es posible que tu cliente de correo electrónico haya truncado el enlace de confirmación.",
 	"confirmemail_needlogin": "Necesitas $1 para confirmar tu dirección electrónica.",
-	"confirmemail_success": "Se ha confirmado tu dirección de correo electrónico.\nAhora puedes [[Special:UserLogin|acceder]] y disfrutar de la wiki.",
 	"confirmemail_loggedin": "Tu dirección de correo electrónico ha sido confirmada.",
 	"confirmemail_subject": "Confirmación de la dirección de correo electrónico en {{SITENAME}}",
 	"confirmemail_body": "Alguien, probablemente tú mismo, ha registrado desde la dirección IP $1 la cuenta \"$2\" en {{SITENAME}}, utilizando esta dirección de correo.\n\nPara confirmar que esta cuenta realmente te pertenece y activar el correo en {{SITENAME}}, sigue este enlace en tu navegador:\n\n$3\n\nSi la cuenta *no* es tuya, sigue este otro enlace para cancelar la confirmación de la dirección de correo:\n\n$5\n\nEl código de confirmación expirará el $4.",
@@ -4238,7 +4237,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerir cambio al acceder a la cuenta",
 	"mycustomjsredirectprotected": "No tienes permiso para editar esta página JavaScript porque es una redirección y no apunta hacia tu propio espacio de usuario.",
 	"deflate-invaliddeflate": "El contenido proporcionado no esta comprimido correctamente",
-	"unprotected-js": "Por razones de seguridad, JavaScript no se puede cargar desde páginas desprotegidas. Crea javascript solo en MediaWiki: espacio de nombres o como subpágina de usuario",
 	"userlogout-continue": "¿Quieres finalizar la sesión?",
 	"userlogout-temp": "¿Seguro que quieres cerrar sesión? No habrá forma de volver a ingresar a tu cuenta temporal.",
 	"paramvalidator-baduser": "El valor «$2» no es válido para el parámetro de usuario <var>$1</var>.",
@@ -4329,6 +4327,5 @@
 	"benefit-3-description": "Y preferencias que te ayudan a personalizar tu experiencia.",
 	"temp-user-unable-to-acquire": "No se puede adquirir un nombre de usuario para una cuenta temporal. Por favor, inténtalo de nuevo.",
 	"table-of-contents-show-button-aria-label": "Mostrar índice",
-	"table-of-contents-hide-button-aria-label": "Ocultar la tabla de contenidos",
-	"mypage-disallowed-action": "Por razones de seguridad, la acción \"$1\" no se puede utilizar en la página Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Ocultar la tabla de contenidos"
 }

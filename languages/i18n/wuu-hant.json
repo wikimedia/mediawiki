@@ -1571,7 +1571,6 @@
 	"confirmemail_text": "該只wiki要求倷來拉用電子郵件服務之前驗證電子郵件地址个有效性。撳底下只撳鈕來發封確認信到倷電子郵箱。个封信裡會有加密个連結。登倷个瀏覽器裡向打開該只連結，確認倷个電子郵箱地址是有效个。",
 	"confirmemail_send": "發送確認碼",
 	"confirmemail_sent": "確認電子郵件發出去哉。",
-	"confirmemail_success": "倷个電子郵箱地址已經通過確認哉。乃麼倷好[[Special:UserLogin|登入]]，享受伲網站哉。",
 	"confirmemail_loggedin": "倷个電子郵件地址已經撥確認哉。",
 	"confirmemail_subject": "{{SITENAME}}電子郵件地址確認",
 	"confirmemail_body": "用IP位址$1嗰人（嘸數是你儂），徠translatewiki.net裡一個帳號「$2」建起，用你儂个電子信箱地址。\n\n確認記箇帳號是弗是你儂嘅，激活translatewiki.net裡嗰電子信功能。用瀏覽器打開下向嗰連結：\n\n$3\n\n假使你儂*朆*註冊過箇帳號，撳下向嗰連結取消電子信確認：\n\n$5\n\n確認碼會到$4過期。",

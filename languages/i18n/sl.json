@@ -3182,8 +3182,8 @@
 	"confirmemail_invalid": "Neveljavna potrditvena koda.\nKoda je morda pretekla.",
 	"confirmemail_invalid_format": "Neveljavna potrditvena koda.\nPreverite svoje e-poštno sporočilo – potrditveno povezavo je morda odrezal vaš odjemalec e-pošte.",
 	"confirmemail_needlogin": "Za potrditev svojega e-poštnega naslova se morate $1.",
-	"confirmemail_success": "Vaš e-poštni naslov je potrjen. Zdaj se lahko prijavite in uporabljate wiki.",
 	"confirmemail_loggedin": "Svoj elektronski naslov ste uspešno potrdili.",
+	"confirmemail_alreadydone": "Vaš e-poštni naslov je bil že potrjen s to povezavo.",
 	"confirmemail_subject": "Potrditev e-poštnega naslova",
 	"confirmemail_body": "Nekdo, verjetno vi, z IP-naslovom $1,\nje v {{GRAMMAR:dajalnik|{{SITENAME}}}} ustvaril račun »$2« in zanj vpisal ta elektronski naslov.\n\nDa bi potrdili, da ta račun resnično pripada vam in s tem\nlahko začeli uporabljati e-poštne storitve {{GRAMMAR:rodilnik|{{SITENAME}}}}, odprite naslednjo povezavo:\n\n$3\n\nČe tega *niste* napravili vi, sledite naslednji povezavi\nin tako prekličite potrditev elektronskega naslova:\n\n$5\n\nPotrditvena koda bo potekla $4.",
 	"confirmemail_body_changed": "Nekdo, najverjetneje vi, je z IP-naslova $1\nna strani {{SITENAME}} spremenil e-poštni naslov računa »$2« na ta naslov.\n\nDa potrdite lastništvo tega računa in znova aktivirate\ne-poštne funkcije na {{GRAMMAR:dajalnik|{{SITENAME}}}}, odprite to povezavo v vašem brskalniku:\n\n$3\n\nČe omenjeni račun *ni* vaš, sledite spodnji povezavi za preklic\npotrditve e-poštnega naslova:\n\n$5\n\nPotrditvena koda poteče $4.",
@@ -4140,7 +4140,6 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "predlog za zamenjavo ob prijavi",
 	"mycustomjsredirectprotected": "Za urejanje te strani z JavaScriptom nimate dovoljenja, ker je preusmeritev in ne kaže v vaš uporabniški prostor.",
 	"deflate-invaliddeflate": "Dana vsebina ni pravilno stisnjena",
-	"unprotected-js": "Iz varnostnih razlogov JavaScripta ni možno naložiti z nezaščitenih strani. Prosimo, da JavaScript ustvarite samo v imenskem prostoru MediaWiki ali kot uporabniško podstran.",
 	"userlogout-continue": "Se želite odjaviti?",
 	"userlogout-temp": "Ste prepričani, da se želite odjaviti? V svoj začasni račun se nato ne boste mogli več prijaviti.",
 	"paramvalidator-baduser": "Neveljavna vrednost »$2« za uporabniški parameter <var>$1</var>.",
@@ -4231,6 +4230,5 @@
 	"benefit-3-description": "Nastavitve, ki vam omogočajo prilagajanje vaše izkušnje.",
 	"temp-user-unable-to-acquire": "Ni mogoče pridobiti začasnega uporabniškega imena za račun. Prosimo, poskusite znova.",
 	"table-of-contents-show-button-aria-label": "Prikaži vsebinsko kazalo",
-	"table-of-contents-hide-button-aria-label": "Skrij vsebinsko kazalo",
-	"mypage-disallowed-action": "Iz varnostnih razlogov dejanja »$1« ni mogoče uporabiti na strani Special:MyPage."
+	"table-of-contents-hide-button-aria-label": "Skrij vsebinsko kazalo"
 }

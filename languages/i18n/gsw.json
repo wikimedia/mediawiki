@@ -2273,7 +2273,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} het d E-Mail zum bestätige nüt chönne verschigge.\nBitte überprüef d E-Mail-Adress uf ungültigi Zeiche.\n\nRuggmäldig vum Mailserver: $1",
 	"confirmemail_invalid": "De Bestätigscode isch ungültig. Es isch mögli das er abgloffe isch. In däm Fall chasch probiere d Bestätigung z widerhole.",
 	"confirmemail_needlogin": "Du muesch dich $1, zume dyni E-Mail-Adress bstätige.",
-	"confirmemail_success": "Dyni E-Mail-Adräss isch bstätiget worde. Du chasch di jitz aamälde.",
 	"confirmemail_loggedin": "Dyni E-Mail-Adräss isch jitz bstätigt.",
 	"confirmemail_subject": "{{SITENAME}} E-Mail-Adrässbstätigung",
 	"confirmemail_body": "Salü\n\n{{SITENAME}}-BenutzerIn «$2» — das bisch allwäg Du — het sech vor IP-Adrässen $1 uus mit deren e-Mail-Adrässe bi {{SITENAME}} aagmäldet.\n\nFür z bestätige, das die Adrässe würklech Dir isch, u für Dyni erwytereten e-Mail-Funktionen uf {{SITENAME}} yzschalte, tue bitte dää Link i dym Browser uuf:\n\n$3\n\nFalls du *nid* $2 sötsch sy, de tue bitte de Link unte dra uf, um d e-Mail-Bstätigung abzbreche:\n\n$5\n\nDe Bstätigungs-Code isch gültig bis $4.\n\nFründlechi Grüess",

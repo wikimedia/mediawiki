@@ -2094,7 +2094,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} konnt die Bestätigungs-E-Mail net an dich versende.\nBittschön prüf die E-Mail-Adress uff ungültiche Zeiche.\n\nRückmeldung von der Mailserver: $1",
 	"confirmemail_invalid": "Ungülticher Bestätichungscode. Möchlicherweis ist der Bestätichungszeitraum verstrich. Versuch bittschön, die Bestätichung zu wiederhole.",
 	"confirmemail_needlogin": "Du musst dich $1, um dein E-Mail-Adress se bestätiche.",
-	"confirmemail_success": "Dein E-Mail-Adress woard erfollichreich bestäticht. Du kannst dich jetzt [[Special:UserLogin|oonmelde]].",
 	"confirmemail_loggedin": "Dein E-Mail-Adress woard erfollichreich bestäticht.",
 	"confirmemail_subject": "[{{SITENAME}}] Bestätichung von der E-Mail-Adress",
 	"confirmemail_body": "Hallo,\n\njemand mit der IP-Adress $1, wahrscheinlich du sellebst, hot das Benutzerkonto \"$2\" bei {{SITENAME}} registriert.\n\nUm die E-Mail-Funktione von {{SITENAME}} (wieder) zu aktiviere und um zu bestätiche,\ndass das Benutzerkonto weerklich zu deiner E-Mail-Adress und damit zu dir gehöert, bittschön tue den follichende Link in deinem Browser uffmache:\n\n$3\n\nWenns du das genannte Benutzerkonto *net* registriert host, follich dem Link dohier, um den Bestätichungsprozess abzubreche:\n\n$5\n\nDer Bestätichungscode ist gültich bis zum $6, $7 Uahr.",

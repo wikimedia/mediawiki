@@ -2323,7 +2323,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} küd det e-mail mä di e-mail-code ei wechschüür.\nLuke noch ans, of dü det e-mail-adres rocht apskrewen heest.\n\nDi mail-server swaaret: $1",
 	"confirmemail_invalid": "Di e-mail-code as ei gud. Ferlicht as hi tu ual.\nFerschük det man noch ans.",
 	"confirmemail_needlogin": "Dü skel di $1, am din e-mail-adres gudtukäänen.",
-	"confirmemail_success": "Din e-mail-adres as gudkäänd wurden.\nDü könst di nü [[Special:UserLogin|uunmelde]].",
 	"confirmemail_loggedin": "Din e-mail-adres as gudkäänd wurden.",
 	"confirmemail_subject": "[{{SITENAME}}] E-mail-adres gudkään",
 	"confirmemail_body": "Gud dai,\n\nhoker mä det IP-adres $1 (woorskiinelk dü salew) hää det brükerkonto „$2“ bi {{SITENAME}} iinracht.\n\nAm a e-mail-funktjuunen faan {{SITENAME}} (weder) aktiif tu fun, an am seeker tu stelen, dat det brükerkonto uk würelk mä din e-mail-adres tuuphiart, gung tu detdiar ferwisang:\n\n$3\n\nWan dü det brükerkonto *ei* iinracht hast, do gung tu detdiar ferwisang, am det gudkäänen uftubreegen:\n\n$5\n\nDidiar code täält bit $6, am a klook $7.",

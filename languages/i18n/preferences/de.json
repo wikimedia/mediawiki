@@ -25,7 +25,8 @@
 			"ToBeFree",
 			"TomatoCake",
 			"Umherirrender",
-			"לערי ריינהארט"
+			"לערי ריינהארט",
+			"Tacsipacsi"
 		]
 	},
 	"preferences": "Einstellungen",
@@ -157,7 +158,7 @@
 	"tog-norollbackdiff": "Unterschiede nach dem Zurücksetzen nicht anzeigen",
 	"prefs-advancedrendering": "Erweiterte Optionen",
 	"tog-underline": "Links unterstreichen:",
-	"underline-default": "Skin oder Browser-Standard",
+	"underline-default": "Skin- oder Browser-Standard",
 	"underline-never": "Nie",
 	"underline-always": "Immer",
 	"tog-showhiddencats": "Versteckte Kategorien anzeigen",

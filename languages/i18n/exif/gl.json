@@ -398,5 +398,6 @@
 	"exif-croppedarealeftpixels": "Recorte esquerdo do panorama",
 	"exif-croppedareatoppixels": "Recorte superior do panorama",
 	"exif-initialcameradolly": "Posición inicial da cámara",
-	"exif-stitchingsoftware": "Programa de sutura"
+	"exif-stitchingsoftware": "Programa de sutura",
+	"exif-capturesoftware": "Software empregado para capturar o panorama"
 }
