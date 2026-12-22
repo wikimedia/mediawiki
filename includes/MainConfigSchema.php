@@ -7379,12 +7379,12 @@ class MainConfigSchema {
 			],
 			'bcrypt' => [
 				'class' => BcryptPassword::class,
-				'cost' => 9,
+				'cost' => 12,
 			],
 			'pbkdf2' => [
 				'class' => Pbkdf2PasswordUsingOpenSSL::class,
 				'algo' => 'sha512',
-				'cost' => '30000',
+				'cost' => '220000',
 				'length' => '64',
 			],
 			'argon2' => [
