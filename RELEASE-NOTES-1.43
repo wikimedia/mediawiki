@@ -7,11 +7,11 @@ PHP 8.4 workboard: https://phabricator.wikimedia.org/tag/php_8.4_support/
 PHP 8.5 workboard: https://phabricator.wikimedia.org/tag/php_8.5_support/
 PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
-== MediaWiki 1.43.14 ==
+== MediaWiki 1.43.15 ==
 
-THIS IS NOT A RELEASE YET
+This is a maintenance release of the MediaWiki 1.43 branch.
 
-=== Changes since 1.43.13 ===
+=== Changes since 1.43.14 ===
 * Localisation updates.
 * (T449580) Upgrading guzzlehttp/guzzle (7.18.0 => 7.19.1).
 * (T192727) Invalidate emailed temporary passwords on email address change.
@@ -38,6 +38,9 @@ THIS IS NOT A RELEASE YET
   login now takes about seven times (PBKDF2) or eight times (bcrypt) as much
   CPU time for hashing, around 0.1 seconds per login for PBKDF2 on current
   hardware. Wikis that need the old values can set them in $wgPasswordConfig.
+* PHPVersionCheck: Make the upper bound of known-bad ranges inclusive.
+* Password: Compare parameters as strings in needsUpdate().
+* Password: Use the configured type name in Argon2Password::toString().
 
 == MediaWiki 1.43.14 ==
 
