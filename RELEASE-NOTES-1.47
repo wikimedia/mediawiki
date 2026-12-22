@@ -7,7 +7,7 @@ PHP 8.6 workboard: https://phabricator.wikimedia.org/tag/php_8.6_support/
 
 == MediaWiki 1.47.2 ==
 
-THIS IS NOT A RELEASE YET
+This is a maintenance release of the MediaWiki 1.47 branch.
 
 === Changes since 1.47.1 ===
 * Localisation updates.
@@ -56,6 +56,16 @@ THIS IS NOT A RELEASE YET
 * HTMLSelectNamespaceWithButton: Add Codex rendering.
 * (T358048) HTMLMultiSelectField: Add Codex rendering.
 * (T443976) HTMLSelectOrOtherField: Point the field label to the select.
+* (T443976) HTMLSelectAndOtherField: Point the label to the select, remove
+  raw maxlength-unit.
+* (T443976) HTMLSelectAndOtherField: Put cssclass on the wrapper only.
+* (T377566, T426517) Remove HamcrestPHPUnitIntegration and hamcrest/hamcrest-php
+  dev dependency.
+* PHPVersionCheck: Make the upper bound of known-bad ranges inclusive.
+* LegacyHandler: Fix test failures without 'sockets' extension.
+* (T228932) Skin: Only link to Special:Mute when it can be used.
+* Password: Compare parameters as strings in needsUpdate().
+* Password: Use the configured type name in Argon2Password::toString().
 
 == MediaWiki 1.47.1 ==
 
