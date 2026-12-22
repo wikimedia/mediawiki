@@ -1828,7 +1828,7 @@ class User implements Stringable, Authority, UserIdentity, UserEmailContact {
 	 * Invalidate temporary passwords sent by e-mail for this user.
 	 * This should be called after an e-mail address change (T192727).
 	 *
-	 * @since 1.48
+	 * @since 1.48 (also backported to 1.47.1, 1.46.5, 1.45.10, 1.43.15)
 	 */
 	public function invalidateTemporaryPassword(): void {
 		if ( !$this->isRegistered() ) {
