@@ -9,6 +9,7 @@ use MediaWiki\Password\Pbkdf2PasswordUsingHashExtension;
 /**
  * @group large
  * @covers \MediaWiki\Password\AbstractPbkdf2Password
+ * @covers \MediaWiki\Password\ParameterizedPassword
  * @covers \MediaWiki\Password\Pbkdf2PasswordUsingHashExtension
  */
 class Pbkdf2PasswordUsingHashExtensionTest extends Pbkdf2PasswordTestCase {
