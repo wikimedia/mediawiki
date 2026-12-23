@@ -383,9 +383,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 === Deprecations in 1.48 ===
 
-* Passing an interwiki title to ApiQueryBase::addTitleInfo() is deprecated,
-  since it is not a page of the wiki. Add its namespace and title to the
-  array directly instead. (T440117)
+* (T440117) Passing an interwiki title to ApiQueryBase::addTitleInfo() is
+  deprecated since it is not a page of the wiki. Add its namespace and title to
+  the array directly instead.
 * Xml::escapeTagsOnly() is unused and has been deprecated.
 * The SpecialWhatLinksHereQuery hook has been deprecated. Use the
   SpecialWhatLinksHereBacklinkQuery hook instead.
@@ -405,10 +405,10 @@ For notes on 1.47.x and older releases, see HISTORY.
   GitInfo::getMediaWikiVersion() instead.
 * The jquery.spinner module has been deprecated. Use the Codex
   ProgressIndicator component instead.
-* MediaHandler::pageCount() has been deprecated.
-  Use MediaHandler::getPageCount() instead. T406888.
-* MediaHandler::isMultiPage() now accepts a more general FileMetadataSource
-  object rather than a File. T406888.
+* (T406888) MediaHandler::pageCount() has been deprecated. Use
+  MediaHandler::getPageCount() instead.
+* (T406888) MediaHandler::isMultiPage() now accepts a more general
+  FileMetadataSource object rather than a File.
 * LinksTable::VIRTUAL_DOMAIN has been deprecated. Use VirtualDomains::LINKS
   instead.
 * The WatchlistEditorBeforeFormRender hook has been deprecated. It did not have
