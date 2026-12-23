@@ -2580,6 +2580,7 @@
 	"unblocklog-showdeferredblocklog": "이 {{GENDER:$1|사용자}}의 지연된 차단 기록을 참고용으로 아래에 제공합니다:",
 	"blocklogtext": "이 목록은 사용자 차단/차단 해제 기록입니다.\n자동으로 차단된 IP 주소는 여기에 나오지 않습니다.\n[[Special:BlockList|여기]]에서 현재 차단된 사용자 목록을 볼 수 있습니다.",
 	"log-name-deferredblock": "지연된 차단 기록",
+	"log-description-deferredblock": "지연 차단 기록입니다. 지연 차단은 차단된 사용자가 해당 차단으로 금지된 작업을 시도하기 전까지 적용되지 않으며, 해당 사용자에게도 표시되지 않습니다. 사용자가 해당 작업을 시도하면 차단이 발효되고 [[Special:Log/block|차단 기록]]에 추가됩니다.",
 	"block-log-flags-anononly": "IP만 막음",
 	"block-log-flags-nocreate": "계정 만들기 금지됨",
 	"block-log-flags-noautoblock": "자동 차단 비활성화됨",

@@ -1928,6 +1928,7 @@
 	"listusers-submit": "Tampilkan",
 	"listusers-noresult": "Pengguna tidak ditemukan.",
 	"listusers-blocked": "(diblokir)",
+	"listusers-blocked-partial": "(diblokir sebagian)",
 	"activeusers": "Daftar pengguna aktif",
 	"activeusers-intro": "Berikut adalah daftar pengguna yang memiliki suatu bentuk aktivitas selama paling tidak $1 {{PLURAL:$1|hari|hari}} terakhir.",
 	"activeusers-count": "$1 {{PLURAL:$1|aktivitas|aktivitas}} dalam {{PLURAL:$3|1 hari|$3 hari}} terakhir",

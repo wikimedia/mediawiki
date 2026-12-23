@@ -2607,6 +2607,7 @@
 	"ipb_already_blocked": "„$1” jest już zablokowany",
 	"ipb-deferred-already-blocked": "Blokada „$1” jest już aktywna, więc nie można jej odwlec.",
 	"ipb-deferred-multiblocks-disabled": "W tej wiki nie jest możliwe stosowanie blokad odwlekanych, ponieważ żadna osoba nie może być objęta więcej niż jedną blokadą.",
+	"ipb-deferred-ip": "Blokady odwlekane można nakładać wyłącznie na konta, a nie na adresy IP ani zakresy adresów IP.",
 	"ipb-needreblock": "$1 jest już zablokowany. Czy chcesz zmienić ustawienia blokady?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Inna blokada|Inne blokady}}",
 	"unblock-hideuser": "Nie można odblokować użytkownika, jeśli jego nazwa została ukryta.",

@@ -2492,6 +2492,7 @@
 	"ipb_already_blocked": "\"$1\" hore ayaa loo xannibay.",
 	"ipb-deferred-already-blocked": "Xannibaadda \"$1\" horay ayay u dhaqan gashay, sidaas darteed dib looma dhigi karo.",
 	"ipb-deferred-multiblocks-disabled": "Xannibaadaha dib loo dhigay laguma isticmaali karo wiki-gan, sababtoo ah isticmaalayaashu ma yeelan karaan wax ka badan hal xannibaad.",
+	"ipb-deferred-ip": "Xannibaadaha dib loo dhigay waxa lagu dabaqi karaa oo keliya akoonnada isticmaalayaasha, lagumana dabaqi karo cinwaannada IP-ga ama xayndaabyada IP-ga.",
 	"ipb-needreblock": "$1 mar hore aa la mamnuucay. marabtaa in aad wax ka bedesho habka?",
 	"ipb-otherblocks-header": "Xannibaad kale {{PLURAL:$1|xannibaad|xannibaado}}",
 	"unblock-hideuser": "Ma ka qaadi kartid xannibaadda isticmaalahaan, maadaama magacooda isticmaalaha la qariyey.",

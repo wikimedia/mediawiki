@@ -2558,6 +2558,7 @@
 	"ipb_already_blocked": "„$1“ již je zablokován.",
 	"ipb-deferred-already-blocked": "Blokování „$1“ je již aktivní, takže ho nelze odložit.",
 	"ipb-deferred-multiblocks-disabled": "Odložené bloky nelze na této wiki používat, protože uživatelé nemohou mít více než jedno blokování.",
+	"ipb-deferred-ip": "Částečně blokovat lze jen uživatelské účty, ne IP adresy nebo rozsahy.",
 	"ipb-needreblock": "$1 je již {{GENDER:$1|zablokován|zablokována|zablokován(a)}}. Chcete změnit nastavení bloku?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Jiné zablokování|Jiná zablokování}}",
 	"unblock-hideuser": "Tohoto uživatele nemůžete odblokovat, protože jeho uživatelské jméno bylo skryto.",

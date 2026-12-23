@@ -133,6 +133,7 @@
 	"apihelp-patrol-example-revid": "Eng Versioun nokucken.",
 	"apihelp-protect-param-tags": "Ännerungsmarkéierunge fir op den Antrag am Protektiounslogbuch z'applizéieren.",
 	"apihelp-protect-example-protect": "Eng Säit protegéieren.",
+	"apihelp-purge-summary": "De Cache fir d'Titelen, déi ugi goufen, eidel maachen.",
 	"apihelp-query+allcategories-summary": "All Kategorien opzielen.",
 	"apihelp-query+allcategories-paramvalue-prop-size": "Setzt d'Zuel vun de Säiten an der Kategorie derbäi.",
 	"apihelp-query+alldeletedrevisions-paraminfo-useronly": "Kann nëmme mam <var>$3user</var> benotzt ginn.",

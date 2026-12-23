@@ -2534,6 +2534,7 @@
 	"ipb_already_blocked": "\"$1\" artıq bloklanıb",
 	"ipb-deferred-already-blocked": "\"$1\" istifadəçisinə qoyulmuş blok artıq qüvvədədir, buna görə də şərti blok kimi tətbiq edilə bilməz.",
 	"ipb-deferred-multiblocks-disabled": "Bu vikidə şərti bloklardan istifadə edilə bilməz, çünki istifadəçilər eyni vaxtda birdən çox bloklana bilməzlər.",
+	"ipb-deferred-ip": "Şərti bloklar sadəcə istifadəçi hesablarına tətbiq oluna bilər, IP ünvanlarına və ya diapazonlarına yox.",
 	"ipb-needreblock": "$1 artıq bloklanıb.\nBloklama şərtlərini dəyişmək istəyirsiniz?",
 	"ipb-otherblocks-header": "Başqa {{PLURAL:$1|bloklama|bloklamalar}}",
 	"unblock-hideuser": "İstifadəçi adı gizli olduğu üçün, bi bloku götürə bilməzsiniz.",

@@ -2522,6 +2522,7 @@
 	"ipb_already_blocked": "«$1» xa está bloqueado.",
 	"ipb-deferred-already-blocked": "O bloqueo sobre «$1» xa está en vigor, polo que non se pode pospoñer.",
 	"ipb-deferred-multiblocks-disabled": "Os bloqueos adiados non se poden usar neste wiki porque os usuarios non poden ter máis dun bloqueo.",
+	"ipb-deferred-ip": "Os bloqueos adiados só se poden impoñer a contas de usuario, non a enderezos IP nin a rangos de enderezos IP.",
 	"ipb-needreblock": "$1 xa está bloqueado. Quere cambiar as configuracións?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Outro bloqueo|Outros bloqueos}}",
 	"unblock-hideuser": "Non podes desbloquear o usuario porque o seu nome foi agochado.",

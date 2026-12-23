@@ -2620,6 +2620,7 @@
 	"ipb_already_blocked": "„$1“ ist bereits gesperrt",
 	"ipb-deferred-already-blocked": "Die Sperre für „$1“ ist bereits in Kraft und kann daher nicht verzögert werden.",
 	"ipb-deferred-multiblocks-disabled": "Auf diesem Wiki können keine verzögerten Sperren verwendet werden, da Benutzer nicht mehr als eine Sperre haben können.",
+	"ipb-deferred-ip": "Verzögerte Sperren können nur für Benutzerkonten, nicht aber für IP-Adressen oder IP-Bereiche eingerichtet werden.",
 	"ipb-needreblock": "„$1“ ist bereits gesperrt. {{#FORMAL:Möchtest du|Möchten Sie}} die Sperrparameter ändern?",
 	"ipb-otherblocks-header": "Andere {{PLURAL:$1|Sperre|Sperren}}",
 	"unblock-hideuser": "Dieser Benutzer kann nicht entsperrt werden, da sein Benutzername versteckt wurde.",
