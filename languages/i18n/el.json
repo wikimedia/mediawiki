@@ -1250,6 +1250,7 @@
 	"rcfilters-view-namespaces-tooltip": "Φιλτράρισμα αποτελεσμάτων κατά ονοματοχώρο",
 	"rcfilters-view-tags-tooltip": "Φιλτράρισμα αποτελεσμάτων με τη χρήστη ετικετών επεξεργασιών",
 	"rcfilters-view-return-to-default-tooltip": "Επιστροφή στο κύριο μενού φίλτρων",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Μάθετε περισσότερα για τους ονοματοχώρους σε αυτό το wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Μάθετε περισσότερα για τις επεξεργασίες με Ετικέτες",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Μάθετε περισσότερα για τις ετικέτες των λίστων παρακολούθησης",
 	"rcfilters-liveupdates-button": "Ζωντανή ανανέωση",
@@ -3927,6 +3928,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "προτείνεται να αλλαχθεί κατά τη σύνδεση",
 	"mycustomjsredirectprotected": "Δεν έχετε άδεια να επεξεργαστείτε αυτή τη σελίδα JavaScript επειδή είναι ανακατεύθυνση και δεν δείχνει προς τον χώρο χρήστη σας.",
 	"deflate-invaliddeflate": "Το παρεχόμενο περιεχόμενο δεν έχει συμπιεστεί σωστά",
+	"unprotected-js-css": "Για λόγους ασφαλείας, η φόρτωση JavaScript και CSS δεν είναι δυνατή από μη προστατευμένες σελίδες. Παρακαλούμε δημιουργήστε σελίδες JavaScript και CSS μόνο στον ονοματοχώρο MediaWiki: ή ως υποσελίδα Χρήστη.",
 	"userlogout-submit": "Αποσύνδεση",
 	"userlogout-continue": "Θέλετε να αποσυνδεθείτε;",
 	"userlogout-temp": "Εάν επεξεργάζεστε σε μια κοινόχρηστη συσκευή, όπως μια βιβλιοθήκη ή έναν σχολικό υπολογιστή, μπορείτε να τερματίσετε αυτήν την περίοδο λειτουργίας για να αποτρέψετε άλλα άτομα από τη χρήση αυτού του προσωρινού λογαριασμού.",
@@ -4020,5 +4022,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|ομάδα χρηστών|ομάδες χρηστών}}",
 	"languageselector-no-results": "Δεν βρέθηκαν αποτελέσματα.",
 	"languageselector-invalid-input": "«$1» δεν είναι έγκυρη γλώσσα.",
+	"special-disallowed-raw-action": "Για λόγους ασφαλείας, η ενέργεια \"raw\" δεν μπορεί να χρησιμοποιηθεί σε αυτήν την ειδική σελίδα.",
 	"import-upload-reauth-reupload": "Η ταυτότητά σας έχει επαληθευτεί. Επιλέξτε ξανά το αρχείο εισαγωγής και υποβάλετέ το ξανά."
 }

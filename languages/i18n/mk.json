@@ -1197,6 +1197,7 @@
 	"rcfilters-view-namespaces-tooltip": "Филтрирај исход по именски постор",
 	"rcfilters-view-tags-tooltip": "Филтрирај исход по уредувачки ознаки",
 	"rcfilters-view-return-to-default-tooltip": "Назад на главното филтерско мени",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Дознајте повеќе за именските простори на ова вики",
 	"rcfilters-view-tags-help-icon-tooltip": "Дознајте повеќе за Означените уредувања",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Дознајте повеќе за натписите на Набљудуваните",
 	"rcfilters-liveupdates-button": "Поднови во живо",
@@ -1595,7 +1596,7 @@
 	"unusedtemplateswlh": "други врски",
 	"randompage": "Случајна страница",
 	"randompage-nopages": "Нема страници во {{PLURAL:$2|следниот именски простор|следниве именски простори}}: $1.",
-	"randompage-disallowed-action": "Од безбедносни пречини „$1“ не може да се користи на страницата Специјална:Случајна.",
+	"randompage-disallowed-action": "Од безбедносни причини „$1“ не може да се користи на страницата Специјална:Случајна.",
 	"randomincategory": "Случајна страница во категоријата",
 	"randomincategory-invalidcategory": "„$1“ не претставува важечка категорија.",
 	"randomincategory-nopages": "Нема страници во [[:Category:$1]].",
@@ -3931,6 +3932,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "предложи измена при најава",
 	"mycustomjsredirectprotected": "Немате дозвола да ја уредувате оваа страница со JavaScript бидејќи претставува пренасочување и не води кон вашиот именски простор.",
 	"deflate-invaliddeflate": "Содржината не е соодветно прочистена",
+	"unprotected-js-css": "Од безбедносни причини, JavaScript и CSS не можат да се вчитуваат од незаштитени страници. Создавајте JavaScript- и CSS-страници само во именскиот простор МедијаВики: или како корисничка потстраница.",
 	"userlogout-submit": "Одјава",
 	"userlogout-continue": "Дали сакате да се одјавите?",
 	"userlogout-temp": "Ако уредувате од јавен уред како сметач во библиотека или училиште, можете да излезете од седницата за да спречите да ја користи некој друг.",
@@ -4024,5 +4026,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|корисничка група|кориснички групи}}",
 	"languageselector-no-results": "Не пронајдов ништо.",
 	"languageselector-invalid-input": "„$1“ не претставува важечки јазик.",
+	"special-disallowed-raw-action": "Од безбедносни причини, дејството „$1“ не може да се примена врз оваа службена страница.",
 	"import-upload-reauth-reupload": "Вашиот идентитет е потврден. Сега пак изберете ја податотеката за увоз и поднесете ја повторно."
 }

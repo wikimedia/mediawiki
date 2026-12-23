@@ -117,7 +117,8 @@
 			"WongKentir",
 			"Zulf",
 			"לערי ריינהארט",
-			"아라"
+			"아라",
+			"Exploraz"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|Kategori}}",
@@ -3061,6 +3062,9 @@
 	"confirmemail_invalid_format": "Kode konfirmasi tidak sah.\nPeriksa surel Anda, tautan konfirmasi mungkin dijegal oleh klien surel Anda.",
 	"confirmemail_needlogin": "Anda harus melakukan $1 untuk mengkonfirmasikan alamat surel Anda.",
 	"confirmemail_loggedin": "Alamat surel Anda telah dikonfirmasi.",
+	"confirmemail_alreadydone": "Alamat surel Anda sudah dikonfirmasi menggunakan pranala ini.",
+	"confirmemail_other": "Alamat surel untuk pengguna <strong>$1</strong> kini telah dikonfirmasi.",
+	"confirmemail_alreadydone_other": "Alamat surel untuk pengguna <strong>$1</strong> sudah dikonfirmasi menggunakan pranala ini.",
 	"confirmemail_invalidated": "Konfirmasi alamat surel dibatalkan",
 	"confirmemail_html_subject": "Konfirmasikan surel Anda",
 	"confirmemail_html_logo_alttext": "Logo {{SITENAME}}",

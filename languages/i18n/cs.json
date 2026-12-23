@@ -1238,6 +1238,7 @@
 	"rcfilters-view-namespaces-tooltip": "Filtrovat výsledky podle jmenného prostoru",
 	"rcfilters-view-tags-tooltip": "Filtrovat výsledky pomocí značek editací",
 	"rcfilters-view-return-to-default-tooltip": "Vrátit se do hlavního filtrovacího menu",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Více informací o jmenných prostorech na této wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Více informací o značkách editací",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Více informací o štítcích sledovaných stránek",
 	"rcfilters-liveupdates-button": "Živé aktualizace",
@@ -3936,6 +3937,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "navrhnout změnu při přihlášení",
 	"mycustomjsredirectprotected": "Nemáte oprávnění editovat tuto stránku s JavaScriptem, protože je to přesměrování mimo váš uživatelský prostor.",
 	"deflate-invaliddeflate": "Poskytnutý obsah nebyl správně zkomprimován",
+	"unprotected-js-css": "Z bezpečnostních důvodů nelze načítat JavaScript a CSS z nechráněných stran. Vyrábějte prosím stránky s JavaScriptem a CSS jen ve jmenném prostoru MediaWiki: nebo jako uživatelskou podstránku.",
 	"userlogout-submit": "Odhlásit se",
 	"userlogout-continue": "Chcete se odhlásit?",
 	"userlogout-temp": "Pokud upravujete na sdíleném zařízení, jako je knihovna nebo školní počítač, můžete tuto relaci ukončit, abyste zabránili ostatním lidem v používání tohoto dočasného účtu.",
@@ -4029,5 +4031,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|uživatelské skupiny|uživatelské skupiny|uživatelských skupin}}",
 	"languageselector-no-results": "Nenalezeny žádné výsledky.",
 	"languageselector-invalid-input": "„$1“ není platný jazyk.",
+	"special-disallowed-raw-action": "Z bezpečnostních důvodů nelze na tuto speciální stránku použít akci „raw“.",
 	"import-upload-reauth-reupload": "Vaše identita byla ověřena. Znovu prosím vyberte svůj importní soubor a odešlete jej znovu."
 }

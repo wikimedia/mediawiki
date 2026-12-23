@@ -1203,6 +1203,7 @@
 	"rcfilters-view-namespaces-tooltip": "Tapis hasil mengikut ruang nama",
 	"rcfilters-view-tags-tooltip": "Tapis hasil menggunakan teg suntingan",
 	"rcfilters-view-return-to-default-tooltip": "Kembali ke menu penapis utama",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Ketahui lebih lanjut tentang ruang nama di wiki ini",
 	"rcfilters-view-tags-help-icon-tooltip": "Ketahui lebih lanjut tetang suntingan yang Diteg",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Ketahui lebih lanjut mengenai senarai pantau",
 	"rcfilters-liveupdates-button": "Perubahan langsung",
@@ -3895,6 +3896,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "cadang perubahan di log masuk",
 	"mycustomjsredirectprotected": "Anda tidak mempunyai kebenaran untuk menyunting laman JavaScript ini kerana ia merupakan lencongan dan ia tidak melencong ke ruang nama pengguna anda.",
 	"deflate-invaliddeflate": "Kandungan yang disediakan tidak dikempiskan dengan betul",
+	"unprotected-js-css": "Atas sebab keselamatan, JavaScript dan CSS tidak boleh dimuatkan dari laman yang tidak dilindungi. Sila hanya cipta laman JavaScript dan CSS dalam ruang nama MediaWiki: atau sebagai sublaman Pengguna.",
 	"userlogout-submit": "Log keluar",
 	"userlogout-continue": "Adakah anda mahu log keluar?",
 	"userlogout-temp": "Jika anda menyunting pada peranti kongsi seperti perpustakaan atau komputer sekolah, anda boleh keluar sesi ini untuk menghalang orang lain daripada menggunakan akaun sementara ini.",
@@ -3988,5 +3990,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|kumpulan pengguna}}",
 	"languageselector-no-results": "Tiada hasil ditemui.",
 	"languageselector-invalid-input": "\"$1\" bukannya bahasa yang sah.",
+	"special-disallowed-raw-action": "Atas sebab keselamatan, tindakan \"mentah\" tidak boleh digunakan pada laman khas ini.",
 	"import-upload-reauth-reupload": "Identiti anda telah disahkan. Sila pilih fail import anda sekali lagi dan serahkan semula."
 }

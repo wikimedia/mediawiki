@@ -1249,6 +1249,7 @@
 	"rcfilters-view-namespaces-tooltip": "Filtrer resultater efter navnerum",
 	"rcfilters-view-tags-tooltip": "Filtrer resultater ved hjælp af redigeringstags",
 	"rcfilters-view-return-to-default-tooltip": "Vend tilbage til hovedfiltermenuen",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Lær mere om navnerummene på denne wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Lær mere om mærkede redigeringer",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Få mere at vide om etiketter til overvågningslister",
 	"rcfilters-liveupdates-button": "Live-opdateringer",
@@ -3919,6 +3920,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "foreslå ændring ved login",
 	"mycustomjsredirectprotected": "Du har ikke tilladelse til at redigere denne JavaScript-side, fordi den er en omdirigering, og den peger ikke ind i dit brugerområde.",
 	"deflate-invaliddeflate": "Det givne indhold er ikke rigtigt komprimeret",
+	"unprotected-js-css": "Af sikkerhedsmæssige årsager kan JavaScript og CSS ikke indlæses fra ubeskyttede sider. Opret venligst kun JavaScript- og CSS-sider i MediaWiki: navneområdet eller som en brugerunderside.",
 	"userlogout-submit": "Log af",
 	"userlogout-continue": "Ønsker du at logge af?",
 	"userlogout-temp": "Hvis du redigerer på en delt enhed, f.eks. et bibliotek eller en skolecomputer, kan du afslutte denne session for at forhindre andre i at bruge denne midlertidige konto.",
@@ -4012,5 +4014,6 @@
 	"diff-usergroups": "{{PLURAL:$1|Én brugergruppe|$1 brugergrupper}}",
 	"languageselector-no-results": "Ingen resultater fundet.",
 	"languageselector-invalid-input": "\"$1\" er ikke et gyldigt sprog.",
+	"special-disallowed-raw-action": "Af sikkerhedsmæssige årsager kan handlingen \"raw\" ikke bruges på denne særlige side.",
 	"import-upload-reauth-reupload": "Din identitet er blevet bekræftet. Vælg din importfil igen, og send den igen."
 }

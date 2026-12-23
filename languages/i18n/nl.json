@@ -1284,6 +1284,7 @@
 	"rcfilters-view-namespaces-tooltip": "Resultaten filteren op naamruimte",
 	"rcfilters-view-tags-tooltip": "Resultaten filteren op bewerkingslabels",
 	"rcfilters-view-return-to-default-tooltip": "Terug naar het filterhoofdmenu",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Lees meer over de naamruimten op deze wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Meer informatie over gelabelde bewerkingen",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Meer lezen over Volglijstlabels.",
 	"rcfilters-liveupdates-button": "Live-updates",
@@ -3976,6 +3977,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "raad wijzigen aan bij het aanmelden",
 	"mycustomjsredirectprotected": "U hebt geen rechten om deze JavaScriptpagina te bewerken omdat het een doorverwijzing is en deze niet verwijst naar een pagina in uw gebruikersruimte.",
 	"deflate-invaliddeflate": "De opgegeven inhoud is onjuist gecomprimeerd",
+	"unprotected-js-css": "Om veiligheidsredenen kan er geen JavaScript of CSS geladen worden van onbeveiligde pagina’s. Maak JavaScript- en CSS-pagina’s alleen aan in de naamruimte MediaWiki: of als subpagina van een gebruikerspagina.",
 	"userlogout-submit": "Afmelden",
 	"userlogout-continue": "Wilt u zich afmelden?",
 	"userlogout-temp": "Als u vanuit een gedeeld apparaat bewerkingen aanbrengt, zoals een bibliotheek- of schoolcomputer, kunt u deze sessie verlaten om te voorkomen dat andere mensen dit tijdelijke account gebruiken.",
@@ -4069,5 +4071,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|gebruikersgroep|gebruikersgroepen}}",
 	"languageselector-no-results": "Geen resultaten gevonden.",
 	"languageselector-invalid-input": "“$1” is geen juiste taal.",
+	"special-disallowed-raw-action": "Om veiligheidsredenen kan de handeling “raw” niet worden verricht op deze speciale pagina.",
 	"import-upload-reauth-reupload": "Uw identiteit is gecontroleerd. Selecteer uw importbestand opnieuw en dien het nogmaals in."
 }

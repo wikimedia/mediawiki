@@ -389,7 +389,7 @@
 	"apihelp-paraminfo-example-2": "أظهر المعلومات لجميع الوحدات الفرعية ل<kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "يوزع المحتوى ويرجع مخرجات المحلل.",
 	"apihelp-parse-extended-description": "راجع مختلف وحدات prop لـ<kbd>[[Special:ApiHelp/query|action=query]]</kbd> للحصول على معلومات من الإصدار الحالي للصفحة.\n\nهناك عدة طرق لتحديد النص المراد تحليله: \n# حدد صفحة أو مراجعة، باستخدام <var>$1page</var> أو <var>$1pageid</var> أو <var>$1oldid</var>.\n# حدد المحتوى بشكل صريح، باستخدام <var>$1text</var> و<var>$1title</var> و<var>$1revid</var> و<var>$1contentmodel</var>.\n# تحديد ملخص للتحليل فقط، يجب إعطاء قيمة فارغة لـ<var>$1prop</var>.",
-	"apihelp-parse-param-title": "عنوان الصفحة التي ينتمي النص إليها.إذا تم حذفها، <var>$1contentmodel</var> يجب أن تكون محددة، و[[API]] سيتم استخدامه كعنوان.",
+	"apihelp-parse-param-title": "عنوان الصفحة التي ينتمي إليها النص. في حال عدم تحديده، يجب تحديد <var>$1 contentmodel</var> ، وسيتم استخدام <kbd>API</kbd> كعنوان.",
 	"apihelp-parse-param-text": "نص للتحليل. استخدم <var>$1title</var> أو <var>$1contentmodel</var> للتحكم في نموذج المحتوى.",
 	"apihelp-parse-param-revid": "معرف المراجعة، لـ<code><nowiki>{{REVISIONID}}</nowiki></code> ومتغيرات مشابهة.",
 	"apihelp-parse-param-summary": "ملخص للتحليل.",

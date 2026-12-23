@@ -1409,6 +1409,7 @@
 	"rcfilters-view-namespaces-tooltip": "Résultats du filtrage par espace de noms",
 	"rcfilters-view-tags-tooltip": "Résultats du filtrage par balise de modification",
 	"rcfilters-view-return-to-default-tooltip": "Retour au menu principal du filtre",
+	"rcfilters-view-namespaces-help-icon-tooltip": "En savoir plus sur les espaces de noms de ce wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "En savoir plus sur les modifications balisées",
 	"rcfilters-view-wllabels-help-icon-tooltip": "En savoir plus sur les étiquettes de la liste de suivi",
 	"rcfilters-liveupdates-button": "Mises à jour en direct",
@@ -1701,6 +1702,8 @@
 	"http-curl-error": "Erreur lors de la récupération de l’URL : $1",
 	"http-bad-status": "Un problème est survenu lors de la requête HTTP : $1 $2",
 	"http-internal-error": "Erreur interne HTTP.",
+	"http-redirect-rejected": "La cible de redirection HTTP a été rejetée : $1",
+	"http-too-many-redirects": "L’URL contient trop de redirections.",
 	"upload-curl-error6": "URL injoignable",
 	"upload-curl-error6-text": "L’URL fournie ne peut pas être atteinte.\nVeuillez vérifier que l’URL est correcte et que le site est en ligne.",
 	"upload-curl-error28": "Dépassement du délai d’attente lors du téléversement",
@@ -4249,5 +4252,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|groupe d'utilisateurs|groupes d'utilisateurs}}",
 	"languageselector-no-results": "Aucun résultat trouvé.",
 	"languageselector-invalid-input": "« $1 » n’est pas une langue valide.",
+	"special-disallowed-raw-action": "Pour des raisons de sécurité, l'action « raw » ne peut pas être utilisée sur cette page spéciale.",
 	"import-upload-reauth-reupload": "Votre identité à été vérifiée. Veuillez sélectionner à nouveau votre fichier à importer et le soumettre une nouvelle fois."
 }

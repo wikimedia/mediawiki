@@ -87,7 +87,8 @@
 			"לערי ריינהארט",
 			"沈澄心",
 			"아라",
-			"HungKhanh0106"
+			"HungKhanh0106",
+			"Dt100812"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|Thể loại}}",
@@ -1253,6 +1254,7 @@
 	"rcfilters-view-namespaces-tooltip": "Lọc kết quả theo không gian tên",
 	"rcfilters-view-tags-tooltip": "Lọc kết quả theo thẻ đánh dấu",
 	"rcfilters-view-return-to-default-tooltip": "Quay lại bảng chọn bộ lọc chính",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Tìm hiểu thêm về các không gian tên trên wiki này.",
 	"rcfilters-view-tags-help-icon-tooltip": "Tìm hiểu thêm về các sửa đổi bị đánh dấu",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Tìm hiểu thêm về nhãn danh sách theo dõi",
 	"rcfilters-liveupdates-button": "Cập nhật trực tiếp",

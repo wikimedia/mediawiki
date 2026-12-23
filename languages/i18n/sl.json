@@ -1188,6 +1188,7 @@
 	"rcfilters-view-namespaces-tooltip": "Filtriraj zadetke po imenskem prostoru",
 	"rcfilters-view-tags-tooltip": "Filtriraj zadetke z uporabo oznak urejanj",
 	"rcfilters-view-return-to-default-tooltip": "Vrnitev na glavni meni filtriranja",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Izvedite več o imenskih prostorih v tem vikiju",
 	"rcfilters-view-tags-help-icon-tooltip": "Več o označenih urejanjih",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Izvedite več o oznakah nadzornega seznama",
 	"rcfilters-liveupdates-button": "Sprotne posodobitve",
@@ -2973,6 +2974,9 @@
 	"confirmemail_invalid_format": "Neveljavna potrditvena koda.\nPreverite svoje e-poštno sporočilo – potrditveno povezavo je morda odrezal vaš odjemalec e-pošte.",
 	"confirmemail_needlogin": "Za potrditev svojega e-poštnega naslova se morate $1.",
 	"confirmemail_loggedin": "Svoj elektronski naslov ste uspešno potrdili.",
+	"confirmemail_alreadydone": "Vaš e-poštni naslov je bil že potrjen s to povezavo.",
+	"confirmemail_other": "E-poštni naslov za uporabnika <strong>$1</strong> je zdaj potrjen.",
+	"confirmemail_alreadydone_other": "E-pošti naslov za uporabnika <strong>$1</strong> je bil že potrjen s to povezavo.",
 	"confirmemail_invalidated": "Potrditev e-poštnega naslova preklicana",
 	"confirmemail_html_subject": "Potrditev e-poštnega naslova",
 	"confirmemail_html_logo_alttext": "logotip projekta {{SITENAME}}",
@@ -3938,6 +3942,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "predlog za zamenjavo ob prijavi",
 	"mycustomjsredirectprotected": "Za urejanje te strani z JavaScriptom nimate dovoljenja, ker je preusmeritev in ne kaže v vaš uporabniški prostor.",
 	"deflate-invaliddeflate": "Dana vsebina ni pravilno stisnjena",
+	"unprotected-js-css": "Iz varnostnih razlogov JavaScripta in CSS ni možno naložiti z nezaščitenih strani. Prosimo, da JavaScript ustvarite samo v imenskem prostoru MediaWiki ali kot uporabniško podstran.",
 	"userlogout-submit": "Odjava",
 	"userlogout-continue": "Se želite odjaviti?",
 	"userlogout-temp": "Če urejate na napravi v skupni rabi, kot je knjižnični ali šolski računalnik, lahko to sejo zaprete, da preprečite drugim osebam uporabo tega začasnega računa.",
@@ -4031,5 +4036,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|uporabniška skupina|uporabniške skupine}}",
 	"languageselector-no-results": "Ni najdenih zadetkov.",
 	"languageselector-invalid-input": "»$1« ni veljaven jezik.",
+	"special-disallowed-raw-action": "Iz varnostnih razlogov dejanja »raw« na tej posebni strani ni mogoče uporabiti.",
 	"import-upload-reauth-reupload": "Vaša identita je bila potrjena. Ponovno izberite datoteko za uvoz in jo ponovno pošljite."
 }

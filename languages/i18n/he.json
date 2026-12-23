@@ -1955,7 +1955,7 @@
 	"watchstar-popup-already-watched": "הדף \"$1\" ודף השיחה שלו נמצאים ב[[Special:Watchlist|רשימת המעקב שלך]].",
 	"watchstar-popup-expiry-help": "אפשר לשנות את ערך ברירת המחדל של זמן התפוגה ב[[$1|העדפות רשימת המעקב שלך]].",
 	"watchstar-popup-labels": "תוויות רשימת מעקב:",
-	"watchstar-popup-labels-help": "יצירה של תוויות חדשה עם [[$1|מנהל התוויות]].",
+	"watchstar-popup-labels-help": "יצירה של תווית חדשה עם [[$1|מנהל התוויות]].",
 	"watchstar-popup-labels-add": "הוספת תווית…",
 	"watchstar-popup-labels-none": "אין עדיין תוויות",
 	"watchstar-popup-labels-no-results": "לא נמצאו תוויות",

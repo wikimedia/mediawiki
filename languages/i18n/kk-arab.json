@@ -8,14 +8,15 @@
 			"OverflowCat",
 			"Vlad5250",
 			"아라",
-			"Nintendofan885"
+			"Nintendofan885",
+			"Wikuiser"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|سانات|ساناتتار}}",
 	"category_header": "«$1» ساناتىنداعى بەتتەر",
 	"subcategories": "ساناتشالار",
 	"category-media-header": "«$1» ساناتىنداعى تاسپالار",
-	"category-empty": "''بۇل ساناتتا اعىمدا ەش بەت نە تاسپا جوق.''",
+	"category-empty": "<em>بۇل ساناتتا اعىمدا ەش بەت نە تاسپا جوق.</em>",
 	"hidden-categories": "{{PLURAL:$1|جاسىرىن سانات|جاسىرىن ساناتتار}}",
 	"hidden-category-category": "جاسىرىن ساناتتار",
 	"category-subcat-count": "{{PLURAL:$2|بۇل ساناتتا تەك كەلەسى ساناتشا بار.|بۇل ساناتتا كەلەسى $1 ساناتشا بار (نە بارلىعى $2).}}",

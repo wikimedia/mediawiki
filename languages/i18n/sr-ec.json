@@ -497,7 +497,7 @@
 	"resetpass-validity-soft": "Лозинка није важећа: $1\n\nИзаберите нову одмах или кликните на „{{int:authprovider-resetpass-skip-label}}” да је промените касније.",
 	"passwordreset": "Ресетовање лозинке",
 	"passwordreset-text-one": "Попуните овај образац да бисте примили привремену лозинку путем имејла.",
-	"passwordreset-text-many": "{{PLURAL:$1|Испуните једно од поља да бисте примили привремену лозинку путем имејла.}}",
+	"passwordreset-text-many": "{{PLURAL:$1|Испуните једно од поља да бисте добили привремену лозинку путем имејла.}}",
 	"passwordreset-disabled": "Ресетовање лозинке је онемогућено на овом пројекту.",
 	"passwordreset-emaildisabled": "Функције имејла су онемогућене на овом пројекту.",
 	"passwordreset-username": "Корисничко име:",

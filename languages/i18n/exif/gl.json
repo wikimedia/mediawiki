@@ -419,5 +419,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Gravación en directo dun evento virtual baseado en IA xerativa e/ou elementos capturados",
 	"exif-digitalsourcetype-composite": "Mestura ou composición de varios elementos, calquera dos cales pode ou non ser IA xerativa",
 	"exif-digitalsourcetype-compositecapture": "Mestura ou composición de varios elementos que son capturas da vida real",
-	"exif-digitalsourcetype-compositesynthetic": "Mestura ou composición de varios elementos, polo menos un dos cales é IA xerativa"
+	"exif-digitalsourcetype-compositesynthetic": "Mestura ou composición de varios elementos, polo menos un dos cales é IA xerativa",
+	"exif-capturesoftware": "Software empregado para capturar o panorama"
 }

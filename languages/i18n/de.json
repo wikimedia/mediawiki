@@ -1301,6 +1301,7 @@
 	"rcfilters-view-namespaces-tooltip": "Ergebnisse nach Namensraum filtern",
 	"rcfilters-view-tags-tooltip": "Ergebnisse filtern, die Bearbeitungsmarkierungen verwenden",
 	"rcfilters-view-return-to-default-tooltip": "Zurück zum Hauptfiltermenü",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Erfahr mehr über die Namensräume in diesem Wiki.",
 	"rcfilters-view-tags-help-icon-tooltip": "Mehr über Bearbeitungen mit Markierungen erfahren",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Erfahren Sie mehr über die Beobachtungs-Labels",
 	"rcfilters-liveupdates-button": "Live-Aktualisierungen",
@@ -4000,6 +4001,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Änderung bei der Anmeldung vorschlagen",
 	"mycustomjsredirectprotected": "Du hast keine Berechtigung, diese JavaScript-Seite zu bearbeiten, da sie eine Weiterleitung, die nicht in deinen Benutzernamensraum zeigt, enthält.",
 	"deflate-invaliddeflate": "Der angegebene Inhalt ist nicht ordnungsgemäß komprimiert",
+	"unprotected-js-css": "Aus Sicherheitsgründen kann JavaScript und CSS nicht von ungeschützten Seiten geladen werden. {{#FORMAL:Erstelle|Erstellen Sie}} die JavaScript- oder CSS-Seite bitte ausschließlich im MediaWiki-Namensraum oder als Benutzerunterseite.",
 	"userlogout-submit": "Abmelden",
 	"userlogout-continue": "{{#FORMAL:Möchtest du dich|Möchten Sie sich}} abmelden?",
 	"userlogout-temp": "Wenn du auf einem gemeinsam genutzten Gerät wie einem Bibliotheks- oder Schulcomputer arbeitest, könntest du diese Sitzung beenden, um zu verhindern, dass andere Personen dieses temporäre Konto verwenden.",
@@ -4093,5 +4095,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|Benutzergruppe|Benutzergruppen}}",
 	"languageselector-no-results": "Keine Ergebnisse gefunden.",
 	"languageselector-invalid-input": "„$1“ ist keine gültige Sprache.",
+	"special-disallowed-raw-action": "Aus Sicherheitsgründen kann die Aktion „raw“ auf dieser Spezialseite nicht verwendet werden.",
 	"import-upload-reauth-reupload": "{{#FORMAL:Deine|Ihre}} Identität wurde bestätigt. Bitte {{#FORMAL:wähle deine|wählen Sie Ihre}} Importdatei erneut aus und {{#FORMAL:sende|senden Sie}} sie erneut ab."
 }

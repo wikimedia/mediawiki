@@ -1324,6 +1324,7 @@
 	"rcfilters-view-namespaces-tooltip": "按命名空間篩選結果",
 	"rcfilters-view-tags-tooltip": "按編輯標籤過濾結果",
 	"rcfilters-view-return-to-default-tooltip": "返回主篩選選單",
+	"rcfilters-view-namespaces-help-icon-tooltip": "了解更多關於此wiki上命名空間的資訊",
 	"rcfilters-view-tags-help-icon-tooltip": "了解更多關於標記編輯的資訊",
 	"rcfilters-view-wllabels-help-icon-tooltip": "了解更多關於監視清單標籤",
 	"rcfilters-liveupdates-button": "動態更新",
@@ -4025,6 +4026,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "建議在登入時更改",
 	"mycustomjsredirectprotected": "您無權編輯此JavaScript頁面，因為它是重新導向，且不是重新導向到您的用戶空間。",
 	"deflate-invaliddeflate": "提供的內容未被正常的壓縮",
+	"unprotected-js-css": "基於安全因素，JavaScript及CSS不能從未保護的頁面來載入。請僅在 MediaWiki:命名空間或使用者子頁面中建立JavaScript及CSS頁面。",
 	"userlogout-submit": "登出",
 	"userlogout-continue": "您想要登出嗎？",
 	"userlogout-temp": "若您正在使用圖書館或學校電腦等多人共用的裝置進行編輯，您可以登出以防止其他人使用此臨時帳號。",
@@ -4118,5 +4120,6 @@
 	"diff-usergroups": "$1 個{{PLURAL:$1|使用者群組}}",
 	"languageselector-no-results": "查無結果。",
 	"languageselector-invalid-input": "「$1」不是有效的語言。",
+	"special-disallowed-raw-action": "出於安全原因，此特殊頁面不能使用操作「raw」。",
 	"import-upload-reauth-reupload": "已驗證您的身分。請再次選擇您的匯入檔案並重新提交。"
 }

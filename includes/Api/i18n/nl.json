@@ -388,7 +388,7 @@
 	"apihelp-paraminfo-example-2": "Informatie weergeven voor alle submodules van <kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "Ontleedt inhoud en retourneert parseruitvoer.",
 	"apihelp-parse-extended-description": "Zie de verschillende prop-modules van <kbd>[[Special:ApiHelp/query|action=query]]</kbd> om informatie op te halen uit de huidige versie van een pagina.\n\nEr zijn verschillende manieren om de te parsen tekst op te geven:\n# Geef een pagina of versie op met <var>$1page</var>, <var>$1pageid</var> of <var>$1oldid</var>.\n# Geef de inhoud expliciet op met <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> en <var>$1contentmodel</var>.\n# Geef alleen een samenvatting op om te parsen. <var>$1prop</var> moet een lege waarde krijgen.",
-	"apihelp-parse-param-title": "Titel van de pagina waartoe de tekst behoort. Indien weggelaten moet <var>$1contentmodel</var> worden opgegeven en wordt [[API]] als titel gebruikt.",
+	"apihelp-parse-param-title": "Titel van de pagina waartoe de tekst behoort. Indien weggelaten moet <var>$1contentmodel</var> worden opgegeven en wordt <kbd>API</kbd> als titel gebruikt.",
 	"apihelp-parse-param-text": "De te parsen tekst. Gebruik <var>$1title</var> of <var>$1contentmodel</var> om het inhoudsmodel te bepalen.",
 	"apihelp-parse-param-revid": "Versie-ID, voor <code><nowiki>{{REVISIONID}}</nowiki></code> en soortgelijke variabelen.",
 	"apihelp-parse-param-summary": "De te ontleden samenvatting.",

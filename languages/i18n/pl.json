@@ -1289,6 +1289,7 @@
 	"rcfilters-view-namespaces-tooltip": "Przefiltruj wyniki według przestrzeni nazw",
 	"rcfilters-view-tags-tooltip": "Przefiltruj wyniki według znaczników zmian",
 	"rcfilters-view-return-to-default-tooltip": "Wróć do głównego menu filtra",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Dowiedz się więcej o przestrzeniach nazw w tej wiki",
 	"rcfilters-view-tags-help-icon-tooltip": "Dowiedz się więcej o znacznikach zmian",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Dowiedz się więcej o etykietach listy obserwowanych",
 	"rcfilters-liveupdates-button": "Odświeżaj na bieżąco",
@@ -3240,7 +3241,7 @@
 	"version-credits-contributors": "Autorzy",
 	"version-credits-translators": "Tłumacze",
 	"version-credits-translators-link": "Tłumacze na translatewiki.net oraz pozostali",
-	"version-poweredby-credits": "Ta wiki korzysta z oprogramowania '''[https://www.mediawiki.org/ MediaWiki]''', copyright © 2001‐$1 $2.",
+	"version-poweredby-credits": "Ta wiki korzysta z oprogramowania '''[https://www.mediawiki.org/ MediaWiki]''', prawa autorskie © 2001–$1: $2.",
 	"version-poweredby-others": "inni",
 	"version-poweredby-translators": "tłumacze translatewiki.net",
 	"version-poweredby-various": "Liczni autorzy",
@@ -3996,6 +3997,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerowana zmiana po zalogowaniu",
 	"mycustomjsredirectprotected": "Nie masz uprawnień do edytowania tej strony JavaScript ponieważ jest ona przekierowaniem i nie wchodzi w skład twojej przestrzeni użytkownika.",
 	"deflate-invaliddeflate": "Dostarczona zawartość nie jest poprawnie skompresowana",
+	"unprotected-js-css": "Ze względów bezpieczeństwa kod JavaScriptu nie może zostać załadowany z niezabezpieczonych stron. Prosimy dodawać JavaScripta i CSS w przestrzeni nazw MediaWiki lub jako podstronę strony użytkownika.",
 	"userlogout-submit": "Wyloguj",
 	"userlogout-continue": "Chcesz się wylogować?",
 	"userlogout-temp": "Jeżeli edytujesz z urządzenia, do którego mają dostęp inni, takiego jak komputer w szkole lub bibliotece, możesz opuścić sesję, aby inni nie mogli korzystać z tego konta tymczasowego.",
@@ -4089,5 +4091,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|grupa|grupy|grup}} użytkowników",
 	"languageselector-no-results": "Brak wyników.",
 	"languageselector-invalid-input": "„$1” nie jest poprawnym językiem.",
+	"special-disallowed-raw-action": "Ze względów bezpieczeństwa akcja „raw” nie może zostać użyta na tej stronie specjalnej.",
 	"import-upload-reauth-reupload": "Twoja tożsamość została zweryfikowana. Wybierz ponownie plik do zaimportowania i prześlij go jeszcze raz."
 }

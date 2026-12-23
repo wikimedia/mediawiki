@@ -1234,6 +1234,7 @@
 	"rcfilters-view-namespaces-tooltip": "Találatok szűrése névtér szerint",
 	"rcfilters-view-tags-tooltip": "Találatok szűrése címkék használatával",
 	"rcfilters-view-return-to-default-tooltip": "Vissza a főszűrőmenübe.",
+	"rcfilters-view-namespaces-help-icon-tooltip": "További információk az ezen a wikin található névterekről",
 	"rcfilters-view-tags-help-icon-tooltip": "Tudj meg többet a jelölt szerkesztésekről",
 	"rcfilters-view-wllabels-help-icon-tooltip": "További információ a figyelőlista-címkékről",
 	"rcfilters-liveupdates-button": "Élő frissítések",

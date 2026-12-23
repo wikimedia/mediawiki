@@ -10,7 +10,8 @@
 			"SunAfterRain",
 			"Winston Sung",
 			"優枰",
-			"星海"
+			"星海",
+			"臺灣象象"
 		]
 	},
 	"userrights": "用戶權限",
@@ -48,6 +49,7 @@
 	"right-editmyprivateinfo": "編輯自己的私隱資料（如：電子郵件位址及真實姓名）及申請重設密碼郵件",
 	"right-renameuser": "重新命名用戶",
 	"right-userrights": "編輯所有用戶的權限",
+	"right-userrights-limited": "在網站配置允許的情況下編輯用戶組",
 	"right-managechangetags": "建立並自資料庫（取消）啟用[[Special:Tags|標籤]]",
 	"right-deletechangetags": "從資料庫刪除[[Special:Tags|標籤]]",
 	"grant-highvolume": "大量操作（機械人）取用權",

@@ -1174,6 +1174,7 @@
 	"rcfilters-view-namespaces-tooltip": "Natiijooyinka ku shaandhee meel-magac",
 	"rcfilters-view-tags-tooltip": "Ku shaandhee natiijooyinka adigoo isticmaalaya calaamadaha tifaftirka",
 	"rcfilters-view-return-to-default-tooltip": "Ku noqo liiska shaandhooyinka ugu weyn",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Wax badan ka baro meelaha magacyada ee wiki-gan",
 	"rcfilters-view-tags-help-icon-tooltip": "Wax badan ka baro tifaftirada la calaamadeeyay",
 	"rcfilters-view-wllabels-help-icon-tooltip": "Wax badan ka baro calaamadaha liiska la socodka",
 	"rcfilters-liveupdates-button": "Hagaajin toos ah",
@@ -3860,6 +3861,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Soo jeedi in la beddelo marka la soo galo",
 	"mycustomjsredirectprotected": "Ma haysatid oggolaansho aad wax kaga beddesho boggan JavaScript-ka ah sababtoo ah waa u sii toosin oo kuma toosin bogaggaaga isticmaalaha.",
 	"deflate-invaliddeflate": "Waxyaabaha la bixiyay si sax ah looma furfurin",
+	"unprotected-js-css": "Sababo amni awgood, JavaScript iyo CSS lagama soo rari karo bogag aan la ilaalin. Fadlan ku abuur bogagga JavaScript iyo CSS oo keliya meel magac ee MediaWiki: ama bog-hoosaad isticmaale.",
 	"userlogout-submit": "Ka bax",
 	"userlogout-continue": "Ma doonaysaa inaad ka baxdo?",
 	"userlogout-temp": "Haddii aad wax ka beddelayso qalab la wada isticmaalo sida maktabad ama kombiyuutar dugsi, waxaad ka bixi kartaa kalfadhigan si aad uga hortagto dadka kale inay isticmaalaan akoonkan ku meelgaarka ah.",
@@ -3953,5 +3955,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|koox isticmaaleyaal|kooxo isticmaaleyaal}}",
 	"languageselector-no-results": "Natiijooyin lama helin.",
 	"languageselector-invalid-input": "\"$1\" ma aha luqad sax ah.",
+	"special-disallowed-raw-action": "Sababo amni awgood, ficilka \"raw\" laguma isticmaali karo boggan gaarka ah.",
 	"import-upload-reauth-reupload": "Aqoonsigaaga waa la xaqiijiyay. Fadlan mar kale dooro faylka soo dejinta oo dib u gudbi."
 }

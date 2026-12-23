@@ -83,7 +83,7 @@
 	"duration-days": "$1 ⵏ {{PLURAL:$1|ⵡⴰⵙⵙ|ⵡⵓⵙⵙⴰⵏ}}",
 	"duration-hours": "$1 {{PLURAL:$1|ⵜⵙⵔⴰⴳⵜ|ⵜⵙⵔⴰⴳⵉⵏ}}",
 	"duration-minutes": "$1 {{PLURAL:$1|ⵜⵓⵙⴷⵉⴷⵜ|ⵜⵓⵙⴷⵉⴷⵉⵏ}}",
-	"duration-seconds": "$1 {{PLURAL:$1|ⵜⵙⵉⵏⵜⵜⵙⵉⵏⵉⵏ}}",
+	"duration-seconds": "$1 {{PLURAL:$1|ⵜⵙⵉⵏⵜ|ⵜⵙⵉⵏⴰ}}",
 	"monday-at": "ⴰⵙⵉⵏⴰⵙ ⴳ $1",
 	"tuesday-at": "ⴰⴽⵕⴰⵙ ⴳ $1",
 	"wednesday-at": "ⴰⴽⵡⴰⵙ ⴳ $1",

@@ -1213,6 +1213,7 @@
 	"rcfilters-view-namespaces-tooltip": "Nəticələri adlar fəzasına görə filtrlə",
 	"rcfilters-view-tags-tooltip": "Nəticələri redaktə etiketləri əsasında filtrlə",
 	"rcfilters-view-return-to-default-tooltip": "Əsas filtr menyusuna qayıt",
+	"rcfilters-view-namespaces-help-icon-tooltip": "Bu vikidəki ad fəzaları haqqında daha çox məlumat əldə et",
 	"rcfilters-view-tags-help-icon-tooltip": "Etiketli redaktələr barədə ətraflı məlumat",
 	"rcfilters-view-wllabels-help-icon-tooltip": "İzləmə siyahısı etiketləri haqqında daha çox məlumat əldə edin",
 	"rcfilters-liveupdates-button": "Canlı yenilənmə",
@@ -1949,7 +1950,7 @@
 	"watchstar-popup-labels": "İzləmə siyahısı etiketləri",
 	"watchstar-popup-labels-help": "[[$1|Etiketləri idarə et]] bölməsində yeni etiket yarat.",
 	"watchstar-popup-labels-add": "Etiket əlavə et…",
-	"watchstar-popup-labels-none": "Hələ ki, etiket yoxdur",
+	"watchstar-popup-labels-none": "Hələ ki etiket yoxdur",
 	"watchstar-popup-labels-no-results": "Etiket tapılmadı",
 	"watch": "İzlə",
 	"watchthispage": "Bu səhifəni izlə",
@@ -3905,6 +3906,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "daxil olanda dəyişiklik təklif et",
 	"mycustomjsredirectprotected": "Sizin bu JavaScript səhifəsini redaktə etmək icazəniz yoxdur, çünki bu, yönləndirmədir və o, sizin istifadəçi fəzanıza yönləndirmir.",
 	"deflate-invaliddeflate": "Təqdim olunan məzmun düzgün deflasiya edilməyib",
+	"unprotected-js-css": "Təhlükəsizlik səbəbindən JavaScript və CSS mühafizəsi olmayan səhifələrdən yüklənə bilməz. JavaScript və CSS səhifələrini yalnız MediaViki: ad fəzasında və ya İstifadəçi alt səhifəsi kimi yaradın.",
 	"userlogout-submit": "Çıxış et",
 	"userlogout-continue": "Çıxmaq istədiyinizdən əminsiniz?",
 	"userlogout-temp": "Kitabxana və ya məktəb kompüteri kimi cihazlarda redaktə edirsinizsə, digər insanların bu müvəqqəti hesabdan istifadə etməsinin qarşısını almaq üçün bu sessiyadan çıxış edə bilərsiniz.",
@@ -3998,5 +4000,6 @@
 	"diff-usergroups": "$1 {{PLURAL:$1|istifadəçi qrupu}}",
 	"languageselector-no-results": "Heç bir nəticə tapılmadı.",
 	"languageselector-invalid-input": "\"$1\" etibarlı dil deyil.",
+	"special-disallowed-raw-action": "Təhlükəsizlik səbəbindən bu xüsusi səhifədə \"raw\" əməliyyatından istifadə etmək olmaz.",
 	"import-upload-reauth-reupload": "Şəxsiyyətiniz təsdiqləndi. Zəhmət olmasa, idxal faylınızı yenidən seçin və yenidən göndərin."
 }

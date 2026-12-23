@@ -392,6 +392,7 @@
 	"rest-param-desc-sitemap-include-namespace": "站点地图中包含的命名空间ID。若未指定，则使用站点默认的命名空间ID。",
 	"rest-responseheader-desc-cachecontrol": "指定浏览器的缓存行为，明确其刷新本地存储资源的频率。",
 	"rest-responseheader-desc-deprecation": "指定浏览器的缓存行为，明确其刷新本地存储资源的频率。",
+	"rest-responseheader-desc-contentdisposition": "表示内容是应在浏览器中直接显示，还是作为附件下载，并可指定文件名。",
 	"rest-responseheader-desc-contentlanguage": "通知客户端返回内容的受众所使用的自然语言。",
 	"rest-responseheader-desc-contenttype": "表明资源在内容编码前的初始媒体类型",
 	"rest-responseheader-desc-link": "提供在HTTP头中序列化一个或多个链接的方式。该方法允许服务器将客户端指向另一个资源，前述资源包含所请求资源的元数据。",

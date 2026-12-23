@@ -407,5 +407,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Duubitaan toos ah oo dhacdo muuqaal ah oo ku salaysan AI dhalin kara iyo/ama walxo la qabtay",
 	"exif-digitalsourcetype-composite": "Isku dar ama hal-abuur ka kooban dhowr walxood, kuwaas oo qaar ka mid ah laga yaabo ama aan laga yaabiin inay yihiin AI dhalin kara",
 	"exif-digitalsourcetype-compositecapture": "Isku dar ama hal-abuur ka kooban dhowr walxood oo dhammaantood ka yimid dunida dhabta ah",
-	"exif-digitalsourcetype-compositesynthetic": "Isku dar ama hal-abuur ka kooban dhowr walxood, ugu yaraan mid ka mid ah waa AI dhalin kara"
+	"exif-digitalsourcetype-compositesynthetic": "Isku dar ama hal-abuur ka kooban dhowr walxood, ugu yaraan mid ka mid ah waa AI dhalin kara",
+	"exif-capturesoftware": "Barnaamijka loo adeegsaday qaadista sawirka muuqaal ballaaran"
 }
