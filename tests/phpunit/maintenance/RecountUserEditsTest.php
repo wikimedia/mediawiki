@@ -49,4 +49,43 @@ class RecountUserEditsTest extends MaintenanceBaseTestCase {
 				[ (string)$nonEditor->getId(), '0' ],
 			] );
 	}
+
+	public function testExecute_onlyNull() {
+		$uninitialized = $this->getMutableTestUser()->getUser();
+		$initialized = $this->getMutableTestUser()->getUser();
+		$page = $this->getNonexistingTestPage();
+		$this->editPage( $page, 'A', '', NS_MAIN, $uninitialized );
+		$this->editPage( $page, 'B', '', NS_MAIN, $uninitialized );
+		$this->editPage( $page, 'C', '', NS_MAIN, $initialized );
+
+		$db = $this->getDb();
+		$db->newUpdateQueryBuilder()
+			->update( 'user' )
+			->set( [ 'user_editcount' => null ] )
+			->where( [ 'user_id' => $uninitialized->getId() ] )
+			->caller( __METHOD__ )
+			->execute();
+		// Wrong, but not NULL, so it should be left alone
+		$db->newUpdateQueryBuilder()
+			->update( 'user' )
+			->set( [ 'user_editcount' => 10 ] )
+			->where( [ 'user_id' => $initialized->getId() ] )
+			->caller( __METHOD__ )
+			->execute();
+
+		$this->maintenance->setBatchSize( 1 );
+		$this->maintenance->setOption( 'only-null', true );
+		$this->maintenance->execute();
+
+		$this->newSelectQueryBuilder()
+			->select( [ 'user_id', 'user_editcount' ] )
+			->from( 'user' )
+			->where( [ 'user_id' => [ $uninitialized->getId(), $initialized->getId() ] ] )
+			->orderBy( 'user_id' )
+			->caller( __METHOD__ )
+			->assertResultSet( [
+				[ (string)$uninitialized->getId(), '2' ],
+				[ (string)$initialized->getId(), '10' ],
+			] );
+	}
 }

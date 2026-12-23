@@ -21,6 +21,8 @@ class RecountUserEdits extends Maintenance {
 	public function __construct() {
 		parent::__construct();
 		$this->addDescription( 'Batch-recalculate user edit counts from the revision and archive tables' );
+		$this->addOption( 'only-null', 'Only set the edit count of users whose edit count is NULL, ' .
+			'i.e. has not been initialized yet' );
 		$this->setBatchSize( 100 );
 	}
 
@@ -28,6 +30,7 @@ class RecountUserEdits extends Maintenance {
 		$dbw = $this->getPrimaryDB();
 		$dbr = $this->getReplicaDB();
 		$batchSize = $this->getBatchSize();
+		$onlyNull = $this->hasOption( 'only-null' );
 		$lastUser = (int)$dbr->newSelectQueryBuilder()
 			->select( 'MAX(user_id)' )
 			->from( 'user' )
@@ -43,19 +46,25 @@ class RecountUserEdits extends Maintenance {
 		for ( $min = 0; $min <= $lastUser; $min += $batchSize ) {
 			$max = $min + $batchSize;
 
-			$result = $dbr->newSelectQueryBuilder()
-				->select( [ 'user_id', 'user_editcount' => $editCountSql ] )
+			$queryBuilder = $dbr->newSelectQueryBuilder()
+				->select( [ 'user_id', 'new_editcount' => $editCountSql ] )
 				->from( 'user' )
-				->where( $dbr->expr( 'user_id', '>', $min )->and( 'user_id', '<=', $max ) )
-				->caller( __METHOD__ )->fetchResultSet();
+				->where( $dbr->expr( 'user_id', '>', $min )->and( 'user_id', '<=', $max ) );
+			if ( $onlyNull ) {
+				$queryBuilder->andWhere( [ 'user_editcount' => null ] );
+			}
+			$result = $queryBuilder->caller( __METHOD__ )->fetchResultSet();
 
 			$this->beginTransactionRound( __METHOD__ );
 			foreach ( $result as $row ) {
-				$dbw->newUpdateQueryBuilder()
+				$updateBuilder = $dbw->newUpdateQueryBuilder()
 					->update( 'user' )
-					->set( [ 'user_editcount' => (int)$row->user_editcount ] )
-					->where( [ 'user_id' => (int)$row->user_id ] )
-					->caller( __METHOD__ )->execute();
+					->set( [ 'user_editcount' => (int)$row->new_editcount ] )
+					->where( [ 'user_id' => (int)$row->user_id ] );
+				if ( $onlyNull ) {
+					$updateBuilder->andWhere( [ 'user_editcount' => null ] );
+				}
+				$updateBuilder->caller( __METHOD__ )->execute();
 				++$migrated;
 			}
 			$this->commitTransactionRound( __METHOD__ );
