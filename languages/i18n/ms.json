@@ -2522,6 +2522,7 @@
 	"ipb_already_blocked": "\"$1\" sudah disekat",
 	"ipb-deferred-already-blocked": "Sekatan pada \"$1\" sudah berlaku, jadi ia tidak boleh ditangguhkan.",
 	"ipb-deferred-multiblocks-disabled": "Sekatan tertangguh tidak boleh digunakan di wiki ini, kerana pengguna tidak boleh dikenakan lebih daripada satu sekatan.",
+	"ipb-deferred-ip": "Sekatan tertangguh hanya boleh diletakkan pada akaun pengguna, bukan pada alamat IP atau julat IP.",
 	"ipb-needreblock": "$1 telah pun disekat Adakah anda mahu menukar tetapan sekatan pengguna ini?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Sekatan|Sekatan-sekatan}} lain",
 	"unblock-hideuser": "Anda tidak boleh menyahsekat pengguna ini kerana nama penggunanya telah disorok.",

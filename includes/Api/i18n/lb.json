@@ -250,6 +250,7 @@
 	"apihelp-query+pageswithprop-example-generator": "Zousätzlech Informatiounen iwwer déi 10 éischt Säite kréie mat <code>_&#95;NOTOC_&#95;</code>.",
 	"apihelp-query+protectedtitles-param-namespace": "Nëmmen Titelen aus dësen Nummraim opzielen.",
 	"apihelp-query+protectedtitles-paramvalue-prop-level": "Setzt de Protektiounsniveau derbäi.",
+	"apihelp-query+querypage-param-limit": "Zuel vun de Resultater fir zeréckzeginn.",
 	"apihelp-query+random-param-redirect": "Benotzt dofir <kbd>$1filterredir=Viruleedungen</kbd>.",
 	"apihelp-query+recentchanges-summary": "Rezent Ännerungen opzielen.",
 	"apihelp-query+recentchanges-param-user": "Nëmmen Ännerunge vun dësem Benotzer opzielen.",

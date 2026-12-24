@@ -2511,6 +2511,7 @@
 	"ipb_already_blocked": "»$1« je že blokiran.",
 	"ipb-deferred-already-blocked": "Blokiranje na »$1« je že v veljavi, zato ga ni mogoče odložiti.",
 	"ipb-deferred-multiblocks-disabled": "Odloženih blokiranj ni mogoče uporabiti v tem vikiju, ker uporabniki ne morejo imeti več kot enega blokiranja.",
+	"ipb-deferred-ip": "Odložena blokiranja je mogoče namestiti samo na uporabniške račune, ne pa na IP-naslove ali IP-razpone.",
 	"ipb-needreblock": "$1 je že blokiran.\nAli želite spremeniti nastavitve blokiranja?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Drugo blokiranje|Drugi blokiranji|Druga blokiranja}}",
 	"unblock-hideuser": "Tega uporabnika ne morete odblokirati, ker je njegovo uporabniško ime skrito.",

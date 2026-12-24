@@ -2738,6 +2738,7 @@
 	"ipb_already_blocked": "“$1”已被封禁。",
 	"ipb-deferred-already-blocked": "对“$1”的封禁已经生效，因此无法延迟。",
 	"ipb-deferred-multiblocks-disabled": "本wiki无法使用延迟封禁，因为用户最多只能拥有一个封禁。",
+	"ipb-deferred-ip": "延迟封禁仅适用于用户账号，不能用于IP地址或IP范围。",
 	"ipb-needreblock": "$1已被封禁。您是否想更改封禁设置？",
 	"ipb-otherblocks-header": "其他{{PLURAL:$1|封禁}}",
 	"unblock-hideuser": "您无法解封该用户，因为其用户名已被隐藏。",

@@ -2644,6 +2644,7 @@
 	"ipb_already_blocked": "已經封鎖 \"$1\"。",
 	"ipb-deferred-already-blocked": "對「$1」的封鎖已經生效，無法延遲。",
 	"ipb-deferred-multiblocks-disabled": "本wiki無法使用延遲封鎖，因為使用者最多只能擁有一項封鎖。",
+	"ipb-deferred-ip": "延遲封鎖只能用於使用者帳號，不能用於IP位址或IP範圍。",
 	"ipb-needreblock": "$1 已經被封鎖。您是否想變更設定？",
 	"ipb-otherblocks-header": "其他{{PLURAL:$1|封鎖}}",
 	"unblock-hideuser": "由於此使用者名稱已被設為隱藏，您無法解除封鎖這個使用者。",
