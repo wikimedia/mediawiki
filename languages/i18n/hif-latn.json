@@ -2331,7 +2331,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} confirmation mail ke nai bheje sakis hae.\nAap aapan email address me dekho ki koi invalid characters to nai hae.\n\nMailer returned: $1",
 	"confirmemail_invalid": "Confirmation code valid nai hae.\nIi code saait expire hoe gais hae.",
 	"confirmemail_needlogin": "Aap ke email confirm kare ke khatir $1 kare ke chaahi.",
-	"confirmemail_success": "Aap ke email address ke confirm kar dewa gais hae.\nAap [[Special:UserLogin|log in]] kar ke ii wiki ke majaa le saktaa hae.",
 	"confirmemail_loggedin": "Aap ke email address ke ap confirm kar dewa gais hae.",
 	"confirmemail_subject": "{{SITENAME}} email address ke confirmation",
 	"confirmemail_body": "Koi, hoe sake aap IP address $1 se, ek account \"$2\" with this email address on {{SITENAME}} ke register karis hae.\n\nIi confirm kare ke khatir ki asliyat me ii acount aap ke hae, {{SITENAME}} me email features ke activate karo, aur aapan browser me ii link ke kholo:\n\n$3\n\nAgar aapa ii account ke nai register karaa hae, ii link ke follow karo aur email address confirmation ke cancel karo:\n\n$5\n\nIi confirmation code $4 ke expire hoi.",

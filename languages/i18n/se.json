@@ -2935,7 +2935,6 @@
 	"confirmemail_invalid": "Dohkkemeahttumis duođaštankoda. Kodas soaitá nohkan doaibmanáigi.",
 	"confirmemail_invalid_format": "Dohkkemeahttumis duođaštankoda.Iskka iežat e-poastta; duođaštanliŋka sáhttá oaniduvvon e-poastaklieanttas.",
 	"confirmemail_needlogin": "Don fertet $1 duođaštit iežat e-poastačujuhusa.",
-	"confirmemail_success": "Du e-poastačujuhus lea dál duođaštuvvon.\nDal sáhtát [[Special:UserLogin|čálihit sisa]] ja geavahišgoahtit dan wiki.",
 	"confirmemail_loggedin": "Du e-poastačujuhus lea dál duođaštuvvon.",
 	"confirmemail_subject": "{{GRAMMAR:genitive|{{SITENAME}}}} e-poastačujuhusa duođašteapmi",
 	"confirmemail_body": "Muhtin IP-čujuhusas $1 (árvideames don) lea registreren geavaheaddjidovddaldaga \"$2\" dainna e-poastačujuhusain $1 siiddus {{SITENAME}}.\n\nRaba čuovvovaš liŋkka neahttalohkkis duođaštan dihte, ahte dovddaldat lea duođaidge du dovddaldat ja atnuiváldin dihte du dovddaldaga e-poastadoaimmat siiddus {{SITENAME}}:\n\n$3\n\nJus *it* leat don, gii lea registreren dan dovddaldaga, de raba čuovvovaš liŋkka gaskkalduhttin dihte du e-poastačujuhusa duođašteami: \n\n$5\n\nDat duođaštankoda nohká $4.",

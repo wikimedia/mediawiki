@@ -3102,7 +3102,6 @@
 	"confirmemail_invalid": "Cod de confirmare invalid. Acest cod poate fi expirat.",
 	"confirmemail_invalid_format": "Cod de confirmare nevalid.\nVerificați-vă e-mailul, este posibil ca linkul de confirmare să fi fost trunchiat de clientul dvs. de e-mail.",
 	"confirmemail_needlogin": "Trebuie să vă $1 pentru a vă confirma adresa de e-mail.",
-	"confirmemail_success": "Adresa de e-mail a fost confirmată. Acum vă puteți [[Special:UserLogin|autentifica]] și bucura de wiki.",
 	"confirmemail_loggedin": "Adresa de e-mail a fost confirmată.",
 	"confirmemail_subject": "Confirmarea adresei de e-mail la {{SITENAME}}",
 	"confirmemail_body": "Cineva, probabil dumneavoastră de la adresa IP $1, și-a înregistrat la {{SITENAME}} contul „$2” cu această adresă de e-mail.\n\nPentru a confirma că acest cont vă aparține într-adevăr și pentru a vă activa funcțiile de e-mail de la {{SITENAME}}, accesați pagina:\n\n$3\n\nDacă însă NU este contul dumneavoastră, accesați pagina:\n\n$5\n\nAcest cod de confirmare va expira la $4.",

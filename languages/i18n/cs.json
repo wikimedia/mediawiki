@@ -3108,8 +3108,10 @@
 	"confirmemail_invalid": "Neplatný potvrzovací kód. Možná již vypršela platnost kódu.",
 	"confirmemail_invalid_format": "Neplatný potvrzovací kód.\nZkontrolujte si e-mail, možná byl potvrzovací odkaz oříznut vaším e-mailovým klientem.",
 	"confirmemail_needlogin": "Pro potvrzení své e-mailové adresy se musíte $1.",
-	"confirmemail_success": "Vaše e-mailová adresa byla potvrzena. Nyní se můžete přihlásit a používat wiki.",
 	"confirmemail_loggedin": "Vaše e-mailová adresa byla potvrzena.",
+	"confirmemail_alreadydone": "Vaše e-mailová adresa byla pomocí tohoto odkazu již potvrzena.",
+	"confirmemail_other": "E-mailová adresa uživatele <strong>$1</strong> je tímto potvrzena.",
+	"confirmemail_alreadydone_other": "E-mailová adresa uživatele <strong>$1</strong> byla již pomocí tohoto odkazu potvrzena.",
 	"confirmemail_subject": "Potvrzení e-mailové adresy pro {{grammar:4sg|{{SITENAME}}}}",
 	"confirmemail_body": "Někdo (patrně vy, z IP adresy $1) si na {{grammar:6sg|{{SITENAME}}}}\nzaregistroval účet se jménem „$2“ a touto e-mailovou adresou.\n\nPokud si přejete aktivovat e-mailové funkce na {{grammar:6sg|{{SITENAME}}}},\ntak pro potvrzení, že tato adresa opravdu patří vám, přejděte svým internetovým\nprohlížečem na následující adresu:\n\n$3\n\nPokud jste si tento účet *neregistrovali*, klikněte na následující odkaz,\nčímž potvrzení zrušíte:\n\n$5\n\nPlatnost tohoto potvrzovacího kódu vyprší $4.",
 	"confirmemail_body_changed": "Někdo (patrně vy, z IP adresy $1) změnil e-mailovou adresu\nk účtu „$2“ na {{grammar:6sg|{{SITENAME}}}} na tuto adresu.\n\nPokud si přejete aktivovat e-mailové funkce na {{grammar:6sg|{{SITENAME}}}},\ntak pro potvrzení, že tato adresa opravdu patří vám, přejděte svým\ninternetovým prohlížečem na následující adresu:\n\n$3\n\nPokud jste si tento účet *neregistrovali*, klikněte na následující odkaz,\nčímž potvrzení zrušíte:\n\n$5\n\nPlatnost tohoto potvrzovacího kódu vyprší $4.",
@@ -3982,6 +3984,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "navrhnout změnu při přihlášení",
 	"mycustomjsredirectprotected": "Nemáte oprávnění editovat tuto stránku s JavaScriptem, protože je to přesměrování mimo váš uživatelský prostor.",
 	"deflate-invaliddeflate": "Poskytnutý obsah nebyl správně zkomprimován",
+	"unprotected-js-css": "Z bezpečnostních důvodů nelze načítat JavaScript a CSS z nechráněných stran. Vyrábějte prosím stránky s JavaScriptem a CSS jen ve jmenném prostoru MediaWiki: nebo jako uživatelskou podstránku.",
 	"userlogout-submit": "Odhlásit se",
 	"userlogout-continue": "Chcete se odhlásit?",
 	"userlogout-temp": "Pokud upravujete na sdíleném zařízení, jako je knihovna nebo školní počítač, můžete tuto relaci ukončit, abyste zabránili ostatním lidem v používání tohoto dočasného účtu.",
@@ -4081,5 +4084,6 @@
 	"benefit-3-description": "Nastavení, které vám umožní přizpůsobit si prožitek.",
 	"temp-user-unable-to-acquire": "Nebylo vám možné přidělit dočasný uživatelský účet. Zkuste to prosím znovu později.",
 	"table-of-contents-show-button-aria-label": "Zobrazit obsah",
-	"table-of-contents-hide-button-aria-label": "Skrýt obsah"
+	"table-of-contents-hide-button-aria-label": "Skrýt obsah",
+	"special-disallowed-raw-action": "Z bezpečnostních důvodů nelze na tuto speciální stránku použít akci „raw“."
 }

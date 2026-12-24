@@ -3084,8 +3084,10 @@
 	"confirmemail_invalid": "Səhv təsdiqləmə kodu. Kodun vaxtı keçmiş ola bilər.",
 	"confirmemail_invalid_format": "Etibarsız təsdiq kodu.\nE-poçtunuzu yoxlayın, təsdiq linki e-poçt proqramı tərəfindən silinmiş ola bilər.",
 	"confirmemail_needlogin": "E-poçt ünvanınızın təsdiqlənməsi üçün $1.",
-	"confirmemail_success": "E-poçt ünvanınız təsdiq edildi. Siz indi [[Special:UserLogin|giriş edərək]] vikidən həzz ala bilərsiz.",
 	"confirmemail_loggedin": "E-məktubunuz indi təsdiq edildi.",
+	"confirmemail_alreadydone": "E-poçt ünvanınız artıq bu link vasitəsilə təsdiqlənib.",
+	"confirmemail_other": "<strong>$1</strong> istifadəçisinin e-poçt ünvanı artıq təsdiqlənib.",
+	"confirmemail_alreadydone_other": "<strong>$1</strong> istifadəçisinin e-poçt ünvanı artıq bu link vasitəsilə təsdiqlənib.",
 	"confirmemail_subject": "{{SITENAME}} e-poçt təsdiq etmə",
 	"confirmemail_body": "Kimsə, ehtimal ki, siz özünüz, $1 IP adresindən \n{{SITENAME}} layihəsində bu e-poçt adresi ilə \"$2\" adlı istifadəçi hesabını qeydiyyatdan keçirib.\n\nBu hesabın həqiqətən sizə aid olduğunu təsdiq etmək və {{SITENAME}} saytındakı\ne-poçt əməliyyatlarını aktivləşdirmək üçün aşağıdakı linki brauzerinizdə açın:\n\n$3\n\nƏgər hesabı siz *açmamısınızsa*, e-poçt adresi təsdiqlənməsini ləğv etmək\nüçün aşağıdakı linkə daxil olun:\n\n$5\n\nBu təsdiq kodu $4 tarixinə qədər aktiv olacaqdır.",
 	"confirmemail_body_changed": "Kimsə, ehtimal ki, siz özünüz, $1 IP adresindən \n{{SITENAME}} layihəsindəki \"$2\" adlı istifadəçi hesabı üçün e-poçt adresini dəyişdirib.\n\nBu hesabın həqiqətən sizə aid olduğunu təsdiq etmək və {{SITENAME}} saytındakı\ne-poçt əməliyyatlarını yenidən aktivləşdirmək üçün aşağıdakı linki brauzerinizdə açın:\n\n$3\n\nƏgər hesab sizə aid *deyilsə*, e-poçt adresi təsdiqlənməsini ləğv etmək\nüçün aşağıdakı linkə daxil olun:\n\n$5\n\nBu təsdiq kodu $4 tarixinə qədər aktiv olacaqdır.",
@@ -3952,6 +3954,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "daxil olanda dəyişiklik təklif et",
 	"mycustomjsredirectprotected": "Sizin bu JavaScript səhifəsini redaktə etmək icazəniz yoxdur, çünki bu, yönləndirmədir və o, sizin istifadəçi fəzanıza yönləndirmir.",
 	"deflate-invaliddeflate": "Təqdim olunan məzmun düzgün deflasiya edilməyib",
+	"unprotected-js-css": "Təhlükəsizlik səbəbindən JavaScript və CSS mühafizəsi olmayan səhifələrdən yüklənə bilməz. JavaScript və CSS səhifələrini yalnız MediaViki: ad fəzasında və ya İstifadəçi alt səhifəsi kimi yaradın.",
 	"userlogout-submit": "Çıxış et",
 	"userlogout-continue": "Çıxmaq istədiyinizdən əminsiniz?",
 	"userlogout-temp": "Kitabxana və ya məktəb kompüteri kimi cihazlarda redaktə edirsinizsə, digər insanların bu müvəqqəti hesabdan istifadə etməsinin qarşısını almaq üçün bu sessiyadan çıxış edə bilərsiniz.",
@@ -4051,5 +4054,6 @@
 	"benefit-3-description": "Təcrübənizi fərdiləşdirməyə imkan verən nizamlamalar.",
 	"temp-user-unable-to-acquire": "Müvəqqəti istifadəçi adı əldə etmək mümkün deyil. Zəhmət olmasa, bir daha cəhd edin.",
 	"table-of-contents-show-button-aria-label": "Mündəricatı göstər",
-	"table-of-contents-hide-button-aria-label": "Mündəricatı gizlət"
+	"table-of-contents-hide-button-aria-label": "Mündəricatı gizlət",
+	"special-disallowed-raw-action": "Təhlükəsizlik səbəbindən bu xüsusi səhifədə \"raw\" əməliyyatından istifadə etmək olmaz."
 }

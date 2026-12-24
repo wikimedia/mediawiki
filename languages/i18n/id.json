@@ -117,7 +117,8 @@
 			"Ronnie",
 			"CalER08",
 			"Iripseudocorus",
-			"Rafka Aditia"
+			"Rafka Aditia",
+			"Exploraz"
 		]
 	},
 	"pagecategories": "{{PLURAL:$1|Kategori}}",
@@ -3162,8 +3163,10 @@
 	"confirmemail_invalid": "Kode konfirmasi salah. Kode tersebut mungkin sudah kedaluwarsa.",
 	"confirmemail_invalid_format": "Kode konfirmasi tidak sah.\nPeriksa surel Anda, tautan konfirmasi mungkin dijegal oleh klien surel Anda.",
 	"confirmemail_needlogin": "Anda harus melakukan $1 untuk mengkonfirmasikan alamat surel Anda.",
-	"confirmemail_success": "Alamat surel Anda telah dikonfirmasi.\nSekarang Anda dapat [[Special:UserLogin|masuk log]] dan mulai menggunakan wiki.",
 	"confirmemail_loggedin": "Alamat surel Anda telah dikonfirmasi.",
+	"confirmemail_alreadydone": "Alamat surel Anda sudah dikonfirmasi menggunakan pranala ini.",
+	"confirmemail_other": "Alamat surel untuk pengguna <strong>$1</strong> kini telah dikonfirmasi.",
+	"confirmemail_alreadydone_other": "Alamat surel untuk pengguna <strong>$1</strong> sudah dikonfirmasi menggunakan pranala ini.",
 	"confirmemail_subject": "Konfirmasi alamat surel {{SITENAME}}",
 	"confirmemail_body": "Seseorang, mungkin Anda, dari alamat IP $1, telah mendaftarkan akun \"$2\" dengan alamat surel ini di {{SITENAME}}.\n\nUntuk mengonfirmasikan bahwa akun ini benar dimiliki oleh Anda sekaligus menyalakan fitur surel di {{SITENAME}}, ikuti pranala berikut pada peramban web Anda:\n\n$3\n\nJika Anda merasa *tidak pernah* mendaftar, jangan ikuti pranala di atas.\nKlik pranala ini untuk membatalkan konfirmasi alamat surel:\n\n$5\n\nKode konfirmasi ini akan kedaluwarsa pada $4.",
 	"confirmemail_body_changed": "Seseorang, mungkin Anda, dari alamat IP $1,\ntelah mengubah surel dari akun \"$2\" pada alamat ini di {{SITENAME}}.\n\nUntuk mengonfirmasi bahwa akun ini adalah benar milik Anda sekaligus menyalakan\nkembali fitur surel pada {{SITENAME}}, ikuti pranala berikut pada peramban Anda:\n\n$3\n\nJika akun ini *bukan* milik Anda, ikuti pranala berikut\nuntuk membatalkan konfirmasi alamat surel:\n\n$5\n\nKode konfirmasi ini akan kedaluwarsa pada $4.",

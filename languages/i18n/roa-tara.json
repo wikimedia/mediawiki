@@ -2593,7 +2593,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} non ge pò mannà l'email toje de conferme.\nPe piacere condrolle l'indirizze email ce tène carattere invalide.\n\nDestinatarie returnate: $1",
 	"confirmemail_invalid": "Codece de conferme invalide.\nPò essere ca 'u codece ha scadute.",
 	"confirmemail_needlogin": "A confermà $1 l'indirizze email ca è mise.",
-	"confirmemail_success": "L'indirizze e-mail tue ha state confermate.\nTu, mò te puè [[Special:UserLogin|collegà]] e te puè devertì sus 'a Uicchipèdie.",
 	"confirmemail_loggedin": "L'indirizze e-mail tue ha state confermate.",
 	"confirmemail_subject": "Indirizze email de conferme pe {{SITENAME}}",
 	"confirmemail_body": "Quacchedune, pò essere tu, fa l'indirizze IP $1,\nha reggistrate 'nu cunde utende \"$2\" cu st'indirizze email sus a {{SITENAME}}.\n\nPe confermà ca stu cunde ète avveramende 'u tue e pe attivà 'a funzione email de {{SITENAME}}, iapre stu collegamende jndr'à 'u browser tue:\n\n$3\n\nCe tu *NON* g'è reggistrate 'u cunde utende, segue stu collegamende pe scangellà l'indirizze email de conferme:\n\n$5\n\nStu codece de conferme more 'u $4.",

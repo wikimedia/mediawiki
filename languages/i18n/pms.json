@@ -2847,7 +2847,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} a l'ha pa podù mandeje ël mëssagi ëd conferma.\nChe a controla l'adrëssa che a l'ha dane, mai che a-i fusso dij caràter nen vàlid.\n\nËl programa ëd pòsta a l'ha rëspondù: $1",
 	"confirmemail_invalid": "Còdes ëd conferma nen vàlid. A podrìa ëdcò mach esse scadù.",
 	"confirmemail_needlogin": "A venta $1 për confermé soa adrëssa ëd pòsta eletrònica.",
-	"confirmemail_success": "Soa adrëssa a l'é stàita confermà, adess a peul [[Special:UserLogin|rintré ant ël sistema]] e i-j auguroma da fessla bin ant la wiki!",
 	"confirmemail_loggedin": "Motobin mersì. Soa adrëssa ëd pòsta eletrònica adess a l'é confermà.",
 	"confirmemail_subject": "Conferma dl'adrëssa postal da 'nt la {{SITENAME}}",
 	"confirmemail_body": "Cheidun, a l'é belfé che a sia stàit pròpe chiel, da 'nt l'adrëssa IP $1,\na l'ha duvertà un cont utent «$2» ansima a {{SITENAME}}, lassand-ne st'adrëssa ëd pòsta eletrònica-sì.\n\nPër confermé che ës cont a l'é da bon sò e për ativé\nle possibilità gropà a la pòsta eletrònica ansima a {{SITENAME}}, che a deurba st'adrëssa-sì andrinta a sò programa ëd navigassion:\n\n$3\n\nSe a fussa *nen* stàit chiel a deurbe ël cont, anlora che a vada dapress a la liura sì-sota\npër scancelé la conferma ëd l'adrëssa ëd pòsta eletrònica:\n\n$5\n\nCost còdes ëd conferma a l'é bon fin-a al $4.",

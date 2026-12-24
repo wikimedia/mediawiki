@@ -2677,7 +2677,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} no eplöpon ad sedön fümedapenedi. Ba ädabinons malats no lonöföls in ladet leäktronik ola.\n\nPotanünöm egesedon: $1",
 	"confirmemail_invalid": "Fümedakot no lonöfon. Jiniko binon tu bäldik.",
 	"confirmemail_needlogin": "Nedol $1 ad fümedön ladeti leäktronik ola.",
-	"confirmemail_success": "Ladet leäktronik ola pefümedon. Nu kanol nunädön oli e juitön vüki at.",
 	"confirmemail_loggedin": "Ladeti leäktronik ola nu pefümedon.",
 	"confirmemail_subject": "Fümedam ladeta leäktronik pro: {{SITENAME}}",
 	"confirmemail_body": "Ek, bo ol, se ladet-IP: $1, ejafon kali: „$2‟ me ladeti leäktronik at lä {{SITENAME}}.\n\nAd fümedön, das kal at binon jenöfiko olik, ed ad dalön gebön\npoti leäktronik in {{SITENAME}}, sökolös yümi fovik me bevüresodatävöm olik:\n\n$3\n\nIf *no* binol utan, kel ejafon kali, sökolös yümi fovik ad sädunön fümedami leäktronik:\n\n$5\n\nFümedakot at operon lonöfi okik ün $4.",

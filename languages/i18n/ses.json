@@ -2086,7 +2086,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} mana hin ka war gundu hantum batagaa sanba.\nWar bataga aderesoo koroši harfu laala se.\n\nSanbakaw willandi: $1",
 	"confirmemail_invalid": "Tabatandiyan gundu hantum laala.\nA ga hima gundu hantumoo waatoo buu.",
 	"confirmemail_needlogin": "Dobu $1 ka war bataga aderesoo tabatandi.",
-	"confirmemail_success": "War bataga aderesoo n' ka tabatandi.\nSohõ war ga hin ka [[Special:UserLogin|huru]] ka maa wikiyoo kaanoo.",
 	"confirmemail_loggedin": "War bataga aderesoo n' ka tabatandi.",
 	"confirmemail_subject": "{{SITENAME}} bataga aderesu tabatandiyan",
 	"confirmemail_body": "Boro foo, sanda war, kaŋ ga hun IP aderesu $1 ga,\nn' ka kontu \"$2\" hantum nda bataga aderesoo woo {{SITENAME}} ga.\n\\",

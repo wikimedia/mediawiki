@@ -3059,7 +3059,6 @@
 	"confirmemail_invalid": "Kode konfirmasi iwang. Kode minab sampun kadaluwarsa",
 	"confirmemail_invalid_format": "Kode konfirmasi ten patut.\nTuréksa rerepél ragané, pranala konfirmasi minab kacadangin olih klien rerepél ragané.",
 	"confirmemail_needlogin": "Durus $1 antuk ngapastika alamat rerepél ragané",
-	"confirmemail_success": "Alamat rerepél ragané sampun kakonfirmasi.\nMangkin ragané prasida [[Special:UserLogin|manjing log]] miwah ngawitin nganggén wiki.",
 	"confirmemail_loggedin": "Alamat rerepél ragané sampun kakonfirmasi.",
 	"confirmemail_subject": "Konfirmasi alamat rerepél {{SITENAME}}",
 	"confirmemail_body": "Wenten jadma, minab ragané, saking alamat IP $1, sampun ngadaftarang akun \"$2\" antuk alamat rerepél puniki ring {{SITENAME}}.\n\nAntuk ngapidartayang pinaka akun puniki beneh kadruénang olih ragané jangkep nguripang pawigunaan rerepél ring {{SITENAME}}, sarengin pranala puniki ring peramban web ragané:\n\n$3\n\nPinaka ragané marasa *nénten naénin* ngadaftar, sampunang nyarengin pranala ring duur.\nKlik ring pranala puniki antuk ngawangdé konfirmasi alamat rerepél:\n\n$5\n\nKode konfirmasi puniki pacang kadaluwarsa ring $4.",

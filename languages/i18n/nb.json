@@ -3098,7 +3098,6 @@
 	"confirmemail_invalid": "Ugyldig bekreftelseskode. Koden kan ha utløpt.",
 	"confirmemail_invalid_format": "Ugyldig bekreftelseskode.\nSjekk e-posten din; bekreftelseslenka kan ha blitt forkortet av e-postklienten.",
 	"confirmemail_needlogin": "Du må $1 for å bekrefte e-postadressen din.",
-	"confirmemail_success": "E-postadressen din har blitt bekreftet. Du kan nå [[Special:UserLogin|logge inn]] og bruke wikien.",
 	"confirmemail_loggedin": "E-postadressen din er bekreftet.",
 	"confirmemail_subject": "Bekreftelsesmelding fra {{SITENAME}}",
 	"confirmemail_body": "Noen, antageligvis deg, har registrert kontoen «$2» på {{SITENAME}}, fra IP-adressen $1.\n\nFor å bekrefte at denne kontoen tilhører deg og for å aktivere e-posttjenester på {{SITENAME}}, åpne følgende lenke i nettleseren din:\n\n$3\n\nOm du *ikke* registrerte kontoen, følg denne lenken for å avbryte bekreftelse av e-postadresse:\n\n$5\n\nDenne bekreftelseskoden utgår $4.",

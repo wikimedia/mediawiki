@@ -3288,7 +3288,6 @@
 	"confirmemail_invalid": "Code de confirmation incorrect.\nCelui-ci a peut-être expiré.",
 	"confirmemail_invalid_format": "Code de confirmation non valide.\nVérifiez votre courriel, le lien de confirmation a peut-être été tronqué par votre client de messagerie.",
 	"confirmemail_needlogin": "Veuillez vous $1 pour confirmer votre adresse de courriel.",
-	"confirmemail_success": "Votre adresse de courriel a été confirmée.\nVous pouvez maintenant vous [[Special:UserLogin|{{MediaWiki:Loginreqlink/fr}}]] et profiter du wiki.",
 	"confirmemail_loggedin": "Votre adresse de courriel est maintenant confirmée.",
 	"confirmemail_subject": "Confirmation d’adresse de courriel pour {{SITENAME}}",
 	"confirmemail_body": "Quelqu’un, probablement vous, à partir de l’adresse IP $1,\na créé un compte « $2 » avec cette adresse de courriel sur le site {{SITENAME}}.\n\nPour confirmer que ce compte vous appartient vraiment et afin d’activer les fonctions\nde messagerie sur {{SITENAME}}, veuillez suivre ce lien dans votre navigateur :\n\n$3\n\nSi vous n’avez *pas* créé ce compte, suivez le lien ci-dessous\npour annuler la confirmation de votre adresse courriel :\n\n$5\n\nCe code de confirmation expirera le $4.",
@@ -4309,5 +4308,6 @@
 	"benefit-3-description": "Préférences qui vous permettent de personnaliser votre expérience.",
 	"temp-user-unable-to-acquire": "Impossible d'acquérir un nom d'utilisateur temporaire. S'il vous plaît, réessayez.",
 	"table-of-contents-show-button-aria-label": "Afficher le sommaire",
-	"table-of-contents-hide-button-aria-label": "Masquer la table des matières"
+	"table-of-contents-hide-button-aria-label": "Masquer la table des matières",
+	"special-disallowed-raw-action": "Pour des raisons de sécurité, l'action « raw » ne peut pas être utilisée sur cette page spéciale."
 }

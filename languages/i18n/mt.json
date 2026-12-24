@@ -2495,7 +2495,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} ma jistax jibgħat il-messaġġ ta' konferma. Jekk jogħġbok iċċekkja li l-indirizz elettroniku m'għandux karattri invalidi.\n\nMessaġġ tal-problema tal-ippostjar: $1",
 	"confirmemail_invalid": "Kodiċi ta' konfermazzjoni invalida.\nIl-kodiċi setgħat tkun skadiet.",
 	"confirmemail_needlogin": "Huwa neċessarju $1 biex tikkonferma l-indirizz propju tal-posta elettronika.",
-	"confirmemail_success": "L-indirizz tal-posta elettronika tiegħek ġie konfermat. Issa tista' [[Special:UserLogin|tidħol fil-kont tiegħek]] u tgawdi bis-sħiħ din il-wiki.",
 	"confirmemail_loggedin": "L-indirizz tal-posta elettronika tiegħek ġie ikkonfermat.",
 	"confirmemail_subject": "{{SITENAME}}: rikjesta tal-konferma tal-indirizz",
 	"confirmemail_body": "Xi ħadd, probabbilment int, mill-indirizz tal-IP $1,\nirreġistra l-kont \"$2\" b'dan l-indirizz tal-posta elettronika fuq {{SITENAME}}.\n\nBiex tikkonferma li dan il-kont huwa vera tiegħek u biex ikollok aċċess għall-faċilitajiet tal-posta elettronika ta' {{SITENAME}}, iftaħ din il-ħolqa fil-browżer tiegħek:\n\n$3\n\nJekk int *ma irreġistrajtx* il-kont, segwi l-ħolqa segwenti sabiex tħassar il-konferma tal-indirizz tal-posta elettronika:\n\n$5\n\nDin il-kodiċi tal-konferma se tiskadi fil-$4.",

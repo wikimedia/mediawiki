@@ -2665,7 +2665,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} no ia pote envia tua eposta de confirma.\nPer favore, esamina tua adirije de eposta per sinias nonvalida.\n\nEpostador ia dise: $1",
 	"confirmemail_invalid": "Codigo de confirma nonvalida.\nCisa la codigo es tro vea.",
 	"confirmemail_needlogin": "Per favore, $1 per confirma tua adirije de eposta.",
-	"confirmemail_success": "Tua adirije de eposta es confirmada.\nTu pote aora [[Special:UserLogin|autentici]] e usa la vici.",
 	"confirmemail_loggedin": "Tua adirije de eposta es aora confirmada.",
 	"confirmemail_subject": "Confirma de adirije de eposta per {{SITENAME}}",
 	"confirmemail_body": "Algun, probable tu, de adirije IP $1,\nia rejistra un conta \"$2\" con esta adirije de eposta en {{SITENAME}}.\n\nPer confirma ce esta conta parteni vera a tu e per ativi\nfunsionas epostal en {{SITENAME}}, abri esta lia en tua surfador:\n\n$3\n\nSi tu *no* ia rejistra la conta, segue esta lia\nper cansela la confirma de adirije de eposta:\n\n$5\n\nEsta codigo de confirma va desvalidi a $4.",

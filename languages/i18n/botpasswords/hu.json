@@ -6,7 +6,8 @@
 			"Csega",
 			"Dj",
 			"Máté",
-			"Tacsipacsi"
+			"Tacsipacsi",
+			"Urbalazs"
 		]
 	},
 	"botpasswords": "Botjelszavak",
@@ -20,7 +21,7 @@
 	"botpasswords-label-appid": "A bot neve:",
 	"botpasswords-label-create": "Létrehozás",
 	"botpasswords-label-update": "Frissítés",
-	"botpasswords-label-cancel": "Mégsem",
+	"botpasswords-label-cancel": "Mégse",
 	"botpasswords-label-delete": "Törlés",
 	"botpasswords-label-resetpassword": "Új jelszó kérése",
 	"botpasswords-label-grants": "Elérhető jogosultságok:",

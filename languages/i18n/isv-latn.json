@@ -3015,7 +3015,6 @@
 	"confirmemail_invalid": "Nepravilny kod za potvrdženje.\nMožno obdobje dějanja izteklo.",
 	"confirmemail_invalid_format": "Nepravilny kod za potvrdženje.\nPrověrite svoju e-poštu, ibo možno sodržany link byl obsěčeny vašim e-poštnym klientom.",
 	"confirmemail_needlogin": "Trěba $1 za potvrdženje vašego adresa e-pošty.",
-	"confirmemail_success": "Vaš adres e-pošty jest potvrdženy.\nTutčas vy možete [[Special:UserLogin|prijaviti se]] i upotrěbjati široky obseg viki!",
 	"confirmemail_loggedin": "Vaš adres e-pošty jest potvrdženy.",
 	"confirmemail_subject": "{{SITENAME}}: zapyt za potvrdženje adresa e-pošty",
 	"confirmemail_body": "Někto – pravdopodobno vy – registroval s IP-adresa $1 koristničsko konto «$2» na sajtu {{SITENAME}} s tutym adresom e-pošty.\n\nProsimo, otvorite slědujuči link v svojej prěgledaču, da byste potvrdili, že to zaisto jest vaše konto, i vključili e-poštne funkcije na sajtu {{SITENAME}}:\n\n$3\n\nAko vy *ne* registrovali to konto, nakliknite slědujuči link, da byste anulovali potvrdženje adresa e-pošty:\n\n$5\n\nObdobje povyšego koda izteče v dnju $6 č. $7.",

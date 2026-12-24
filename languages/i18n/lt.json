@@ -3021,7 +3021,6 @@
 	"confirmemail_invalid": "Neteisingas patvirtinimo kodas. Kodo galiojimas gali būti jau pasibaigęs.",
 	"confirmemail_invalid_format": "Neteisingas patvirtinimo kodas.\nPatikrinkite el. paštą, el. pašto programa galėjo sutrumpinti patvirtinimo nuorodą.",
 	"confirmemail_needlogin": "Jums reikia $1, kad patvirtintumėte savo el. pašto adresą.",
-	"confirmemail_success": "Jūsų el. pašto adresas patvirtintas. Dabar galite prisijungti ir mėgautis projektu.",
 	"confirmemail_loggedin": "Jūsų el. pašto adresas patvirtintas.",
 	"confirmemail_subject": "{{SITENAME}} el. pašto adreso patvirtinimas",
 	"confirmemail_body": "Kažkas, tikriausiai jūs iš IP adreso $1, užregistravo\npaskyrą „$2“, susietą su šiuo el. pašto adresu projekte {{SITENAME}}.\n\nKad patvirtintumėte, kad ši paskyra tikrai priklauso jums, ir aktyvuotumėte\nel. pašto paslaugas projekte {{SITENAME}}, atverkite šią nuorodą savo naršyklėje:\n\n$3\n\nJei paskyrą registravote *ne* jūs, spustelkite šią nuoroda,\nkad atšauktumėte el. pašto adreso patvirtinimą:\n\n$5\n\nPatvirtinimo kodas baigs galioti $4.",

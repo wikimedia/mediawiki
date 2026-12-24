@@ -2352,7 +2352,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} la’cus mapabahel ku numisu malucekay a tigami, kapikinsa tu imyiyo(email) puenengan izaw hakiya ku  la’cusay tatebanan nu nisulitan.\n\npabahelay pacubelis: $1",
 	"confirmemail_invalid": "la’cus malucekay-kodo.\nkya kodo hakay mangasiw tuway.",
 	"confirmemail_needlogin": "$1 pilucek tu misuay a imyiyo(email) puenengan nu misu.",
-	"confirmemail_success": "numisu a imyiyo(email) malucekay tu. kapah kisu ayza [[Special:UserLogin|patalabu]] misaungay tina a calay-kakacawan(wangcan).",
 	"confirmemail_loggedin": "malucekay tu misuay imyiyo(email) puengengan.",
 	"confirmemail_subject": "{{SITENAME}} imyiyo(email) puenengan malucekay tuway",
 	"confirmemail_body": "caay kapulita a tademaw (hakay kisu i, namakay IP puenengan $1) i {{SITENAME}} canghaw \"$2\" a imyiyo(email) puenengan misetin itini.\n\npiluceki tina canghaw tungusay numisuay，zumasatu pisaungay saazihay-sakaluk miwawah sasa masasiket amiwawah i {{SITENAME}} a imyiyo(email) sasahicaan:\n\n$3\n\namahica kisu *caay* pangangan tina canghaw,\npiwawah sasa masasiket palawpes imyiyo(email) milucek:\n\n$5\n\ntina lucekay-kodo amangasiw i $4.",

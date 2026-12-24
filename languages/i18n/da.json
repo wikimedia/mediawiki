@@ -3098,8 +3098,10 @@
 	"confirmemail_invalid": "Ugyldig bekræftelseskode. Koden er muligvis udløbet.",
 	"confirmemail_invalid_format": "Ugyldig bekræftelseskode.\nTjek din e-mail, bekræftelseslinket er muligvis blevet afkortet af din e-mail-klient.",
 	"confirmemail_needlogin": "Du skal $1 for at bekræfte din e-mailadresse.",
-	"confirmemail_success": "Din e-mailadressen er blevet bekræftet.\nDu kan nu [[Special:UserLogin|logge på]] og bruge wikien.",
 	"confirmemail_loggedin": "Din e-mailadresse er nu blevet bekræftet.",
+	"confirmemail_alreadydone": "Din e-mailadresse er allerede blevet bekræftet via dette link.",
+	"confirmemail_other": "E-mailadressen for bruger <strong>$1</strong> er nu blevet bekræftet.",
+	"confirmemail_alreadydone_other": "E-mailadressen for bruger <strong>$1</strong> er allerede blevet bekræftet ved hjælp af dette link.",
 	"confirmemail_subject": "Bekræftelse af e-mailadresse på {{SITENAME}}",
 	"confirmemail_body": "Hej,\n\nNogen med IP-adresse $1, sandsynligvis dig, har bestilt en bekræftelse af denne e-mailadresse til brugerkontoen \"$2\" på {{SITENAME}}.\n\nFor at aktivere e-mailfunktionen for {{SITENAME}} og for at bekræfte, at denne brugerkonto virkelig hører til din e-mailadresse og dermed til dig, bedes du åbne det følgende link i din browser:\n\n$3\n\nHvis denne e-mailadresse *ikke* hører til den anførte brugerkonto, skal du i stedet åbne dette link i din browser:\n\n$5\n\nBekræftelseskoden er gyldig indtil følgende tidspunkt: $4\n-",
 	"confirmemail_body_changed": "Der er nogen, sandsynligvis dig, \nhar fra IP-adressen $1\nændret e-mailadressen på kontoen \"$2\" til denne adresse på\n{{SITENAME}}.\n\nFor at bekræfte, at denne konto virkeligt tilhører dig og for at genaktivere\ne-mailfunktionerne på {{SITENAME}}, skal du åbne dette følgende i din browser:\n\n$3\n\nHvis denne konto *ikke* tilhører dig, skal du følge dette link\nfor at annullere bekræftelsen af e-mailadressen:\n\n$5\n\nDenne bekræftelseskode udløber kl. $4.",
@@ -3964,6 +3966,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "foreslå ændring ved login",
 	"mycustomjsredirectprotected": "Du har ikke tilladelse til at redigere denne JavaScript-side, fordi den er en omdirigering, og den peger ikke ind i dit brugerområde.",
 	"deflate-invaliddeflate": "Det givne indhold er ikke rigtigt komprimeret",
+	"unprotected-js-css": "Af sikkerhedsmæssige årsager kan JavaScript og CSS ikke indlæses fra ubeskyttede sider. Opret venligst kun JavaScript- og CSS-sider i MediaWiki: navneområdet eller som en brugerunderside.",
 	"userlogout-submit": "Log af",
 	"userlogout-continue": "Ønsker du at logge af?",
 	"userlogout-temp": "Hvis du redigerer på en delt enhed, f.eks. et bibliotek eller en skolecomputer, kan du afslutte denne session for at forhindre andre i at bruge denne midlertidige konto.",
@@ -4063,5 +4066,6 @@
 	"benefit-3-description": "Indstillinger, der giver dig mulighed for at tilpasse din brugeroplevelse.",
 	"temp-user-unable-to-acquire": "Kunne ikke hente brugernavne for midlertidig konto. Prøv gerne på nyt.",
 	"table-of-contents-show-button-aria-label": "Vis indholdsfortegnelsen",
-	"table-of-contents-hide-button-aria-label": "Skjul indholdsfortegnelsen"
+	"table-of-contents-hide-button-aria-label": "Skjul indholdsfortegnelsen",
+	"special-disallowed-raw-action": "Af sikkerhedsmæssige årsager kan handlingen \"raw\" ikke bruges på denne særlige side."
 }

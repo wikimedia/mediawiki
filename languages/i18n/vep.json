@@ -2891,7 +2891,6 @@
 	"confirmemail_invalid": "Vär vahvištoituzkod.\nKod voi vanhtuda.",
 	"confirmemail_invalid_format": "Vahvištoitusen kod om vär.\nKacu sinun email-počt, voib olda tarkenduz vahvištoitusele oli saubatud sinun email-počtan kävutajal.",
 	"confirmemail_needlogin": "Ole hüvä $1 miše vahvištoitta sinun email-počtan adresad.",
-	"confirmemail_success": "Sinun email-počtan adres oli vahvištoittud.\nNügüd' sinä void [[Special:UserLogin|tulda sistemaha]] da rata wikiš.",
 	"confirmemail_loggedin": "Sinun email-počtan adres om nügüd' vahvištoittud.",
 	"confirmemail_subject": "{{SITENAME}} paikičeb vahvištoitta email-počtan adresad",
 	"confirmemail_body": "Ken-se, voib olda, sinä IP-adresaspäi $1, tegi lehtpolen \"$2\" kirjutades necen email-počtan adresan {{SITENAME}}. \n\nMiše vahvištoitta, miše nece lehtpol' om tozi sinun, da vahvištoitta, miše email-počtan adres om sinun, avaida nece tarkenduz ičeiž web-ecijas:\n\n$3\n\nKu sinä ed tegend lehpolen, mäne necile tarkendusele, miše  heitta email-počtan adresan vahvištoitandad.\n\n$5\n\nNecen vahvištoituzkodan radonaig lopiše $4.",

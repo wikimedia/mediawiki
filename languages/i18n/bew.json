@@ -2844,7 +2844,6 @@
 	"confirmemail_invalid": "Kode penandesan kaga' aci.\nTu kode mentak udah bonto.",
 	"confirmemail_invalid_format": "Kode penandesan kaga' aci.\nPerèksa lu punya aderès surlès, sènggètan penandesan mentak dipegat ama penanggap lu punya surlès.",
 	"confirmemail_needlogin": "Lu kudu nglakonin $1 bakal nandesin lu punya aderès surlès.",
-	"confirmemail_success": "Lu punya aderès udah ditandesin.\nSekarang, lu bisa [[Special:UserLogin|masup]] èn ni'matin wikinya.",
 	"confirmemail_loggedin": "Lu punya aderès sekarang udah ditandesin.",
 	"confirmemail_subject": "Isbat aderès surlès {{SITENAME}}",
 	"confirmemail_body": "Ada orang, barangkali lu, deri aderès IP $1,\nudah ngedaptar rèkening \"$2\" paké ni aderès surlès di {{SITENAME}}.\n\nBakal nandesin ni rèkening beneran lu punya èn nyalain\nkeboléan surlès di {{SITENAME}}, buka ni sènggètan di lu punya pengubek:\n\n$3\n\nKalo *bukan* lu nyang ngedaptar tu rèkening, ikutin ni sènggètan\nbakal ngurungin penandesan aderès surlès:\n\n$5\n\nNi kode penandesan bakal bonto pas $4.",

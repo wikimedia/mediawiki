@@ -429,5 +429,6 @@
 	"exif-digitalsourcetype-virtualrecording": "基于生成式人工智能或捕捉元素的虚拟事件的实时录制",
 	"exif-digitalsourcetype-composite": "多种元素的混合或合成，任何一个都可能是也可能不是生成式人工智能",
 	"exif-digitalsourcetype-compositecapture": "均来自捕捉现实生活多种元素的混合或合成",
-	"exif-digitalsourcetype-compositesynthetic": "多种元素的混合或合成，其中至少有一个是生成式人工智能"
+	"exif-digitalsourcetype-compositesynthetic": "多种元素的混合或合成，其中至少有一个是生成式人工智能",
+	"exif-capturesoftware": "用于拍摄全景照片的软件"
 }
