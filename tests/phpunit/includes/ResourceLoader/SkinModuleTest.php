@@ -161,7 +161,99 @@ class SkinModuleTest extends ResourceLoaderTestCase {
 					'svg' => '/logo.svg',
 					'2x' => 'logo-2x.png',
 				]
-			]
+			],
+			'incomplete wordmark is ignored' => [
+				[
+					MainConfigNames::Logos => [
+						'wordmark' => [
+							'width' => 0,
+							'height' => 0,
+						],
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'1x' => '/logo.png',
+				]
+			],
+			'incomplete tagline is ignored' => [
+				[
+					MainConfigNames::Logos => [
+						'tagline' => [
+							'width' => 0,
+							'height' => 0,
+						],
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'1x' => '/logo.png',
+				]
+			],
+			'non-array wordmark is ignored' => [
+				[
+					MainConfigNames::Logos => [
+						'wordmark' => false,
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'1x' => '/logo.png',
+				]
+			],
+			'wordmark with empty src is ignored' => [
+				[
+					MainConfigNames::Logos => [
+						'wordmark' => [
+							'src' => '',
+							'width' => 100,
+							'height' => 20,
+						],
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'1x' => '/logo.png',
+				]
+			],
+			'wordmark with CSS unit dimensions is kept' => [
+				[
+					MainConfigNames::Logos => [
+						'wordmark' => [
+							'src' => '/logo-wordmark.png',
+							'width' => '135px',
+							'height' => '20px',
+						],
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'wordmark' => [
+						'src' => '/logo-wordmark.png',
+						'width' => '135px',
+						'height' => '20px',
+						'style' => 'width: 8.4375em; height: 1.25em;',
+					],
+					'1x' => '/logo.png',
+				]
+			],
+			'wordmark with missing dimensions uses zero' => [
+				[
+					MainConfigNames::Logos => [
+						'wordmark' => [
+							'src' => '/logo-wordmark.png',
+						],
+						'1x' => '/logo.png',
+					],
+				],
+				[
+					'wordmark' => [
+						'src' => '/logo-wordmark.png',
+						'style' => 'width: 0em; height: 0em;',
+					],
+					'1x' => '/logo.png',
+				]
+			],
 		];
 	}
 
@@ -248,6 +340,50 @@ class SkinModuleTest extends ResourceLoaderTestCase {
 			MainConfigNames::Logos => false,
 		] ) );
 		$this->assertSame( [], $logos );
+	}
+
+	public function testGetLessVarsWithIncompleteWordmark() {
+		$module = TestingAccessWrapper::newFromObject( new SkinModule() );
+		$module->setConfig( new HashConfig( [
+			MainConfigNames::Logos => [
+				'1x' => '/logo.png',
+				'wordmark' => [
+					'width' => 0,
+					'height' => 0,
+				],
+			],
+			MainConfigNames::ThumbLimits => [ 120 ],
+			MainConfigNames::DefaultUserOptions => [],
+		] ) );
+		$context = $this->createMock( Context::class );
+		$context->method( 'getLanguage' )->willReturn( 'en' );
+
+		$lessVars = $module->getLessVars( $context );
+
+		$this->assertFalse( $lessVars['logo-enabled'] );
+		$this->assertArrayNotHasKey( 'logo-wordmark-url', $lessVars );
+	}
+
+	public function testGetLessVarsWithWordmarkMissingDimensions() {
+		$module = TestingAccessWrapper::newFromObject( new SkinModule() );
+		$module->setConfig( new HashConfig( [
+			MainConfigNames::Logos => [
+				'1x' => '/logo.png',
+				'wordmark' => [
+					'src' => '/logo-wordmark.png',
+				],
+			],
+			MainConfigNames::ThumbLimits => [ 120 ],
+			MainConfigNames::DefaultUserOptions => [],
+		] ) );
+		$context = $this->createMock( Context::class );
+		$context->method( 'getLanguage' )->willReturn( 'en' );
+
+		$lessVars = $module->getLessVars( $context );
+
+		$this->assertTrue( $lessVars['logo-enabled'] );
+		$this->assertSame( 0, $lessVars['logo-wordmark-width'] );
+		$this->assertSame( 0, $lessVars['logo-wordmark-height'] );
 	}
 
 	public function testIsKnownEmpty() {

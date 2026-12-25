@@ -7,6 +7,7 @@ namespace MediaWiki\ResourceLoader;
 
 use InvalidArgumentException;
 use MediaWiki\Config\Config;
+use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Preferences\DefaultPreferencesFactory;
@@ -607,8 +608,8 @@ CSS;
 	 * @return array modified version of $logoElement
 	 */
 	private static function getRelativeSizedLogo( array $logoElement ) {
-		$width = $logoElement['width'];
-		$height = $logoElement['height'];
+		$width = floatval( $logoElement['width'] ?? 0 );
+		$height = floatval( $logoElement['height'] ?? 0 );
 		$widthRelative = $width / 16;
 		$heightRelative = $height / 16;
 		// Allow skins to scale the wordmark with browser font size (T207789)
@@ -653,12 +654,24 @@ CSS;
 			}
 		}
 
-		if ( isset( $logos['wordmark'] ) ) {
-			// Allow skins to scale the wordmark with browser font size (T207789)
-			$logos['wordmark'] = self::getRelativeSizedLogo( $logos['wordmark'] );
-		}
-		if ( isset( $logos['tagline'] ) ) {
-			$logos['tagline'] = self::getRelativeSizedLogo( $logos['tagline'] );
+		foreach ( [ 'wordmark', 'tagline' ] as $key ) {
+			if ( isset( $logos[$key] ) ) {
+				$logo = $logos[$key];
+				if (
+					is_array( $logo ) &&
+					isset( $logo['src'] ) && is_string( $logo['src'] ) && $logo['src'] !== ''
+				) {
+					// Allow skins to scale the wordmark with browser font size (T207789)
+					$logos[$key] = self::getRelativeSizedLogo( $logo );
+				} else {
+					LoggerFactory::getInstance( 'resourceloader' )->warning(
+						__METHOD__ . ': Ignoring invalid {key} logo configuration; ' .
+							'expected an array with a non-empty src',
+						[ 'key' => $key ]
+					);
+					unset( $logos[$key] );
+				}
+			}
 		}
 
 		return $logos;
@@ -731,8 +744,8 @@ CSS;
 			$logo = $logos['wordmark'];
 			$lessVars[ 'logo-enabled' ] = true;
 			$lessVars[ 'logo-wordmark-url' ] = CSSMin::buildUrlValue( $logo['src'] );
-			$lessVars[ 'logo-wordmark-width' ] = intval( $logo['width'] );
-			$lessVars[ 'logo-wordmark-height' ] = intval( $logo['height'] );
+			$lessVars[ 'logo-wordmark-width' ] = intval( $logo['width'] ?? 0 );
+			$lessVars[ 'logo-wordmark-height' ] = intval( $logo['height'] ?? 0 );
 		} else {
 			$lessVars[ 'logo-enabled' ] = false;
 		}
