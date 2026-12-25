@@ -305,7 +305,7 @@
 	"apihelp-revisiondelete-param-reason": "Grond fir ze Läschen oder ze Restauréieren.",
 	"apihelp-rollback-summary": "Déi lescht Ännerung vun der Säit zrécksetzen.",
 	"apihelp-rollback-param-pageid": "Säiten-ID vun der Säit, déi zeréckgesat soll ginn. Kann net zesumme mat <var>$1title</var> benotzt ginn.",
-	"apihelp-rsd-example-simple": "Den RSD-Schema exportéieren",
+	"apihelp-rsd-example-simple": "Den RSD-Scheema exportéieren.",
 	"apihelp-setpagelanguage-summary": "D'Sprooch vun enger Säit änneren",
 	"apihelp-setpagelanguage-extended-description-disabled": "D'Ännere vun der Sprooch vun enger Säit ass op dëser Wiki net erlaabt.\n\nAschalten\n<var>[[mw:Special:MyLanguage/Manual:$wgPageLanguageUseDB|$wgPageLanguageUseDB]]</var> fir dëse Aktioun ze benotzen",
 	"apihelp-setpagelanguage-param-pageid": "Säiten-ID vun der Säit, där hir Sprooch Dir ännere wëllt. Kann net zesumme mat <var>$1title</var> benotzt ginn.",

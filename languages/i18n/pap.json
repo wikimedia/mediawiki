@@ -102,7 +102,7 @@
 	"cactions": "Mas",
 	"tool-link-userrights": "Kambia grupo di {{GENDER:$1|usadó}}",
 	"tool-link-userrights-readonly": "Mira grupo di {{GENDER:$1|usadó}}",
-	"tool-link-emailuser": "Email e {{GENDER:$1|usadó}} aki",
+	"tool-link-emailuser": "Email {{GENDER:$1|usadó}}",
 	"imagepage": "Mira página di e dokumento",
 	"mediawikipage": "Mira paginanan di mensahe",
 	"templatepage": "Mira malchi di e página",
