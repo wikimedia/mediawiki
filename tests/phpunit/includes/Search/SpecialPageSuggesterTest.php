@@ -69,6 +69,26 @@ class SpecialPageSuggesterTest extends MediaWikiLangTestCase {
 			[ 'Special:BrokenLinks' ],
 			'en'
 		];
+		yield 'trailing slash on lowercase name of CamelCase page' => [
+			'longpages/',
+			[ 'Special:LongPages' ],
+			'en'
+		];
+		yield 'trailing slash on uppercase page name' => [
+			'LONGPAGES/',
+			[ 'Special:LongPages' ],
+			'en'
+		];
+		yield 'trailing slash on lowercase alias' => [
+			'brokenlinks/',
+			[ 'Special:BrokenLinks' ],
+			'en'
+		];
+		yield 'trailing slash on second alias' => [
+			'orphanedPAGES/',
+			[ 'Special:OrphanedPages' ],
+			'en'
+		];
 		yield 'unknown page with trailing slash' => [ 'NoSuchSpecialPage/', [], 'en' ];
 		yield 'prefix on canonical page' => [
 			'ListGroupRight',
@@ -116,6 +136,10 @@ class SpecialPageSuggesterTest extends MediaWikiLangTestCase {
 		$this->assertSame(
 			[ 'Special:Purge/Chalk' ],
 			array_map( $toText, $specialPageSuggester->suggest( 'Purge/Cha', 3, 0 ) )
+		);
+		$this->assertSame(
+			[ 'Special:WhatLinksHere/Chalk' ],
+			array_map( $toText, $specialPageSuggester->suggest( 'whatlinkshere/Cha', 3, 0 ) )
 		);
 	}
 

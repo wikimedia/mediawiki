@@ -53,6 +53,7 @@ class SpecialPageSuggester {
 			}
 			$special = $this->specialPageFactory->getPage( $specialTitle->getText() );
 			if ( $special ) {
+				$specialTitle = $this->fixCapitalisation( $specialTitle, $special->getName() );
 				$subpages = $special->prefixSearchSubpages( $subpageSearch, $limit, $offset );
 				if ( !$subpages && $subpageSearch === '' && $offset === 0 ) {
 					// "Special:Purge/" is the same page as "Special:Purge". Keep suggesting
@@ -126,5 +127,27 @@ class SpecialPageSuggester {
 		$matches = array_reduce( $matches, 'array_merge', [] );
 
 		return array_slice( $matches, $offset, $limit );
+	}
+
+	/**
+	 * Give a typed special page name the capitalisation of the name or alias it
+	 * matches, so "whatlinkshere" becomes "WhatLinksHere" (T444570). The name
+	 * or alias that was typed is kept, so "brokenlinks" becomes "BrokenLinks",
+	 * not "WantedPages".
+	 *
+	 * @param Title $specialTitle The special page title as typed, without a subpage
+	 * @param string $name The canonical name of the special page
+	 * @return Title
+	 */
+	private function fixCapitalisation( Title $specialTitle, string $name ): Title {
+		$aliases = $this->contentLanguage->getSpecialPageAliases()[$name] ?? [ $name ];
+		$typedKey = $this->contentLanguage->caseFold( $specialTitle->getDBkey() );
+		foreach ( $aliases as $alias ) {
+			$alias = str_replace( ' ', '_', $alias );
+			if ( $this->contentLanguage->caseFold( $alias ) === $typedKey ) {
+				return Title::makeTitleSafe( NS_SPECIAL, $alias ) ?? $specialTitle;
+			}
+		}
+		return $specialTitle;
 	}
 }
