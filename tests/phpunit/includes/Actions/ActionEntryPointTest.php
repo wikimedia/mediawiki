@@ -3,6 +3,7 @@
 namespace MediaWiki\Tests\Actions;
 
 use MediaWiki\Actions\ActionEntryPoint;
+use MediaWiki\Cache\HTMLFileCache;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\DeferredUpdatesScopeMediaWikiStack;
@@ -699,6 +700,48 @@ class ActionEntryPointTest extends MediaWikiIntegrationTestCase {
 		Assert::assertStringContainsString( '(redirectedfrom: ', $output );
 		Assert::assertStringContainsString( '>Origin', $output );
 		Assert::assertStringContainsString( 'Target', $output );
+	}
+
+	public function testViewViaRedirectWithFileCache() {
+		$this->overrideConfigValues( [
+			MainConfigNames::UseFileCache => true,
+			MainConfigNames::FileCacheDirectory => $this->getNewTempDirectory(),
+		] );
+
+		$page = $this->getExistingTestPage( 'Origin_' . __METHOD__ );
+		$target = $this->getExistingTestPage( 'Target_' . __METHOD__ );
+		$link = $this->getServiceContainer()->getTitleFormatter()
+			->getPrefixedText( $target );
+
+		$this->editPage( $page, "#REDIRECT [[$link]]\n\nRedirect Footer" );
+		$this->editPage( $target, "Redirect Target" );
+
+		$request = new FauxRequest( [ 'title' => $page->getTitle()->getPrefixedDBkey() ] );
+		$env = new MockEnvironment( $request );
+		$context = $env->makeFauxContext();
+		$context->setLanguage( 'en' );
+
+		$this->assertTrue( HTMLFileCache::useFileCache( $context ) );
+
+		$notices = [];
+		set_error_handler( static function ( $errno, $errstr ) use ( &$notices ) {
+			if ( str_contains( $errstr, 'Unexpected clearActionName' ) ) {
+				$notices[] = $errstr;
+				return true;
+			}
+			return false;
+		} );
+		try {
+			$entryPoint = $this->getEntryPoint( $env, $context );
+			$entryPoint->run();
+		} finally {
+			restore_error_handler();
+		}
+		$output = $entryPoint->getCapturedOutput();
+
+		$this->assertSame( [], $notices );
+		Assert::assertStringContainsString( '<title>Target ', $output );
+		Assert::assertStringContainsString( '(Redirected from ', $output );
 	}
 
 	public function testViewRedirectPage() {

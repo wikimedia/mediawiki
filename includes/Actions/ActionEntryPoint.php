@@ -118,10 +118,11 @@ class ActionEntryPoint extends MediaWikiEntryPoint {
 		//       "view" and "history" actions. It's triggered by the use of $wgUseFileCache
 		//       when set to true in LocalSettings.php.
 		if ( $title->canExist() && HTMLFileCache::useFileCache( $context ) ) {
-			// getAction() may trigger DB queries, so avoid eagerly initializing it if possible.
-			// This reduces the cost of requests that exit early due to tryNormaliseRedirect()
-			// or a MediaWikiPerformAction / BeforeInitialize hook handler.
-			$action = $this->getAction();
+			// Use the request action here instead of getAction(): calling getAction()
+			// would cache the action name before redirects are followed, and the
+			// subsequent title change would trigger a clearActionName notice (T356967).
+			// useFileCache() only succeeds for the cacheable view and history actions.
+			$action = $request->getRawVal( 'action' ) ?? 'view';
 			// Try low-level file cache hit
 			$cache = new HTMLFileCache( $title, $action );
 			if ( $cache->isCacheGood( /* Assume up to date */ ) ) {
