@@ -50,6 +50,7 @@
 	"exif-exposuretime": "ایکسپوژر ویلا",
 	"exif-exposuretime-format": "$1 سیکنڈ ($2)",
 	"exif-fnumber": "F نمبر",
+	"exif-fnumber-format": "f/$1",
 	"exif-exposureprogram": "ایکسپوژر پروگرام",
 	"exif-spectralsensitivity": "طیفی حساسیت",
 	"exif-isospeedratings": "ISO رفتار درجہ",
@@ -185,6 +186,8 @@
 	"exif-compression-2": "CCITT گروپ 3 1-جہتی تبدیل شدہ ہفمین رن لمبائی انکوڈنگ",
 	"exif-compression-3": "CCITT گروپ 3 فیکس انکوڈنگ",
 	"exif-compression-4": "CCITT گروپ 4 فیکس انکوڈنگ",
+	"exif-compression-6": "JPEG (پراݨا)",
+	"exif-compression-7": "JPEG",
 	"exif-copyrighted-true": "کاپی رائٹ آلا",
 	"exif-copyrighted-false": "کاپی رائٹ حیثیت مقرر کائنی",
 	"exif-photometricinterpretation-0": "کالا تے چٹا (چٹا 0 ہے)",
@@ -303,8 +306,8 @@
 	"exif-gpslatitude-s": "جنوبی عرض بلد",
 	"exif-gpslongitude-e": "مشرقی طول بلد",
 	"exif-gpslongitude-w": "مغربی طول بلد",
-	"exif-gpsaltitude-above-sealevel": "سمندر سطح توں $1 {{PLURAL:$1|میٹر|میٹر}} اُتے",
-	"exif-gpsaltitude-below-sealevel": "سمندر سطح توں $1 {{PLURAL:$1|میٹر|میٹر}} ہیٹھ",
+	"exif-gpsaltitude-above-sealevel": "سطح سمندر توں $1 {{PLURAL:$1|میٹر}} اُتے",
+	"exif-gpsaltitude-below-sealevel": "سطح سمندر توں $1 {{PLURAL:$1|میٹر}} ہیٹھ",
 	"exif-gpsstatus-a": "ماپ جاری ہے",
 	"exif-gpsstatus-v": "ماپ باہمی عمل",
 	"exif-gpsmeasuremode-2": "2-جہتی ماپ",
@@ -405,5 +408,6 @@
 	"exif-digitalsourcetype-virtualrecording": "تخلیقی AI تے/یا قید کیتے ڳئے عناصر تے مبنی مجازی واقعے دی براہ راست ریکارڈنگ",
 	"exif-digitalsourcetype-composite": "کئی عناصر دا میل یا مرکب، جنھاں وچوں کوئی وی تخلیقی AI تھی سڳدے یا کائنی",
 	"exif-digitalsourcetype-compositecapture": "کئی عناصر دا میل یا مرکب جیہڑے سارے اصل زندگی دیاں قیداں ہن",
-	"exif-digitalsourcetype-compositesynthetic": "کئی عناصر دا میل یا مرکب، جنھاں وچوں گھٹ توں گھٹ ہک تخلیقی AI ہے"
+	"exif-digitalsourcetype-compositesynthetic": "کئی عناصر دا میل یا مرکب، جنھاں وچوں گھٹ توں گھٹ ہک تخلیقی AI ہے",
+	"exif-capturesoftware": "پینوراما گھنݨ کیتے ورتیا گیا سافٹ ویئر"
 }

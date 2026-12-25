@@ -2916,7 +2916,6 @@
 	"confirmemail_invalid": "Código de confirmação inválido. O código pode ter expirado.",
 	"confirmemail_invalid_format": "Código de confirmação inválido.\nVerifique o seu correio eletrónico. A hiperligação de confirmação pode ter sido truncada pela sua aplicação cliente de correio eletrónico.",
 	"confirmemail_needlogin": "Precisa de $1 para confirmar o seu endereço de correio eletrónico.",
-	"confirmemail_success": "O seu endereço de correio eletrónico foi confirmado.\nPode agora [[Special:UserLogin|autenticar-se]] e desfrutar da wiki.",
 	"confirmemail_loggedin": "O seu endereço de correio eletrónico foi confirmado.",
 	"confirmemail_subject": "Confirmação de endereço de correio eletrónico da wiki {{SITENAME}}",
 	"confirmemail_body": "Alguém, provavelmente você a partir do endereço IP $1,\nregistou uma conta \"$2\" com este endereço de correio eletrónico na wiki {{SITENAME}}.\n\nPara confirmar que esta conta é realmente sua e ativar\nas funcionalidades de correio eletrónico na wiki {{SITENAME}}, abra a seguinte hiperligação no seu navegador:\n\n$3\n\nSe a conta *não* é sua, siga a seguinte hiperligação para cancelar a confirmação do endereço de correio eletrónico:\n\n$5\n\nEste código de confirmação expira a $4.",

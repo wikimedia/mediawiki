@@ -3011,7 +3011,6 @@
 	"confirmemail_invalid": "인증 코드가 올바르지 않습니다.\n인증 코드가 만료되었을 수도 있습니다.",
 	"confirmemail_invalid_format": "유효하지 않은 확인 코드입니다.\n이메일을 확인하십시오. 확인 링크가 이메일 클라이언트에 의해 잘려나갔을 수 있습니다.",
 	"confirmemail_needlogin": "이메일 주소를 인증하려면 $1이 필요합니다.",
-	"confirmemail_success": "이메일 주소가 인증되었습니다.\n이제 [[Special:UserLogin|로그인]]해서 위키를 사용하세요.",
 	"confirmemail_loggedin": "이메일 주소가 인증되었습니다.",
 	"confirmemail_subject": "{{SITENAME}} 이메일 주소 인증",
 	"confirmemail_body": "당신일 수도 있는 $1 IP 주소를 사용하는 사용자가\n{{SITENAME}}의 \"$2\" 계정에 이메일 인증 신청을 했습니다.\n\n이 계정이 당신의 계정이고 {{SITENAME}}에서 이메일 기능을 활성화하려면\n아래 주소를 열어서 이메일 인증을 해 주세요:\n\n$3\n\n당신의 계정이 아니라면,\n이메일 인증 신청을 취소하기 위해 아래의 주소를 열어주세요:\n\n$5\n\n인증 코드는 $4에 만료됩니다.",

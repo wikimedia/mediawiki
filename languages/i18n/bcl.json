@@ -2133,7 +2133,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} dae nakapadara kan saimong pankumpirmang surat.\nPakihiling tabi sa saimong e-surat na adress para sa imbalidong mga karakter.\n\nParadarang surat pinagbalik: $1",
 	"confirmemail_invalid": "Salâ an kódigo nin konpirmasyon. Puede ser napasó na an kódigo.",
 	"confirmemail_needlogin": "Kaipuhan tabi $1 ikompirmar an saimong ''e''-surat.",
-	"confirmemail_success": "An saimong e-surat na adres kumpirmado na.\nPuwede ka na ngunyan [[Special:UserLogin|maglaog]] asin maogmang maggamit kan wiki.",
 	"confirmemail_loggedin": "Nakompirmar na an saimong ''e''-surat.",
 	"confirmemail_subject": "kompirmasyón {{SITENAME}} kan direksyón nin ''e''-surat",
 	"confirmemail_body": "Sarong tawo, mapuwedeng ika, gikan sa IP adres na $1,\nnagrehistro nin sarong panindog \"$2\" na igwa kaining e-surat na adres sa {{SITENAME}}.\n\nTanganing kumpirmaron na ining panindog talagang pagsadire mo asin aktibaron an e-surat na mga estima sa {{SITENAME}}, bukasi tabi ining kasugpunan sa saimong kilyaw:\n\n$3\n\nKun ika *dae* nagrehistro kan panindog, sunuda ining sugpon\ntanganing kanselaron an e-surat na adres na pankumpirma:\n\n$5\n\nIning pankumpirmang koda mapalso sa $4.",

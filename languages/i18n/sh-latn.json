@@ -2839,7 +2839,6 @@
 	"confirmemail_invalid": "Nevažeći kod za potvrdu.\nVerovatno je istekao.",
 	"confirmemail_invalid_format": "Neispravan kod za potvrdu.\nProvjerite svoju e-poštu. Možda je vaš program (klijent) za e-poštu skratio vezu za potvrdu.",
 	"confirmemail_needlogin": "$1 da biste potvrdili e-adresu.",
-	"confirmemail_success": "E-adresa je potvrđena.\nSada možete da se [[Special:UserLogin|prijavite]] i uživate u wikiju.",
 	"confirmemail_loggedin": "E-adresa je sada potvrđena.",
 	"confirmemail_subject": "{{SITENAME}} – potvrda e-adrese",
 	"confirmemail_body": "Neko, vjerovatno Vi, je sa IP adrese $1 registrirao račun \"$2\" sa ovom adresom e-pošte na {{SITENAME}}.\n\nDa potvrdite da ovaj račun stvarno pripada vama i da aktivirate funkciju e-pošte na {{SITENAME}}, otvorite ovaj link u vašem pregledniku:\n\n$3\n\nAko ovo niste vi, pratite ovaj link da prekinete prijavu:\n$5\n\nOvaj kod za potvrdu će isteći u $4.",

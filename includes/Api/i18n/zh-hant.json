@@ -397,7 +397,7 @@
 	"apihelp-paraminfo-example-2": "顯示 <kbd>[[Special:ApiHelp/query|action=query]]</kbd> 所有子模組的資訊。",
 	"apihelp-parse-summary": "解析內容併回傳解析器輸出。",
 	"apihelp-parse-extended-description": "查看 <kbd>[[Special:ApiHelp/query|action=query]]</kbd> 的各種道具模組來從目前頁面版本取得資訊。\n\n以下有幾種方式來解析指定文字：\n# 要指定頁面或修訂，請使用 <var>$1page</var>、<var>$1pageid</var>、或是 <var>$1oldid</var>。\n# 要指定明確內容，請使用 <var>$1text</var>、<var>$1title</var>、<var>$1revid</var> 以及 <var>$1contentmodel</var>。\n# 要指定解析的摘要，<var>$1prop</var> 應提供一個空值。",
-	"apihelp-parse-param-title": "文字所屬的頁面標題。若省略，需要指定 <var>$1contentmodel</var>，且 [[API]] 會用為標題使用。",
+	"apihelp-parse-param-title": "文字所屬的頁面標題。若省略，需要指定<var>$1contentmodel</var>，且<kbd>API</kbd>會作為標題使用。",
 	"apihelp-parse-param-text": "要解析的文字。使用 <var>$1title</var> 或 <var>$1contentmodel</var> 來控制內容模組。",
 	"apihelp-parse-param-revid": "修訂 ID，用於 <code><nowiki>{{REVISIONID}}</nowiki></code> 和相似變數。",
 	"apihelp-parse-param-summary": "解析摘要。",

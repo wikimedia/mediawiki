@@ -2714,7 +2714,6 @@
 	"confirmemail_invalid": "Nevažeći kod za potvrdu.\nKod je možda istekao.",
 	"confirmemail_invalid_format": "Nevažeći kod za potvrdu.\nProverite svoju e-poštu, vezu za potvrdu je možda skratio vaš klijent e-pošte.",
 	"confirmemail_needlogin": "$1 da biste potvrdili imejl-adresu.",
-	"confirmemail_success": "Vaša imejl-adresa je potvrđena.\nSada možete da se [[Special:UserLogin|prijavite]] i uživate u projektu.",
 	"confirmemail_loggedin": "Imejl-adresa je sada potvrđena.",
 	"confirmemail_subject": "{{SITENAME}} — potvrda imejl-adrese",
 	"confirmemail_body": "Neko, verovatno Vi, s IP adrese $1,\nregistrovao je nalog „$2” s ovom imejl-adresom na {{SITENAME}}.\n\nDa biste potvrdili da ovaj nalog stvarno pripada vama i aktivirali funkcije imeja na projektu, otvorite ovu vezu u pregledaču:\n\n$3\n\nAko vi *niste* registrovali nalog, pratite ovu vezu\nda biste otkazali potvrdu imejl-adrese:\n\n$5\n\nOvaj kod za potvrdu ističe u $4.",

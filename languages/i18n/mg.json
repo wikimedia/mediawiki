@@ -2535,7 +2535,6 @@
 	"confirmemail_sendfailed": "Tsy lasa ny fanamarinana ny imailaka. Hamarino ny adiresy fandrao misy litera tsy mety.\n\nIty no naverin'ny mpandefa mailaka : $1",
 	"confirmemail_invalid": "Tsy mety ilay fango fanamarinana. Angamba efa lany daty?",
 	"confirmemail_needlogin": "Mila $1 ianao raha hanamarina ny adiresy imailakao.",
-	"confirmemail_success": "Voamarina ny adiresy imailakao. Afaka [[Special:UserLogin|miditra]] ianao ankehitriny ary mankafia ny wiki.",
 	"confirmemail_loggedin": "Voamarina ny adiresy imailakao ankehitriny.",
 	"confirmemail_subject": "Fanamarinana adiresy imailaka avy amin'ny sehatra {{SITENAME}}",
 	"confirmemail_body": "Nisy olona, izay ianao ihany angamba, avy tamin'ny adiresy IP $1, nanokatra kaonty\n\"$2\" tamin'ity adiresy imailaka ity tao amin'ny sehatra {{SITENAME}}.\n\nMba hanamarinana fa anao tokoa io adiresy io ary mba hahafahana mampiasa\nimailaka ao amin'ny {{SITENAME}}, dia mba sokafy ity rohy eto ambany ity:\n\n$3\n\nRaha *tsy* ianao no nanokatra io kaonty io, dia aza sokafana ilay rohy.\nIo fango fanamarinana io dia miasa hatramin'ny $4.",

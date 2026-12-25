@@ -459,7 +459,7 @@
 	"apihelp-query+pageswithprop-param-dir": "جهت مرتب شدن",
 	"apihelp-query+prefixsearch-param-search": "جستجوی رشته",
 	"apihelp-query+prefixsearch-param-namespace": "فضاهای نامی برای جستجو",
-	"apihelp-query+prefixsearch-param-limit": "حداکثر تعداد نتایج برای بازگرداندن.",
+	"apihelp-query+prefixsearch-param-limit": "بیشینهٔ تعداد نتایج برای بازگرداندن.",
 	"apihelp-query+prefixsearch-param-offset": "تعداد نتایج برای رها کردن.",
 	"apihelp-query+protectedtitles-param-namespace": "فقط عنوان‌ها در این فضاهای نام را فهرست کنید.",
 	"apihelp-query+protectedtitles-param-level": "فقط عنوان‌ها در این سطح‌های حفاظت را فهرست کنید.",

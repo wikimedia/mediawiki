@@ -171,6 +171,7 @@
 	"right-mergehistory": "合併頁面歷史",
 	"right-userrights": "編輯所有使用者的權限",
 	"right-userrights-interwiki": "編輯使用者在其它 Wiki 上的權限",
+	"right-userrights-limited": "在網站配置允許的情況下編輯使用者群組",
 	"right-ignore-restricted-groups": "繞過編輯某些受限制使用者群組的條件",
 	"right-siteadmin": "鎖定和解除鎖定資料庫",
 	"right-override-export-depth": "匯出頁面包含連結內容，深度上限為5層",

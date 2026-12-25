@@ -3012,8 +3012,10 @@
 	"confirmemail_invalid": "Błędny kod potwierdzenia.\nKod może być przedawniony.",
 	"confirmemail_invalid_format": "Kod potwierdzający jest niepoprawny.\nSprawdź wiadomość e-mail, link potwierdzający mógł zostać skrócony przez aplikację poczty e-mail.",
 	"confirmemail_needlogin": "Musisz $1, aby potwierdzić swój adres e-mail.",
-	"confirmemail_success": "Adres e‐mail został potwierdzony.\nMożesz [[Special:UserLogin|zalogować się]] i korzystać z szerszego wachlarza funkcji wiki.",
 	"confirmemail_loggedin": "Twój adres email został zweryfikowany.",
+	"confirmemail_alreadydone": "Twój adres e-mail został już potwierdzony za pomocą tego linku.",
+	"confirmemail_other": "Adres e-mail należący do <strong>$1</strong> został właśnie potwierdzony.",
+	"confirmemail_alreadydone_other": "Adres e-mail należący do <strong>$1</strong> został już potwierdzony za pomocą tego linku.",
 	"confirmemail_subject": "{{SITENAME}} – weryfikacja adresu e‐mail",
 	"confirmemail_body": "Ktoś łącząc się z komputera o adresie IP $1,\nzarejestrował w {{GRAMMAR:MS.lp|{{SITENAME}}}} konto „$2”, podając niniejszy adres e‐mail.\n\nAby potwierdzić, że to Ty {{GENDER:|zarejestrowałeś|zarejestrowałaś|rejestrujesz}} to konto oraz włączyć\nwszystkie funkcje korzystające z poczty elektronicznej otwórz w swojej\nprzeglądarce ten link:\n\n$3\n\nJeśli to *nie* Ty {{GENDER:|zarejestrowałeś|zarejestrowałaś|rejestrujesz}} to konto, otwórz w swojej przeglądarce\nponiższy link, aby anulować potwierdzenie adresu e‐mail:\n\n$5\n\nKod zawarty w linku straci ważność $4.",
 	"confirmemail_body_changed": "Ktoś łącząc się z komputera o adresie IP $1,\nzmienił w {{GRAMMAR:MS.lp|{{SITENAME}}}} ustawiony dla konta „$2” adres e‐mail na ten właśnie.\n\nAby potwierdzić, że {{GENDER:|to Ty zmieniłeś ten adres|to Ty zmieniłaś ten adres|ten adres został zmieniony przez Ciebie}}, otwórz w swojej\nprzeglądarce ten link:\n\n$3\n\nJeśli *nie* jest to Twoje konto, otwórz w swojej przeglądarce\nponiższy link, aby anulować potwierdzenie adresu e‐mail:\n\n$5\n\nKod zawarty w linku straci ważność $4.",
@@ -3186,7 +3188,7 @@
 	"version-license-not-found": "Nie znaleziono szczegółowych informacji licencyjnych dla tego rozszerzenia.",
 	"version-credits-title": "Lista autorów dla $1",
 	"version-credits-not-found": "Dla tego rozszerzenia nie ma szczegółowych informacji o autorach.",
-	"version-poweredby-credits": "Ta wiki korzysta z oprogramowania '''[https://www.mediawiki.org/ MediaWiki]''', copyright © 2001‐$1 $2.",
+	"version-poweredby-credits": "Ta wiki korzysta z oprogramowania '''[https://www.mediawiki.org/ MediaWiki]''', prawa autorskie © 2001–$1: $2.",
 	"version-poweredby-others": "inni",
 	"version-poweredby-translators": "tłumacze translatewiki.net",
 	"version-poweredby-various": "Liczni autorzy",
@@ -3927,6 +3929,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerowana zmiana po zalogowaniu",
 	"mycustomjsredirectprotected": "Nie masz uprawnień do edytowania tej strony JavaScript ponieważ jest ona przekierowaniem i nie wchodzi w skład twojej przestrzeni użytkownika.",
 	"deflate-invaliddeflate": "Dostarczona zawartość nie jest poprawnie skompresowana",
+	"unprotected-js-css": "Ze względów bezpieczeństwa kod JavaScriptu nie może zostać załadowany z niezabezpieczonych stron. Prosimy dodawać JavaScripta i CSS w przestrzeni nazw MediaWiki lub jako podstronę strony użytkownika.",
 	"userlogout-submit": "Wyloguj",
 	"userlogout-continue": "Chcesz się wylogować?",
 	"userlogout-temp": "Jeżeli edytujesz z urządzenia, do którego mają dostęp inni, takiego jak komputer w szkole lub bibliotece, możesz opuścić sesję, aby inni nie mogli korzystać z tego konta tymczasowego.",
@@ -4025,5 +4028,6 @@
 	"table-of-contents-hide-button-aria-label": "Ukryj spis treści",
 	"diff-usergroups": "$1 {{PLURAL:$1|grupa|grupy|grup}} użytkowników",
 	"languageselector-no-results": "Brak wyników.",
-	"languageselector-invalid-input": "„$1” nie jest poprawnym językiem."
+	"languageselector-invalid-input": "„$1” nie jest poprawnym językiem.",
+	"special-disallowed-raw-action": "Ze względów bezpieczeństwa akcja „raw” nie może zostać użyta na tej stronie specjalnej."
 }

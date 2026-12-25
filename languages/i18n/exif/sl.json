@@ -434,5 +434,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Snemanje virtualnega dogodka v živo na podlagi umetne generativne UI in/ali zajetih elementov",
 	"exif-digitalsourcetype-composite": "Miks ali kompozit več elementov, ki so lahko ali pa ne generativna UI",
 	"exif-digitalsourcetype-compositecapture": "Miks ali kompozit več elementov, ki so vsi upodobitve resničnega življenja",
-	"exif-digitalsourcetype-compositesynthetic": "Miks ali kompozit več elementov, od katerih je vsaj eden generativna UI"
+	"exif-digitalsourcetype-compositesynthetic": "Miks ali kompozit več elementov, od katerih je vsaj eden generativna UI",
+	"exif-capturesoftware": "Programska oprema za zajem panoram"
 }

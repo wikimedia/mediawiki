@@ -1840,7 +1840,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} manam atinchu takyachina e-chaskita kachayta. Ama hina kaspa, imamaytaykita mana saqillasqa sananchakunakama llanchiy.\n\nKutichisqa chaski: $1",
 	"confirmemail_invalid": "Takyachina tuyruqa manam allinchu, mawk'ayasqañachá.",
 	"confirmemail_needlogin": "$1-llawanmi e-chaski imamaytaykita takyachiyta atinki.",
-	"confirmemail_success": "E-chaski imamaytaykiqa takyachisqañam.\nKunanqa wikiman [[Special:UserLogin|yaykamuspayki]] ayniytam atinki.",
 	"confirmemail_loggedin": "E-chaski imamaytaykiqa takyachisqañam.",
 	"confirmemail_subject": "{{SITENAME}} e-chaski imamayta takyachina",
 	"confirmemail_body": "Pipas (qamchiki, $1 IP huchhayuq tiyaymanta) kicharirqan {{SITENAME}}paq \"$2\" sutiyuq rakiqunatam, kay e-chaski imamaytayuq.\n\nKay rakiquna chiqapta qamman kapuptinqa, kay t'inkita qatiy {{SITENAME}}pi e-chaski ruranaykita takyachinaykipaq:\n\n$3\n\nRakiquna *mana* qamman kapuptinqa, kay t'inkita qatiy takyachinaman ama ninaykipaq:\n\n$5\n\nKay takyachina tuyruqa $4 pachapim puchukanqa.",

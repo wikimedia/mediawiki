@@ -1764,7 +1764,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} na pudeva betg trametter l'e-mail da confermaziun.\nControllescha sche ti has endatà caracters nunvalids en tia adressa dad e-mail.\n\nIl server dad e-mail ha returnà: $1",
 	"confirmemail_invalid": "Il code da confermaziun è nunvalid. Il code è probablamain scrudà.",
 	"confirmemail_needlogin": "Ti stos $1 per confermar tia adressa dad e-mail.",
-	"confirmemail_success": "Tia adressa dad e-mail è vegnida confermada. \nUssa pos ti [[Special:UserLogin|t'annunziar]] ed utilisar la wiki.",
 	"confirmemail_loggedin": "Tia adressa dad e-mail è ussa vegnida confermada.",
 	"confirmemail_subject": "{{SITENAME}} - Confermaziun da l'adressa dad e-mail",
 	"confirmemail_body": "Insatgi cun l'adressa dad IP $1, probablamain ti, \nha creà il conto \"$2\" sin {{SITENAME}} cun questa adressa dad e-mail.\n\nPer confermar ch quest conto tutga propi a tai e per activar las \nfuncziuns dad e-mail sin {{SITENAME}} stos ti avrir quest link en tes navigatur:\n\n$3\n\nSche l'adressa na tutga *betg* tar il conto numnà, suanda per plaschair a \nquesta colliaziun per stizzar la confermaziun da questa adressa dad e-mail:\n\n$5\n\nQuest code da confermaziun scroda ils $4.",

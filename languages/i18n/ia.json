@@ -2909,7 +2909,6 @@
 	"confirmemail_invalid": "Codice de confirmation invalide.\nEs possibile que le codice ha expirate.",
 	"confirmemail_invalid_format": "Codice de confirmation non valide.\nVerifica tu e-mail. Es possibile que le ligamine de confirmation ha essite truncate per tu programma de e-mail.",
 	"confirmemail_needlogin": "Tu debe $1 pro confirmar tu adresse de e-mail.",
-	"confirmemail_success": "Tu adresse de e-mail ha essite confirmate.\nTu pote ora aperir un session e fruer te del wiki.",
 	"confirmemail_loggedin": "Tu adresse de e-mail ha ora essite confirmate.",
 	"confirmemail_subject": "Confirmation del adresse de e-mail pro {{SITENAME}}",
 	"confirmemail_body": "Un persona, probabilemente tu, usante le adresse IP $1,\nha create un conto “$2” con iste adresse de e-mail in {{SITENAME}}.\n\nPro confirmar que iste conto es realmente tue, e pro activar le functiones\nde e-mail in {{SITENAME}}, visita iste ligamine in tu navigator:\n\n$3\n\nSi tu *non* ha create iste conto, seque le sequente ligamine\npro cancellar le confirmation del adresse de e-mail:\n\n$5\n\nIste codice de confirmation expirara a $4.",

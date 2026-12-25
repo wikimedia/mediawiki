@@ -1978,7 +1978,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} kò le fi lẹ́tà ìmúdájú yín ránṣẹ́.\nẸ jọ̀wọ́ ẹ ye àdírẹ́ẹ̀sì e-mail yín wò fún irú lẹ́tà-ọ̀rọ̀ tí kò yẹ.\n\nÈsi ẹ̀rọ ìránṣẹ́: $1",
 	"confirmemail_invalid": "Àmìọ̀rọ̀ ìmúdájú àìyẹ.\nÓ ṣe é ṣe kó jẹ́ pé àmìọ̀rọ̀ kò ṣiṣẹ́ mọ́.",
 	"confirmemail_needlogin": "Ẹ gbọ́dò $1 láti ṣe ìmúdájú àdírẹ́ẹ́sì e-mail yín.",
-	"confirmemail_success": "Àdírẹ́ẹ́sì e-mail yín ti jẹ́ mímúdájú.\nẸ le [[Special:UserLogin|wọlé]] nísìnhin láti gbádùn wiki yìí.",
 	"confirmemail_loggedin": "Àdírẹ́ẹ̀sì e-mail yín ti dájú.",
 	"confirmemail_subject": "Ìmúdájú àdírẹ́ẹ̀sì e-mail fún {{SITENAME}}",
 	"confirmemail_body": "Ẹnìkan, bóyá ẹ̀yin sì ni, láti àdírẹ́ẹ̀sì IP $1,\nti ṣe ìforúkọsílẹ̀ àpamọ́ kan \"$2\" pẹ̀lú àdírẹ́ẹ̀sì e-mail yìí lórí {{SITENAME}}.\n\nLáti fidájú pé àpamọ́ yìí gangan jẹ́ ti yín àtí láti bẹ́rẹ́ àwọn iṣẹ́ e-mail lórí {{SITENAME}}, ẹ sí àjápọ̀ yìí lórí ẹ̀rọ ìtakùn yín:\n\n$3\n\nTó bá jẹ́ pé ẹ *kò* forúkọ àpamọ́ sílẹ̀, ẹ tẹ̀lé àjápọ̀ yìí láti fagilé àdírẹ́ẹ̀sì e-mail ìmúdájú:\n\n$5\n\nÀmíọ̀rọ̀ ìmúdájú yìí kò ní ṣiṣẹ́ mọ́ lẹ́yìn $4.",

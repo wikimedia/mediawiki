@@ -1270,7 +1270,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}} konnte de Bestätigungs-E-Mail ne oa diech versenda.\nBitte priefe de E-Mail-Atresse uff ungiltige Zeecha.\n\nRickmeldung des Mailservers: $1",
 	"confirmemail_invalid": "Ungiltiger Bestätigungscode. Meeglicherweise ies dar Bestätigungszeitraum verstrichen. Versuche bitte, de Bestätigung zu wiederhulla.",
 	"confirmemail_needlogin": "Du musst diech $1, im denne E-Mail-Atresse zu bestätiga.",
-	"confirmemail_success": "Denne E-Mail-Atresse wurde erfolgreich bestätigt. Du koast diech jitz [[Special:UserLogin|oamelda]].",
 	"confirmemail_loggedin": "Denne E-Mail-Atresse wurde erfolgreich bestätigt.",
 	"confirmemail_subject": "[{{SITENAME}}] - Bestätigung dar E-Mail-Atresse",
 	"confirmemail_body": "Hallo,\n\njemand miet dar IP-Atresse $1, woahrscheinlich du selbst, hoot doas Nutzerkonto „$2“ ei {{SITENAME}} registriert.\n\nIm de E-Mail-Funksjonn fier {{SITENAME}} (wieder) zu aktiviern und im zu bestätiga,\ndoß dieses Nutzerkonto wirklich zu denner E-Mail-Atresse und damit zu dir gehiert, effne bitte de folgende Web-Atresse:\n\n$3\n\nSullte de vorstehende Atresse ei demm E-Mail-Programm ieber mehrere Zeila giehn, musst du se eventuell per Hand ei de Atresszeile dennes Web-Browsers einfiega.\n\nWenn du doas genannte Nutzerkonto *ne* registriert host, folge diesem Link, im dann Bestätigungsprozess obzubrecha:\n\n$5\n\nDieser Bestätigungscode ies giltig bis $6, $7 Seeger.",

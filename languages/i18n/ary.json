@@ -1524,7 +1524,6 @@
 	"confirmemail_sent": "لإيميل د التأكيد تصيفط.",
 	"confirmemail_invalid": "cod ṫ'kid ġalt.\nl-cod ṫqdar ṫkon ṫqaḍaṫ ṣalaḫyṫo.",
 	"confirmemail_needlogin": "ĥaṣṣ $1 baċ ṫ'kked l-email ṫaĝk.",
-	"confirmemail_success": "ṫ'kked ĝonwan l-email ṫaĝk.\ndaba ymkn lik [[Special:UserLogin|ṫdĥol]] o-ṫsṫmṫĝ bl-wiki.",
 	"confirmemail_loggedin": "لادريسة د لإيميل ديالك تكونفيرمات دابا.",
 	"confirmemail_subject": "توكيد ديال ليميل من {{SITENAME}}",
 	"confirmemail_invalidated": "التأكيد ديال لادريسة د لإيميل تّلغى",

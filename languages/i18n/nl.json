@@ -3013,8 +3013,10 @@
 	"confirmemail_invalid": "Incorrecte bevestigingscode.\nDe code is mogelijk verlopen.",
 	"confirmemail_invalid_format": "Incorrecte bevestigingscode.\nControleer uw bevestigingse-mail, de bevestigingkoppeling is mogelijk afgeknipt door uw e-mailclient.",
 	"confirmemail_needlogin": "U moet $1 om uw e-mailadres te bevestigen.",
-	"confirmemail_success": "Uw e-mailadres is bevestigd.\nU kunt zich nu [[Special:UserLogin|aanmelden]] en de wiki gebruiken.",
 	"confirmemail_loggedin": "Uw e-mailadres is nu bevestigd.",
+	"confirmemail_alreadydone": "Uw e-mailadres is al bevestigd met deze koppeling.",
+	"confirmemail_other": "Het e-mailadres van de gebruiker <strong>$1</strong> is nu bevestigd.",
+	"confirmemail_alreadydone_other": "Het e-mailadres van de gebruiker <strong>$1</strong> is al bevestigd via deze koppeling.",
 	"confirmemail_subject": "Bevestiging e-mailadres voor {{SITENAME}}",
 	"confirmemail_body": "Iemand, waarschijnlijk u, vanaf IP-adres $1,\nheeft met dit e-mailadres een account \"$2\" aangemaakt op {{SITENAME}}.\n\nOpen de volgende koppeling in uw webbrowser om te bevestigen dat dit account echt aan u toebehoort en de e-mailmogelijkheden op {{SITENAME}} te activeren:\n\n$3\n\nAls u *niet* dit account hebt aangemaakt, volg dan de volgende koppeling om de bevestiging van uw e-mailadres te annuleren:\n\n$5\n\nDe bevestigingscode vervalt op $4.",
 	"confirmemail_body_changed": "Iemand, waarschijnlijk u, vanaf IP-adres $1,\nheeft het e-mailadres van het account \"$2\" op {{SITENAME}} gewijzigd naar dit e-mailadres.\n\nOpen de volgende koppeling in uw webbrowser om te bevestigen dat dit account echt aan u toebehoort en de e-mailmogelijkheden op {{SITENAME}} opnieuw te activeren:\n\n$3\n\nAls dit account *niet* aan u toebehoort, volg dan de volgende koppeling om de bevestiging van uw e-mailadres te annuleren:\n\n$5\n\nDe bevestigingscode vervalt op $4.",
@@ -3912,6 +3914,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "raad wijzigen aan bij het aanmelden",
 	"mycustomjsredirectprotected": "U hebt geen rechten om deze JavaScriptpagina te bewerken omdat het een doorverwijzing is en deze niet verwijst naar een pagina in uw gebruikersruimte.",
 	"deflate-invaliddeflate": "De opgegeven inhoud is onjuist gecomprimeerd",
+	"unprotected-js-css": "Om veiligheidsredenen kan er geen JavaScript of CSS geladen worden van onbeveiligde pagina’s. Maak JavaScript- en CSS-pagina’s alleen aan in de naamruimte MediaWiki: of als subpagina van een gebruikerspagina.",
 	"userlogout-submit": "Afmelden",
 	"userlogout-continue": "Wilt u zich afmelden?",
 	"userlogout-temp": "Als u vanuit een gedeeld apparaat bewerkingen aanbrengt, zoals een bibliotheek- of schoolcomputer, kunt u deze sessie verlaten om te voorkomen dat andere mensen dit tijdelijke account gebruiken.",
@@ -4010,5 +4013,6 @@
 	"table-of-contents-hide-button-aria-label": "Inhoudsopgave verbergen",
 	"diff-usergroups": "$1 {{PLURAL:$1|gebruikersgroep|gebruikersgroepen}}",
 	"languageselector-no-results": "Geen resultaten gevonden.",
-	"languageselector-invalid-input": "“$1” is geen juiste taal."
+	"languageselector-invalid-input": "“$1” is geen juiste taal.",
+	"special-disallowed-raw-action": "Om veiligheidsredenen kan de handeling “raw” niet worden verricht op deze speciale pagina."
 }

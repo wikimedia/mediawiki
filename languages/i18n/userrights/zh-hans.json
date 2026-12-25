@@ -36,7 +36,8 @@
 			"铁桶",
 			"阿南之人",
 			"简纸Paper",
-			"Peterxy"
+			"Peterxy",
+			"Ouclie"
 		]
 	},
 	"userrights": "用户权限",
@@ -177,6 +178,7 @@
 	"right-mergehistory": "合并页面历史",
 	"right-userrights": "编辑所有用户权限",
 	"right-userrights-interwiki": "编辑其他wiki上用户的用户权限",
+	"right-userrights-limited": "在网站配置允许的情况下编辑用户组",
 	"right-ignore-restricted-groups": "绕过编辑某些受限用户组的条件",
 	"right-siteadmin": "锁定和解锁数据库",
 	"right-override-export-depth": "导出页面，包括最多5层链接",
@@ -263,6 +265,7 @@
 	"action-mergehistory": "合并本页面的历史",
 	"action-userrights": "编辑所有用户的权限",
 	"action-userrights-interwiki": "编辑其他wiki用户的用户权限",
+	"action-userrights-limited": "在网站配置允许的情况下编辑用户组",
 	"action-ignore-restricted-groups": "绕过编辑某些受限用户组的条件",
 	"action-siteadmin": "锁定或解锁数据库",
 	"action-sendemail": "发送电子邮件",

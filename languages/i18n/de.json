@@ -3026,8 +3026,10 @@
 	"confirmemail_invalid": "Ungültiger Bestätigungscode. Möglicherweise ist der Bestätigungszeitraum verstrichen. {{#FORMAL:Versuche|Versuchen Sie}} bitte, die Bestätigung zu wiederholen.",
 	"confirmemail_invalid_format": "Ungültiger Bestätigungscode.\nÜberprüfe deine E-Mail; der Bestätigungslink wurde möglicherweise von deinem E-Mail-Programm abgeschnitten.",
 	"confirmemail_needlogin": "$1, um {{#FORMAL:deine|Ihre}} E-Mail-Adresse zu bestätigen.",
-	"confirmemail_success": "{{#FORMAL:Deine|Ihre}} E-Mail-Adresse wurde erfolgreich bestätigt. {{#FORMAL:Du kannst dich|Sie können sich}} jetzt [[Special:UserLogin|anmelden]].",
 	"confirmemail_loggedin": "{{#FORMAL:Deine|Ihre}} E-Mail-Adresse wurde erfolgreich bestätigt.",
+	"confirmemail_alreadydone": "Deine E-Mail-Adresse wurde bereits über diesen Link bestätigt.",
+	"confirmemail_other": "Die E-Mail-Adresse für Benutzer <strong>$1</strong> wurde nun bestätigt.",
+	"confirmemail_alreadydone_other": "Die E-Mail-Adresse für Benutzer <strong>$1</strong> wurde bereits über diesen Link bestätigt.",
 	"confirmemail_subject": "[{{SITENAME}}] Bestätigung der E-Mail-Adresse",
 	"confirmemail_body": "Hallo,\n \njemand mit der IP-Adresse $1, wahrscheinlich {{#FORMAL:du|Sie}} selbst, hat das Benutzerkonto „$2“ bei {{SITENAME}} registriert.\n \nUm die E-Mail-Funktionen von {{SITENAME}} (wieder) zu aktivieren und um zu bestätigen,\ndass dieses Benutzerkonto wirklich zu {{#FORMAL:deiner|Ihrer}} E-Mail-Adresse und damit zu {{#FORMAL:dir|Ihnen}} gehört, {{#FORMAL:öffne|öffnen Sie}} bitte folgenden Link in {{#FORMAL:deinem|Ihrem}} Browser:\n \n$3\n \nWenn {{#FORMAL:du|Sie}} das genannte Benutzerkonto *nicht* registriert {{#FORMAL:hast|haben}}, {{#FORMAL:folge|folgen Sie}} diesem Link, um den Bestätigungsprozess abzubrechen:\n \n$5\n\nDieser Bestätigungscode ist gültig bis zum $6, $7 Uhr.",
 	"confirmemail_body_changed": "Jemand mit der IP-Adresse $1, wahrscheinlich du selbst,\nhat die E-Mail-Adresse des Benutzerkontos „$2“ in diese Adresse bei {{SITENAME}} geändert.\n\nUm zu bestätigen, dass dieses Benutzerkonto wirklich dir gehört,\nund um die E-Mail-Features bei {{SITENAME}} zu reaktivieren, öffne diesen Link in deinem Browser:\n\n$3\n\nFalls das Konto *nicht* dir gehört, folge diesem Link,\num die E-Mail-Bestätigung abzubrechen:\n\n$5\n\nDieser Bestätigungscode ist gültig bis $4.",
@@ -3933,6 +3935,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "Änderung bei der Anmeldung vorschlagen",
 	"mycustomjsredirectprotected": "Du hast keine Berechtigung, diese JavaScript-Seite zu bearbeiten, da sie eine Weiterleitung, die nicht in deinen Benutzernamensraum zeigt, enthält.",
 	"deflate-invaliddeflate": "Der angegebene Inhalt ist nicht ordnungsgemäß komprimiert",
+	"unprotected-js-css": "Aus Sicherheitsgründen kann JavaScript und CSS nicht von ungeschützten Seiten geladen werden. {{#FORMAL:Erstelle|Erstellen Sie}} die JavaScript- oder CSS-Seite bitte ausschließlich im MediaWiki-Namensraum oder als Benutzerunterseite.",
 	"userlogout-submit": "Abmelden",
 	"userlogout-continue": "{{#FORMAL:Möchtest du dich|Möchten Sie sich}} abmelden?",
 	"userlogout-temp": "Wenn du auf einem gemeinsam genutzten Gerät wie einem Bibliotheks- oder Schulcomputer arbeitest, könntest du diese Sitzung beenden, um zu verhindern, dass andere Personen dieses temporäre Konto verwenden.",
@@ -4031,5 +4034,6 @@
 	"table-of-contents-hide-button-aria-label": "Inhaltsverzeichnis ausblenden",
 	"diff-usergroups": "$1 {{PLURAL:$1|Benutzergruppe|Benutzergruppen}}",
 	"languageselector-no-results": "Keine Ergebnisse gefunden.",
-	"languageselector-invalid-input": "„$1“ ist keine gültige Sprache."
+	"languageselector-invalid-input": "„$1“ ist keine gültige Sprache.",
+	"special-disallowed-raw-action": "Aus Sicherheitsgründen kann die Aktion „raw“ auf dieser Spezialseite nicht verwendet werden."
 }

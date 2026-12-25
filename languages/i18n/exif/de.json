@@ -417,5 +417,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Live-Aufzeichnung einer virtuellen Veranstaltung basierend auf generativer KI und/oder erfassten Elementen",
 	"exif-digitalsourcetype-composite": "Mischung oder Zusammensetzung mehrerer Elemente, von denen jedes generative KI sein kann oder nicht",
 	"exif-digitalsourcetype-compositecapture": "Mischung oder Zusammensetzung mehrerer Elemente, die alle das wirkliche Leben einfangen",
-	"exif-digitalsourcetype-compositesynthetic": "Mischung oder Zusammensetzung mehrerer Elemente, von denen mindestens eines generative KI ist"
+	"exif-digitalsourcetype-compositesynthetic": "Mischung oder Zusammensetzung mehrerer Elemente, von denen mindestens eines generative KI ist",
+	"exif-capturesoftware": "Zur Aufnahme von Panoramabildern verwendete Software"
 }

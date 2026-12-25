@@ -3172,7 +3172,6 @@
 	"confirmemail_invalid": "Código de confirmación incorrecto.\nEl código debe haber expirado.",
 	"confirmemail_invalid_format": "Código de confirmación no válido.\nRevisa tu correo electrónico, es posible que tu cliente de correo electrónico haya truncado el enlace de confirmación.",
 	"confirmemail_needlogin": "Necesitas $1 para confirmar tu dirección electrónica.",
-	"confirmemail_success": "Se ha confirmado tu dirección de correo electrónico.\nAhora puedes [[Special:UserLogin|acceder]] y disfrutar de la wiki.",
 	"confirmemail_loggedin": "Tu dirección de correo electrónico ha sido confirmada.",
 	"confirmemail_subject": "Confirmación de la dirección de correo electrónico en {{SITENAME}}",
 	"confirmemail_body": "Alguien, probablemente tú mismo, ha registrado desde la dirección IP $1 la cuenta \"$2\" en {{SITENAME}}, utilizando esta dirección de correo.\n\nPara confirmar que esta cuenta realmente te pertenece y activar el correo en {{SITENAME}}, sigue este enlace en tu navegador:\n\n$3\n\nSi la cuenta *no* es tuya, sigue este otro enlace para cancelar la confirmación de la dirección de correo:\n\n$5\n\nEl código de confirmación expirará el $4.",

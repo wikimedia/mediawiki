@@ -2555,7 +2555,6 @@
 	"confirmemail_sendfailed": "{{SITENAME}}(e)k ezin izan du egiaztapen mezua bidali.\nZiurtatu e-posta helbidean baliogabeko karaktererik ez dagoela.\n\nZerbitzariaren mezua: $1",
 	"confirmemail_invalid": "Baliogabeko egiaztapen kodea. Baliteke kodea iraungi izana.",
 	"confirmemail_needlogin": "$1 behar duzu zure e-posta helbidea egiaztatzeko.",
-	"confirmemail_success": "Zure e-posta helbidea egiaztatu da. Saioa hasi eta ekarpenak egin ditzakezu orain.",
 	"confirmemail_loggedin": "Zure e-posta helbidea egiaztatu da.",
 	"confirmemail_subject": "E-posta helbide egiaztapena {{SITENAME}}(e)n",
 	"confirmemail_body": "Norbaitek, ziurrenik zuk $1 IP helbidetik, \"$2\" kontua erregistratu du {{SITENAME}}(e)n e-posta helbide honekin.\n\nIzen hori zuri dagokizula eta {{SITENAME}}(e)n zure e-posta egiaztatzeko, hurrengo lotura hau zure nabigatzailean ireki behar duzu:\n\n$3\n\nZu *ez* bazara, ez jo lotura horretara, jarraitu beste lotura hau e-posta bidezko helbide egiaztatzea ezeztatzeko:\n\n$5\n\nEgiaztapen kode hau $4 iraungiko da.",

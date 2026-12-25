@@ -25,7 +25,7 @@
 	"botpasswords-bad-appid": "\"$1\" بوٹ ناں ٹھیک کائنی۔",
 	"botpasswords-toolong-restrictions": "ٻہوں IP پتے یا حداں داخل کیتیاں ڳئین۔",
 	"botpasswords-toolong-grants": "ٻہوں گرانٹاں چُݨیاں ڳئین۔",
-	"botpasswords-too-many": "تساں $1 {{PLURAL:$1|بوٹ پاس ورڈ|بوٹ پاس ورڈ}} دی ودھ توں ودھ حد تائیں پُڄ ڳئے ہو۔ مہربانی کر تے نویں بݨاوݨ توں پہلے کجھ موجود بوٹ پاس ورڈ مٹاؤ۔",
+	"botpasswords-too-many": "تساں $1 {{PLURAL:$1|بوٹ پاس ورڈ}} دی ودھ توں ودھ حد تے پُڄ ڳئے ہو۔ نویں بݨاوݨ توں پہلے کجھ موجودہ بوٹ پاس ورڈ مٹاؤ۔",
 	"botpasswords-insert-failed": "بوٹ ناں \"$1\" رلاوݨ ناکام تھی ڳئے۔ کیا ایہ پہلے ای رلایا ڳیا ہئی؟",
 	"botpasswords-update-failed": "بوٹ ناں \"$1\" تازہ کرݨ ناکام تھی ڳئے۔ کیا ایہ مٹایا ڳیا ہئی؟",
 	"botpasswords-created-title": "بوٹ پاسورڈ بݨ ڳیا",

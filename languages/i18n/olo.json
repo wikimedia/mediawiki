@@ -2579,7 +2579,6 @@
 	"confirmemail_invalid": "Lujuamiskoudu ei ole oigei libo sen voimas olenduaigu on loppenuhes.",
 	"confirmemail_invalid_format": "Viäry lujuamiskoudu. \nTarkasta omua sähköpoštua, sähköpoštuohjelmu sai leikata lujuamislinkan.",
 	"confirmemail_needlogin": "Sinul pidäy $1, ku voizit lujata omua sähköpoštuadressii.",
-	"confirmemail_success": "Sinun sähköpoštuadressi on nygöi lujattu.\nVoit [[Special:UserLogin|piästä sistiemah]].",
 	"confirmemail_loggedin": "Sinun sähköpoštuadressi ei ole lujattu.",
 	"confirmemail_subject": "{{SITENAME}} kyzyy lujata  sähköpoštuadresii",
 	"confirmemail_body": "Kenlienne (vikse sinä) IP-adresispäi $1 on registriiruinnuh verkosivustol {{SITENAME}} käyttäjäntunnuksen $2 tämän sähköpoštuadresin andajen.\n\nLujua, ku tämä käyttäjäntunnus kuuluu sinule da aktiviiruiče sähköpoštua omas livaimes iellizen linkan avuandal:\n\n$3\n\nKu et ole registriiruinnuh tädä käyttäjäntunnustu, hylgiä sähköpoštuadresin lujuamistu iellizen linkan avuandal:\n\n$5\n\nLujuamiskoudu loppuu $4.",

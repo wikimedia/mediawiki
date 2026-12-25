@@ -2915,7 +2915,6 @@
 	"confirmemail_invalid": "Kod kadarnaat kamm. Marteze eo aet ar c'hod d'e dermen",
 	"confirmemail_invalid_format": "Kod kadarnaat direizh.\nGwiriit ho postel, marteze eo bet troc'het al liamm kadarnaat gant ho meziant postel.",
 	"confirmemail_needlogin": "Ret eo deoc'h $1 evit kadarnaat ho chomlec'h postel.",
-	"confirmemail_success": "Kadarnaet eo ho chomlec'h postel. A-benn bremañ e c'hallit [[Special:UserLogin|kevreañ]] hag ober ho mad eus ar wiki.",
 	"confirmemail_loggedin": "Kadarnaet eo ho chomlec'h bremañ",
 	"confirmemail_subject": "Kadarnadenn chomlec'h postel evit {{SITENAME}}",
 	"confirmemail_body": "Unan bennak, c'hwi moarvat, gant ar chomlec'h IP $1,\nen deus enrollet ur gont \"$2\" gant ar chomlec'h postel-mañ war lec'hienn {{SITENAME}}.\n\nA-benn kadarnaat eo deoc'h ar gont-se ha gweredekaat\nan arc'hwelioù postelerezh war {{SITENAME}}, digorit al liamm a-is en ho merdeer :\n\n$3\n\nMa n'eo *ket* bet enrollet ganeoc'h heuilhit al liamm-mañ\nevit nullañ kadarnaat ar chomlec'h postel :\n\n$5\n\nMont a raio ar c'hod-mañ d'e dermen d'ar $4.",
