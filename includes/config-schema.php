@@ -2298,7 +2298,6 @@ return [
 				'userOptionsUpdate' => 'MediaWiki\\User\\Options\\UserOptionsUpdateJob',
 				'revertedTagUpdate' => 'MediaWiki\\JobQueue\\Jobs\\RevertedTagUpdateJob',
 				'null' => 'MediaWiki\\JobQueue\\Jobs\\NullJob',
-				'userEditCountInit' => 'MediaWiki\\User\\UserEditCountInitJob',
 				'renameUserTable' => [
 					'class' => 'MediaWiki\\RenameUser\\Job\\RenameUserTableJob',
 					'services' => [

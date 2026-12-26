@@ -3021,7 +3021,6 @@ return [
 		return new UserEditTracker(
 			$services->getActorStoreFactory(),
 			$services->getConnectionProvider(),
-			$services->getJobQueueGroup(),
 			$services->getMainWANObjectCache()
 		);
 	},

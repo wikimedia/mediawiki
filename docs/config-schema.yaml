@@ -7584,7 +7584,6 @@ config-schema:
             userOptionsUpdate: MediaWiki\User\Options\UserOptionsUpdateJob
             revertedTagUpdate: MediaWiki\JobQueue\Jobs\RevertedTagUpdateJob
             'null': MediaWiki\JobQueue\Jobs\NullJob
-            userEditCountInit: MediaWiki\User\UserEditCountInitJob
             renameUserTable: { class: MediaWiki\RenameUser\Job\RenameUserTableJob, services: [MainConfig, DBLoadBalancerFactory] }
             renameUserDerived: { class: MediaWiki\RenameUser\Job\RenameUserDerivedJob, services: [RenameUserFactory, UserFactory] }
             renameUser: { class: MediaWiki\RenameUser\Job\RenameUserTableJob, services: [MainConfig, DBLoadBalancerFactory] }

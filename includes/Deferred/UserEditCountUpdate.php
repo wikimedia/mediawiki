@@ -58,12 +58,11 @@ class UserEditCountUpdate implements DeferrableUpdate, MergeableUpdate {
 	 */
 	public function doUpdate() {
 		$mwServices = MediaWikiServices::getInstance();
-		$lb = $mwServices->getDBLoadBalancer();
 		$dbw = $mwServices->getConnectionProvider()->getPrimaryDatabase();
 		$editTracker = $mwServices->getUserEditTracker();
 		$fname = __METHOD__;
 
-		( new AutoCommitUpdate( $dbw, __METHOD__, function () use ( $lb, $dbw, $fname, $editTracker ) {
+		( new AutoCommitUpdate( $dbw, __METHOD__, function () use ( $dbw, $fname, $editTracker ) {
 			foreach ( $this->infoByUser as $userId => $info ) {
 				$user = $info->getUser();
 				// This will generally loop only over one user (the current user)
@@ -78,20 +77,8 @@ class UserEditCountUpdate implements DeferrableUpdate, MergeableUpdate {
 							'user_editcount+' . (int)$info->getIncrement()
 						)
 					] )
-					->where( [ 'user_id' => $userId, $dbw->expr( 'user_editcount', '!=', null ) ] )
+					->where( [ 'user_id' => $userId ] )
 					->caller( $fname )->execute();
-				// Lazy initialization check...
-				if ( $dbw->affectedRows() == 0 ) {
-					// The user_editcount is probably NULL (e.g. not initialized).
-					// Since this update runs after the new revisions were committed,
-					// wait for the replica DB to catch up so they will be counted.
-					$dbr = $lb->getConnection( DB_REPLICA );
-					// If $dbr is actually the primary DB, then clearing the snapshot
-					// is harmless and waitForPrimaryPos() will just no-op.
-					$dbr->flushSnapshot( $fname );
-					$lb->waitForPrimaryPos( $dbr );
-					$editTracker->initializeUserEditCount( $user );
-				}
 
 				// Clear the edit count in the UserEditTracker cache.
 				$editTracker->clearUserEditCache( $user );

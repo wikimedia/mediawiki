@@ -81,32 +81,16 @@ class UserEditTrackerTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testGetUserEditCount_null() {
-		// getUserEditCount doesn't find a value in user_editcount and calls
-		// initializeUserEditCount
+		// Edit counts are no longer initialized when they are NULL, see FixNullUserEditCounts
 		$user = $this->getMutableTestUser()->getUserIdentity();
 		$this->setDbEditCount( $user, null );
 		$tracker = $this->getServiceContainer()->getUserEditTracker();
 		$this->assertSame( 0, $tracker->getUserEditCount( $user ) );
-	}
 
-	public function testInitializeUserEditCount() {
-		$user = $this->getMutableTestUser()->getUser();
-		$this->editTrackerDoEdit( $user, '20200101000000' );
-		$tracker = $this->getServiceContainer()->getUserEditTracker();
-		$tracker->initializeUserEditCount( $user );
+		// Incrementing does not initialize it either
+		( new UserEditCountUpdate( $user, 1 ) )->doUpdate();
 		$tracker->clearUserEditCache( $user );
-		$this->runJobs( [ 'minJobs' => 1 ], [ 'type' => 'userEditCountInit' ] );
-		$this->assertSame( 1, $tracker->getUserEditCount( $user ) );
-	}
-
-	public function testInitializeUserEditCount_deletedEdits() {
-		$user = $this->getMutableTestUser()->getUser();
-		$this->editTrackerDoEdit( $user, '20200101000000' );
-		$page = $this->getNonexistingTestPage();
-		$this->editPage( $page, 'A', '', NS_MAIN, $user );
-		$this->deletePage( $page );
-		$tracker = $this->getServiceContainer()->getUserEditTracker();
-		$this->assertSame( 2, $tracker->initializeUserEditCount( $user ) );
+		$this->assertSame( 0, $tracker->getUserEditCount( $user ) );
 	}
 
 	public function testGetEditTimestamp() {

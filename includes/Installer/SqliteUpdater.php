@@ -11,6 +11,7 @@
 namespace MediaWiki\Installer;
 
 use CleanupWatchlistTemporaryAccountRows;
+use FixNullUserEditCounts;
 use FixWrongPasswordPrefixes;
 use MediaWiki\Maintenance\FixAutoblockLogTitles;
 use PopulateUserIsTemp;
@@ -84,6 +85,7 @@ class SqliteUpdater extends DatabaseUpdater {
 			[ 'addTable', 'device_bound_session', 'patch-device_bound_session.sql' ],
 
 			[ 'runMaintenance', CleanupWatchlistTemporaryAccountRows::class ],
+			[ 'runMaintenance', FixNullUserEditCounts::class ],
 		];
 	}
 

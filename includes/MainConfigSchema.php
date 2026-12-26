@@ -91,7 +91,6 @@ use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\User\CentralId\LocalIdLookup;
 use MediaWiki\User\Options\UserOptionsUpdateJob;
 use MediaWiki\User\Registration\LocalUserRegistrationProvider;
-use MediaWiki\User\UserEditCountInitJob;
 use MediaWiki\User\UserGroupExpiryJob;
 use MediaWiki\Watchlist\ActivityUpdateJob;
 use MediaWiki\Watchlist\ClearUserWatchlistJob;
@@ -12139,7 +12138,6 @@ class MainConfigSchema {
 			'userOptionsUpdate' => UserOptionsUpdateJob::class,
 			'revertedTagUpdate' => RevertedTagUpdateJob::class,
 			'null' => NullJob::class,
-			'userEditCountInit' => UserEditCountInitJob::class,
 			'renameUserTable' => [
 				'class' => RenameUserTableJob::class,
 				'services' => [

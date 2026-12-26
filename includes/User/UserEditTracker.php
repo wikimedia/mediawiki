@@ -3,11 +3,9 @@
 namespace MediaWiki\User;
 
 use InvalidArgumentException;
-use LogicException;
 use MediaWiki\DAO\WikiAwareEntity;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\UserEditCountUpdate;
-use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\WikiMap\WikiMap;
 use Wikimedia\ObjectCache\WANObjectCache;
 use Wikimedia\Rdbms\DBAccessObjectUtils;
@@ -38,13 +36,12 @@ class UserEditTracker {
 	public function __construct(
 		private readonly ActorStoreFactory $actorStoreFactory,
 		private readonly IConnectionProvider $dbProvider,
-		private readonly JobQueueGroup $jobQueueGroup,
 		private readonly WANObjectCache $wanCache,
 	) {
 	}
 
 	/**
-	 * Get a user's edit count from the user_editcount field, falling back to initialize
+	 * Get a user's edit count from the user_editcount field
 	 *
 	 * @param UserIdentity $user
 	 * @return int|null Null for anonymous users
@@ -55,24 +52,20 @@ class UserEditTracker {
 		}
 
 		$cacheKey = $this->getCacheKey( self::CACHE_EDIT_COUNT, $user );
-		if ( isset( $this->userEditCountCache[ $cacheKey ] ) ) {
-			return $this->userEditCountCache[ $cacheKey ];
+		if ( isset( $this->userEditCountCache[$cacheKey] ) ) {
+			return $this->userEditCountCache[$cacheKey];
 		}
 
 		$wikiId = $user->getWikiId();
 		$userId = $user->getId( $wikiId );
-		$count = $this->dbProvider->getReplicaDatabase( $wikiId )->newSelectQueryBuilder()
+		$count = (int)$this->dbProvider->getReplicaDatabase( $wikiId )->newSelectQueryBuilder()
 			->select( 'user_editcount' )
 			->from( 'user' )
 			->where( [ 'user_id' => $userId ] )
-			->caller( __METHOD__ )->fetchField();
+			->caller( __METHOD__ )
+			->fetchField();
 
-		if ( $count === null ) {
-			// it has not been initialized. do so.
-			$count = $this->initializeUserEditCount( $user );
-		}
-
-		$this->userEditCountCache[ $cacheKey ] = $count;
+		$this->userEditCountCache[$cacheKey] = $count;
 		return $count;
 	}
 
@@ -82,10 +75,6 @@ class UserEditTracker {
 	 * Use this when calls to {@link self::getUserEditCount()} are expected for
 	 * multiple users, so that the queries can be batched instead of performing
 	 * one query per user.
-	 *
-	 * Unlike {@link self::getUserEditCount()}, this will not try to update the
-	 * edit counts stored in user_editcount for users for which the count was
-	 * not previously initialized.
 	 *
 	 * @param UserIdentity[] $users
 	 * @since 1.46
@@ -116,51 +105,10 @@ class UserEditTracker {
 				->fetchResultSet();
 
 			foreach ( $rows as $row ) {
-				if ( $row->user_editcount !== null ) {
-					$key = $this->getCacheKeyByUserId( self::CACHE_EDIT_COUNT, (int)$row->user_id );
-
-					$this->userEditCountCache[$key] = (int)$row->user_editcount;
-				}
+				$key = $this->getCacheKeyByUserId( self::CACHE_EDIT_COUNT, (int)$row->user_id );
+				$this->userEditCountCache[$key] = (int)$row->user_editcount;
 			}
 		}
-	}
-
-	/**
-	 * Count the user's live and deleted edits, and schedule storing the count
-	 *
-	 * @internal For use in UserEditCountUpdate class
-	 * @param UserIdentity $user
-	 * @return int
-	 */
-	public function initializeUserEditCount( UserIdentity $user ): int {
-		if ( $user->getWikiId() !== UserIdentity::LOCAL ) {
-			// Don't record edits on remote wikis
-			throw new LogicException( __METHOD__ . ' only supports local users' );
-		}
-
-		$actorStore = $this->actorStoreFactory->getActorStore( $user->getWikiId() );
-		$dbr = $this->dbProvider->getReplicaDatabase();
-		$actorId = $actorStore->findActorId( $user, $dbr );
-		$count = (int)$dbr->newSelectQueryBuilder()
-			->select( 'COUNT(*)' )
-			->from( 'revision' )
-			->where( [ 'rev_actor' => $actorId ] )
-			->caller( __METHOD__ )
-			->fetchField();
-		$count += (int)$dbr->newSelectQueryBuilder()
-			->select( 'COUNT(*)' )
-			->from( 'archive' )
-			->where( [ 'ar_actor' => $actorId ] )
-			->caller( __METHOD__ )
-			->fetchField();
-
-		// Defer updating the edit count via a job (T259719)
-		$this->jobQueueGroup->push( new UserEditCountInitJob( [
-			'userId' => $user->getId(),
-			'editCount' => $count,
-		] ) );
-
-		return $count;
 	}
 
 	/**
