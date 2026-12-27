@@ -7,7 +7,7 @@
  * @ingroup Maintenance
  */
 
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\ExternalLinks\LinkFilter;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
@@ -39,7 +39,7 @@ class DeleteSelfExternals extends Maintenance {
 
 		$this->output( "Deleting self externals from $server\n" );
 		$db = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase(
-			ExternalLinksTable::VIRTUAL_DOMAIN
+			VirtualDomains::LINKS
 		);
 
 		// If it's protocol-relative, we need to do both http and https.

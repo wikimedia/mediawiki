@@ -16,7 +16,7 @@ require_once __DIR__ . '/Maintenance.php';
 // @codeCoverageIgnoreEnd
 
 use MediaWiki\Collation\Collation;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
@@ -119,9 +119,9 @@ TEXT
 		$lbFactory = $this->getServiceContainer()->getDBLoadBalancerFactory();
 
 		// Get the actual database domain ID from a connection to the virtual domain
-		$this->dbr = $lbFactory->getReplicaDatabase( LinksTable::VIRTUAL_DOMAIN );
+		$this->dbr = $lbFactory->getReplicaDatabase( VirtualDomains::LINKS );
 		$dbDomain = $this->dbr->getDomainID();
-		$linksLb = $lbFactory->getLoadBalancer( LinksTable::VIRTUAL_DOMAIN );
+		$linksLb = $lbFactory->getLoadBalancer( VirtualDomains::LINKS );
 
 		$this->collationNameStore = new NameTableStore(
 			$linksLb,

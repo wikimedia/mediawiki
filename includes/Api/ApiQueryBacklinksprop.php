@@ -11,9 +11,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Title\Title;
@@ -51,7 +49,7 @@ class ApiQueryBacklinksprop extends ApiQueryGeneratorBase {
 			'index' => 'pl_backlinks_namespace_target_id',
 			'from_namespace' => true,
 			'showredirects' => true,
-			'virtualdomain' => PageLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'transcludedin' => [
 			'code' => 'ti',
@@ -59,7 +57,7 @@ class ApiQueryBacklinksprop extends ApiQueryGeneratorBase {
 			'linktable' => 'templatelinks',
 			'from_namespace' => true,
 			'showredirects' => true,
-			'virtualdomain' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'fileusage' => [
 			'code' => 'fu',
@@ -69,7 +67,7 @@ class ApiQueryBacklinksprop extends ApiQueryGeneratorBase {
 			'from_namespace' => true,
 			'exampletitle' => 'File:Example.jpg',
 			'showredirects' => true,
-			'virtualdomain' => ImageLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		],
 	];
 

@@ -5,6 +5,7 @@ namespace MediaWiki\Deferred\LinksUpdate;
 use MediaWiki\Category\Category;
 use MediaWiki\Collation\Collation;
 use MediaWiki\Config\Config;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\JobQueue\JobQueueGroup;
@@ -120,11 +121,11 @@ class CategoryLinksTable extends TitleLinksTable {
 		$this->isTempTable = $isTempTable;
 
 		// Get the actual database domain ID from a connection to the virtual domain
-		$dbr = $lbFactory->getReplicaDatabase( self::VIRTUAL_DOMAIN );
+		$dbr = $lbFactory->getReplicaDatabase( VirtualDomains::LINKS );
 		$dbDomain = $dbr->getDomainID();
 
 		$this->collationNameStore = new NameTableStore(
-			$lbFactory->getLoadBalancer( self::VIRTUAL_DOMAIN ),
+			$lbFactory->getLoadBalancer( VirtualDomains::LINKS ),
 			$WANObjectCache,
 			LoggerFactory::getInstance( 'SecondaryDataUpdate' ),
 			'collation',
@@ -392,6 +393,6 @@ class CategoryLinksTable extends TitleLinksTable {
 
 	/** @inheritDoc */
 	protected function virtualDomain(): string {
-		return self::VIRTUAL_DOMAIN;
+		return VirtualDomains::LINKS;
 	}
 }

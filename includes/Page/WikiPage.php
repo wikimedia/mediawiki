@@ -15,9 +15,8 @@ use MediaWiki\Content\Content;
 use MediaWiki\Content\ContentHandler;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\DAO\WikiAwareEntityTrait;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
 use MediaWiki\Edit\PreparedEdit;
 use MediaWiki\HookContainer\ProtectedHookAccessorTrait;
 use MediaWiki\JobQueue\Jobs\HTMLCacheUpdateJob;
@@ -948,7 +947,7 @@ class WikiPage implements Stringable, Page, PageRecord {
 				// NOTE: keep in sync with DerivedPageDataUpdater::isCountable
 				$dbr = $mwServices
 					->getConnectionProvider()
-					->getReplicaDatabase( PageLinksTable::VIRTUAL_DOMAIN );
+					->getReplicaDatabase( VirtualDomains::LINKS );
 				$hasLinks = (bool)$dbr->newSelectQueryBuilder()
 					->select( '1' )
 					->from( 'pagelinks' )
@@ -2659,7 +2658,7 @@ class WikiPage implements Stringable, Page, PageRecord {
 			return $services->getTitleFactory()->newTitleArrayFromResult( new FakeResultWrapper( [] ) );
 		}
 
-		$dbr = $services->getConnectionProvider()->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $services->getConnectionProvider()->getReplicaDatabase( VirtualDomains::LINKS );
 		$res = $dbr->newSelectQueryBuilder()
 			->select( [ 'page_title' => 'lt_title', 'page_namespace' => (string)NS_CATEGORY ] )
 			->from( 'categorylinks' )
@@ -2684,7 +2683,7 @@ class WikiPage implements Stringable, Page, PageRecord {
 			return [];
 		}
 
-		$categoryLinksDb = $this->getConnectionProvider()->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$categoryLinksDb = $this->getConnectionProvider()->getReplicaDatabase( VirtualDomains::LINKS );
 		$categoryTitles = $categoryLinksDb->newSelectQueryBuilder()
 			->select( 'lt_title' )
 			->from( 'categorylinks' )

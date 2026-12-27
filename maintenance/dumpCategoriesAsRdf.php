@@ -4,7 +4,7 @@
  */
 
 use MediaWiki\Category\CategoriesRdf;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Utils\BatchRowIterator;
@@ -142,7 +142,7 @@ class DumpCategoriesAsRdf extends Maintenance {
 		fwrite( $output, $this->rdfWriter->drain() );
 
 		$dbr = $this->getAnalyticsReplica();
-		$dbrLinks = $this->getAnalyticsReplica( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbrLinks = $this->getAnalyticsReplica( VirtualDomains::LINKS );
 
 		foreach ( $this->getCategoryIterator( $dbr, __METHOD__ ) as $batch ) {
 			$pages = [];

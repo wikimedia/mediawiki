@@ -10,7 +10,7 @@ namespace MediaWiki\Api;
 
 use MediaWiki\Collation\Collation;
 use MediaWiki\Collation\CollationFactory;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Title\Title;
 use Wikimedia\ParamValidator\ParamValidator;
@@ -94,7 +94,7 @@ class ApiQueryCategoryMembers extends ApiQueryGeneratorBase implements ApiRestHy
 		$fld_timestamp = isset( $prop['timestamp'] );
 		$fld_type = isset( $prop['type'] );
 
-		$this->setVirtualDomain( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$db = $this->getDB();
 
 		if ( $resultPageSet === null ) {

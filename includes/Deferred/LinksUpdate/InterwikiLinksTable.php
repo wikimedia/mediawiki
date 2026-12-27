@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Deferred\LinksUpdate;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Parser\ParserOutputLinkTypes;
 
@@ -113,6 +114,6 @@ class InterwikiLinksTable extends LinksTable {
 
 	/** @inheritDoc */
 	protected function virtualDomain() {
-		return self::VIRTUAL_DOMAIN;
+		return VirtualDomains::LINKS;
 	}
 }

@@ -6,7 +6,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\Linker;
 use MediaWiki\Linker\LinksMigration;
@@ -147,7 +147,7 @@ class SpecialMostLinkedTemplates extends QueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			TemplateLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

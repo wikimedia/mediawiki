@@ -1297,6 +1297,7 @@ $wgAutoloadLocalClasses = [
 	'MediaWiki\\DB\\CloneDatabase' => __DIR__ . '/includes/DB/CloneDatabase.php',
 	'MediaWiki\\DB\\MWLBConfig' => __DIR__ . '/includes/DB/MWLBConfig.php',
 	'MediaWiki\\DB\\MWLBFactory' => __DIR__ . '/includes/DB/MWLBFactory.php',
+	'MediaWiki\\DB\\VirtualDomains' => __DIR__ . '/includes/DB/VirtualDomains.php',
 	'MediaWiki\\DB\\WriteDuplicator' => __DIR__ . '/includes/DB/WriteDuplicator.php',
 	'MediaWiki\\Debug\\DeprecatablePropertyArray' => __DIR__ . '/includes/Debug/DeprecatablePropertyArray.php',
 	'MediaWiki\\Debug\\DeprecationHelper' => __DIR__ . '/includes/Debug/DeprecationHelper.php',

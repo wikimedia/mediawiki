@@ -7,7 +7,7 @@
  * @ingroup Maintenance
  */
 
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Maintenance\Maintenance;
 
 // @codeCoverageIgnoreStart
@@ -159,7 +159,7 @@ TEXT
 		// but this data can't be used for updating the master, so we only use it to
 		// find the drifted categories and don't write it.
 		$connectionProvider = $this->getServiceContainer()->getConnectionProvider();
-		$dbrLinks = $this->getAnalyticsReplica( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbrLinks = $this->getAnalyticsReplica( VirtualDomains::LINKS );
 		$res = $dbrLinks->newSelectQueryBuilder()
 			->select( [ 'lt_title', 'link_count' => 'COUNT(*)' ] )
 			->from( 'categorylinks' )
@@ -194,7 +194,7 @@ TEXT
 			$driftedTitles[] = $candidates[$id]['title'];
 		}
 
-		$dbwLinks = $connectionProvider->getPrimaryDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbwLinks = $connectionProvider->getPrimaryDatabase( VirtualDomains::LINKS );
 		$res = $dbwLinks->newSelectQueryBuilder()
 			->select( [ 'lt_title', 'link_count' => 'COUNT(*)' ] )
 			->from( 'categorylinks' )

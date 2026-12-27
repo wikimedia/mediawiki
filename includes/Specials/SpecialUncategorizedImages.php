@@ -6,7 +6,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\SpecialPage\ImageQueryPage;
 use Wikimedia\Rdbms\IConnectionProvider;
 
@@ -76,7 +76,7 @@ class SpecialUncategorizedImages extends ImageQueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			CategoryLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

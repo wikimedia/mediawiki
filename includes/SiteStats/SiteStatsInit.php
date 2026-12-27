@@ -6,7 +6,7 @@
 
 namespace MediaWiki\SiteStats;
 
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\SiteStatsUpdate;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
@@ -43,10 +43,10 @@ class SiteStatsInit {
 			$this->pageLinksDbr = $database;
 		} elseif ( $database ) {
 			$this->dbr = self::getPrimaryDB();
-			$this->pageLinksDbr = self::getPrimaryDB( PageLinksTable::VIRTUAL_DOMAIN );
+			$this->pageLinksDbr = self::getPrimaryDB( VirtualDomains::LINKS );
 		} else {
 			$this->dbr = self::getReplicaDB();
-			$this->pageLinksDbr = self::getReplicaDB( PageLinksTable::VIRTUAL_DOMAIN );
+			$this->pageLinksDbr = self::getReplicaDB( VirtualDomains::LINKS );
 		}
 	}
 

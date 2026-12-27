@@ -8,8 +8,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\EditPage\IntroMessageBuilder;
 use MediaWiki\EditPage\PreloadedContentBuilder;
 use MediaWiki\Language\ILanguageConverter;
@@ -665,7 +664,7 @@ class ApiQueryInfo extends ApiQueryBase {
 			}
 
 			if ( $protectedPages ) {
-				$this->setVirtualDomain( TemplateLinksTable::VIRTUAL_DOMAIN );
+				$this->setVirtualDomain( VirtualDomains::LINKS );
 
 				$lb = $this->linkBatchFactory->newLinkBatch( $others );
 
@@ -710,7 +709,7 @@ class ApiQueryInfo extends ApiQueryBase {
 			}
 
 			if ( $protectedPages ) {
-				$this->setVirtualDomain( ImageLinksTable::VIRTUAL_DOMAIN );
+				$this->setVirtualDomain( VirtualDomains::LINKS );
 
 				$queryInfo = $this->linksMigration->getQueryInfo( 'imagelinks' );
 

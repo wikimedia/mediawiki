@@ -7,7 +7,7 @@
  * @ingroup Maintenance
  */
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
@@ -74,7 +74,7 @@ By default, outputs relative paths against the parent directory of $wgUploadDire
 	 * @param bool $shared True to pass shared-dir settings to hash func
 	 */
 	private function fetchUsed( $shared ) {
-		$imageLinksTargetTitles = $this->getReplicaDB( ImageLinksTable::VIRTUAL_DOMAIN )
+		$imageLinksTargetTitles = $this->getReplicaDB( VirtualDomains::LINKS )
 			->newSelectQueryBuilder()
 			->select( 'lt_title' )
 			->distinct()

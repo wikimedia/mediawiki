@@ -8,7 +8,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\Linker;
 use MediaWiki\Page\LinkBatchFactory;
@@ -77,7 +77,7 @@ class SpecialMostCategories extends QueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			CategoryLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

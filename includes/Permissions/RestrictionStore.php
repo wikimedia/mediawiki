@@ -4,9 +4,7 @@ namespace MediaWiki\Permissions;
 
 use MediaWiki\CommentStore\CommentStore;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Linker\LinksMigration;
@@ -655,7 +653,7 @@ class RestrictionStore {
 
 		$title = TitleValue::newFromPage( $page );
 
-		$templateLinksDb = $this->loadBalancerFactory->getReplicaDatabase( TemplateLinksTable::VIRTUAL_DOMAIN );
+		$templateLinksDb = $this->loadBalancerFactory->getReplicaDatabase( VirtualDomains::LINKS );
 		$templateLinks = $templateLinksDb->newSelectQueryBuilder()
 			->select( 'tl_from' )
 			->from( 'templatelinks' )
@@ -683,7 +681,7 @@ class RestrictionStore {
 		}
 
 		if ( $page->getNamespace() === NS_FILE ) {
-			$imageLinksDb = $this->loadBalancerFactory->getReplicaDatabase( ImageLinksTable::VIRTUAL_DOMAIN );
+			$imageLinksDb = $this->loadBalancerFactory->getReplicaDatabase( VirtualDomains::LINKS );
 			$imageLinks = $imageLinksDb->newSelectQueryBuilder()
 				->select( 'il_from' )
 				->from( 'imagelinks' )
@@ -830,7 +828,7 @@ class RestrictionStore {
 	 */
 	private function shouldUseVirtualDomains(): bool {
 		$virtualDomains = $this->options->get( MainConfigNames::VirtualDomainsMapping );
-		return isset( $virtualDomains[LinksTable::VIRTUAL_DOMAIN] );
+		return isset( $virtualDomains[VirtualDomains::LINKS] );
 	}
 
 	/**

@@ -8,7 +8,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Title\Title;
 use Wikimedia\ParamValidator\ParamValidator;
@@ -97,7 +97,7 @@ class ApiQueryImages extends ApiQueryGeneratorBase {
 			$this->addWhereFld( 'lt_namespace', NS_FILE );
 		}
 
-		$this->setVirtualDomain( ImageLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$res = $this->select( __METHOD__ );
 		$this->resetVirtualDomain();
 

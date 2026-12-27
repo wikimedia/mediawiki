@@ -7,7 +7,7 @@
  * @ingroup Maintenance
  */
 
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\ExternalLinks\LinkFilter;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Permissions\Authority;
@@ -96,7 +96,7 @@ class CleanupSpam extends Maintenance {
 
 			$count = 0;
 			$dbr = $this->getServiceContainer()->getConnectionProvider()->getReplicaDatabase(
-				ExternalLinksTable::VIRTUAL_DOMAIN
+				VirtualDomains::LINKS
 			);
 			foreach ( $protConds as $prot => $conds ) {
 				$res = $dbr->newSelectQueryBuilder()

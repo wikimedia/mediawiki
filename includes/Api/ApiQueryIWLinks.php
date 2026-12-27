@@ -11,7 +11,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\InterwikiLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Title\Title;
 use MediaWiki\Utils\UrlUtils;
 use Wikimedia\ParamValidator\ParamValidator;
@@ -58,7 +58,7 @@ class ApiQueryIWLinks extends ApiQueryBase {
 			$prop = [ 'url' => 1 ];
 		}
 
-		$this->setVirtualDomain( InterwikiLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 
 		$this->addFields( [
 			'iwl_from',

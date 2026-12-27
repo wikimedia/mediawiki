@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Deferred\LinksUpdate;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\ExternalLinks\LinkFilter;
 use MediaWiki\Parser\ParserOutput;
 
@@ -131,6 +132,6 @@ class ExternalLinksTable extends LinksTable {
 
 	/** @inheritDoc */
 	protected function virtualDomain() {
-		return self::VIRTUAL_DOMAIN;
+		return VirtualDomains::LINKS;
 	}
 }

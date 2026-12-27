@@ -8,7 +8,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Title\Title;
 use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\IntegerDef;
@@ -82,7 +82,7 @@ class ApiQueryCategories extends ApiQueryGeneratorBase {
 
 		$db = $this->getDB();
 
-		$this->setVirtualDomain( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$categoryLinksDb = $this->getDB();
 
 		$fields = [ 'cl_from', 'lt_title' ];

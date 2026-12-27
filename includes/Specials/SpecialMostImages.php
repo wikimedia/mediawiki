@@ -8,7 +8,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\SpecialPage\ImageQueryPage;
 use Wikimedia\Rdbms\IConnectionProvider;
 
@@ -65,7 +65,7 @@ class SpecialMostImages extends ImageQueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			ImageLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

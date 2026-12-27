@@ -9,8 +9,8 @@
 
 namespace MediaWiki\Category;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Title\Title;
@@ -321,7 +321,7 @@ class Category {
 	 * @return TitleArrayFromResult Title objects for category members.
 	 */
 	public function getMembers( $limit = false, $offset = '' ) {
-		$dbr = $this->dbProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 		$queryBuilder = $dbr->newSelectQueryBuilder();
 		$queryBuilder->select( [ 'page_id', 'page_namespace', 'page_title', 'page_len',
 				'page_is_redirect', 'page_latest' ] )
@@ -373,7 +373,7 @@ class Category {
 		}
 
 		$dbw = $this->dbProvider->getPrimaryDatabase();
-		$categoryLinksDbw = $this->dbProvider->getPrimaryDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$categoryLinksDbw = $this->dbProvider->getPrimaryDatabase( VirtualDomains::LINKS );
 
 		# Avoid excess contention on the same category (T162121)
 		$name = __METHOD__ . ':' . md5( $this->mName );
@@ -522,7 +522,7 @@ class Category {
 	 * @since 1.34
 	 */
 	public function refreshCountsIfSmall( $maxSize = self::ROW_COUNT_SMALL ) {
-		$categoryLinksDbr = $this->dbProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$categoryLinksDbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		$typeOccurrences = $categoryLinksDbr->newSelectQueryBuilder()
 			->select( 'cl_type' )

@@ -9,7 +9,7 @@
 namespace MediaWiki\Api;
 
 use MediaWiki\Cache\GenderCache;
-use MediaWiki\Deferred\LinksUpdate\LangLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Permissions\RestrictionStore;
 use MediaWiki\Title\NamespaceInfo;
@@ -63,7 +63,7 @@ class ApiQueryAllPages extends ApiQueryGeneratorBase {
 	 */
 	private function run( $resultPageSet = null ) {
 		$db = $this->getDB();
-		$this->setVirtualDomain( LangLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$langLinksDb = $this->getDB();
 
 		$params = $this->extractRequestParams();

@@ -6,7 +6,7 @@
 
 namespace MediaWiki\ExternalLinks;
 
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
@@ -25,7 +25,7 @@ class ExternalLinksLookup {
 	 */
 	public static function getExtLinksForPage( int $pagId, IConnectionProvider $dbProvider, $fname ) {
 		$links = [];
-		$res = $dbProvider->getReplicaDatabase( ExternalLinksTable::VIRTUAL_DOMAIN )->newSelectQueryBuilder()
+		$res = $dbProvider->getReplicaDatabase( VirtualDomains::LINKS )->newSelectQueryBuilder()
 			->select( [ 'el_to_domain_index', 'el_to_path' ] )
 			->from( 'externallinks' )
 			->where( [ 'el_from' => $pagId ] )

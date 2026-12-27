@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Deferred\LinksUpdate;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\JobQueue\Utils\PurgeJobUtils;
 use MediaWiki\Page\PageReferenceValue;
 use MediaWiki\Parser\ParserOutput;
@@ -164,6 +165,6 @@ class ImageLinksTable extends TitleLinksTable {
 
 	/** @inheritDoc */
 	protected function virtualDomain() {
-		return self::VIRTUAL_DOMAIN;
+		return VirtualDomains::LINKS;
 	}
 }

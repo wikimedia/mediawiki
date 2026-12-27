@@ -13,12 +13,9 @@ namespace MediaWiki\Title;
 use InvalidArgumentException;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\DAO\WikiAwareEntityTrait;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\AutoCommitUpdate;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
 use MediaWiki\Exception\MWException;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Html\Html;
@@ -2719,10 +2716,10 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 	 */
 	public function getLinksTo( $options = [], $table = 'pagelinks', $prefix = 'pl' ) {
 		$domainMap = [
-			'categorylinks' => CategoryLinksTable::VIRTUAL_DOMAIN,
-			'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-			'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
-			'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'categorylinks' => VirtualDomains::LINKS,
+			'imagelinks' => VirtualDomains::LINKS,
+			'pagelinks' => VirtualDomains::LINKS,
+			'templatelinks' => VirtualDomains::LINKS,
 		];
 		$domain = $domainMap[$table] ?? false;
 
@@ -2800,10 +2797,10 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 		}
 
 		$domainMap = [
-			'categorylinks' => CategoryLinksTable::VIRTUAL_DOMAIN,
-			'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-			'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
-			'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'categorylinks' => VirtualDomains::LINKS,
+			'imagelinks' => VirtualDomains::LINKS,
+			'pagelinks' => VirtualDomains::LINKS,
+			'templatelinks' => VirtualDomains::LINKS,
 		];
 		$domain = $domainMap[$table] ?? false;
 
@@ -2912,7 +2909,7 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 			return $data;
 		}
 
-		$dbr = $this->getDbProvider()->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->getDbProvider()->getReplicaDatabase( VirtualDomains::LINKS );
 		$res = $dbr->newSelectQueryBuilder()
 			->select( 'lt_title' )
 			->from( 'categorylinks' )

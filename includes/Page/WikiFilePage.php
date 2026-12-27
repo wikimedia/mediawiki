@@ -7,7 +7,7 @@
 namespace MediaWiki\Page;
 
 use MediaWiki\Actions\FileDeleteAction;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\FileRepo\File\LocalFile;
 use MediaWiki\FileRepo\LocalRepo;
@@ -208,7 +208,7 @@ class WikiFilePage extends WikiPage {
 		/** @var LocalRepo $repo */
 		$repo = $file->getRepo();
 		$wikiId = $repo->getDbDomain();
-		$dbr = $lbFactory->getRemoteReplicaDatabase( $wikiId, LinksTable::VIRTUAL_DOMAIN );
+		$dbr = $lbFactory->getRemoteReplicaDatabase( $wikiId, VirtualDomains::LINKS );
 		$res = $dbr->newSelectQueryBuilder()
 			->select( [ 'page_title' => 'lt_title', 'page_namespace' => (string)NS_CATEGORY ] )
 			->from( 'page' )

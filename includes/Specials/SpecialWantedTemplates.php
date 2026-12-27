@@ -10,7 +10,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\SpecialPage\WantedQueryPage;
@@ -66,7 +66,7 @@ class SpecialWantedTemplates extends WantedQueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			TemplateLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

@@ -7,9 +7,7 @@
 namespace MediaWiki\Specials;
 
 use MediaWiki\Content\IContentHandlerFactory;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Html\Html;
 use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\Linker\LinksMigration;
@@ -288,7 +286,7 @@ class SpecialWhatLinksHere extends FormSpecialPage {
 
 		if ( !$hidelinks ) {
 			$plRes = $queryFunc(
-				$this->dbProvider->getReplicaDatabase( PageLinksTable::VIRTUAL_DOMAIN ),
+				$this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS ),
 				'pagelinks',
 				'pl_from'
 			);
@@ -296,7 +294,7 @@ class SpecialWhatLinksHere extends FormSpecialPage {
 
 		if ( !$hidetrans ) {
 			$tlRes = $queryFunc(
-				$this->dbProvider->getReplicaDatabase( TemplateLinksTable::VIRTUAL_DOMAIN ),
+				$this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS ),
 				'templatelinks',
 				'tl_from'
 			);
@@ -304,7 +302,7 @@ class SpecialWhatLinksHere extends FormSpecialPage {
 
 		if ( !$hideimages ) {
 			$ilRes = $queryFunc(
-				$this->dbProvider->getReplicaDatabase( ImageLinksTable::VIRTUAL_DOMAIN ),
+				$this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS ),
 				'imagelinks',
 				'il_from'
 			);

@@ -8,9 +8,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Title\Title;
 use Wikimedia\ParamValidator\ParamValidator;
@@ -72,21 +70,21 @@ class ApiQueryBacklinks extends ApiQueryGeneratorBase implements ApiRestHybrid {
 			'prefix' => 'pl',
 			'linktbl' => 'pagelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Backlinks',
-			'virtualdomain' => PageLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'embeddedin' => [
 			'code' => 'ei',
 			'prefix' => 'tl',
 			'linktbl' => 'templatelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Embeddedin',
-			'virtualdomain' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'imageusage' => [
 			'code' => 'iu',
 			'prefix' => 'il',
 			'linktbl' => 'imagelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Imageusage',
-			'virtualdomain' => ImageLinksTable::VIRTUAL_DOMAIN,
+			'virtualdomain' => VirtualDomains::LINKS,
 		]
 	];
 

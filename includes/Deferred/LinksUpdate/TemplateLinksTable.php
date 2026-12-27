@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Deferred\LinksUpdate;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Parser\ParserOutputLinkTypes;
 
@@ -44,6 +45,6 @@ class TemplateLinksTable extends GenericPageLinksTable {
 
 	/** @inheritDoc */
 	protected function virtualDomain() {
-		return self::VIRTUAL_DOMAIN;
+		return VirtualDomains::LINKS;
 	}
 }

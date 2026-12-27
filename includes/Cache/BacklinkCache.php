@@ -16,11 +16,7 @@ namespace MediaWiki\Cache;
 use Iterator;
 use LogicException;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ExistenceLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Linker\LinksMigration;
@@ -269,11 +265,11 @@ class BacklinkCache {
 	 */
 	private function initQueryBuilderForTable( string $table, string $select ): SelectQueryBuilder {
 		$domainMap = [
-			'categorylinks' => CategoryLinksTable::VIRTUAL_DOMAIN,
-			'existencelinks' => ExistenceLinksTable::VIRTUAL_DOMAIN,
-			'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-			'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
-			'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'categorylinks' => VirtualDomains::LINKS,
+			'existencelinks' => VirtualDomains::LINKS,
+			'imagelinks' => VirtualDomains::LINKS,
+			'pagelinks' => VirtualDomains::LINKS,
+			'templatelinks' => VirtualDomains::LINKS,
 		];
 		$domain = $domainMap[$table] ?? false;
 

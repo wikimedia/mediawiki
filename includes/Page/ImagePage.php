@@ -6,7 +6,7 @@
 
 namespace MediaWiki\Page;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\FileRepo\FileRepo;
 use MediaWiki\Html\Html;
@@ -991,7 +991,7 @@ class ImagePage extends Article {
 	 * @return IResultWrapper
 	 */
 	protected function queryImageLinks( $target, $limit ) {
-		$dbr = $this->dbProvider->getReplicaDatabase( ImageLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		return $dbr->newSelectQueryBuilder()
 			->select( [ 'lt_title', 'page_namespace', 'page_title' ] )

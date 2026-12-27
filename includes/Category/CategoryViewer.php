@@ -12,8 +12,8 @@ use InvalidArgumentException;
 use MediaWiki\Collation\Collation;
 use MediaWiki\Context\ContextSource;
 use MediaWiki\Context\IContextSource;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Debug\DeprecationHelper;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
 use MediaWiki\Gallery\Exception\ImageGalleryClassNotFoundException;
 use MediaWiki\Gallery\ImageGalleryBase;
 use MediaWiki\HookContainer\ProtectedHookAccessorTrait;
@@ -354,7 +354,7 @@ class CategoryViewer extends ContextSource {
 	protected function doCategoryQuery() {
 		$connProvider = MediaWikiServices::getInstance()->getConnectionProvider();
 		$dbr = $connProvider->getReplicaDatabase();
-		$categoryLinksDbr = $connProvider->getReplicaDatabase( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$categoryLinksDbr = $connProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		$this->nextPage = [
 			'page' => null,

@@ -8,8 +8,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\ParamValidator\TypeDef\NamespaceDef;
@@ -45,14 +44,14 @@ class ApiQueryLinks extends ApiQueryGeneratorBase {
 				$this->prefix = 'pl';
 				$this->titlesParam = 'titles';
 				$this->helpUrl = 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Links';
-				$this->virtualdomain = PageLinksTable::VIRTUAL_DOMAIN;
+				$this->virtualdomain = VirtualDomains::LINKS;
 				break;
 			case self::TEMPLATES:
 				$this->table = 'templatelinks';
 				$this->prefix = 'tl';
 				$this->titlesParam = 'templates';
 				$this->helpUrl = 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Templates';
-				$this->virtualdomain = TemplateLinksTable::VIRTUAL_DOMAIN;
+				$this->virtualdomain = VirtualDomains::LINKS;
 				break;
 			default:
 				ApiBase::dieDebug( __METHOD__, 'Unknown module name' );

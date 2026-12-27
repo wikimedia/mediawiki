@@ -14,11 +14,9 @@
 require_once __DIR__ . '/Maintenance.php';
 // @codeCoverageIgnoreEnd
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
 use MediaWiki\Deferred\LinksUpdate\LinksDeletionUpdate;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Page\PageIdentity;
@@ -427,9 +425,9 @@ class NamespaceDupes extends Maintenance {
 		$extraConds = []
 	) {
 		$domainMap = [
-			'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
-			'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-			'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
+			'templatelinks' => VirtualDomains::LINKS,
+			'imagelinks' => VirtualDomains::LINKS,
+			'pagelinks' => VirtualDomains::LINKS,
 		];
 
 		if ( isset( $domainMap[$table] ) ) {
@@ -712,9 +710,9 @@ class NamespaceDupes extends Maintenance {
 
 		foreach ( $fromNamespaceTables as [ $table, $fieldPrefix, $additionalPrimaryKeyFields ] ) {
 			$domainMap = [
-				'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
-				'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-				'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
+				'templatelinks' => VirtualDomains::LINKS,
+				'imagelinks' => VirtualDomains::LINKS,
+				'pagelinks' => VirtualDomains::LINKS,
 			];
 
 			$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase( $domainMap[$table] );

@@ -4,14 +4,8 @@
  * @file
  */
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\InterwikiLinksTable;
-use MediaWiki\Deferred\LinksUpdate\LangLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Revision\RevisionRecord;
@@ -329,13 +323,13 @@ class RefreshLinks extends Maintenance {
 		];
 
 		$domains = [
-			'categorylinks' => CategoryLinksTable::VIRTUAL_DOMAIN,
-			'externallinks' => ExternalLinksTable::VIRTUAL_DOMAIN,
-			'imagelinks' => ImageLinksTable::VIRTUAL_DOMAIN,
-			'iwlinks' => InterwikiLinksTable::VIRTUAL_DOMAIN,
-			'langlinks' => LangLinksTable::VIRTUAL_DOMAIN,
-			'pagelinks' => PageLinksTable::VIRTUAL_DOMAIN,
-			'templatelinks' => TemplateLinksTable::VIRTUAL_DOMAIN,
+			'categorylinks' => VirtualDomains::LINKS,
+			'externallinks' => VirtualDomains::LINKS,
+			'imagelinks' => VirtualDomains::LINKS,
+			'iwlinks' => VirtualDomains::LINKS,
+			'langlinks' => VirtualDomains::LINKS,
+			'pagelinks' => VirtualDomains::LINKS,
+			'templatelinks' => VirtualDomains::LINKS,
 		];
 
 		foreach ( $linksTables as $table => $field ) {

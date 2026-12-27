@@ -7,7 +7,7 @@
 namespace MediaWiki\Linker;
 
 use InvalidArgumentException;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use RuntimeException;
@@ -87,7 +87,7 @@ class LinkTargetStore implements LinkTargetLookup {
 			return $this->byIdCache[$linkTargetId];
 		}
 
-		$value = $this->dbProvider->getReplicaDatabase( LinksTable::VIRTUAL_DOMAIN )->newSelectQueryBuilder()
+		$value = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS )->newSelectQueryBuilder()
 			->caller( __METHOD__ )
 			->table( 'linktarget' )
 			->conds( [ 'lt_id' => $linkTargetId ] )
@@ -179,7 +179,7 @@ class LinkTargetStore implements LinkTargetLookup {
 		LinkTarget $linkTarget,
 		bool $lockInShareMode = false
 	): ?int {
-		$queryBuilder = $this->dbProvider->getPrimaryDatabase( LinksTable::VIRTUAL_DOMAIN )->newSelectQueryBuilder()
+		$queryBuilder = $this->dbProvider->getPrimaryDatabase( VirtualDomains::LINKS )->newSelectQueryBuilder()
 			->select( [ 'lt_id', 'lt_namespace', 'lt_title' ] )
 			->from( 'linktarget' )
 			->where( [ 'lt_namespace' => $linkTarget->getNamespace(), 'lt_title' => $linkTarget->getDBkey() ] );
@@ -233,7 +233,7 @@ class LinkTargetStore implements LinkTargetLookup {
 					),
 					WANObjectCache::TTL_DAY,
 					function () use ( $linkTarget, $fname ) {
-						$row = $this->dbProvider->getReplicaDatabase( LinksTable::VIRTUAL_DOMAIN )
+						$row = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS )
 							->newSelectQueryBuilder()
 							->select( [ 'lt_id', 'lt_namespace', 'lt_title' ] )
 							->from( 'linktarget' )

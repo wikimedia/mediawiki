@@ -2,7 +2,7 @@
 
 namespace MediaWiki\Rest\Handler;
 
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\Page\ExistingPageRecord;
 use MediaWiki\Page\PageLookup;
@@ -85,7 +85,7 @@ class MediaLinksHandler extends SimpleHandler {
 	 * @return array the results
 	 */
 	private function getDbResults( int $pageId ) {
-		$dbr = $this->dbProvider->getReplicaDatabase( ImageLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->dbProvider->getReplicaDatabase( VirtualDomains::LINKS );
 
 		return $dbr->newSelectQueryBuilder()
 			->select( 'lt_title' )

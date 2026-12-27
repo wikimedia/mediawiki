@@ -155,6 +155,9 @@ For notes on 1.47.x and older releases, see HISTORY.
   still accepted.
 * (T445309) DomainEventDispatcher::dispatch() also accepts an IDatabase, to tie
   the event to the transaction of a database other than the local primary one.
+* The new MediaWiki\DB\VirtualDomains class holds the names of the virtual
+  database domains used by core, for use with
+  IConnectionProvider::getReplicaDatabase() and getPrimaryDatabase().
 * …
 
 === External library changes in 1.48 ===
@@ -402,6 +405,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   Use MediaHandler::getPageCount() instead. T406888.
 * MediaHandler::isMultiPage() now accepts a more general FileMetadataSource
   object rather than a File. T406888.
+* LinksTable::VIRTUAL_DOMAIN has been deprecated. Use VirtualDomains::LINKS
+  instead.
 * …
 
 === Other changes in 1.48 ===

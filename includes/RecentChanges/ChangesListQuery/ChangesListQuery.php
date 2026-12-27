@@ -6,7 +6,7 @@ use InvalidArgumentException;
 use LogicException;
 use MediaWiki\ChangeTags\ChangeTagsStore;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Deferred\LinksUpdate\LinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinkTargetLookup;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\MainConfigNames;
@@ -1340,7 +1340,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 	 * @return bool True if virtual domains should be used
 	 */
 	private function shouldUseVirtualDomains(): bool {
-		return isset( $this->virtualDomainsMapping[LinksTable::VIRTUAL_DOMAIN] );
+		return isset( $this->virtualDomainsMapping[VirtualDomains::LINKS] );
 	}
 
 	/**
@@ -1404,7 +1404,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 		}
 
 		$connProvider = MediaWikiServices::getInstance()->getConnectionProvider();
-		$dbr = $connProvider->getReplicaDatabase( LinksTable::VIRTUAL_DOMAIN );
+		$dbr = $connProvider->getReplicaDatabase( VirtualDomains::LINKS );
 		$prefix = self::LINK_TABLE_PREFIXES[$linkTable];
 
 		$res = $dbr->newSelectQuerybuilder()
@@ -1474,7 +1474,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 		}
 
 		$connProvider = MediaWikiServices::getInstance()->getConnectionProvider();
-		$dbr = $connProvider->getReplicaDatabase( LinksTable::VIRTUAL_DOMAIN );
+		$dbr = $connProvider->getReplicaDatabase( VirtualDomains::LINKS );
 		$prefix = self::LINK_TABLE_PREFIXES[$linkTable];
 
 		$res = $dbr->newSelectQuerybuilder()

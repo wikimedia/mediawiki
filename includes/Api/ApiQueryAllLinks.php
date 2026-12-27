@@ -9,9 +9,7 @@
 namespace MediaWiki\Api;
 
 use MediaWiki\Cache\GenderCache;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\ParamValidator\TypeDef\NamespaceDef;
 use MediaWiki\Title\NamespaceInfo;
@@ -53,7 +51,7 @@ class ApiQueryAllLinks extends ApiQueryGeneratorBase {
 				$this->table = 'pagelinks';
 				$this->tablePrefix = 'pl_';
 				$this->indexTag = 'l';
-				$this->virtualDomain = PageLinksTable::VIRTUAL_DOMAIN;
+				$this->virtualDomain = VirtualDomains::LINKS;
 				break;
 			case 'alltransclusions':
 				$prefix = 'at';
@@ -61,7 +59,7 @@ class ApiQueryAllLinks extends ApiQueryGeneratorBase {
 				$this->tablePrefix = 'tl_';
 				$this->dfltNamespace = NS_TEMPLATE;
 				$this->indexTag = 't';
-				$this->virtualDomain = TemplateLinksTable::VIRTUAL_DOMAIN;
+				$this->virtualDomain = VirtualDomains::LINKS;
 				break;
 			case 'allfileusages':
 				$prefix = 'af';
@@ -70,7 +68,7 @@ class ApiQueryAllLinks extends ApiQueryGeneratorBase {
 				$this->dfltNamespace = NS_FILE;
 				$this->hasNamespace = false;
 				$this->indexTag = 'f';
-				$this->virtualDomain = ImageLinksTable::VIRTUAL_DOMAIN;
+				$this->virtualDomain = VirtualDomains::LINKS;
 				break;
 			case 'allredirects':
 				$prefix = 'ar';

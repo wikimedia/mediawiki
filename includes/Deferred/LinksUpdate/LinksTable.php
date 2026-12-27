@@ -3,6 +3,7 @@
 namespace MediaWiki\Deferred\LinksUpdate;
 
 use InvalidArgumentException;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinkTargetLookup;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageReference;
@@ -56,7 +57,10 @@ abstract class LinksTable {
 	/** Link type: new links (from the ParserOutput) */
 	public const NEW = 5;
 
-	public const VIRTUAL_DOMAIN = 'virtual-links';
+	/**
+	 * @deprecated since 1.48 Use VirtualDomains::LINKS
+	 */
+	public const VIRTUAL_DOMAIN = VirtualDomains::LINKS;
 
 	/**
 	 * Rows to delete. An array of associative arrays, each associative array

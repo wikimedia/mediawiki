@@ -9,7 +9,7 @@
 
 namespace MediaWiki\Api;
 
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\ExternalLinks\LinkFilter;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Parser\Parser;
@@ -123,7 +123,7 @@ class ApiQueryExtLinksUsage extends ApiQueryGeneratorBase {
 			$this->addWhere( $db->buildComparison( '>=', $conds ) );
 		}
 
-		$this->setVirtualDomain( ExternalLinksTable::VIRTUAL_DOMAIN );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$res = $this->select( __METHOD__ );
 		$this->resetVirtualDomain();
 

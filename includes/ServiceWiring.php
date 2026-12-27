@@ -79,9 +79,9 @@ use MediaWiki\Context\RequestContext;
 use MediaWiki\DAO\WikiAwareEntity;
 use MediaWiki\DB\MWLBConfig;
 use MediaWiki\DB\MWLBFactory;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\DB\WriteDuplicator;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
 use MediaWiki\DomainEvent\DomainEventDispatcher;
 use MediaWiki\DomainEvent\DomainEventSource;
 use MediaWiki\DomainEvent\EventDispatchEngine;
@@ -1472,9 +1472,9 @@ return [
 	'LinkWriteDuplicator' => static function ( MediaWikiServices $services ): WriteDuplicator {
 		return new WriteDuplicator(
 			$services->getConnectionProvider(),
-			ExternalLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			array_key_exists(
-				ExternalLinksTable::VIRTUAL_DOMAIN,
+				VirtualDomains::LINKS,
 				$services->getMainConfig()->get( MainConfigNames::VirtualDomainsMapping )
 			)
 		);

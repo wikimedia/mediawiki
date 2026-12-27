@@ -4,7 +4,7 @@
  */
 
 use MediaWiki\Category\CategoriesRdf;
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\RecentChanges\RecentChange;
@@ -189,7 +189,7 @@ SPARQLD;
 	 * @param string[] $pages List of child categories: id => title
 	 */
 	private function writeParentCategories( $pages ) {
-		$dbrLinks = $this->getAnalyticsReplica( CategoryLinksTable::VIRTUAL_DOMAIN );
+		$dbrLinks = $this->getAnalyticsReplica( VirtualDomains::LINKS );
 		foreach ( $this->getCategoryLinksIterator( $dbrLinks, array_keys( $pages ), __METHOD__ ) as $row ) {
 			$this->categoriesRdf->writeCategoryLinkData( $pages[$row->cl_from], $row->lt_title );
 		}

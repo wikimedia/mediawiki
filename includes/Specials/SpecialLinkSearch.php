@@ -6,7 +6,7 @@
 
 namespace MediaWiki\Specials;
 
-use MediaWiki\Deferred\LinksUpdate\ExternalLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\ExternalLinks\LinkFilter;
 use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\MainConfigNames;
@@ -174,7 +174,7 @@ class SpecialLinkSearch extends QueryPage {
 
 	/** @inheritDoc */
 	public function getQueryInfo() {
-		$dbr = $this->getDatabaseProvider()->getReplicaDatabase( ExternalLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->getDatabaseProvider()->getReplicaDatabase( VirtualDomains::LINKS );
 
 		$field = 'el_to_domain_index';
 		$extraFields = [
@@ -279,7 +279,7 @@ class SpecialLinkSearch extends QueryPage {
 	/** @inheritDoc */
 	protected function getRecacheDB() {
 		return $this->getDatabaseProvider()->getReplicaDatabase(
-			ExternalLinksTable::VIRTUAL_DOMAIN,
+			VirtualDomains::LINKS,
 			'vslow'
 		);
 	}

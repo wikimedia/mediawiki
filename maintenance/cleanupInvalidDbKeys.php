@@ -11,10 +11,7 @@
 require_once __DIR__ . '/Maintenance.php';
 // @codeCoverageIgnoreEnd
 
-use MediaWiki\Deferred\LinksUpdate\CategoryLinksTable;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\PageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\WikiMap\WikiMap;
@@ -43,10 +40,10 @@ class CleanupInvalidDbKeys extends Maintenance {
 		// but also usernames or other things like that, so we leave them alone
 
 		// Links tables
-		[ 'pagelinks', 'pl', 'idField' => 'pl_from', 'virtualDomain' => PageLinksTable::VIRTUAL_DOMAIN ],
-		[ 'templatelinks', 'tl', 'idField' => 'tl_from', 'virtualDomain' => TemplateLinksTable::VIRTUAL_DOMAIN ],
-		[ 'categorylinks', 'cl', 'idField' => 'cl_from', 'virtualDomain' => CategoryLinksTable::VIRTUAL_DOMAIN ],
-		[ 'imagelinks', 'il', 'idField' => 'il_from', 'virtualDomain' => ImageLinksTable::VIRTUAL_DOMAIN ],
+		[ 'pagelinks', 'pl', 'idField' => 'pl_from', 'virtualDomain' => VirtualDomains::LINKS ],
+		[ 'templatelinks', 'tl', 'idField' => 'tl_from', 'virtualDomain' => VirtualDomains::LINKS ],
+		[ 'categorylinks', 'cl', 'idField' => 'cl_from', 'virtualDomain' => VirtualDomains::LINKS ],
+		[ 'imagelinks', 'il', 'idField' => 'il_from', 'virtualDomain' => VirtualDomains::LINKS ],
 	];
 
 	public function __construct() {

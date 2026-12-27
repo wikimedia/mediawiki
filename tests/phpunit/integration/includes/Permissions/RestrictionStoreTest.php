@@ -4,8 +4,7 @@ namespace MediaWiki\Tests\Integration\Permissions;
 
 use MediaWiki\CommentStore\CommentStore;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Deferred\LinksUpdate\ImageLinksTable;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Linker\LinksMigration;
 use MediaWiki\MainConfigNames;
@@ -87,8 +86,8 @@ class RestrictionStoreTest extends MediaWikiIntegrationTestCase {
 				MainConfigNames::RestrictionTypes => self::DEFAULT_RESTRICTION_TYPES,
 				MainConfigNames::SemiprotectedRestrictionLevels => [ 'autoconfirmed' ],
 				MainConfigNames::VirtualDomainsMapping => [
-					TemplateLinksTable::VIRTUAL_DOMAIN => [ 'db' => false ],
-					ImageLinksTable::VIRTUAL_DOMAIN => [ 'db' => false ],
+					VirtualDomains::LINKS => [ 'db' => false ],
+					VirtualDomains::LINKS => [ 'db' => false ],
 				],
 			] ),
 			$this->wanCache,
