@@ -7,6 +7,7 @@
 namespace MediaWiki\User;
 
 use MediaWiki\Config\ServiceOptions;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Password\Password;
@@ -48,7 +49,7 @@ class BotPasswordStore {
 	 * @internal
 	 */
 	public function getReplicaDatabase(): IReadableDatabase {
-		return $this->dbProvider->getReplicaDatabase( 'virtual-botpasswords' );
+		return $this->dbProvider->getReplicaDatabase( VirtualDomains::BOTPASSWORDS );
 	}
 
 	/**
@@ -56,7 +57,7 @@ class BotPasswordStore {
 	 * @internal
 	 */
 	public function getPrimaryDatabase(): IDatabase {
-		return $this->dbProvider->getPrimaryDatabase( 'virtual-botpasswords' );
+		return $this->dbProvider->getPrimaryDatabase( VirtualDomains::BOTPASSWORDS );
 	}
 
 	/**
@@ -100,9 +101,9 @@ class BotPasswordStore {
 		}
 
 		if ( ( $flags & IDBAccessObject::READ_LATEST ) === IDBAccessObject::READ_LATEST ) {
-			$db = $this->dbProvider->getPrimaryDatabase( 'virtual-botpasswords' );
+			$db = $this->dbProvider->getPrimaryDatabase( VirtualDomains::BOTPASSWORDS );
 		} else {
-			$db = $this->dbProvider->getReplicaDatabase( 'virtual-botpasswords' );
+			$db = $this->dbProvider->getReplicaDatabase( VirtualDomains::BOTPASSWORDS );
 		}
 		$row = $db->newSelectQueryBuilder()
 			->select( [ 'bp_user', 'bp_app_id', 'bp_token', 'bp_restrictions', 'bp_grants' ] )

@@ -7,6 +7,7 @@
 namespace MediaWiki\Interwiki;
 
 use MediaWiki\Config\ServiceOptions;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\Language\Language;
@@ -206,14 +207,14 @@ class ClassicInterwikiLookup implements InterwikiLookup {
 				if ( $this->options->get( MainConfigNames::InterwikiMagic )
 					&& $this->languageNameUtils->getLanguageName( $prefix )
 				) {
-					$row = $this->loadFromDB( $prefix, 'virtual-interwiki-interlanguage' );
+					$row = $this->loadFromDB( $prefix, VirtualDomains::INTERWIKI_INTERLANGUAGE );
 				} else {
 					// Local interwiki link
 					$row = $this->loadFromDB( $prefix );
 
 					// Global interwiki link (not interlanguage)
-					if ( !$row && isset( $this->virtualDomainsMapping['virtual-interwiki'] ) ) {
-						$row = $this->loadFromDB( $prefix, 'virtual-interwiki' );
+					if ( !$row && isset( $this->virtualDomainsMapping[VirtualDomains::INTERWIKI] ) ) {
+						$row = $this->loadFromDB( $prefix, VirtualDomains::INTERWIKI );
 					}
 				}
 

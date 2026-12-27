@@ -24,4 +24,19 @@ final class VirtualDomains {
 	 * externallinks, iwlinks, langlinks, existencelinks, and linktarget.
 	 */
 	public const LINKS = 'virtual-links';
+
+	/**
+	 * The bot_passwords table. The deprecated $wgBotPasswordsCluster and
+	 * $wgBotPasswordsDatabase settings map this domain too.
+	 */
+	public const BOTPASSWORDS = 'virtual-botpasswords';
+
+	/** The interwiki table, if shared across a wiki farm. */
+	public const INTERWIKI = 'virtual-interwiki';
+
+	/** The interwiki table holding interlanguage prefixes, if shared across a wiki farm. */
+	public const INTERWIKI_INTERLANGUAGE = 'virtual-interwiki-interlanguage';
+
+	/** The device_bound_session table (Device Bound Session Credentials). */
+	public const DBSC = 'virtual-dbsc';
 }

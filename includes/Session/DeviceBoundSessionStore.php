@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Session;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Utils\MWTimestamp;
 use ReportUri\Dbsc\Binding;
 use ReportUri\Dbsc\PendingRegistration;
@@ -26,9 +27,6 @@ use Wikimedia\Rdbms\IConnectionProvider;
  * @ingroup Session
  */
 class DeviceBoundSessionStore implements StoreInterface {
-
-	/** Virtual DB domain; map in $wgVirtualDomainsMapping for a shared farm store. */
-	public const VIRTUAL_DOMAIN = 'virtual-dbsc';
 
 	/**
 	 * @param IConnectionProvider $dbProvider
@@ -64,7 +62,7 @@ class DeviceBoundSessionStore implements StoreInterface {
 
 	/** @inheritDoc */
 	public function putBinding( string $sessionId, Binding $binding ): void {
-		$dbw = $this->dbProvider->getPrimaryDatabase( self::VIRTUAL_DOMAIN );
+		$dbw = $this->dbProvider->getPrimaryDatabase( VirtualDomains::DBSC );
 		$now = (int)MWTimestamp::now( TS_UNIX );
 		$dbw->newReplaceQueryBuilder()
 			->replaceInto( 'device_bound_session' )
@@ -83,7 +81,7 @@ class DeviceBoundSessionStore implements StoreInterface {
 
 	/** @inheritDoc */
 	public function getBinding( string $sessionId ): ?Binding {
-		$row = $this->dbProvider->getReplicaDatabase( self::VIRTUAL_DOMAIN )
+		$row = $this->dbProvider->getReplicaDatabase( VirtualDomains::DBSC )
 			->newSelectQueryBuilder()
 			->select( [ 'dbs_binding', 'dbs_expires' ] )
 			->from( 'device_bound_session' )
@@ -100,7 +98,7 @@ class DeviceBoundSessionStore implements StoreInterface {
 
 	/** @inheritDoc */
 	public function delete( string $sessionId ): void {
-		$this->dbProvider->getPrimaryDatabase( self::VIRTUAL_DOMAIN )
+		$this->dbProvider->getPrimaryDatabase( VirtualDomains::DBSC )
 			->newDeleteQueryBuilder()
 			->deleteFrom( 'device_bound_session' )
 			->where( [ 'dbs_origin' => $this->origin, 'dbs_session' => $sessionId ] )
@@ -116,7 +114,7 @@ class DeviceBoundSessionStore implements StoreInterface {
 	 * @param string $subject
 	 */
 	public function terminateAllForSubject( string $subject ): void {
-		$this->dbProvider->getPrimaryDatabase( self::VIRTUAL_DOMAIN )
+		$this->dbProvider->getPrimaryDatabase( VirtualDomains::DBSC )
 			->newDeleteQueryBuilder()
 			->deleteFrom( 'device_bound_session' )
 			->where( [ 'dbs_subject' => $subject ] )

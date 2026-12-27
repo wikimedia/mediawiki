@@ -3,6 +3,7 @@
 namespace MediaWiki\Specials;
 
 use LogicException;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\Exception\ReadOnlyError;
 use MediaWiki\Html\Html;
@@ -277,7 +278,7 @@ class SpecialInterwiki extends SpecialPage {
 		if (
 			$do === 'add'
 			&& $this->isLanguagePrefix( $prefix )
-			&& isset( $virtualDomainsMapping['virtual-interwiki-interlanguage'] )
+			&& isset( $virtualDomainsMapping[VirtualDomains::INTERWIKI_INTERLANGUAGE] )
 		) {
 			$status->fatal( 'interwiki-cannotaddlocallanguage', htmlspecialchars( $prefix ) );
 			return $status;
@@ -400,9 +401,9 @@ class SpecialInterwiki extends SpecialPage {
 		$iwGlobalPrefixes = [];
 		$iwGlobalLanguagePrefixes = [];
 		$virtualDomainsMapping = $this->getConfig()->get( MainConfigNames::VirtualDomainsMapping ) ?? [];
-		if ( isset( $virtualDomainsMapping['virtual-interwiki'] ) ) {
+		if ( isset( $virtualDomainsMapping[VirtualDomains::INTERWIKI] ) ) {
 			// Fetch list from global table
-			$dbrCentralDB = $this->dbProvider->getReplicaDatabase( 'virtual-interwiki' );
+			$dbrCentralDB = $this->dbProvider->getReplicaDatabase( VirtualDomains::INTERWIKI );
 			$res = $dbrCentralDB->newSelectQueryBuilder()
 				->select( '*' )
 				->from( 'interwiki' )
@@ -419,10 +420,10 @@ class SpecialInterwiki extends SpecialPage {
 
 		// Almost the same loop as above, but for global inter*language* links, whereas the above is for
 		// global inter*wiki* links
-		$usingGlobalLanguages = isset( $virtualDomainsMapping['virtual-interwiki-interlanguage'] );
+		$usingGlobalLanguages = isset( $virtualDomainsMapping[VirtualDomains::INTERWIKI_INTERLANGUAGE] );
 		if ( $usingGlobalLanguages ) {
 			// Fetch list from global table
-			$dbrCentralLangDB = $this->dbProvider->getReplicaDatabase( 'virtual-interwiki-interlanguage' );
+			$dbrCentralLangDB = $this->dbProvider->getReplicaDatabase( VirtualDomains::INTERWIKI_INTERLANGUAGE );
 			$res = $dbrCentralLangDB->newSelectQueryBuilder()
 				->select( '*' )
 				->from( 'interwiki' )

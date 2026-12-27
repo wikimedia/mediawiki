@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Tests\Session;
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Session\DeviceBoundSessionStore;
 use MediaWikiIntegrationTestCase;
 use ReportUri\Dbsc\Binding;
@@ -77,7 +78,7 @@ class DeviceBoundSessionStoreTest extends MediaWikiIntegrationTestCase {
 		$store = $this->newStore();
 		$store->putBinding( 'mw-sess-1', $this->newBinding() );
 		$this->getServiceContainer()->getConnectionProvider()
-			->getPrimaryDatabase( DeviceBoundSessionStore::VIRTUAL_DOMAIN )
+			->getPrimaryDatabase( VirtualDomains::DBSC )
 			->newUpdateQueryBuilder()
 			->update( 'device_bound_session' )
 			->set( [ 'dbs_binding' => '{not json' ] )

@@ -4,6 +4,7 @@
  * It's split into a separate file so it can be tested.
  */
 
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\FileRepo\FileRepo;
 use MediaWiki\FileRepo\ForeignAPIRepo;
 use MediaWiki\FileRepo\ForeignDBRepo;
@@ -358,10 +359,10 @@ if ( !$wgVirtualDomainsMapping ) {
 	$wgVirtualDomainsMapping = [];
 }
 if ( $wgBotPasswordsCluster ) {
-	$wgVirtualDomainsMapping['virtual-botpasswords']['cluster'] = $wgBotPasswordsCluster;
-	$wgVirtualDomainsMapping['virtual-botpasswords']['db'] ??= false;
+	$wgVirtualDomainsMapping[VirtualDomains::BOTPASSWORDS]['cluster'] = $wgBotPasswordsCluster;
+	$wgVirtualDomainsMapping[VirtualDomains::BOTPASSWORDS]['db'] ??= false;
 }
 
 if ( $wgBotPasswordsDatabase ) {
-	$wgVirtualDomainsMapping['virtual-botpasswords']['db'] = $wgBotPasswordsDatabase;
+	$wgVirtualDomainsMapping[VirtualDomains::BOTPASSWORDS]['db'] = $wgBotPasswordsDatabase;
 }
