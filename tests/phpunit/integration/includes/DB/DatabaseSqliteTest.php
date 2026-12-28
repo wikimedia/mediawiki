@@ -23,9 +23,6 @@ class DatabaseSqliteTest extends \MediaWikiIntegrationTestCase {
 	/** @var DatabaseSqlite */
 	protected $db;
 
-	/** @var array|null */
-	protected $currentTableInfo;
-
 	protected function setUp(): void {
 		parent::setUp();
 

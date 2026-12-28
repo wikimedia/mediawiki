@@ -39,9 +39,6 @@ class RevisionHTMLHandlerTest extends MediaWikiIntegrationTestCase {
 
 	private const HTML = '>World<';
 
-	/** @var int */
-	private static $uuidCounter = 0;
-
 	private function newHandler(): RevisionHTMLHandler {
 		$services = $this->getServiceContainer();
 		$config = [

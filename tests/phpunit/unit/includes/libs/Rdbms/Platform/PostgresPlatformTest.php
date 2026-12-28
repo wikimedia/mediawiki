@@ -19,11 +19,8 @@ class PostgresPlatformTest extends TestCase {
 
 	use MediaWikiCoversValidator;
 
-	private PostgresPlatform $platform;
-
 	protected function setUp(): void {
 		parent::setUp();
-		$this->platform = new PostgresPlatform( new AddQuoterMock() );
 	}
 
 	public static function provideTableIdentifiers() {

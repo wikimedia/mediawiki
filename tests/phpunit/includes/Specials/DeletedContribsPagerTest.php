@@ -25,9 +25,6 @@ use Wikimedia\TestingAccessWrapper;
 class DeletedContribsPagerTest extends MediaWikiIntegrationTestCase {
 	private static User $user;
 
-	/** @var DeletedContribsPager */
-	private $pager;
-
 	/** @var HookContainer */
 	private $hookContainer;
 
@@ -64,7 +61,6 @@ class DeletedContribsPagerTest extends MediaWikiIntegrationTestCase {
 		$this->commentFormatter = $services->getCommentFormatter();
 		$this->linkBatchFactory = $services->getLinkBatchFactory();
 		$this->userFactory = $services->getUserFactory();
-		$this->pager = $this->getDeletedContribsPager();
 	}
 
 	private function getDeletedContribsPager( $target = 'Some test user', $namespace = 0 ) {
