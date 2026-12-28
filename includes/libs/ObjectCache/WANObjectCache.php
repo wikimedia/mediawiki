@@ -246,9 +246,6 @@ class WANObjectCache implements
 	/** Max millisecond set() backoff during hold-off (far less than INTERIM_KEY_TTL) */
 	private const RECENT_SET_HIGH_MS = 100;
 
-	/** Consider value generation somewhat high if it takes this many seconds or more */
-	private const GENERATION_HIGH_SEC = 0.2;
-
 	/** Key to the tombstone entry timestamp */
 	private const PURGE_TIME = 0;
 	/** Key to the tombstone entry hold-off TTL */
