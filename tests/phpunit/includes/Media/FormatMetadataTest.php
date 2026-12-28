@@ -55,6 +55,28 @@ class FormatMetadataTest extends MediaWikiMediaTestCase {
 	}
 
 	/**
+	 * @dataProvider providePanasonicInvalidGps
+	 */
+	public function testPanasonicInvalidGps( string $tag, float $value ) {
+		$formatted = FormatMetadata::getFormattedData( [ $tag => $value ] );
+		$this->assertSame(
+			wfMessage( 'exif-gps-invalid-panasonic' )->text(),
+			$formatted[$tag]
+		);
+	}
+
+	public static function providePanasonicInvalidGps() {
+		return [
+			'GPSLatitude positive' => [ 'GPSLatitude', 17056881.853375 ],
+			'GPSLatitude negative' => [ 'GPSLatitude', -17056881.853375 ],
+			'GPSLongitude positive' => [ 'GPSLongitude', 17056881.853375 ],
+			'GPSLongitude negative' => [ 'GPSLongitude', -17056881.853375 ],
+			'GPSDestLatitude' => [ 'GPSDestLatitude', 17056881.853375 ],
+			'GPSDestLongitude' => [ 'GPSDestLongitude', 17056881.853375 ],
+		];
+	}
+
+	/**
 	 * @dataProvider provideResolveMultivalueValue
 	 */
 	public function testResolveMultivalueValue( $input, $output ) {
