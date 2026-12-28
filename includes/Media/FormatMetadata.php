@@ -1206,6 +1206,12 @@ class FormatMetadata extends ContextSource {
 			}
 		}
 
+		// T450224: Panasonic cameras write 0xFFFFFF for degrees, minutes, and
+		// hundredths of seconds (17056881.853375) when a GPS lock fails.
+		if ( abs( $nCoord - 17056881.853375 ) < 0.0001 ) {
+			return $this->msg( 'exif-gps-invalid-panasonic' )->text();
+		}
+
 		$deg = floor( $nCoord );
 		$min = floor( ( $nCoord - $deg ) * 60 );
 		$sec = round( ( ( $nCoord - $deg ) * 60 - $min ) * 60, 2 );
