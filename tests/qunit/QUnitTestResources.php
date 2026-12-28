@@ -151,6 +151,7 @@ return [
 			'tests/qunit/resources/mediawiki.api/mediawiki.api.upload.test.js',
 			'tests/qunit/resources/mediawiki.api/mediawiki.api.watch.test.js',
 			'tests/qunit/resources/mediawiki.api/mediawiki.rest.test.js',
+			'tests/qunit/resources/mediawiki.authenticationPopup/mediawiki.authenticationPopup.test.js',
 			'tests/qunit/resources/mediawiki.base/errorLogger.test.js',
 			'tests/qunit/resources/mediawiki.base/html.test.js',
 			'tests/qunit/resources/mediawiki.base/mediawiki.base.test.js',
