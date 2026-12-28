@@ -222,16 +222,6 @@ class SiteImporter {
 		return $node->textContent;
 	}
 
-	/**
-	 * @param DOMElement $element
-	 * @param string $name
-	 *
-	 * @return bool
-	 */
-	private function hasChild( DOMElement $element, $name ) {
-		return $this->getChildText( $element, $name, null ) !== null;
-	}
-
 	private function handleException( Exception $ex ) {
 		if ( $this->exceptionCallback ) {
 			( $this->exceptionCallback )( $ex );
