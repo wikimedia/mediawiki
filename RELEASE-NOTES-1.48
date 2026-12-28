@@ -374,6 +374,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * The EDIT_DEFER_UPDATES constant, deprecated since 1.27, has been removed.
   Updates are always deferred; drop the flag.
 * User::isBlockedFromEmailuser(), deprecated since 1.41, has been removed.
+* User::canSendEmail(), deprecated since 1.41, has been removed.
 * API modules using ApiBase::requirePostedParameters() must also override
   mustBePosted() to return true.
 * …

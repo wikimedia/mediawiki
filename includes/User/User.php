@@ -3028,21 +3028,6 @@ class User implements Stringable, Authority, UserIdentity, UserEmailContact {
 	}
 
 	/**
-	 * Is this user allowed to send e-mails within limits of current
-	 * site configuration?
-	 * @deprecated since 1.41, emits deprecation warnings since 1.43.
-	 *   Use EmailUser::canSend() instead.
-	 * @return bool
-	 */
-	public function canSendEmail() {
-		wfDeprecated( __METHOD__, '1.41' );
-		$permError = MediaWikiServices::getInstance()->getEmailUserFactory()
-			->newEmailUser( $this->getThisAsAuthority() )
-			->canSend();
-		return $permError->isGood();
-	}
-
-	/**
 	 * Is this user allowed to receive e-mails within limits of current
 	 * site configuration?
 	 * @return bool

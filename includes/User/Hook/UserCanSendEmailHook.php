@@ -13,7 +13,7 @@ use MediaWiki\User\User;
  */
 interface UserCanSendEmailHook {
 	/**
-	 * Use this hook to override User::canSendEmail() permission check.
+	 * Use this hook to override EmailUser::canSend() permission check.
 	 *
 	 * @since 1.35
 	 *
