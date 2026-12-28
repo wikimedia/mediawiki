@@ -23,7 +23,6 @@ use MediaWiki\DomainEvent\DomainEventDispatcher;
 use MediaWiki\Edit\PreparedEdit;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
-use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Language\Language;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\MainConfigNames;
@@ -206,7 +205,6 @@ class DerivedPageDataUpdater implements LoggerAwareInterface, PreparedUpdate {
 		private readonly RevisionRenderer $revisionRenderer,
 		private readonly SlotRoleRegistry $slotRoleRegistry,
 		private readonly ParserOutputAccess $parserOutputAccess,
-		private readonly JobQueueGroup $jobQueueGroup,
 		private readonly Language $contLang,
 		private readonly ILBFactory $loadbalancerFactory,
 		private readonly IContentHandlerFactory $contentHandlerFactory,

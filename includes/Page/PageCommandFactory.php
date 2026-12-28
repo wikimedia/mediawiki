@@ -20,7 +20,6 @@ use MediaWiki\EditPage\SpamChecker;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\JobQueue\JobQueueGroup;
-use MediaWiki\Linker\LinkTargetLookup;
 use MediaWiki\Logging\LogFormatterFactory;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Permissions\RestrictionStore;
@@ -78,7 +77,6 @@ class PageCommandFactory implements
 	private JobQueueGroup $jobQueueGroup;
 	private CommentStore $commentStore;
 	private BagOStuff $mainStash;
-	private string $localWikiID;
 	private string $webRequestID;
 	private BacklinkCacheFactory $backlinkCacheFactory;
 	private LoggerInterface $undeletePageLogger;
@@ -86,7 +84,6 @@ class PageCommandFactory implements
 	private ITextFormatter $contLangMsgTextFormatter;
 	private ArchivedRevisionLookup $archivedRevisionLookup;
 	private RestrictionStore $restrictionStore;
-	private LinkTargetLookup $linkTargetLookup;
 	private RedirectStore $redirectStore;
 	private LogFormatterFactory $logFormatterFactory;
 	private WriteDuplicator $linkWriteDuplicator;
@@ -114,7 +111,6 @@ class PageCommandFactory implements
 		JobQueueGroup $jobQueueGroup,
 		CommentStore $commentStore,
 		BagOStuff $mainStash,
-		string $localWikiID,
 		string $webRequestID,
 		BacklinkCacheFactory $backlinkCacheFactory,
 		LoggerInterface $undeletePageLogger,
@@ -122,7 +118,6 @@ class PageCommandFactory implements
 		ITextFormatter $contLangMsgTextFormatter,
 		ArchivedRevisionLookup $archivedRevisionLookup,
 		RestrictionStore $restrictionStore,
-		LinkTargetLookup $linkTargetLookup,
 		RedirectStore $redirectStore,
 		LogFormatterFactory $logFormatterFactory,
 		WriteDuplicator $linkWriteDuplicator
@@ -149,7 +144,6 @@ class PageCommandFactory implements
 		$this->jobQueueGroup = $jobQueueGroup;
 		$this->commentStore = $commentStore;
 		$this->mainStash = $mainStash;
-		$this->localWikiID = $localWikiID;
 		$this->webRequestID = $webRequestID;
 		$this->backlinkCacheFactory = $backlinkCacheFactory;
 		$this->undeletePageLogger = $undeletePageLogger;
@@ -157,7 +151,6 @@ class PageCommandFactory implements
 		$this->contLangMsgTextFormatter = $contLangMsgTextFormatter;
 		$this->archivedRevisionLookup = $archivedRevisionLookup;
 		$this->restrictionStore = $restrictionStore;
-		$this->linkTargetLookup = $linkTargetLookup;
 		$this->redirectStore = $redirectStore;
 		$this->logFormatterFactory = $logFormatterFactory;
 		$this->linkWriteDuplicator = $linkWriteDuplicator;
@@ -251,7 +244,6 @@ class PageCommandFactory implements
 			$this->userEditTracker,
 			$this,
 			$this->collationFactory,
-			$this->pageUpdaterFactory,
 			$this->restrictionStore,
 			$this,
 			$this->logFormatterFactory,
@@ -270,7 +262,6 @@ class PageCommandFactory implements
 		return new RollbackPage(
 			new ServiceOptions( RollbackPage::CONSTRUCTOR_OPTIONS, $this->config ),
 			$this->lbFactory,
-			$this->userFactory,
 			$this->readOnlyMode,
 			$this->revisionStoreFactory->getRevisionStore(),
 			$this->titleFormatter,

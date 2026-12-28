@@ -37,6 +37,7 @@ class PreloadedContentBuilder {
 		private readonly IContentHandlerFactory $contentHandlerFactory,
 		private readonly WikiPageFactory $wikiPageFactory,
 		private readonly RedirectLookup $redirectLookup,
+		// Used by ParametersHelper
 		private readonly SpecialPageFactory $specialPageFactory,
 		private readonly ContentTransformer $contentTransformer,
 		HookContainer $hookContainer,

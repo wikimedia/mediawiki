@@ -21,7 +21,6 @@ use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Pager\ReverseChronologicalPager;
 use MediaWiki\Parser\Sanitizer;
-use MediaWiki\Permissions\GroupPermissionsLookup;
 use MediaWiki\RecentChanges\ChangesList;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\RecentChanges\RecentChangeFactory;
@@ -55,7 +54,6 @@ class NewPagesPager extends ReverseChronologicalPager {
 	public function __construct(
 		IContextSource $context,
 		LinkRenderer $linkRenderer,
-		private readonly GroupPermissionsLookup $groupPermissionsLookup,
 		HookContainer $hookContainer,
 		private readonly LinkBatchFactory $linkBatchFactory,
 		private readonly NamespaceInfo $namespaceInfo,

@@ -26,8 +26,6 @@ use MediaWiki\Tests\Unit\MockServiceDependenciesTrait;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
-use MediaWiki\User\User;
-use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentityValue;
 use MediaWikiIntegrationTestCase;
 use PHPUnit\Framework\Assert;
@@ -102,25 +100,6 @@ class RollbackPageTest extends MediaWikiIntegrationTestCase {
 			'performer' => $this->mockRegisteredUltimateAuthority()
 		] );
 		$this->assertStatusNotOk( $rollback->authorizeRollback() );
-	}
-
-	public function testAuthorizePingLimiter() {
-		$performer = $this->mockRegisteredUltimateAuthority();
-		$userMock = $this->createMock( User::class );
-		$userMock->method( 'pingLimiter' )
-			->willReturnMap( [
-				[ 'rollback', 1, false ],
-				[ 'edit', 1, false ],
-			] );
-		$userFactoryMock = $this->createMock( UserFactory::class );
-		$userFactoryMock->method( 'newFromAuthority' )
-			->with( $performer )
-			->willReturn( $userMock );
-		$rollbackPage = $this->newServiceInstance( RollbackPage::class, [
-			'performer' => $performer,
-			'userFactory' => $userFactoryMock
-		] );
-		$this->assertStatusGood( $rollbackPage->authorizeRollback() );
 	}
 
 	public function testRollbackNotAllowed() {

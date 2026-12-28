@@ -1921,7 +1921,6 @@ return [
 			$services->getRevisionRenderer(),
 			$services->getSlotRoleRegistry(),
 			$services->getParserOutputAccess(),
-			$services->getJobQueueGroup(),
 			$services->getContentLanguage(),
 			$services->getDBLoadBalancerFactory(),
 			$services->getContentHandlerFactory(),
@@ -2051,7 +2050,6 @@ return [
 			$services->getRepoGroup(),
 			$services->getBadFileLookup(),
 			$services->getHookContainer(),
-			$services->getContentTransformer(),
 			$services->getTrackingCategories(),
 			$services->getReadOnlyMode(),
 			$services->getParserFactory(), // *legacy* parser factory
@@ -2091,7 +2089,6 @@ return [
 			$services->getLanguageConverterFactory(),
 			$services->getNamespaceInfo(),
 			$services->getTrackingCategories(),
-			$services->getParserFactory(),
 			$services->getPageBundleParserOutputConverter(),
 		);
 	},
@@ -3447,7 +3444,6 @@ return [
 			$services->getJobQueueGroup(),
 			$services->getCommentStore(),
 			$services->getMainObjectStash(),
-			WikiMap::getCurrentWikiDbDomain()->getId(),
 			WebRequest::getRequestId(),
 			$services->getBacklinkCacheFactory(),
 			LoggerFactory::getInstance( 'UndeletePage' ),
@@ -3457,7 +3453,6 @@ return [
 			),
 			$services->getArchivedRevisionLookup(),
 			$services->getRestrictionStore(),
-			$services->getLinkTargetLookup(),
 			$services->getRedirectStore(),
 			$services->getLogFormatterFactory(),
 			$services->getLinkWriteDuplicator()

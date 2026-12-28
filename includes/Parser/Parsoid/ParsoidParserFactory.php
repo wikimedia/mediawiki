@@ -5,7 +5,6 @@ namespace MediaWiki\Parser\Parsoid;
 
 use MediaWiki\Category\TrackingCategories;
 use MediaWiki\Language\LanguageConverterFactory;
-use MediaWiki\Parser\ParserFactory;
 use MediaWiki\Parser\Parsoid\Config\DataAccess;
 use MediaWiki\Parser\Parsoid\Config\PageConfigFactory;
 use MediaWiki\Title\NamespaceInfo;
@@ -34,7 +33,6 @@ class ParsoidParserFactory {
 		private readonly LanguageConverterFactory $languageConverterFactory,
 		private readonly NamespaceInfo $namespaceInfo,
 		private readonly TrackingCategories $trackingCategories,
-		private readonly ParserFactory $legacyParserFactory,
 		private readonly PageBundleParserOutputConverter $pageBundleParserOutputConverter,
 	) {
 	}

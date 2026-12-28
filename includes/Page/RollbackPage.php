@@ -26,7 +26,6 @@ use MediaWiki\Title\TitleFormatter;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\ActorMigration;
 use MediaWiki\User\ActorNormalization;
-use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use StatusValue;
 use Wikimedia\Message\MessageValue;
@@ -62,7 +61,6 @@ class RollbackPage {
 
 	private ServiceOptions $options;
 	private IConnectionProvider $dbProvider;
-	private UserFactory $userFactory;
 	private ReadOnlyMode $readOnlyMode;
 	private RevisionStore $revisionStore;
 	private TitleFormatter $titleFormatter;
@@ -81,7 +79,6 @@ class RollbackPage {
 	public function __construct(
 		ServiceOptions $options,
 		IConnectionProvider $dbProvider,
-		UserFactory $userFactory,
 		ReadOnlyMode $readOnlyMode,
 		RevisionStore $revisionStore,
 		TitleFormatter $titleFormatter,
@@ -96,7 +93,6 @@ class RollbackPage {
 		$options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 		$this->options = $options;
 		$this->dbProvider = $dbProvider;
-		$this->userFactory = $userFactory;
 		$this->readOnlyMode = $readOnlyMode;
 		$this->revisionStore = $revisionStore;
 		$this->titleFormatter = $titleFormatter;

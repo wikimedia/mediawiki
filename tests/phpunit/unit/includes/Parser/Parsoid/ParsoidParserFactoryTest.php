@@ -10,7 +10,6 @@ namespace MediaWiki\Tests\Parser\Parsoid;
 use MediaWiki\Category\TrackingCategories;
 use MediaWiki\Language\LanguageConverterFactory;
 use MediaWiki\Language\LanguageFactory;
-use MediaWiki\Parser\ParserFactory;
 use MediaWiki\Parser\Parsoid\Config\DataAccess;
 use MediaWiki\Parser\Parsoid\Config\PageConfigFactory;
 use MediaWiki\Parser\Parsoid\PageBundleParserOutputConverter;
@@ -31,7 +30,6 @@ class ParsoidParserFactoryTest extends MediaWikiUnitTestCase {
 	protected DataAccess $dataAccess;
 	protected PageConfigFactory $pageConfigFactory;
 	protected LanguageConverterFactory $languageConverterFactory;
-	protected ParserFactory $legacyParserFactory;
 	protected NamespaceInfo $namespaceInfo;
 	protected TrackingCategories $trackingCategories;
 
@@ -41,7 +39,6 @@ class ParsoidParserFactoryTest extends MediaWikiUnitTestCase {
 		$this->dataAccess = $this->createMock( DataAccess::class );
 		$this->pageConfigFactory = $this->createMock( PageConfigFactory::class );
 		$this->languageConverterFactory = $this->createMock( LanguageConverterFactory::class );
-		$this->legacyParserFactory = $this->createMock( ParserFactory::class );
 		$this->namespaceInfo = $this->createMock( NamespaceInfo::class );
 		$this->trackingCategories = $this->createMock( TrackingCategories::class );
 	}
@@ -54,7 +51,6 @@ class ParsoidParserFactoryTest extends MediaWikiUnitTestCase {
 			$this->languageConverterFactory,
 			$this->namespaceInfo,
 			$this->trackingCategories,
-			$this->legacyParserFactory,
 			new PageBundleParserOutputConverter(
 				$this->createStub( SiteConfig::class ),
 				$this->createStub( RevisionLookup::class ),

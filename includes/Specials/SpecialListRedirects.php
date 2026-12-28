@@ -11,7 +11,6 @@ namespace MediaWiki\Specials;
 use MediaWiki\Html\Html;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Page\RedirectLookup;
-use MediaWiki\Page\WikiPageFactory;
 use MediaWiki\Skin\Skin;
 use MediaWiki\SpecialPage\QueryPage;
 use MediaWiki\Title\Title;
@@ -31,7 +30,6 @@ class SpecialListRedirects extends QueryPage {
 	public function __construct(
 		private readonly LinkBatchFactory $linkBatchFactory,
 		IConnectionProvider $dbProvider,
-		private readonly WikiPageFactory $wikiPageFactory,
 		private readonly RedirectLookup $redirectLookup,
 	) {
 		parent::__construct( 'Listredirects' );

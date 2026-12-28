@@ -16,7 +16,6 @@ use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\Pager\IndexPager;
 use MediaWiki\Pager\TablePager;
 use MediaWiki\SpecialPage\SpecialPage;
-use MediaWiki\Upload\UploadStash;
 use MediaWiki\Upload\UploadStashFile;
 use UnexpectedValueException;
 use Wikimedia\Rdbms\IConnectionProvider;
@@ -36,7 +35,6 @@ class UploadStashPager extends TablePager {
 		IContextSource $context,
 		LinkRenderer $linkRenderer,
 		IConnectionProvider $dbProvider,
-		private readonly UploadStash $stash,
 		private readonly LocalRepo $localRepo,
 	) {
 		$this->setContext( $context );

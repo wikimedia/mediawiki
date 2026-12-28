@@ -11,7 +11,6 @@ use MediaWiki\Content\IContentHandlerFactory;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Html\Html;
 use MediaWiki\HTMLForm\HTMLForm;
-use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\Language\RawMessage;
 use MediaWiki\Logging\LogEventsList;
 use MediaWiki\Logging\LogPage;
@@ -42,7 +41,6 @@ class SpecialPageLanguage extends FormSpecialPage {
 
 	public function __construct(
 		private readonly IContentHandlerFactory $contentHandlerFactory,
-		private readonly LanguageNameUtils $languageNameUtils,
 		private readonly IConnectionProvider $dbProvider,
 		private readonly SearchEngineFactory $searchEngineFactory,
 	) {
