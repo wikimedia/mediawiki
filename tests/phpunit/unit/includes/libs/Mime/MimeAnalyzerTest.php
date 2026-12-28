@@ -293,12 +293,9 @@ class MimeAnalyzerTest extends TestCase {
 			'typeFile' => MimeAnalyzer::USE_INTERNAL,
 			'xmlTypes' => [],
 			'initCallback' => static function ( $instance ) {
-				$instance->addExtraTypes( 'fake/mime fake_extension' );
 				$instance->addExtraInfo( 'fake/mime [OFFICE]' );
-				TestingAccessWrapper::newFromObject( $instance )->extToMimes = array_merge_recursive(
-					TestingAccessWrapper::newFromObject( $instance )->extToMimes,
-					[ 'no_such_extension' => [ 'fake/mime' ] ]
-				);
+				$instance->addExtraTypes( 'fake/mime fake_extension' );
+				$instance->addExtraTypes( 'fake/mime no_such_extension' );
 			},
 		] );
 		$this->assertSame( [ 'fake/mime' ], $mime->getMimeTypesFromExtension( 'fake_extension' ) );
