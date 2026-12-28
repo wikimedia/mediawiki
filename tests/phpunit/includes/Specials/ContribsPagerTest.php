@@ -30,9 +30,6 @@ use Wikimedia\TestingAccessWrapper;
 class ContribsPagerTest extends MediaWikiIntegrationTestCase {
 	use TempUserTestTrait;
 
-	/** @var ContribsPager */
-	private $pager;
-
 	/** @var LinkRenderer */
 	private $linkRenderer;
 
@@ -65,10 +62,6 @@ class ContribsPagerTest extends MediaWikiIntegrationTestCase {
 		$this->dbProvider = $services->getConnectionProvider();
 		$this->namespaceInfo = $services->getNamespaceInfo();
 		$this->commentFormatter = $services->getCommentFormatter();
-		$this->pager = $this->getContribsPager( [
-			'start' => '2017-01-01',
-			'end' => '2017-02-02',
-		] );
 	}
 
 	private function getContribsPager( array $options, ?UserIdentity $targetUser = null ) {

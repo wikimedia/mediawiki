@@ -28,7 +28,6 @@ class EditWatchlistPagerTest extends MediaWikiUnitTestCase {
 
 	private static array $SUBJECT_NAMESPACES = [ 777, 888, 999 ];
 	private static int $USER_ID = 111;
-	private static int $ARBITRARY_TIMESTAMP = 197203021530;
 
 	private function instantiatePager( array $options = [] ): EditWatchlistPager {
 		$namespaceInfo = $this->createMock( NamespaceInfo::class );

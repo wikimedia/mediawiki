@@ -11,10 +11,6 @@ use MediaWiki\User\User;
  * @covers \MediaWiki\Specials\SpecialContribute
  */
 class SpecialContributeTest extends SpecialPageTestBase {
-	private const CLAZZ = 'SpecialContributeTest';
-
-	/** @var string */
-	private $pageName = self::CLAZZ . 'BlaBlaTest';
 
 	/** @var User */
 	private $admin;

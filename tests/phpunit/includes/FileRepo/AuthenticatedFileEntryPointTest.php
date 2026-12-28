@@ -16,7 +16,6 @@ class AuthenticatedFileEntryPointTest extends MediaWikiIntegrationTestCase {
 	use TestRepoTrait;
 
 	private const PNG_MAGIC = "\x89\x50\x4e\x47";
-	private const JPEG_MAGIC = "\xff\xd8\xff\xe0";
 
 	private const IMAGES_DIR = __DIR__ . '/../../data/media';
 

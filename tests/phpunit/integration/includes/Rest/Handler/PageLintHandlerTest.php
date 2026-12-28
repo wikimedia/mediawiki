@@ -27,7 +27,6 @@ class PageLintHandlerTest extends MediaWikiIntegrationTestCase {
 
 	private const CLEAN_WIKITEXT = 'Hello \'\'\'World\'\'\'';
 	private const CLEAN_WIKITEXT_LINTS = '[]';
-	private const CLEAN_WIKITEXT_TAGS = [];
 
 	private const BROKEN_WIKITEXT = 'Broken <table><table>';
 	private const BROKEN_WIKITEXT_LINTS = '[{"type":"missing-end-tag","dsr":[14,21,7,0],"templateInfo":null,"params":{"name":"table","inTable":true}},{"type":"deletable-table-tag","dsr":[14,21,0,0],"templateInfo":null,"params":{"name":"table"}}]';
