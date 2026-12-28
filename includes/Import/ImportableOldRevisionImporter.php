@@ -26,25 +26,16 @@ use Wikimedia\Rdbms\SelectQueryBuilder;
  */
 class ImportableOldRevisionImporter implements OldRevisionImporter {
 
-	private readonly WikiPageFactory $wikiPageFactory;
-	private readonly PageUpdaterFactory $pageUpdaterFactory;
-	private readonly UserFactory $userFactory;
-
 	public function __construct(
 		private readonly bool $doUpdates,
 		private readonly LoggerInterface $logger,
 		private readonly IConnectionProvider $dbProvider,
 		private readonly RevisionStore $revisionStore,
 		private readonly SlotRoleRegistry $slotRoleRegistry,
-		?WikiPageFactory $wikiPageFactory = null,
-		?PageUpdaterFactory $pageUpdaterFactory = null,
-		?UserFactory $userFactory = null,
+		private readonly WikiPageFactory $wikiPageFactory,
+		private readonly PageUpdaterFactory $pageUpdaterFactory,
+		private readonly UserFactory $userFactory,
 	) {
-		$services = MediaWikiServices::getInstance();
-		// @todo: temporary - remove when FileImporter extension is updated
-		$this->wikiPageFactory = $wikiPageFactory ?? $services->getWikiPageFactory();
-		$this->pageUpdaterFactory = $pageUpdaterFactory ?? $services->getPageUpdaterFactory();
-		$this->userFactory = $userFactory ?? $services->getUserFactory();
 	}
 
 	/** @inheritDoc */
