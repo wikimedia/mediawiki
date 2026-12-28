@@ -332,6 +332,7 @@
 	"exif-gpslatitude-s": "South latitude",
 	"exif-gpslongitude-e": "East longitude",
 	"exif-gpslongitude-w": "West longitude",
+	"exif-gps-invalid-panasonic": "Invalid (GPS lock failed)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|meter|meters}} above sea level",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|meter|meters}} below sea level",
 	"exif-gpsstatus-a": "Measurement in progress",
