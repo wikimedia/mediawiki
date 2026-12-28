@@ -139,11 +139,6 @@ class ChangeTags {
 	 */
 	private const MAX_DELETE_USES = 5000;
 
-	/**
-	 * Name of change_tag table
-	 */
-	private const CHANGE_TAG = 'change_tag';
-
 	public const DISPLAY_TABLE_ALIAS = 'changetagdisplay';
 
 	/**
