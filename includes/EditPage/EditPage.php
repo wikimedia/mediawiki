@@ -101,7 +101,6 @@ use Wikimedia\HtmlArmor\HtmlArmor;
 use Wikimedia\Message\MessageValue;
 use Wikimedia\ParamValidator\TypeDef\ExpiryDef;
 use Wikimedia\Parsoid\Parsoid;
-use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 use Wikimedia\Timestamp\TimestampFormat as TS;
 
@@ -357,7 +356,6 @@ class EditPage implements IEditObject {
 	private AuthManager $authManager;
 	private EditConstraintFactory $constraintFactory;
 	private IContentHandlerFactory $contentHandlerFactory;
-	private IConnectionProvider $dbProvider;
 	private LinkBatchFactory $linkBatchFactory;
 	private LinkRenderer $linkRenderer;
 	private PageEditFactory $pageEditFactory;
@@ -423,7 +421,6 @@ class EditPage implements IEditObject {
 		$this->authManager = $services->getAuthManager();
 		$this->constraintFactory = $services->getService( '_EditConstraintFactory' );
 		$this->contentHandlerFactory = $services->getContentHandlerFactory();
-		$this->dbProvider = $services->getConnectionProvider();
 		$this->linkBatchFactory = $services->getLinkBatchFactory();
 		$this->linkRenderer = $services->getLinkRenderer();
 		$this->pageEditFactory = $services->getService( '_PageEditFactory' );
@@ -2559,10 +2556,8 @@ class EditPage implements IEditObject {
 		}
 
 		if ( $this->formtype !== 'save' ) {
-			/** @var EditConstraintFactory $constraintFactory */
-			$constraintFactory = MediaWikiServices::getInstance()->getService( '_EditConstraintFactory' );
 			$constraintRunner = new EditConstraintRunner(
-				$constraintFactory->newAccidentalRecreationConstraint(
+				$this->constraintFactory->newAccidentalRecreationConstraint(
 					$this->getTitle(),
 					// Ignore the current state so the warning is still shown after a save attempt
 					new PageEditAttemptState(),
@@ -3275,11 +3270,9 @@ class EditPage implements IEditObject {
 			}
 
 			// T394016 - Run some edit constraints on page preview
-			/** @var EditConstraintFactory $constraintFactory */
-			$constraintFactory = MediaWikiServices::getInstance()->getService( '_EditConstraintFactory' );
 			$constraintRunner = new EditConstraintRunner();
 
-			$constraintRunner->addConstraint( $constraintFactory->newRedirectConstraint(
+			$constraintRunner->addConstraint( $this->constraintFactory->newRedirectConstraint(
 				new PageEditAttemptState(),
 				$content,
 				null,
