@@ -322,18 +322,8 @@ class RefreshLinks extends Maintenance {
 			'page_props' => 'pp_page',
 		];
 
-		$domains = [
-			'categorylinks' => VirtualDomains::LINKS,
-			'externallinks' => VirtualDomains::LINKS,
-			'imagelinks' => VirtualDomains::LINKS,
-			'iwlinks' => VirtualDomains::LINKS,
-			'langlinks' => VirtualDomains::LINKS,
-			'pagelinks' => VirtualDomains::LINKS,
-			'templatelinks' => VirtualDomains::LINKS,
-		];
-
 		foreach ( $linksTables as $table => $field ) {
-			$domain = $domains[$table] ?? false;
+			$domain = in_array( $table, [ 'redirect', 'page_props' ], true ) ? false : VirtualDomains::LINKS;
 			$dbw = $this->getPrimaryDB( $domain );
 			$dbr = $this->getAnalyticsReplica( $domain );
 

@@ -24,6 +24,7 @@ use MediaWiki\JobQueue\Jobs\HTMLCacheUpdateJob;
 use MediaWiki\Language\ILanguageConverter;
 use MediaWiki\Language\Language;
 use MediaWiki\Language\MessageLocalizer;
+use MediaWiki\Linker\LinksMigration;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
@@ -2715,13 +2716,8 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 	 * @return Title[]
 	 */
 	public function getLinksTo( $options = [], $table = 'pagelinks', $prefix = 'pl' ) {
-		$domainMap = [
-			'categorylinks' => VirtualDomains::LINKS,
-			'imagelinks' => VirtualDomains::LINKS,
-			'pagelinks' => VirtualDomains::LINKS,
-			'templatelinks' => VirtualDomains::LINKS,
-		];
-		$domain = $domainMap[$table] ?? false;
+		$isLinksTable = isset( LinksMigration::$mapping[$table] );
+		$domain = $isLinksTable ? VirtualDomains::LINKS : false;
 
 		if ( count( $options ) > 0 ) {
 			$db = $this->getDbProvider()->getPrimaryDatabase( $domain );
@@ -2729,9 +2725,9 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 			$db = $this->getDbProvider()->getReplicaDatabase( $domain );
 		}
 
-		$linksMigration = MediaWikiServices::getInstance()->getLinksMigration();
-		if ( isset( $linksMigration::$mapping[$table] ) ) {
-			$titleConds = $linksMigration->getLinksConditions( $table, $this );
+		if ( $isLinksTable ) {
+			$titleConds = MediaWikiServices::getInstance()->getLinksMigration()
+				->getLinksConditions( $table, $this );
 		} else {
 			$titleConds = [
 				"{$prefix}_namespace" => $this->mNamespace,
@@ -2796,19 +2792,12 @@ class Title implements Stringable, LinkTarget, PageIdentity {
 			return [];
 		}
 
-		$domainMap = [
-			'categorylinks' => VirtualDomains::LINKS,
-			'imagelinks' => VirtualDomains::LINKS,
-			'pagelinks' => VirtualDomains::LINKS,
-			'templatelinks' => VirtualDomains::LINKS,
-		];
-		$domain = $domainMap[$table] ?? false;
-
-		$db = $this->getDbProvider()->getReplicaDatabase( $domain );
-		$linksMigration = MediaWikiServices::getInstance()->getLinksMigration();
+		$isLinksTable = isset( LinksMigration::$mapping[$table] );
+		$db = $this->getDbProvider()->getReplicaDatabase( $isLinksTable ? VirtualDomains::LINKS : false );
 
 		$queryBuilder = $db->newSelectQueryBuilder();
-		if ( isset( $linksMigration::$mapping[$table] ) ) {
+		if ( $isLinksTable ) {
+			$linksMigration = MediaWikiServices::getInstance()->getLinksMigration();
 			[ $blNamespace, $blTitle ] = $linksMigration->getTitleFields( $table );
 			$linktargetQueryInfo = $linksMigration->getQueryInfo( $table );
 			$queryBuilder->queryInfo( $linktargetQueryInfo );

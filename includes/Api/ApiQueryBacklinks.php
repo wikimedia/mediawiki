@@ -42,8 +42,6 @@ class ApiQueryBacklinks extends ApiQueryGeneratorBase implements ApiRestHybrid {
 	private string $bl_table;
 	private string $bl_code;
 	private string $bl_title;
-	/** @var string|false */
-	private $virtual_domain;
 	private bool $hasNS;
 
 	/** @var string */
@@ -70,21 +68,18 @@ class ApiQueryBacklinks extends ApiQueryGeneratorBase implements ApiRestHybrid {
 			'prefix' => 'pl',
 			'linktbl' => 'pagelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Backlinks',
-			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'embeddedin' => [
 			'code' => 'ei',
 			'prefix' => 'tl',
 			'linktbl' => 'templatelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Embeddedin',
-			'virtualdomain' => VirtualDomains::LINKS,
 		],
 		'imageusage' => [
 			'code' => 'iu',
 			'prefix' => 'il',
 			'linktbl' => 'imagelinks',
 			'helpurl' => 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Imageusage',
-			'virtualdomain' => VirtualDomains::LINKS,
 		]
 	];
 
@@ -106,7 +101,6 @@ class ApiQueryBacklinks extends ApiQueryGeneratorBase implements ApiRestHybrid {
 		$this->bl_from_ns = $prefix . '_from_namespace';
 		$this->bl_code = $code;
 		$this->helpUrl = $settings['helpurl'];
-		$this->virtual_domain = $settings['virtualdomain'];
 	}
 
 	public function initRestMode( ApiRestHelperContext $context ): ApiRestHelper {
@@ -175,7 +169,7 @@ class ApiQueryBacklinks extends ApiQueryGeneratorBase implements ApiRestHybrid {
 		$this->addOption( 'ORDER BY', $orderBy );
 		$this->addOption( 'STRAIGHT_JOIN' );
 
-		$this->setVirtualDomain( $this->virtual_domain );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 		$res = $this->select( __METHOD__ );
 		$this->resetVirtualDomain();
 

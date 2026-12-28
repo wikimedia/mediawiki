@@ -17,6 +17,7 @@ require_once __DIR__ . '/Maintenance.php';
 use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\LinksUpdate\LinksDeletionUpdate;
+use MediaWiki\Linker\LinksMigration;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Maintenance\Maintenance;
 use MediaWiki\Page\PageIdentity;
@@ -424,17 +425,8 @@ class NamespaceDupes extends Maintenance {
 	private function checkLinkTable( $table, $fieldPrefix, $ns, $name, $options,
 		$extraConds = []
 	) {
-		$domainMap = [
-			'templatelinks' => VirtualDomains::LINKS,
-			'imagelinks' => VirtualDomains::LINKS,
-			'pagelinks' => VirtualDomains::LINKS,
-		];
-
-		if ( isset( $domainMap[$table] ) ) {
-			$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase( $domainMap[$table] );
-		} else {
-			$dbw = $this->getPrimaryDB();
-		}
+		$isLinksTable = isset( LinksMigration::$mapping[$table] );
+		$dbw = $this->getPrimaryDB( $isLinksTable ? VirtualDomains::LINKS : false );
 
 		$batchConds = [];
 		$fromField = "{$fieldPrefix}_from";
@@ -444,8 +436,8 @@ class NamespaceDupes extends Maintenance {
 			->where( $extraConds )
 			->limit( $batchSize );
 
-		$linksMigration = $this->getServiceContainer()->getLinksMigration();
-		if ( isset( $linksMigration::$mapping[$table] ) ) {
+		if ( $isLinksTable ) {
+			$linksMigration = $this->getServiceContainer()->getLinksMigration();
 			$sqb->queryInfo( $linksMigration->getQueryInfo( $table ) );
 			[ $namespaceField, $titleField ] = $linksMigration->getTitleFields( $table );
 			$linkTargetLookup = $this->getServiceContainer()->getLinkTargetLookup();
@@ -456,6 +448,7 @@ class NamespaceDupes extends Maintenance {
 			$titleField = "{$fieldPrefix}_title";
 			$sqb->fields( [ $namespaceField, $titleField ] );
 			// Variables only used for links migration, init only
+			$linksMigration = null;
 			$linkTargetLookup = null;
 			$targetIdField = '';
 		}
@@ -494,7 +487,7 @@ class NamespaceDupes extends Maintenance {
 					continue;
 				}
 
-				if ( isset( $linksMigration::$mapping[$table] ) ) {
+				if ( $isLinksTable ) {
 					$setValue = [
 						$targetIdField => $linkTargetLookup->acquireLinkTargetId( $destTitle, $dbw )
 					];
@@ -708,15 +701,8 @@ class NamespaceDupes extends Maintenance {
 
 		$updateRowsPerQuery = $this->getConfig()->get( MainConfigNames::UpdateRowsPerQuery );
 
+		$dbw = $this->getPrimaryDB( VirtualDomains::LINKS );
 		foreach ( $fromNamespaceTables as [ $table, $fieldPrefix, $additionalPrimaryKeyFields ] ) {
-			$domainMap = [
-				'templatelinks' => VirtualDomains::LINKS,
-				'imagelinks' => VirtualDomains::LINKS,
-				'pagelinks' => VirtualDomains::LINKS,
-			];
-
-			$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase( $domainMap[$table] );
-
 			$fromField = "{$fieldPrefix}_from";
 			$fromNamespaceField = "{$fieldPrefix}_from_namespace";
 

@@ -30,7 +30,6 @@ class ApiQueryLinks extends ApiQueryGeneratorBase {
 	private string $prefix;
 	private string $titlesParam;
 	private string $helpUrl;
-	private ?string $virtualdomain;
 
 	public function __construct(
 		ApiQuery $query,
@@ -44,14 +43,12 @@ class ApiQueryLinks extends ApiQueryGeneratorBase {
 				$this->prefix = 'pl';
 				$this->titlesParam = 'titles';
 				$this->helpUrl = 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Links';
-				$this->virtualdomain = VirtualDomains::LINKS;
 				break;
 			case self::TEMPLATES:
 				$this->table = 'templatelinks';
 				$this->prefix = 'tl';
 				$this->titlesParam = 'templates';
 				$this->helpUrl = 'https://www.mediawiki.org/wiki/Special:MyLanguage/API:Templates';
-				$this->virtualdomain = VirtualDomains::LINKS;
 				break;
 			default:
 				ApiBase::dieDebug( __METHOD__, 'Unknown module name' );
@@ -85,7 +82,7 @@ class ApiQueryLinks extends ApiQueryGeneratorBase {
 
 		$params = $this->extractRequestParams();
 
-		$this->setVirtualDomain( $this->virtualdomain );
+		$this->setVirtualDomain( VirtualDomains::LINKS );
 
 		if ( isset( $this->linksMigration::$mapping[$this->table] ) ) {
 			[ $nsField, $titleField ] = $this->linksMigration->getTitleFields( $this->table );

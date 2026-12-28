@@ -264,14 +264,7 @@ class BacklinkCache {
 	 * @return SelectQueryBuilder
 	 */
 	private function initQueryBuilderForTable( string $table, string $select ): SelectQueryBuilder {
-		$domainMap = [
-			'categorylinks' => VirtualDomains::LINKS,
-			'existencelinks' => VirtualDomains::LINKS,
-			'imagelinks' => VirtualDomains::LINKS,
-			'pagelinks' => VirtualDomains::LINKS,
-			'templatelinks' => VirtualDomains::LINKS,
-		];
-		$domain = $domainMap[$table] ?? false;
+		$domain = isset( LinksMigration::$mapping[$table] ) ? VirtualDomains::LINKS : false;
 
 		$prefix = $this->getPrefix( $table );
 		$queryBuilder = $this->dbProvider->getReplicaDatabase( $domain )->newSelectQueryBuilder();
