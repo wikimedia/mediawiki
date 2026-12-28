@@ -110,7 +110,7 @@ class RevisionCommentBatchTest extends MediaWikiUnitTestCase {
 			->execute();
 	}
 
-	public function hideIfPrivate() {
+	public function testHideIfPrivate() {
 		$batch = $this->newBatch(
 			function ( $params ) {
 				$this->assertTrue( $params['isPublic'] );
@@ -122,7 +122,7 @@ class RevisionCommentBatchTest extends MediaWikiUnitTestCase {
 			->execute();
 	}
 
-	public function indexById() {
+	public function testIndexById() {
 		$batch = $this->newBatch(
 			function ( $params ) {
 				$this->assertTrue( $params['indexById'] );
