@@ -86,50 +86,6 @@ class PageArchiveTest extends MediaWikiIntegrationTestCase {
 		$this->deletePage( $page, '', $user );
 	}
 
-	protected function getExpectedArchiveRows() {
-		return [
-			[
-				'ar_minor_edit' => '0',
-				'ar_user' => null,
-				'ar_user_text' => $this->ipEditor,
-				'ar_actor' => (string)$this->getServiceContainer()->getActorNormalization()
-					->acquireActorId( new UserIdentityValue( 0, $this->ipEditor ), $this->getDb() ),
-				'ar_len' => '11',
-				'ar_deleted' => '0',
-				'ar_rev_id' => strval( $this->ipRev->getId() ),
-				'ar_timestamp' => $this->getDb()->timestamp( $this->ipRev->getTimestamp() ),
-				'ar_page_id' => strval( $this->ipRev->getPageId() ),
-				'ar_comment_text' => 'just a test',
-				'ar_comment_data' => null,
-				'ar_comment_cid' => strval( $this->ipRev->getComment()->id ),
-				'ts_tags' => null,
-				'ar_id' => '2',
-				'ar_namespace' => '0',
-				'ar_title' => 'PageArchiveTest_thePage',
-				'ar_parent_id' => strval( $this->ipRev->getParentId() ),
-			],
-			[
-				'ar_minor_edit' => '0',
-				'ar_user' => (string)$this->getTestUser()->getUser()->getId(),
-				'ar_user_text' => $this->getTestUser()->getUser()->getName(),
-				'ar_actor' => (string)$this->getTestUser()->getUser()->getActorId(),
-				'ar_len' => '7',
-				'ar_deleted' => '0',
-				'ar_rev_id' => strval( $this->firstRev->getId() ),
-				'ar_timestamp' => $this->getDb()->timestamp( $this->firstRev->getTimestamp() ),
-				'ar_page_id' => strval( $this->firstRev->getPageId() ),
-				'ar_comment_text' => 'testing',
-				'ar_comment_data' => null,
-				'ar_comment_cid' => strval( $this->firstRev->getComment()->id ),
-				'ts_tags' => null,
-				'ar_id' => '1',
-				'ar_namespace' => '0',
-				'ar_title' => 'PageArchiveTest_thePage',
-				'ar_parent_id' => '0',
-			],
-		];
-	}
-
 	public function testListPagesBySearch() {
 		$pages = PageArchive::listPagesBySearch( 'PageArchiveTest_thePage' );
 		$this->assertSame( 1, $pages->numRows() );

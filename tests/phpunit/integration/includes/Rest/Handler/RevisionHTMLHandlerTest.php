@@ -15,7 +15,6 @@ use MediaWiki\Rest\Handler\Helper\RevisionContentHelper;
 use MediaWiki\Rest\Handler\RevisionHTMLHandler;
 use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Rest\RequestData;
-use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Utils\MWTimestamp;
 use MediaWikiIntegrationTestCase;
 use ReflectionClass;
@@ -283,28 +282,6 @@ class RevisionHTMLHandlerTest extends MediaWikiIntegrationTestCase {
 
 		$handler = $this->newHandler();
 		$this->executeHandler( $handler, $request );
-	}
-
-	private function assertResponseData( RevisionRecord $rev, array $data ): void {
-		$page = $rev->getPage();
-		$link = $rev->getPageAsLinkTarget();
-
-		$this->assertSame( $rev->getId(), $data['id'] );
-		$this->assertSame( $rev->getSize(), $data['size'] );
-		$this->assertSame( $rev->isMinor(), $data['minor'] );
-		$this->assertSame(
-			wfTimestampOrNull( TS::ISO_8601, $rev->getTimestamp() ),
-			$data['timestamp']
-		);
-		$this->assertSame( $page->getId(), $data['page']['id'] );
-		$this->assertSame( $link->getDBkey(), $data['page']['key'] ); // assume main namespace
-		$this->assertSame( $link->getText(), $data['page']['title'] ); // assume main namespace
-		$this->assertSame( CONTENT_MODEL_WIKITEXT, $data['content_model'] );
-		$this->assertSame( 'https://example.com/rights', $data['license']['url'] );
-		$this->assertSame( 'some rights', $data['license']['title'] );
-		$this->assertSame( $rev->getComment()->text, $data['comment'] );
-		$this->assertSame( $rev->getUser()->getId(), $data['user']['id'] );
-		$this->assertSame( $rev->getUser()->getName(), $data['user']['name'] );
 	}
 
 	/**

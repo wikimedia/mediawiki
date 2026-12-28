@@ -895,15 +895,6 @@ class TitleTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
-	public function flattenErrorsArray( $errors ) {
-		$result = [];
-		foreach ( $errors as $error ) {
-			$result[] = $error[0];
-		}
-
-		return $result;
-	}
-
 	public static function provideSubpage() {
 		// NOTE: avoid constructing Title objects in the provider, since it may access the database.
 		return [

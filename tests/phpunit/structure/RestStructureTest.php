@@ -2,8 +2,6 @@
 
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Context\RequestContext;
-use MediaWiki\HookContainer\HookContainer;
-use MediaWiki\HookContainer\StaticHookRegistry;
 use MediaWiki\Language\Language;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
@@ -26,9 +24,7 @@ use MediaWiki\Session\Session;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentityValue;
 use Wikimedia\Message\MessageSpecifier;
-use Wikimedia\ObjectCache\EmptyBagOStuff;
 use Wikimedia\ParamValidator\ParamValidator;
-use Wikimedia\Stats\StatsFactory;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -70,37 +66,6 @@ class RestStructureTest extends MediaWikiIntegrationTestCase {
 
 	/** @var ?Router */
 	private $router = null;
-
-	/**
-	 * Constructs a fake MediaWikiServices instance for use in data providers.
-	 */
-	private function getFakeServiceContainer(): MediaWikiServices {
-		$realConfig = MediaWikiServices::getInstance()->getMainConfig();
-
-		$objectFactory = $this->getDummyObjectFactory();
-		$hookContainer = new HookContainer(
-			new StaticHookRegistry(),
-			$objectFactory
-		);
-
-		$services = $this->createNoOpMock(
-			MediaWikiServices::class,
-			[
-				'getMainConfig',
-				'getHookContainer',
-				'getObjectFactory',
-				'getLocalServerObjectCache',
-				'getStatsFactory',
-			]
-		);
-		$services->method( 'getMainConfig' )->willReturn( $realConfig );
-		$services->method( 'getHookContainer' )->willReturn( $hookContainer );
-		$services->method( 'getObjectFactory' )->willReturn( $objectFactory );
-		$services->method( 'getLocalServerObjectCache' )->willReturn( new EmptyBagOStuff() );
-		$services->method( 'getStatsFactory' )->willReturn( StatsFactory::newNull() );
-
-		return $services;
-	}
 
 	/**
 	 * Initialize/fetch the Router instance for testing

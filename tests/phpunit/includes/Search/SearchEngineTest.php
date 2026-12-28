@@ -358,11 +358,6 @@ class SearchEngineTest extends MediaWikiLangTestCase {
 		$this->assertEquals( 'test', $mapping['testData'] );
 	}
 
-	public function hookSearchIndexFields( $mockFieldBuilder, &$fields, SearchEngine $engine ) {
-		$fields['testField'] = $mockFieldBuilder( "testField", SearchIndexField::INDEX_TYPE_TEXT );
-		return true;
-	}
-
 	public function testAugmentorSearch() {
 		// T303046
 		$this->markTestSkippedIfDbType( 'sqlite' );

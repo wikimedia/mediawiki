@@ -16,7 +16,6 @@ use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use MediaWikiUnitTestCase;
-use PHPUnit\Framework\Constraint\Constraint;
 use PHPUnit\Framework\MockObject\MockObject;
 use Wikimedia\Bcp47Code\Bcp47Code;
 use Wikimedia\Bcp47Code\Bcp47CodeValue;
@@ -192,50 +191,6 @@ class LanguageVariantConverterUnitTest extends MediaWikiUnitTestCase {
 	}
 
 	// Mock methods follow
-
-	/**
-	 * Mock constraint helper to compare equality when there are
-	 * Bcp47Code instances involved.
-	 * @param mixed $expected The expected value, with embedded Bcp47Codes
-	 * @return Constraint a PHPUnit equality constraint
-	 */
-	private function constraintEquals( $expected ): Constraint {
-		return $this->callback( static function ( $actual ) use ( $expected ) {
-			return self::arrayWithCodeEquals( $expected, $actual );
-		} );
-	}
-
-	/**
-	 * Compare two values for equality, using case-insensitive BCP-47 code
-	 * comparisons for Bcp47Code instances.
-	 * @param mixed $expected
-	 * @param mixed $actual
-	 * @return bool True if the objects should be considered equal, false otherwise.
-	 */
-	private static function arrayWithCodeEquals( $expected, $actual ) {
-		if ( $actual === $expected ) {
-			return true;
-		}
-		if ( is_array( $actual ) && is_array( $expected ) ) {
-			if ( count( $actual ) !== count( $expected ) ) {
-				return false;
-			}
-			foreach ( $expected as $key => $value ) {
-				if ( !array_key_exists( $key, $actual ) ) {
-					return false;
-				}
-				if ( !self::arrayWithCodeEquals( $value, $actual[$key] ) ) {
-					return false;
-				}
-			}
-			return true;
-		}
-		if ( $actual instanceof Bcp47Code && $expected instanceof Bcp47Code ) {
-			# BCP-47 codes are case insensitive.
-			return strcasecmp( $actual->toBcp47Code(), $expected->toBcp47Code() ) == 0;
-		}
-		return false;
-	}
 
 	/**
 	 * @param PageIdentity $pageIdentity

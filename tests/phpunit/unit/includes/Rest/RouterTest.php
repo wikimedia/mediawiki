@@ -18,11 +18,9 @@ use MediaWiki\Rest\Module\ModuleAvailability;
 use MediaWiki\Rest\Module\ModuleInfo;
 use MediaWiki\Rest\Module\ModuleManager;
 use MediaWiki\Rest\PathTemplateMatcher\ModuleConfigurationException;
-use MediaWiki\Rest\RedirectException;
 use MediaWiki\Rest\Reporter\ErrorReporter;
 use MediaWiki\Rest\RequestData;
 use MediaWiki\Rest\RequestInterface;
-use MediaWiki\Rest\ResponseException;
 use MediaWiki\Rest\RestbaseCompatErrorFormatter;
 use MediaWiki\Rest\Router;
 use MediaWiki\Rest\StringStream;
@@ -237,52 +235,6 @@ class RouterTest extends MediaWikiUnitTestCase {
 		$response = $router->execute( $request );
 		$this->assertSame( 404, $response->getStatusCode() );
 		// TODO: add more information to the response body and test for its presence here
-	}
-
-	/**
-	 * Constructs a handler that throws an HttpException
-	 */
-	public static function throwHandlerFactory(): Handler {
-		return new class extends Handler {
-			public function execute() {
-				throw new HttpException( 'Mock error', 555 );
-			}
-		};
-	}
-
-	/**
-	 * Constructs a handler that throws a RuntimeException with a custom code
-	 */
-	public static function fatalHandlerFactory(): Handler {
-		return new class extends Handler {
-			public function execute() {
-				throw new RuntimeException( 'Fatal mock error', 12345 );
-			}
-		};
-	}
-
-	/**
-	 * Constructs a handler that throws a RedirectException
-	 */
-	public static function throwRedirectHandlerFactory(): Handler {
-		return new class extends Handler {
-			public function execute() {
-				throw new RedirectException( 301, 'http://example.com' );
-			}
-		};
-	}
-
-	/**
-	 * Constructs a handler that throws a ResponseException with status 200
-	 */
-	public static function throwWrappedHandlerFactory(): Handler {
-		return new class extends Handler {
-			public function execute() {
-				$response = $this->getResponseFactory()->create();
-				$response->setStatus( 200 );
-				throw new ResponseException( $response );
-			}
-		};
 	}
 
 	public function testHttpException() {

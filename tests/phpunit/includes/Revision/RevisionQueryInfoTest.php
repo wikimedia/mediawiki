@@ -77,13 +77,6 @@ class RevisionQueryInfoTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
-	protected function getTextQueryFields() {
-		return [
-			'old_text',
-			'old_flags',
-		];
-	}
-
 	protected static function getPageQueryFields() {
 		return [
 			'page_namespace',
@@ -98,13 +91,6 @@ class RevisionQueryInfoTest extends MediaWikiIntegrationTestCase {
 	protected static function getUserQueryFields() {
 		return [
 			'user_name',
-		];
-	}
-
-	protected function getContentHandlerQueryFields( $prefix ) {
-		return [
-			"{$prefix}_content_format",
-			"{$prefix}_content_model",
 		];
 	}
 
