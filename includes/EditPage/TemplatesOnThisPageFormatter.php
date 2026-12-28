@@ -97,7 +97,7 @@ class TemplatesOnThisPageFormatter {
 	 * The output of this is repeated for live-preview in resources/src/mediawiki.page.preview.js
 	 */
 	private function formatTemplate( PageIdentity $target ): string {
-		if ( !$target->canExist() ) {
+		if ( !$target->canExist() || !$target->exists() ) {
 			return Html::rawElement( 'li', [], $this->linkRenderer->makeLink( $target ) );
 		}
 
