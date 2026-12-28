@@ -8,20 +8,6 @@ class TestDeprecatedSubclass extends TestDeprecatedClass {
 	/**
 	 * @return mixed
 	 */
-	public function getDeprecatedPrivateParentProperty() {
-		return $this->privateDeprecated;
-	}
-
-	/**
-	 * @param mixed $value
-	 */
-	public function setDeprecatedPrivateParentProperty( $value ) {
-		$this->privateDeprecated = $value;
-	}
-
-	/**
-	 * @return mixed
-	 */
 	public function getNondeprecatedPrivateParentProperty() {
 		return $this->privateNonDeprecated;
 	}

@@ -5,7 +5,6 @@ namespace MediaWiki\Tests\Rest\Handler;
 use Exception;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\MainConfigNames;
-use MediaWiki\Page\WikiPage;
 use MediaWiki\Rest\Handler\PageHTMLHandler;
 use MediaWiki\Rest\HttpException;
 use MediaWiki\Rest\LocalizedHttpException;
@@ -352,20 +351,6 @@ class PageHTMLHandlerTest extends MediaWikiIntegrationTestCase {
 
 		$handler = $this->newHandler();
 		$this->executeHandler( $handler, $request );
-	}
-
-	private function assertResponseData( WikiPage $page, array $data ): void {
-		$this->assertSame( $page->getId(), $data['id'] );
-		$this->assertSame( $page->getTitle()->getPrefixedDBkey(), $data['key'] );
-		$this->assertSame( $page->getTitle()->getPrefixedText(), $data['title'] );
-		$this->assertSame( $page->getLatest(), $data['latest']['id'] );
-		$this->assertSame(
-			wfTimestampOrNull( TS::ISO_8601, $page->getTimestamp() ),
-			$data['latest']['timestamp']
-		);
-		$this->assertSame( CONTENT_MODEL_WIKITEXT, $data['content_model'] );
-		$this->assertSame( 'https://example.com/rights', $data['license']['url'] );
-		$this->assertSame( 'some rights', $data['license']['title'] );
 	}
 
 	/**

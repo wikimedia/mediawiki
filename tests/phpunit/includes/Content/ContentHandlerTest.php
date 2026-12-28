@@ -288,16 +288,6 @@ class ContentHandlerTest extends MediaWikiIntegrationTestCase {
 		$this->assertFalse( $handler->supportsDirectEditing(), 'direct editing is not supported' );
 	}
 
-	public static function dummyHookHandler( $foo, &$text, $bar ) {
-		if ( $text === null || $text === false ) {
-			return false;
-		}
-
-		$text = strtoupper( $text );
-
-		return true;
-	}
-
 	public static function provideGetModelForID() {
 		return [
 			[ CONTENT_MODEL_WIKITEXT, WikitextContentHandler::class ],
