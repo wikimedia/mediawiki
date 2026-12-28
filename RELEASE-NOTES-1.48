@@ -411,6 +411,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   object rather than a File. T406888.
 * LinksTable::VIRTUAL_DOMAIN has been deprecated. Use VirtualDomains::LINKS
   instead.
+* The WatchlistEditorBeforeFormRender hook has been deprecated. It did not have
+  any callers in core.
 * …
 
 === Other changes in 1.48 ===
