@@ -1063,12 +1063,9 @@ class UserTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
-	 * @dataProvider provideIsBlockedFromAction
-	 * @param bool $blockFromEmail Whether to block email access.
-	 * @param bool $blockFromAccountCreation Whether to block account creation.
+	 * @dataProvider provideIsBlockedFromAccountCreation
 	 */
-	public function testIsBlockedFromAction( $blockFromEmail, $blockFromAccountCreation ) {
-		$this->hideDeprecated( User::class . '::isBlockedFromEmailuser' );
+	public function testIsAllowedToCreateAccount( bool $blockFromAccountCreation ) {
 		$user = $this->getMutableTestUser( 'accountcreator' )->getUser();
 
 		$this->getServiceContainer()->getDatabaseBlockStore()
@@ -1076,21 +1073,17 @@ class UserTest extends MediaWikiIntegrationTestCase {
 				'targetUser' => $user,
 				'expiry' => wfTimestamp( TS::MW, wfTimestamp() + ( 40 * 60 * 60 ) ),
 				'sitewide' => true,
-				'blockEmail' => $blockFromEmail,
 				'createAccount' => $blockFromAccountCreation,
 				'by' => $this->getTestSysop()->getUser()
 			] );
 
-		$this->assertSame( $blockFromEmail, $user->isBlockedFromEmailuser() );
 		$this->assertSame( !$blockFromAccountCreation, $user->isAllowedToCreateAccount() );
 	}
 
-	public static function provideIsBlockedFromAction() {
+	public static function provideIsBlockedFromAccountCreation(): array {
 		return [
-			'Block email access and account creation' => [ true, true ],
-			'Block only email access' => [ true, false ],
-			'Block only account creation' => [ false, true ],
-			'Allow email access and account creation' => [ false, false ],
+			'Blocked from account creation' => [ true ],
+			'Not blocked from account creation' => [ false ],
 		];
 	}
 

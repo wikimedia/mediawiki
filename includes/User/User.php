@@ -2684,19 +2684,6 @@ class User implements Stringable, Authority, UserIdentity, UserEmailContact {
 	}
 
 	/**
-	 * Get whether the user is blocked from using Special:Emailuser.
-	 * @return bool
-	 * @deprecated since 1.41, emits deprecation warnings since 1.43. EmailUser::canSend
-	 *   checks blocks amongst other things. If you only need this check, use
-	 *   ::getBlock()->appliesToRight( 'sendemail' ).
-	 */
-	public function isBlockedFromEmailuser() {
-		wfDeprecated( __METHOD__, '1.41' );
-		$block = $this->getBlock();
-		return $block && $block->appliesToRight( 'sendemail' );
-	}
-
-	/**
 	 * Get whether the user is blocked from using Special:Upload
 	 *
 	 * @since 1.33
