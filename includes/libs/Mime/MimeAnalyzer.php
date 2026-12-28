@@ -160,9 +160,6 @@ class MimeAnalyzer implements LoggerAwareInterface {
 	/** @var array<string,string[]> Map of file extensions to MIME types */
 	protected $extToMimes = [];
 
-	/** @var array Map of file extensions types to MIME types (as a space separated list) */
-	public $mExtToMime = []; // legacy name; field accessed by hooks
-
 	/** @var string Extra MIME types, set for example by media handling extensions */
 	private $extraTypes = '';
 	/** @var string Extra MIME info, set for example by media handling extensions */
@@ -221,14 +218,6 @@ class MimeAnalyzer implements LoggerAwareInterface {
 		// Build the reverse mapping (extension => MIME type).
 		foreach ( $this->mimeToExts as $mime => $exts ) {
 			foreach ( $exts as $ext ) {
-				$this->extToMimes[$ext][] = $mime;
-			}
-		}
-
-		// Migrate items from the legacy $this->mExtToMime field.
-		// TODO: Remove this when mExtToMime is finally removed.
-		foreach ( $this->mExtToMime as $ext => $mimes ) {
-			foreach ( explode( ' ', $mimes ) as $mime ) {
 				$this->extToMimes[$ext][] = $mime;
 			}
 		}

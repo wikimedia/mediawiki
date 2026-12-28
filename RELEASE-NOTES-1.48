@@ -378,6 +378,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * WikiPage::isBatchedDelete(), deprecated since 1.37, has been removed.
 * API modules using ApiBase::requirePostedParameters() must also override
   mustBePosted() to return true.
+* MimeAnalyzer::$mExtToMime is unused and has been removed.
 * …
 
 === Deprecations in 1.48 ===
