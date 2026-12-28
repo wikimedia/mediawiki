@@ -1596,7 +1596,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 		$now = ConvertibleTimestamp::time();
 		$min = (int)ConvertibleTimestamp::convert( TS::UNIX, $this->minTimestamp );
 		$period = min( $now - $min, $this->rcMaxAge );
-		return $this->rcStats->getIdDelta() * $this->density * $period;
+		return $this->rcStats->getIdDelta() * $this->density * $period / $this->rcMaxAge;
 	}
 
 	/**
