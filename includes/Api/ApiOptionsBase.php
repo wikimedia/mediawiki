@@ -26,8 +26,6 @@ use Wikimedia\ParamValidator\ParamValidator;
  * @ingroup API
  */
 abstract class ApiOptionsBase extends ApiBase {
-	/** @var User|null User account to modify */
-	private ?User $userFromPrimary = null;
 
 	/** @var mixed[][]|null */
 	private $preferences;
@@ -256,23 +254,6 @@ abstract class ApiOptionsBase extends ApiBase {
 			}
 		}
 		return $userJsCount;
-	}
-
-	/**
-	 * Load the user from the primary to reduce CAS errors on double post (T95839)
-	 * Will throw if the user is anonymous.
-	 */
-	protected function getUserFromPrimary(): User {
-		// @phan-suppress-next-line PhanTypeMismatchReturnNullable
-		return $this->getUserFromPrimaryOrNull();
-	}
-
-	/**
-	 * Get the user from the primary, or null if the user is anonymous
-	 */
-	protected function getUserFromPrimaryOrNull(): ?User {
-		$this->userFromPrimary ??= $this->getUser()->getInstanceFromPrimary();
-		return $this->userFromPrimary;
 	}
 
 	/**

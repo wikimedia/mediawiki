@@ -210,27 +210,6 @@ class DatabasePostgres extends Database {
 		);
 	}
 
-	protected function dumpError() {
-		$diags = [
-			PGSQL_DIAG_SEVERITY,
-			PGSQL_DIAG_SQLSTATE,
-			PGSQL_DIAG_MESSAGE_PRIMARY,
-			PGSQL_DIAG_MESSAGE_DETAIL,
-			PGSQL_DIAG_MESSAGE_HINT,
-			PGSQL_DIAG_STATEMENT_POSITION,
-			PGSQL_DIAG_INTERNAL_POSITION,
-			PGSQL_DIAG_INTERNAL_QUERY,
-			PGSQL_DIAG_CONTEXT,
-			PGSQL_DIAG_SOURCE_FILE,
-			PGSQL_DIAG_SOURCE_LINE,
-			PGSQL_DIAG_SOURCE_FUNCTION
-		];
-		foreach ( $diags as $d ) {
-			$this->logger->debug( sprintf( "PgSQL ERROR(%d): %s",
-				$d, pg_result_error_field( $this->lastResultHandle, $d ) ) );
-		}
-	}
-
 	/** @inheritDoc */
 	protected function lastInsertId() {
 		// Avoid using query() to prevent unwanted side-effects like changing affected

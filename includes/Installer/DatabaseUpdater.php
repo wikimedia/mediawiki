@@ -20,7 +20,6 @@ use MediaWiki\ResourceLoader\MessageBlobStore;
 use MediaWiki\SiteStats\SiteStatsInit;
 use MigrateLinksTable;
 use RebuildLocalisationCache;
-use RefreshImageMetadata;
 use RuntimeException;
 use UnexpectedValueException;
 use UpdateCollation;
@@ -1449,27 +1448,6 @@ abstract class DatabaseUpdater {
 		}
 	}
 
-	protected function doConvertDjvuMetadata() {
-		if ( $this->updateRowExists( 'ConvertDjvuMetadata' ) ) {
-			return;
-		}
-		$this->output( "Converting djvu metadata..." );
-		$task = $this->maintenance->createChild( RefreshImageMetadata::class );
-		'@phan-var RefreshImageMetadata $task';
-		$task->loadParamsAndArgs( RefreshImageMetadata::class, [
-			'force' => true,
-			'mediatype' => 'OFFICE',
-			'mime' => 'image/*',
-			'batch-size' => 1,
-			'sleep' => 1
-		] );
-		$ok = $task->execute();
-		if ( $ok !== false ) {
-			$this->output( "...done.\n" );
-			$this->insertUpdateRow( 'ConvertDjvuMetadata' );
-		}
-	}
-
 	/**
 	 * Rebuilds the localisation cache
 	 */
@@ -1581,80 +1559,6 @@ abstract class DatabaseUpdater {
 		$this->output( "Running cleanupWatchlistLabelMember.php on watchlist_label_member...\n" );
 		$task->execute();
 		$this->output( "done.\n" );
-	}
-
-	/**
-	 * Only run a function if a table does not exist
-	 *
-	 * @since 1.35
-	 * @param string $table Table to check.
-	 *  If passed $this, it's assumed to be a call from runUpdates() with
-	 *  $passSelf = true: all other parameters are shifted and $this is
-	 *  prepended to the rest of $params.
-	 * @param string|array|static $func Normally this is the string naming the method on $this to
-	 *  call. It may also be an array style callable.
-	 * @param mixed ...$params Parameters for `$func`
-	 * @return mixed Whatever $func returns, or null when skipped.
-	 */
-	protected function ifTableNotExists( $table, $func, ...$params ) {
-		// Handle $passSelf from runUpdates().
-		$passSelf = false;
-		if ( $table === $this ) {
-			$passSelf = true;
-			$table = $func;
-			$func = array_shift( $params );
-		}
-
-		if ( $this->db->tableExists( $table, __METHOD__ ) ) {
-			return null;
-		}
-
-		if ( !is_array( $func ) && method_exists( $this, $func ) ) {
-			$func = [ $this, $func ];
-		} elseif ( $passSelf ) {
-			array_unshift( $params, $this );
-		}
-
-		return $func( ...$params );
-	}
-
-	/**
-	 * Only run a function if the named field exists
-	 *
-	 * @since 1.35
-	 * @param string $table Table to check.
-	 *  If passed $this, it's assumed to be a call from runUpdates() with
-	 *  $passSelf = true: all other parameters are shifted and $this is
-	 *  prepended to the rest of $params.
-	 * @param string $field Field to check
-	 * @param string|array|static $func Normally this is the string naming the method on $this to
-	 *  call. It may also be an array style callable.
-	 * @param mixed ...$params Parameters for `$func`
-	 * @return mixed Whatever $func returns, or null when skipped.
-	 */
-	protected function ifFieldExists( $table, $field, $func, ...$params ) {
-		// Handle $passSelf from runUpdates().
-		$passSelf = false;
-		if ( $table === $this ) {
-			$passSelf = true;
-			$table = $field;
-			$field = $func;
-			$func = array_shift( $params );
-		}
-
-		if ( !$this->db->tableExists( $table, __METHOD__ ) ||
-			!$this->db->fieldExists( $table, $field, __METHOD__ )
-		) {
-			return null;
-		}
-
-		if ( !is_array( $func ) && method_exists( $this, $func ) ) {
-			$func = [ $this, $func ];
-		} elseif ( $passSelf ) {
-			array_unshift( $params, $this );
-		}
-
-		return $func( ...$params );
 	}
 
 }

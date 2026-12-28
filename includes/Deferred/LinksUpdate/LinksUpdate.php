@@ -378,11 +378,6 @@ class LinksUpdate extends DataUpdate implements TransactionRoundAwareUpdate {
 		return $this->user;
 	}
 
-	protected function getPageLinksTable(): PageLinksTable {
-		// @phan-suppress-next-line PhanTypeMismatchReturnSuperType
-		return $this->tableFactory->get( 'pagelinks' );
-	}
-
 	protected function getExternalLinksTable(): ExternalLinksTable {
 		// @phan-suppress-next-line PhanTypeMismatchReturnSuperType
 		return $this->tableFactory->get( 'externallinks' );
