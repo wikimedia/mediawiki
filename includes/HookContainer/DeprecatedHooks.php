@@ -44,7 +44,7 @@ class DeprecatedHooks {
 		'userCan' => [ 'deprecatedVersion' => '1.37' ],
 		'UserCanSendEmail' => [ 'deprecatedVersion' => '1.41', 'silent' => true ],
 		'WatchedItemQueryServiceExtensionsHook' => [ 'deprecatedVersion' => '1.46' ],
-		'WatchlistEditorBeforeFormRender' => [ 'deprecatedVersion' => '1.48', 'silent' => true ],
+		'WatchlistEditorBeforeFormRender' => [ 'deprecatedVersion' => '1.48' ],
 		'WikiPageDeletionUpdates' => [ 'deprecatedVersion' => '1.32', 'silent' => true ],
 	];
 
