@@ -26,7 +26,6 @@ use MediaWiki\Watchlist\WatchedItemStoreInterface;
 use Wikimedia\Codex\Localization\MediaWikiLocalization;
 use Wikimedia\Codex\Utility\Codex;
 use Wikimedia\Rdbms\FakeResultWrapper;
-use Wikimedia\Rdbms\IResultWrapper;
 use Wikimedia\Rdbms\ResultWrapper;
 use Wikimedia\Timestamp\TimestampFormat;
 
@@ -191,60 +190,6 @@ class EditWatchlistPager extends CodexTablePager {
 			];
 		}
 		return new FakeResultWrapper( $titles );
-	}
-
-	/**
-	 * Prune and re-sort the results
-	 *
-	 * @return IResultWrapper
-	 */
-	public function getOrderedResult(): IResultWrapper {
-		$lb = $this->linkBatchFactory->newLinkBatch();
-		$rows = [];
-		# Don't use any extra rows returned by the query
-		$numRows = min( $this->mResult->numRows(), $this->mLimit );
-		if ( $numRows ) {
-			if ( $this->mIsBackwards ) {
-				for ( $i = $numRows - 1; $i >= 0; $i-- ) {
-					$this->mResult->seek( $i );
-					$row = $this->mResult->fetchObject();
-					$lb->add( $row->wl_namespace, $row->wl_title );
-					$rows[] = $row;
-				}
-			} else {
-				$this->mResult->seek( 0 );
-				for ( $i = 0; $i < $numRows; $i++ ) {
-					$row = $this->mResult->fetchObject();
-					$lb->add( $row->wl_namespace, $row->wl_title );
-					$rows[] = $row;
-				}
-			}
-		}
-		$lb->execute();
-		return new FakeResultWrapper( $this->beforeFormRender( $rows ) );
-	}
-
-	/**
-	 * Run the onWatchlistEditorBeforeFormRender hook
-	 *
-	 * @param \stdClass[] $rows
-	 * @return \stdClass[]
-	 */
-	private function beforeFormRender( array $rows ): array {
-		// Alas, this is very hacky - the format of the watchlist data passed by ref to the hook does not
-		// correspond to anything in the pager so we have to convert it, and then convert it back
-		$watchlistInfo = [];
-		foreach ( $rows as $item ) {
-			$watchlistInfo[$item->wl_namespace][$item->wl_title] = $item->expiry;
-		}
-		$this->hookRunner->onWatchlistEditorBeforeFormRender( $watchlistInfo );
-		$rows = [];
-		foreach ( $watchlistInfo as $namespace => $items ) {
-			foreach ( $items as $titleString => $expiry ) {
-				$rows[] = (object)[ 'wl_namespace' => $namespace, 'wl_title' => $titleString, 'expiry' => $expiry ];
-			}
-		}
-		return $rows;
 	}
 
 	/**
