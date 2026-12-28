@@ -2603,6 +2603,7 @@
 	"ipb_already_blocked": "\"$1\" is al geblokkeerd",
 	"ipb-deferred-already-blocked": "De blokkade van “$1” is al van kracht en kan niet worden uitgesteld.",
 	"ipb-deferred-multiblocks-disabled": "Op deze wiki kunnen geen uitgestelde blokkades worden gebruikt, want aan gebruikers kan niet meer dan één blokkade tegelijk worden opgelegd.",
+	"ipb-deferred-ip": "Uitgestelde blokkades kunnen alleen worden toegepast op gebruikersaccounts, niet op IP-adressen of IP-bereiken.",
 	"ipb-needreblock": "$1 is al geblokkeerd.\nWilt u de instellingen wijzigen?",
 	"ipb-otherblocks-header": "Andere {{PLURAL:$1|blokkade|blokkades}}",
 	"unblock-hideuser": "U kunt deze gebruiker niet deblokkeren, omdat de gebruikersnaam is verborgen.",

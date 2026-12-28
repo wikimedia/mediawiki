@@ -2565,6 +2565,7 @@
 	"ipb_already_blocked": "\"$1\" er allerede blokeret.",
 	"ipb-deferred-already-blocked": "Blokeringen af \"$1\" er allerede i kraft, så den kan ikke udskydes.",
 	"ipb-deferred-multiblocks-disabled": "Udskudte blokeringer kan ikke bruges på denne wiki, da brugere ikke kan have mere end én blokering.",
+	"ipb-deferred-ip": "Udskudte blokeringer kan kun placeres på brugerkonti, ikke på IP-adresser eller IP-intervaller.",
 	"ipb-needreblock": "$1 er allerede blokeret. Vil du ændre indstillingerne?",
 	"ipb-otherblocks-header": "{{PLURAL:$1|Anden blokering|Andre blokeringer}}",
 	"unblock-hideuser": "Du kan ikke ophæve denne brugers blokering, da brugernavnet er blevet skjult.",
