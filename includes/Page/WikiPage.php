@@ -2325,33 +2325,6 @@ class WikiPage implements Stringable, Page, PageRecord {
 	}
 
 	/**
-	 * Determines if deletion of this page would be batched (executed over time by the job queue)
-	 * or not (completed in the same request as the delete call).
-	 *
-	 * It is unlikely but possible that an edit from another request could push the page over the
-	 * batching threshold after this function is called, but before the caller acts upon the
-	 * return value.  Callers must decide for themselves how to deal with this.  $safetyMargin
-	 * is provided as an unreliable but situationally useful help for some common cases.
-	 *
-	 * @deprecated since 1.37 Use DeletePage::isBatchedDelete instead. Emits deprecation warnings
-	 * since 1.47.
-	 *
-	 * @param int $safetyMargin Added to the revision count when checking for batching
-	 * @return bool True if deletion would be batched, false otherwise
-	 */
-	public function isBatchedDelete( $safetyMargin = 0 ) {
-		wfDeprecated( __METHOD__, '1.37' );
-		$deleteRevisionsBatchSize = MediaWikiServices::getInstance()
-			->getMainConfig()->get( MainConfigNames::DeleteRevisionsBatchSize );
-
-		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
-		$revCount = $this->getRevisionStore()->countRevisionsByPageId( $dbr, $this->getId() );
-		$revCount += $safetyMargin;
-
-		return $revCount >= $deleteRevisionsBatchSize;
-	}
-
-	/**
 	 * Back-end article deletion
 	 * Deletes the article with database consistency, writes logs, purges caches
 	 *

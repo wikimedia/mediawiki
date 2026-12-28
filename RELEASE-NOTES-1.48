@@ -375,6 +375,7 @@ For notes on 1.47.x and older releases, see HISTORY.
   Updates are always deferred; drop the flag.
 * User::isBlockedFromEmailuser(), deprecated since 1.41, has been removed.
 * User::canSendEmail(), deprecated since 1.41, has been removed.
+* WikiPage::isBatchedDelete(), deprecated since 1.37, has been removed.
 * API modules using ApiBase::requirePostedParameters() must also override
   mustBePosted() to return true.
 * …
