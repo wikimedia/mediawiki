@@ -80,7 +80,6 @@ class MovePageTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getUserEditTracker(),
 			$this->getServiceContainer()->getMovePageFactory(),
 			$this->getServiceContainer()->getCollationFactory(),
-			$this->getServiceContainer()->getPageUpdaterFactory(),
 			$this->getServiceContainer()->getRestrictionStore(),
 			$this->getServiceContainer()->getDeletePageFactory(),
 			$this->getServiceContainer()->getLogFormatterFactory(),

@@ -353,7 +353,6 @@ class SpecialNewPages extends IncludableSpecialPage {
 		return new NewPagesPager(
 			$this->getContext(),
 			$this->getLinkRenderer(),
-			$this->groupPermissionsLookup,
 			$this->getHookContainer(),
 			$this->linkBatchFactory,
 			$this->namespaceInfo,

@@ -411,7 +411,6 @@ class SpecialUploadStash extends UnlistedSpecialPage {
 			$this->getContext(),
 			$linkRenderer,
 			$this->dbProvider,
-			$this->getStash(),
 			$this->localRepo
 		);
 		if ( $pager->getNumRows() ) {

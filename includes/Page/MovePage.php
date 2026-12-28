@@ -34,7 +34,6 @@ use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Revision\RevisionStore;
 use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Status\Status;
-use MediaWiki\Storage\PageUpdaterFactory;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\Upload\UploadBase;
@@ -74,7 +73,6 @@ class MovePage {
 	private UserEditTracker $userEditTracker;
 	private MovePageFactory $movePageFactory;
 	public CollationFactory $collationFactory;
-	private PageUpdaterFactory $pageUpdaterFactory;
 	private RestrictionStore $restrictionStore;
 	private DeletePageFactory $deletePageFactory;
 	private LogFormatterFactory $logFormatterFactory;
@@ -113,7 +111,6 @@ class MovePage {
 		UserEditTracker $userEditTracker,
 		MovePageFactory $movePageFactory,
 		CollationFactory $collationFactory,
-		PageUpdaterFactory $pageUpdaterFactory,
 		RestrictionStore $restrictionStore,
 		DeletePageFactory $deletePageFactory,
 		LogFormatterFactory $logFormatterFactory,
@@ -138,7 +135,6 @@ class MovePage {
 		$this->userEditTracker = $userEditTracker;
 		$this->movePageFactory = $movePageFactory;
 		$this->collationFactory = $collationFactory;
-		$this->pageUpdaterFactory = $pageUpdaterFactory;
 		$this->restrictionStore = $restrictionStore;
 		$this->deletePageFactory = $deletePageFactory;
 		$this->logFormatterFactory = $logFormatterFactory;

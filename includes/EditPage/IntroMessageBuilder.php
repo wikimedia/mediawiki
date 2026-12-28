@@ -58,6 +58,7 @@ class IntroMessageBuilder {
 		private readonly RestrictionStore $restrictionStore,
 		private readonly DatabaseBlockStore $blockStore,
 		private readonly ReadOnlyMode $readOnlyMode,
+		// Used by ParametersHelper
 		private readonly SpecialPageFactory $specialPageFactory,
 		private readonly RepoGroup $repoGroup,
 		private readonly NamespaceInfo $namespaceInfo,

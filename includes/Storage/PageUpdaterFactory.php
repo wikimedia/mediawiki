@@ -12,7 +12,6 @@ use MediaWiki\Content\IContentHandlerFactory;
 use MediaWiki\Content\Transform\ContentTransformer;
 use MediaWiki\DomainEvent\DomainEventDispatcher;
 use MediaWiki\HookContainer\HookContainer;
-use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Language\Language;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageIdentity;
@@ -57,7 +56,6 @@ class PageUpdaterFactory {
 	 * @param RevisionRenderer $revisionRenderer
 	 * @param SlotRoleRegistry $slotRoleRegistry
 	 * @param ParserOutputAccess $parserOutputAccess
-	 * @param JobQueueGroup $jobQueueGroup
 	 * @param Language $contLang
 	 * @param ILBFactory $loadbalancerFactory
 	 * @param IContentHandlerFactory $contentHandlerFactory
@@ -80,7 +78,6 @@ class PageUpdaterFactory {
 		private readonly RevisionRenderer $revisionRenderer,
 		private readonly SlotRoleRegistry $slotRoleRegistry,
 		private readonly ParserOutputAccess $parserOutputAccess,
-		private readonly JobQueueGroup $jobQueueGroup,
 		private readonly Language $contLang,
 		private readonly ILBFactory $loadbalancerFactory,
 		private readonly IContentHandlerFactory $contentHandlerFactory,
@@ -197,7 +194,6 @@ class PageUpdaterFactory {
 			$this->revisionRenderer,
 			$this->slotRoleRegistry,
 			$this->parserOutputAccess,
-			$this->jobQueueGroup,
 			$this->contLang,
 			$this->loadbalancerFactory,
 			$this->contentHandlerFactory,

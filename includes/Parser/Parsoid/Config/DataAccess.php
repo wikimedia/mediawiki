@@ -10,7 +10,6 @@ namespace MediaWiki\Parser\Parsoid\Config;
 
 use MediaWiki\Category\TrackingCategories;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Content\Transform\ContentTransformer;
 use MediaWiki\FileRepo\File\File;
 use MediaWiki\FileRepo\RepoGroup;
 use MediaWiki\HookContainer\HookContainer;
@@ -66,7 +65,6 @@ class DataAccess extends IDataAccess {
 	 * @param RepoGroup $repoGroup
 	 * @param BadFileLookup $badFileLookup
 	 * @param HookContainer $hookContainer
-	 * @param ContentTransformer $contentTransformer
 	 * @param TrackingCategories $trackingCategories
 	 * @param ReadOnlyMode $readOnlyMode used to disable linting when the
 	 *   database is read-only.
@@ -79,8 +77,7 @@ class DataAccess extends IDataAccess {
 		private readonly ServiceOptions $config,
 		private readonly RepoGroup $repoGroup,
 		private readonly BadFileLookup $badFileLookup,
-		private readonly HookContainer $hookContainer,
-		private readonly ContentTransformer $contentTransformer,
+		HookContainer $hookContainer,
 		private readonly TrackingCategories $trackingCategories,
 		private readonly ReadOnlyMode $readOnlyMode,
 		private readonly ParserFactory $parserFactory,

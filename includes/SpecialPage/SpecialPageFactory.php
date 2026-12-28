@@ -417,7 +417,6 @@ class SpecialPageFactory {
 			'services' => [
 				'LinkBatchFactory',
 				'ConnectionProvider',
-				'WikiPageFactory',
 				'RedirectLookup'
 			]
 		],
@@ -1425,7 +1424,6 @@ class SpecialPageFactory {
 					'class' => SpecialPageLanguage::class,
 					'services' => [
 						'ContentHandlerFactory',
-						'LanguageNameUtils',
 						'ConnectionProvider',
 						'SearchEngineFactory',
 					]
