@@ -11,7 +11,6 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\MainConfigNames;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\Request\ProxyLookup;
 use MediaWiki\Request\WebRequest;
@@ -261,16 +260,6 @@ class BlockManager {
 		} else {
 			return $block;
 		}
-	}
-
-	/**
-	 * Determine if a user is exempt from IP blocks
-	 * @param UserIdentity $user
-	 * @return bool
-	 */
-	private function isIpBlockExempt( UserIdentity $user ) {
-		return MediaWikiServices::getInstance()->getPermissionManager()
-			->userHasRight( $user, 'ipblock-exempt' );
 	}
 
 	/**
