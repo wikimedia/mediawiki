@@ -46,11 +46,6 @@ class PostgresUpdaterTest extends MediaWikiIntegrationTestCase {
 				'methodArguments' => [ 'test_table', 'old_index', 'new_index' ],
 				'expectedAlterMessage' => 'Renaming index old_index to new_index in table test_table',
 			],
-			'::dropPgField' => [
-				'methodName' => 'dropPgField',
-				'methodArguments' => [ 'test_table', 'old_field' ],
-				'expectedAlterMessage' => "Dropping column 'test_table.old_field'",
-			],
 			'::addPgField' => [
 				'methodName' => 'addPgField',
 				'methodArguments' => [ 'test_table', 'new_field', 'ignored' ],
@@ -86,16 +81,6 @@ class PostgresUpdaterTest extends MediaWikiIntegrationTestCase {
 				'methodArguments' => [ 'test_table', 'field', 'NOT NULL' ],
 				'expectedAlterMessage' => "Changing field 'test_table.field' to not allow NULLs",
 			],
-			'::addPgIndex' => [
-				'methodName' => 'addPgIndex',
-				'methodArguments' => [ 'test_table', 'index', 'type' ],
-				'expectedAlterMessage' => "Creating index 'index' on table 'test_table' type",
-			],
-			'::addPgExtIndex' => [
-				'methodName' => 'addPgExtIndex',
-				'methodArguments' => [ 'test_table', 'index', 'ignored' ],
-				'expectedAlterMessage' => "Creating index 'index' on table 'test_table'",
-			],
 			'::dropFkey' => [
 				'methodName' => 'dropFkey',
 				'methodArguments' => [ 'test_table', 'index' ],
@@ -105,11 +90,6 @@ class PostgresUpdaterTest extends MediaWikiIntegrationTestCase {
 				'methodName' => 'changeFkeyDeferrable',
 				'methodArguments' => [ 'test_table', 'index', 'ignored' ],
 				'expectedAlterMessage' => "Altering column 'test_table.index' to be DEFERRABLE INITIALLY DEFERRED",
-			],
-			'::dropPgIndex' => [
-				'methodName' => 'dropPgIndex',
-				'methodArguments' => [ 'test_table', 'index' ],
-				'expectedAlterMessage' => "Dropping obsolete index 'index'",
 			],
 			'::checkIndex' => [
 				'methodName' => 'checkIndex',

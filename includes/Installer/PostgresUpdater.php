@@ -405,26 +405,6 @@ END;
 	/**
 	 * @param string $table
 	 * @param string $field
-	 */
-	protected function dropPgField( $table, $field ) {
-		$updateMsg = "Dropping column '$table.$field'";
-		if ( !$this->checkSchemaAltersAllowed( $updateMsg ) ) {
-			return;
-		}
-
-		$fi = $this->db->fieldInfo( $table, $field );
-		if ( $fi === null ) {
-			$this->output( "...$table table does not contain $field field.\n" );
-		} else {
-			$this->output( "$updateMsg\n" );
-			$table = $this->db->addIdentifierQuotes( $table );
-			$this->db->query( "ALTER TABLE $table DROP COLUMN $field", __METHOD__ );
-		}
-	}
-
-	/**
-	 * @param string $table
-	 * @param string $field
 	 * @param string $type
 	 */
 	protected function addPgField( $table, $field, $type ) {
@@ -616,52 +596,6 @@ END;
 
 	/**
 	 * @param string $table
-	 * @param string $index
-	 * @param string $type
-	 * @param bool $unique
-	 */
-	protected function addPgIndex( $table, $index, $type, $unique = false ) {
-		$updateMsg = "Creating index '$index' on table '$table' $type";
-		if ( !$this->checkSchemaAltersAllowed( $updateMsg ) ) {
-			return;
-		}
-
-		if ( !$this->db->tableExists( $table, __METHOD__ ) ) {
-			$this->output( "...$table table does not exist, skipping index.\n" );
-		} elseif ( $this->db->indexExists( $table, $index, __METHOD__ ) ) {
-			$this->output( "...index '$index' on table '$table' already exists\n" );
-		} else {
-			$this->output( "$updateMsg\n" );
-			$table = $this->db->addIdentifierQuotes( $table );
-			$unique = $unique ? 'UNIQUE' : '';
-			$this->db->query( "CREATE $unique INDEX $index ON $table $type", __METHOD__ );
-		}
-	}
-
-	/**
-	 * @param string $table
-	 * @param string $index
-	 * @param string $type
-	 */
-	protected function addPgExtIndex( $table, $index, $type ) {
-		$updateMsg = "Creating index '$index' on table '$table'";
-		if ( !$this->checkSchemaAltersAllowed( $updateMsg ) ) {
-			return;
-		}
-
-		if ( $this->db->indexExists( $table, $index, __METHOD__ ) ) {
-			$this->output( "...index '$index' on table '$table' already exists\n" );
-		} elseif ( preg_match( '/^\(/', $type ) ) {
-			$this->output( "Creating index '$index' on table '$table'\n" );
-			$table = $this->db->addIdentifierQuotes( $table );
-			$this->db->query( "CREATE INDEX $index ON $table $type", __METHOD__ );
-		} else {
-			$this->applyPatch( $type, true, $updateMsg );
-		}
-	}
-
-	/**
-	 * @param string $table
 	 * @param string $field
 	 */
 	protected function dropFkey( $table, $field ) {
@@ -724,22 +658,6 @@ END;
 			"ALTER TABLE $table ADD $conclause " .
 			"FOREIGN KEY ($field) REFERENCES $clause DEFERRABLE INITIALLY DEFERRED";
 		$this->db->query( $command, __METHOD__ );
-	}
-
-	/**
-	 * @param string $table
-	 * @param string $index
-	 */
-	protected function dropPgIndex( $table, $index ) {
-		$updateMsg = "Dropping obsolete index '$index'";
-		if ( !$this->checkSchemaAltersAllowed( $updateMsg ) ) {
-			return;
-		}
-
-		if ( $this->db->indexExists( $table, $index, __METHOD__ ) ) {
-			$this->output( "$updateMsg\n" );
-			$this->db->query( "DROP INDEX \"" . $index . "\"", __METHOD__ );
-		}
 	}
 
 	/**
