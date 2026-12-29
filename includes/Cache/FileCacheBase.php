@@ -12,9 +12,6 @@ namespace MediaWiki\Cache;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
-use MediaWiki\Request\WebRequest;
-use Wikimedia\IPUtils;
-use Wikimedia\ObjectCache\BagOStuff;
 use Wikimedia\Timestamp\TimestampFormat as TS;
 
 /**
@@ -46,10 +43,6 @@ abstract class FileCacheBase {
 	protected $mCached;
 	/** @var ServiceOptions */
 	protected $options;
-
-	/* @todo configurable? */
-	private const MISS_FACTOR = 15; // log 1 every MISS_FACTOR cache misses
-	private const MISS_TTL_SEC = 3600; // how many seconds ago is "recent"
 
 	protected function __construct() {
 		$this->options = new ServiceOptions(
@@ -230,56 +223,6 @@ abstract class FileCacheBase {
 		}
 
 		return $subdir;
-	}
-
-	/**
-	 * Roughly increments the cache misses in the last hour by unique visitors
-	 * @param WebRequest $request
-	 * @return void
-	 */
-	public function incrMissesRecent( WebRequest $request ) {
-		if ( mt_rand( 1, self::MISS_FACTOR ) == 1 ) {
-			# Get a large IP range that should include the user  even if that
-			# person's IP address changes
-			$ip = $request->getIP();
-			if ( !IPUtils::isValid( $ip ) ) {
-				return;
-			}
-
-			$ip = IPUtils::isIPv6( $ip )
-				? IPUtils::sanitizeRange( "$ip/32" )
-				: IPUtils::sanitizeRange( "$ip/16" );
-
-			# Bail out if a request already came from this range...
-			$cache = MediaWikiServices::getInstance()->getObjectCacheFactory()
-				->getLocalClusterInstance();
-			$key = $cache->makeKey( static::class, 'attempt', $this->mType, $this->mKey, $ip );
-			if ( !$cache->add( $key, 1, self::MISS_TTL_SEC ) ) {
-				return; // possibly the same user
-			}
-
-			# Increment the number of cache misses...
-			$cache->incrWithInit( $this->cacheMissKey( $cache ), self::MISS_TTL_SEC );
-		}
-	}
-
-	/**
-	 * Roughly gets the cache misses in the last hour by unique visitors
-	 * @return int
-	 */
-	public function getMissesRecent() {
-		$cache = MediaWikiServices::getInstance()->getObjectCacheFactory()
-			->getLocalClusterInstance();
-
-		return self::MISS_FACTOR * $cache->get( $this->cacheMissKey( $cache ) );
-	}
-
-	/**
-	 * @param BagOStuff $cache Instance that the key will be used with
-	 * @return string
-	 */
-	protected function cacheMissKey( BagOStuff $cache ) {
-		return $cache->makeKey( static::class, 'misses', $this->mType, $this->mKey );
 	}
 }
 
