@@ -108,7 +108,7 @@ class DatabasePostgresTest extends MediaWikiIntegrationTestCase {
 		$this->getDb()->rollback( __METHOD__ );
 	}
 
-	private function testInsertSelectIgnore() {
+	public function testInsertSelectIgnore() {
 		$fname = __METHOD__;
 		$reset = new ScopedCallback( function () use ( $fname ) {
 			if ( $this->getDb()->explicitTrxActive() ) {
@@ -147,6 +147,8 @@ class DatabasePostgresTest extends MediaWikiIntegrationTestCase {
 		$this->getDb()->begin( __METHOD__ );
 		$this->getDb()->insert( 'foo', [ [ 'i' => 7 ], [ 'i' => null ] ], __METHOD__ );
 		$this->getDb()->startAtomic( __METHOD__, IDatabase::ATOMIC_CANCELABLE );
+		// Suppress dberror.log, which Quibble requires to be zero size after the test exits
+		$scope = $this->scopedDisableErrorLog( $this->getDb() );
 		try {
 			$this->getDb()->insertSelect( 'bar', 'foo', [ 'i' => 'i' ], [], __METHOD__, [ 'IGNORE' ] );
 			$this->getDb()->endAtomic( __METHOD__ );
@@ -155,6 +157,7 @@ class DatabasePostgresTest extends MediaWikiIntegrationTestCase {
 			$this->assertSame( 0, $this->getDb()->affectedRows() );
 			$this->getDb()->cancelAtomic( __METHOD__ );
 		}
+		ScopedCallback::consume( $scope );
 		$this->assertSame(
 			[ '1', '2' ],
 			$this->getDb()->newSelectQueryBuilder()
