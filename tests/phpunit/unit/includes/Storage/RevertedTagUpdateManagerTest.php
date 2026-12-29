@@ -22,7 +22,7 @@ class RevertedTagUpdateManagerTest extends MediaWikiUnitTestCase {
 		];
 		yield 'is revert' => [
 			new EditResult( false, 1234, 0, 1230, 1233, true, false, [] ),
-			false
+			true
 		];
 		yield 'no EditResult' => [
 			null,
@@ -36,8 +36,6 @@ class RevertedTagUpdateManagerTest extends MediaWikiUnitTestCase {
 	public function testApproveRevertedTagForRevision( $editResult, $expectedOutcome ) {
 		$revisionId = 123;
 
-		$editResult = new EditResult( false, 1234, 0,
-			null, null, false, false, [] );
 		$editResultCache = $this->createMock( EditResultCache::class );
 		$editResultCache->expects( $this->once() )
 			->method( 'get' )

@@ -1883,6 +1883,7 @@ class PermissionManagerTest extends MediaWikiLangTestCase {
 			$errorsStatus->getMessages(),
 			'getPermissionStatus() preserves ApiMessage objects'
 		);
+		$this->assertArrayEquals( [ [ $msg ] ], $errorsArray );
 	}
 
 	/**

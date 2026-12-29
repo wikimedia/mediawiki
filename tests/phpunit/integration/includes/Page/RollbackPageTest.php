@@ -552,7 +552,8 @@ class RollbackPageTest extends MediaWikiIntegrationTestCase {
 		$name = __METHOD__ . $counter++;
 
 		yield 'article' => [ PageIdentityValue::localIdentity( 0, NS_MAIN, $name ) ];
-		yield 'user talk' => [ PageIdentityValue::localIdentity( 0, NS_USER_TALK, $name ) ];
+		// ChangeTrackingEventIngress only sends notifications to IPs or registered users, so use an IP
+		yield 'user talk' => [ PageIdentityValue::localIdentity( 0, NS_USER_TALK, '127.0.0.1' ) ];
 		yield 'message' => [ PageIdentityValue::localIdentity( 0, NS_MEDIAWIKI, $name ) ];
 		yield 'script' => [
 			PageIdentityValue::localIdentity( 0, NS_USER, "$name/common.js" ),
@@ -574,11 +575,12 @@ class RollbackPageTest extends MediaWikiIntegrationTestCase {
 			'PageSaveComplete',
 			'RevisionRecordInserted',
 		] );
+		// Disable reauthentication so rolling back edits on a JS page doesn't fail
+		$this->overrideConfigValue( MainConfigNames::ReauthenticateForActions, [] );
 
-		$page = $this->getServiceContainer()->getWikiPageFactory()
-			->newFromTitle( Title::newFromText( __METHOD__ ) );
+		$page = $this->getServiceContainer()->getWikiPageFactory()->newFromTitle( $page );
 
-		$admin = $this->getTestSysop()->getUser();
+		$admin = $this->getTestUser( [ 'sysop', 'interface-admin' ] )->getUser();
 		$user1 = $this->getTestUser()->getUser();
 
 		$this->prepareForRollback( $admin, $user1, $page, $content1, $content2 );
