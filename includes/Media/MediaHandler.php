@@ -1241,11 +1241,13 @@ abstract class MediaHandler {
 	/**
 	 * Converts a dimensions array about a potentially multipage document from an
 	 * exhaustive list of ordered page numbers to a list of page ranges
+	 * @deprecated since 1.48
 	 * @param array[] $pagesByDimensions
 	 * @return string
 	 * @since 1.30
 	 */
 	public static function getPageRangesByDimensions( $pagesByDimensions ) {
+		wfDeprecated( __METHOD__, '1.48' );
 		$pageRangesByDimensions = [];
 
 		foreach ( $pagesByDimensions as $dimensions => $pageList ) {

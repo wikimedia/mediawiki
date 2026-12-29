@@ -415,6 +415,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * LogEventsList::typeAction() is unused and has been deprecated.
 * TransformationalImageHandler::getMagickVersion() is unused and has been
   deprecated.
+* MediaHandler::getPageRangesByDimensions() is unused and has been deprecated.
 * The WatchlistEditorBeforeFormRender hook has been deprecated. It did not have
   any callers in core.
 * …
