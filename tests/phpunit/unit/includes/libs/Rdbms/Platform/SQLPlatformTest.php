@@ -1185,10 +1185,8 @@ class SQLPlatformTest extends TestCase {
 	}
 
 	public static function provideMakeWhereFrom2dInvalid() {
-		yield [
-			[],
-			[ 2 => [], 4 => [] ],
-		];
+		yield [ [] ];
+		yield [ [ 2 => [], 4 => [] ] ];
 	}
 
 	/**

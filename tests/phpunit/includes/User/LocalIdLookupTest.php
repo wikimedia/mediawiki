@@ -140,7 +140,7 @@ class LocalIdLookupTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public static function provideLookupAttachedUserNames() {
-		return [ [ false, true ] ];
+		return [ [ false ], [ true ] ];
 	}
 
 	public function testIsAttached() {
