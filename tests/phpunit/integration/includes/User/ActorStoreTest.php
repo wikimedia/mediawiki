@@ -423,8 +423,7 @@ class ActorStoreTest extends ActorStoreTestBase {
 	}
 
 	public function testFindActorId_wikiMismatch() {
-		$this->markTestSkipped();
-		$this->expectException( PreconditionException::class );
+		$this->expectDeprecationAndContinue( '/passing invalid cross-wiki user/' );
 		$this->getStore()->findActorId(
 			new UserIdentityValue( 0, self::IP, 'acmewiki' ),
 			$this->getDb()
