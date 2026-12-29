@@ -170,7 +170,7 @@ class JsonCodecTest extends MediaWikiUnitTestCase {
 		$subClassInstance2 = new JsonDeserializableSubClass(
 			$subClassInstance1,
 			// Again, we're tricky and wrap this instance in a stdClass object
-			(object)[ 'a' => $superClassInstance1 ]
+			(object)[ 'a' => $superClassInstance2 ]
 		);
 		$json = $this->getCodec()->serialize( $subClassInstance2 );
 		$deserialized = $this->getCodec()->deserialize( $json );

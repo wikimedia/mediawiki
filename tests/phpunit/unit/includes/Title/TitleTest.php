@@ -357,7 +357,7 @@ class TitleTest extends MediaWikiUnitTestCase {
 
 	public static function provideCreateFragmentTitle() {
 		return [
-			[ NS_MAIN, 'Test', 'foo' ],
+			[ NS_MAIN, 'Test', 'foo', '' ],
 			[ NS_TALK, 'Test', 'foo', '' ],
 			[ NS_CATEGORY, 'Test', 'foo', 'bar' ],
 			[ NS_MAIN, 'Test1', '', 'interwiki', 'baz' ]
@@ -368,8 +368,8 @@ class TitleTest extends MediaWikiUnitTestCase {
 	 * @covers \MediaWiki\Title\Title::createFragmentTarget
 	 * @dataProvider provideCreateFragmentTitle
 	 */
-	public function testCreateFragmentTitle( $namespace, $title, $fragment ) {
-		$title = Title::makeTitle( $namespace, $title );
+	public function testCreateFragmentTitle( $namespace, $title, $fragment, $interwiki ) {
+		$title = Title::makeTitle( $namespace, $title, interwiki: $interwiki );
 		$fragmentTitle = $title->createFragmentTarget( $fragment );
 
 		$this->assertEquals( $title->getNamespace(), $fragmentTitle->getNamespace() );
