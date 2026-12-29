@@ -2537,9 +2537,9 @@
 	"ipb-partial": "บางส่วน",
 	"ipb-sitewide-help": "บล็อกการแก้ไขในทุกหน้าและทุกเนมสเปซ รวมถึงบล็อกการกระทำเริ่มต้น ([https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Blocking_users#What_it_means_to_be_blocked ดูความช่วยเหลือ])",
 	"ipb-partial-help": "ให้คุณเลือกหน้าและเนมสเปซที่จะบล็อก ไม่บล็อกการกระทำเริ่มต้น แต่ให้คุณบล็อกการกระทำบางอย่าง",
-	"ipb-action-create": "การสร้างหน้าใหม่และอัปโหลดไฟล์ใหม่",
+	"ipb-action-create": "สร้างหน้าใหม่และอัปโหลดไฟล์ใหม่",
 	"ipb-action-move": "ย้ายหน้าและไฟล์",
-	"ipb-action-upload": "การอัปโหลดไฟล์ (รวมถึงการเขียนทับไฟล์)",
+	"ipb-action-upload": "อัปโหลดไฟล์ (รวมถึงการเขียนทับไฟล์)",
 	"ipb-pages-label": "หน้า",
 	"ipb-namespaces-label": "เนมสเปซ",
 	"badipaddress": "เลขที่อยู่ไอพีไม่ถูกต้อง",
@@ -4101,6 +4101,7 @@
 	"right-renameuser": "เปลี่ยนชื่อผู้ใช้",
 	"renameuser-renamed-notice": "ผู้ใช้นี้ได้ถูกเปลี่ยนชื่อ บันทึกการเปลี่ยนชื่อแสดงอยู่ด้านล่างสำหรับการอ้างอิง",
 	"log-unknown-action": "ไม่รู้จักการดำเนินการ \"$2\" ในหน้า [[$1]]",
+	"log-unsafe-logentry": "(ไม่สามารถแสดงรายการปูมนี้ได้เนื่องจากพารามิเตอร์ของปูมมีข้อมูลที่ไม่ปลอดภัย)",
 	"createacct-benefit-heading-temp-user": "ขอขอบคุณสำหรับการมีส่วนร่วมกับ {{SITENAME}} สร้างบัญชีของคุณเพื่อเข้าถึงฟีเจอร์เพิ่มเติม",
 	"createacct-benefit-subheading-temp-user": "{{SITENAME}} สร้างโดยคนเช่นคุณ เมื่อสร้างบัญชี คุณจะมีชื่อที่ใช้กล่าวถึงคุณได้อย่างปลอดภัยและเข้าถึงฟีเจอร์เช่น:",
 	"benefit-1-description": "รายการเฝ้าดูที่คุณสามารถติดตามการเปลี่ยนแปลงในหน้าที่สนใจได้",
@@ -4108,5 +4109,6 @@
 	"benefit-3-description": "การตั้งค่าเพื่อปรับแต่งประสบการณ์การใช้งานของคุณ",
 	"temp-user-unable-to-acquire": "ไม่สามารถรับชื่อผู้ใช้บัญชีชั่วคราวได้ กรุณาลองอีกครั้ง",
 	"table-of-contents-show-button-aria-label": "แสดงสารบัญ",
-	"table-of-contents-hide-button-aria-label": "ซ่อนสารบัญ"
+	"table-of-contents-hide-button-aria-label": "ซ่อนสารบัญ",
+	"special-disallowed-raw-action": "การดำเนินการ \"raw\" ไม่สามารถทำได้เนื่องด้วยเหตุผลด้านความปลอดภัย"
 }

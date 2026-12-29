@@ -393,5 +393,6 @@
 	"exif-croppedarealeftpixels": "Linker uitsnede van panorama",
 	"exif-croppedareatoppixels": "Bovenzijde uitsnede van panorama",
 	"exif-initialcameradolly": "Eerste cameradolly",
-	"exif-stitchingsoftware": "Software voor het samenvoegen"
+	"exif-stitchingsoftware": "Software voor het samenvoegen",
+	"exif-capturesoftware": "Voor panorama-opname gebruikte software"
 }

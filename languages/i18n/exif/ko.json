@@ -399,5 +399,6 @@
 	"exif-croppedarealeftpixels": "파노라마 왼쪽 자르기",
 	"exif-croppedareatoppixels": "파노라마 위쪽 자르기",
 	"exif-initialcameradolly": "초기 카메라 돌리",
-	"exif-stitchingsoftware": "스티칭 소프트웨어"
+	"exif-stitchingsoftware": "스티칭 소프트웨어",
+	"exif-capturesoftware": "파노라마 촬영에 사용된 소프트웨어"
 }

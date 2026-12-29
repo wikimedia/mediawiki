@@ -2137,6 +2137,7 @@
 	"trackingcategories-desc": "Įtraukimo kategorijon sąlygos",
 	"restricted-displaytitle-ignored": "Puslapiai su ignoruojamais rodomais pavadinimais",
 	"restricted-displaytitle-ignored-desc": "Puslapyje yra ignoruojamas<nowiki><code>{{DISPLAYTITLE}}</code></nowiki>, nes jis neatitinka tikrojo puslapio pavadinimo.",
+	"nonnumeric-formatnum": "Puslapiai su neskaitiniais formatnum argumentais",
 	"noindex-category-desc": "Šis puslapis nėra indeksuojamas robotų, nes jame yra specialus įrašas <code><nowiki>__NOINDEX__</nowiki></code> ir yra vardų srityje, kuri ši vėliava leidžiama.",
 	"index-category-desc": "Šis puslapis turi <code><nowiki>__INDEX__</nowiki></code> (ir yra tarp vardų, kur žymėjimas yra leidžiamas) ir todėl yra indeksuojamas robotų, kur paprastai nebūtų.",
 	"post-expand-template-inclusion-category-desc": "Puslapio dydis viršija <code>$wgMaxArticleSize</code>, kai išskleidžiami visi šablonai, todėl keletas šablonų liko neišskleista.",

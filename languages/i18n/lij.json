@@ -3964,6 +3964,7 @@
 	"passwordpolicies-policyflag-suggestchangeonlogin": "sugerî modìfica a l'intrâ",
 	"mycustomjsredirectprotected": "No ti gh'æ i outorizaçioìn necesâie pe modificâ sta pàgina JavaScript chi percöse se tràtta de 'n rindirìsso ch'o no l'apónta into tò spàçio uténte.",
 	"deflate-invaliddeflate": "O contegnûo fornîo o no l'é conprèsso coretaménte",
+	"unprotected-js-css": "Pe de raxoìn de seguéssa, no l'é poscìbile caregâ di JavaScript ò di CSS da de pàgine no protètte. Pe piâxéi, crêa di JavaScript sôlo che into namespace MediaWiki ò cómme sotopàgina Uténte.",
 	"userlogout-continue": "Ti veu pròpio sciortî?",
 	"userlogout-temp": "T'ê segûo de voéi sciortî? No saiâ poscìbile conétise tórna con l'uténsa tenporània.",
 	"paramvalidator-baduser": "Valô \"$2\" non vàlido pò-u paràmetro uténte <var>$1</var>.",
@@ -4054,5 +4055,6 @@
 	"benefit-3-description": "Preferénse che te perméttan de personalizâ a tò espertîxe.",
 	"temp-user-unable-to-acquire": "No l'é stæto poscìbile òtegnî 'n nómme uténte tenporànio. Pe piâxéi, prêuva tórna.",
 	"table-of-contents-show-button-aria-label": "Móstra l'ìndice",
-	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice"
+	"table-of-contents-hide-button-aria-label": "Ascóndi l'ìndice",
+	"special-disallowed-raw-action": "Pe de raxoìn de seguréssa, l'açión \"raw\" a no se peu fâ inta sta pàgina speçiâle chi."
 }

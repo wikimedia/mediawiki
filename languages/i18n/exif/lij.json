@@ -386,5 +386,6 @@
 	"exif-croppedarealeftpixels": "Tàggio a-a mancìnn-a do panoràmma",
 	"exif-croppedareatoppixels": "Tàggio in çìmma a-o panoràmma",
 	"exif-initialcameradolly": "Dolly da màchina fotogràfica a l'inprinçìpio",
-	"exif-stitchingsoftware": "Software de cuxitûa"
+	"exif-stitchingsoftware": "Software de cuxitûa",
+	"exif-capturesoftware": "Software adêuviòu pe pigiuâ o panoràmma"
 }

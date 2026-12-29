@@ -413,5 +413,6 @@
 	"exif-croppedarealeftpixels": "Levi obrez panorame",
 	"exif-croppedareatoppixels": "Zgornji obrez panorame",
 	"exif-initialcameradolly": "Začetno potovanje fotoaparata",
-	"exif-stitchingsoftware": "Programje za šivanje"
+	"exif-stitchingsoftware": "Programje za šivanje",
+	"exif-capturesoftware": "Programska oprema za zajem panoram"
 }
