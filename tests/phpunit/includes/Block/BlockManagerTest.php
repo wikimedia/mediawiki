@@ -1048,7 +1048,7 @@ class BlockManagerTest extends MediaWikiIntegrationTestCase {
 		// Reload block from DB
 		$userBlock = $blockStore->newFromTarget( $username );
 		$this->assertTrue(
-			(bool)$block->appliesToRight( 'createaccount' ),
+			(bool)$userBlock->appliesToRight( 'createaccount' ),
 			"Block object in DB should block right 'createaccount'"
 		);
 

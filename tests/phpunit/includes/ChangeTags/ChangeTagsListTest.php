@@ -56,10 +56,9 @@ class ChangeTagsListTest extends MediaWikiIntegrationTestCase {
 	}
 
 	public function testUpdateChangeTagsOnAll() {
-		$this->expectException( InvalidArgumentException::class );
 		$context = $this->createMock( IContextSource::class );
 		$page = $this->createMock( PageIdentity::class );
-		$ids = [];
+		$ids = [ 1, 2, 3 ];
 
 		// Instantiate a ChangeTagsList.
 		$changeTagsList = ChangeTagsList::factory( 'revision', $context, $page, $ids );

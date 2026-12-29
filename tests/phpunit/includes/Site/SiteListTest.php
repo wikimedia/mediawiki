@@ -132,7 +132,7 @@ class SiteListTest extends MediaWikiIntegrationTestCase {
 		 */
 		foreach ( $sites as $site ) {
 			if ( is_int( $site->getInternalId() ) ) {
-				$this->assertTrue( $site, $sites->hasInternalId( $site->getInternalId() ) );
+				$this->assertTrue( $sites->hasInternalId( $site->getInternalId() ) );
 			}
 		}
 

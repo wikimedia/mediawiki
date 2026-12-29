@@ -594,7 +594,7 @@ class ParserOptionsTest extends MediaWikiLangTestCase {
 		$this->assertIsString( $options->getRenderReason() );
 
 		$options->setRenderReason( 'just a test' );
-		$this->assertIsString( 'just a test', $options->getRenderReason() );
+		$this->assertEquals( 'just a test', $options->getRenderReason() );
 	}
 
 	public function testSuppressSectionEditLinks() {
