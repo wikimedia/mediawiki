@@ -1326,8 +1326,8 @@ class ParsoidHandlerTest extends MediaWikiIntegrationTestCase {
 				$this->assertSame(
 					$expectedException->getErrorData(),
 					array_intersect_key(
-						$expectedException->getErrorData(),
-						$e->getErrorData()
+						$e->getErrorData(),
+						$expectedException->getErrorData()
 					)
 				);
 			}

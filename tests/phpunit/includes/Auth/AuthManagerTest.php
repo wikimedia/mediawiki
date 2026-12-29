@@ -3554,7 +3554,7 @@ class AuthManagerTest extends MediaWikiIntegrationTestCase {
 		$this->unhook( 'LocalUserCreated' );
 		$this->assertEquals( Status::newFatal( 'noname' ), $ret );
 		$this->assertSame( 0, $user->getId() );
-		$this->assertNotEquals( $username . "\u{0080}", $user->getId() );
+		$this->assertNotEquals( $username . "\u{0080}", $user->getName() );
 		$this->assertSame( 0, $session->getUser()->getId() );
 		$this->assertSame( [
 			[ LogLevel::DEBUG, 'name "{username}" is not usable' ],
