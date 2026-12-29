@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"AF1011",
 			"Bayahiu",
 			"Hidayatsrf",
 			"HyperAnd",
@@ -17,6 +18,7 @@
 	"cdx-message-dismiss-button-label": "Tutup",
 	"cdx-popover-close-button-label": "Tutup",
 	"cdx-search-input-search-button-label": "Cari",
+	"cdx-skeleton-label": "Memuat",
 	"cdx-table-select-all-label": "Pilih semua baris",
 	"cdx-table-select-row-label": "Pilih baris $1 dari $2",
 	"cdx-table-sort-caption": "$1 (pengepala kolom dengan tombol dapat diurutkan).",

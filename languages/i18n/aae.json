@@ -159,7 +159,6 @@
 	"nosuchspecialpage": "Ngë sistir gnë pagina shtu",
 	"nospecialpagetext": "<strong>Pagina speçial e lipur nëng e gnohur.</strong>\n\nPagine speçiali valide gjënden te [[Special:SpecialPages|Pagine speçiali valide]].",
 	"error": "Errori",
-	"databaseerror-error": "Errori: $1",
 	"badtitle": "Tituli i lik",
 	"badtitletext": "Titulu da pagina çë lipe ësht mbrazët, sgarrartur, o sistir gnatrë error te inter-language o inter-wiki.\nMënd ket abrënda gnë o më karatere çë nëng mënd usaren te i tituli.",
 	"viewsource": "Vrej surgentin",

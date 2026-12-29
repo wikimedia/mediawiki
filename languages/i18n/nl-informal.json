@@ -240,8 +240,6 @@
 	"confirmdeletetext": "Je staat op het punt een pagina te verwijderen, inclusief de geschiedenis.\nBevestig hieronder dat dit inderdaad je bedoeling is, dat je de gevolgen begrijpt en dat de verwijdering overeenstemt met het [[{{MediaWiki:Policy-url}}|beleid]].",
 	"sessionfailure": "Er lijkt een probleem te zijn met je aanmeldsessie.\nJe handeling is gestopt uit voorzorg tegen een beveiligingsrisico (dat bestaat uit mogelijke \"hijacking\" van deze sessie).\nStuur het formulier opnieuw in.",
 	"protect-text": "Hier kan je de beveiligingsinstellingen voor de pagina <strong>$1</strong> bekijken en wijzigen.",
-	"protect-locked-blocked": "Je kunt de beveiligingsinstellingen niet wijzigen terwijl je geblokkeerd bent.\nDit zijn de huidige instellingen voor de pagina <strong>$1</strong>:",
-	"protect-locked-access": "Jouw account heeft geen rechten om de beveiligingsinstellingen van pagina's te wijzigen.\nDit zijn de huidige instellingen voor de pagina <strong>$1</strong>:",
 	"protect-cantedit": "Je kunt de beveiligingsinstellingen van deze pagina niet wijzigen, want je hebt geen rechten om ze te bewerken.",
 	"undeleteextrahelp": "Om de hele pagina terug te plaatsen, dus ook alle eerdere versies ervan, laat je alle vakjes leeg en klik je op <strong><em>{{int:undeletebtn}}</em></strong>.\nOm alleen sommige versies terug te plaatsen selecteer je de terug te plaatsen versies voordat je op <strong><em>{{int:undeletebtn}}</em></strong> klikt.",
 	"undeletehistory": "Als je de pagina terugplaatst, worden ook de oude versies ervan teruggeplaatst in de geschiedenis.\nAls er al een nieuwe pagina met dezelfde naam is aangemaakt sinds de pagina is verwijderd, dan verschijnen de eerder verwijderde versies in de geschiedenis van de nieuwe pagina.",

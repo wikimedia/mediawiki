@@ -156,8 +156,6 @@
 	"nosuchspecialpage": "Nelekan bagetingu Sakam banoḱa",
 	"nospecialpagetext": "<strong>Ká-valid Bagetingu Sakam asinam akana.</strong>\n\nValid Sakam [[Special:SpecialPages|{{int:specialpages}}]] re olbor akana.",
 	"error": "Error",
-	"databaseerror-error": "Error: $1",
-	"missingarticle-diff": "(Sapaniṅ: $1, $2)",
 	"filecopyerror": "File \"$1\" aete \"$2\" re ká neltiuḱ dai yna.",
 	"filenotfound": "\"$1\" File ká nam eana.",
 	"cannotdelete-title": "\"$1\" Sakam ká ẽećsit́ daeoḱa",

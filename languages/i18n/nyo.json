@@ -136,7 +136,6 @@
 	"nosuchspecialpage": "Orupapura oruleebuka tiruroho hanu",
 	"nospecialpagetext": "<strong>Osabiire orupapura oruleebuka orutaroho.</strong>\n\nOrukarra rw'orupapura oruroho gwakusangwa ha[[Special:SpecialPages|{{int:specialpages}}]].",
 	"error": "Ensobi",
-	"databaseerror-error": "Ensobi: $1",
 	"internalerror": "Ensobi y'omunda",
 	"internalerror_info": "Ensobi y'omunda: $1",
 	"filedeleteerror": "Tikisoboka kwita fayiro \"$1\".",

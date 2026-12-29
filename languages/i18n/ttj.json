@@ -145,7 +145,6 @@
 	"nosuchspecialpage": "Tiharoho rupapura oruleebwa hanu",
 	"nospecialpagetext": "<strong>Osabiire orupapura oruleebwa orutaroho.</strong>\n\nOrukarra rw'orupapura oruroho gwakusangwa ha[[Special:SpecialPages|{{int:specialpages}}]].",
 	"error": "Ensobi",
-	"databaseerror-error": "Ensobi: $1",
 	"internalerror": "Ensobi y'omunda",
 	"internalerror_info": "Ensobi y'omunda: $1",
 	"badtitle": "Omutwe gw'orupapura mubi",

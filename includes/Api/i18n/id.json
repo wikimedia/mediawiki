@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"AF1011",
 			"Bayahiu",
 			"Beeyan",
 			"Bennylin",
@@ -20,7 +21,7 @@
 			"WongKentir"
 		]
 	},
-	"apihelp-main-param-action": "Tindakan manakah yang akan dilakukan.",
+	"apihelp-main-param-action": "Tindakan apa yang harus dilakukan. Parameter ini harus dikirim sebagai bagian dari Tautan permintaan (bukan isi POST) agar mudah digunakan dalam debugging, analitik, dan perutean atau pemfilteran permintaan.",
 	"apihelp-main-param-format": "Format keluaran.",
 	"apihelp-main-param-maxlag": "Sendat maksimum dapat digunakan saat MediaWiki dipasang pada gugus replikasi pangkalan data. Untuk menghemat tindakan yang menyebabkan sendat replikasi situs lebih lanjut, parameter ini dapat membuat kelayan menunggu hingga sendat replikasi kurang dari nilai yang diperinci. Jika terjadi sendat berlebihan, kode galat\n<samp>maxlag</samp> akan dikembalikan dengan pesan seperti <samp>Menunggu detik $host: $lag disendat/samp>.<br />Lihat [[mw:Special:MyLanguage/Manual:Maxlag_parameter|Panduan: Parameter Maxlag]] untuk informasi lebih.",
 	"apihelp-main-param-smaxage": "Mengatur pengepala kendali tembolok HTTP <code>s-maxage</code> ke jumlah detik ini. Galat tidak akan pernah ditembolokkan.",
@@ -129,7 +130,8 @@
 	"apihelp-expandtemplates-param-revid": "ID revisi, untuk <code><nowiki>{{REVISIONID}}</nowiki></code> dan variabel serupa.",
 	"apihelp-expandtemplates-param-prop": "Bagian informasi manakah yang ingin didapatkan.\n\nPerhatikan bahwa jika tidak ada nilai yang dipilih, hasilnya akan mengandung teks wiki, namun keluaran akan berupa format usang.",
 	"apihelp-expandtemplates-paramvalue-prop-properties": "Properti laman yang terdefinisi oleh kata-kata ajaib dalam teks wiki.",
-	"apihelp-feedcontributions-param-feedformat": "Format umpan.",
+	"apihelp-feedcontributions-param-feedformat": "Format Umpan. Parameter ini menggantikan parameter <code>format</code>.",
+	"apihelp-feedcontributions-param-user": "Pengguna mana yang akan menerima kontribusi tersebut.",
 	"apihelp-feedcontributions-param-tagfilter": "Hanya tampilkan kontribusi yang punya tanda-tanda ini.",
 	"apihelp-feedcontributions-param-deletedonly": "Tampilkan hanya kontribusi terhapus.",
 	"apihelp-feedcontributions-param-toponly": "Hanya menampilkan suntingan yang merupakan revisi terbaru.",

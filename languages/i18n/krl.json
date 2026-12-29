@@ -123,8 +123,6 @@
 	"nosuchspecialpage": "Tätä erityistä šivuo ei ole löytyn",
 	"nospecialpagetext": "<strong>Erityišivuo ei ole löytyn.</strong>\n\nErityisšivujen luvettelo löytyy tiältä [[Special:SpecialPages|{{int:specialpages}}]]",
 	"error": "Hairahuš",
-	"databaseerror-query": "Kyšely: $1",
-	"databaseerror-error": "Hairahuš: $1",
 	"badtitle": "Šivun nimi ei kelpua",
 	"badtitletext": "Šiun pyytämä šivunimi oli virhiellini, tyhjä tahi viärin linkitetty kielienvälini tahi wikienvälini nimi.\nŠiinä šuattau olla yksi tahi ušiempi šemmoni merkki, kumpaista ei voi käyttyä šivujen nimilöissä.",
 	"viewsource": "näytä lähtehkoodi",

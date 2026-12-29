@@ -386,7 +386,6 @@
 	"protect_expiry_invalid": "Akud n usali ur illi nican.",
 	"protect_expiry_old": "Akud usali izri, idwl d amzruy.",
 	"protect-text": "tzemred ad teẓṛed u atbedeld aswir n uḥeṭṭu n Tasna ya da '''$1'''.",
-	"protect-locked-access": "Amiḍan inecc war ɣars turagt bac ad ibeddel aswir n uḥeṭṭu n Tasna .\nAqa (settings) n Tasna '''$1''':",
 	"protect-cascadeon": "Tasna ya tẓarq ruxa mayenzi tudef di {{PLURAL:$1|Tasna, iɣa illa|Tasniwin, iɣa illa}} aḥeṭṭu n usmuzzar(cascading protection).\nTezemred ad tbedeld aswir n uḥeṭṭu n Tasna ya, maca war itegg walu i uḥeṭṭu n usmuzzar(cascading protection).",
 	"protect-default": "Ejj marra isqdacn.",
 	"protect-fallback": "itxessat turagt n \"$1\"",
