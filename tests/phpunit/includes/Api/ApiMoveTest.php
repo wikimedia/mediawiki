@@ -433,6 +433,7 @@ class ApiMoveTest extends ApiTestCase {
 				'from' => $title->getPrefixedText(),
 				'to' => $title2->getPrefixedText(),
 			], null, $user );
+			$this->fail( 'API request did not fail' );
 		} catch ( ApiUsageException $ex ) {
 			// This one has two errors! So weird
 			$this->assertTrue( ApiTestCase::apiExceptionHasCode( $ex, 'cantmove-anon' ) );

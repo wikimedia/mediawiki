@@ -599,6 +599,7 @@ class ActorMigrationTest extends MediaWikiLangTestCase {
 		$m->checkDeprecationForTest( 'hard' );
 		try {
 			$m->checkDeprecationForTest( 'gone' );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( InvalidArgumentException $ex ) {
 			$this->assertSame(
 				'Use of MediaWiki\User\ActorMigrationBase for \'gone\' was removed in MediaWiki 1.34',

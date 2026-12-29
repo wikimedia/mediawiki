@@ -348,6 +348,7 @@ class ApiQueryBasicTest extends ApiQueryTestBase {
 				'prop' => 'links|templates|categories',
 				'titles' => 'Main Page',
 			] );
+			$this->fail( 'API request was not prevented by hook' );
 		} catch ( ApiUsageException $e ) {
 			$this->assertSame( 'Prevented by hook', $e->getMessage() );
 		}
