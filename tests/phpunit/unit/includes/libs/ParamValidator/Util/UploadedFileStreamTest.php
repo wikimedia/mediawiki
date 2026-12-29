@@ -101,6 +101,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		// Stream operations now fail.
 		try {
 			$stream->seek( 0 );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 
@@ -157,10 +158,12 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		$stream->close();
 		try {
 			$stream->seek( 0 );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 		try {
 			$stream->tell();
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}
@@ -211,6 +214,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		$stream->close();
 		try {
 			$stream->rewind();
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}
@@ -221,6 +225,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 
 		try {
 			$stream->write( 'foo' );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}
@@ -238,6 +243,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		$stream->close();
 		try {
 			$stream->read( 1 );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}
@@ -254,6 +260,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		$stream->close();
 		try {
 			$stream->getContents();
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}
@@ -275,6 +282,7 @@ class UploadedFileStreamTest extends UploadedFileTestBase {
 		$stream->close();
 		try {
 			$stream->getMetadata();
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 		}
 	}

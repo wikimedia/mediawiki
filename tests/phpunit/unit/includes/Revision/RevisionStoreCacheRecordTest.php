@@ -121,6 +121,7 @@ class RevisionStoreCacheRecordTest extends RevisionStoreRecordTest {
 		// invoke the callback, causing a RevisionAccessException.
 		try {
 			$rev->getVisibility();
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RevisionAccessException ) {
 			// noop
 		}

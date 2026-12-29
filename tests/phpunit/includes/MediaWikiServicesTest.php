@@ -215,6 +215,7 @@ class MediaWikiServicesTest extends MediaWikiIntegrationTestCase {
 
 		try {
 			$newServices->getDBLoadBalancer()->getConnection( DB_REPLICA );
+			$this->fail( 'Expected exception not thrown' );
 		} catch ( RuntimeException ) {
 			// ok, as expected
 		}
