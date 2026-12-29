@@ -173,25 +173,25 @@ class SpecialMyLanguageTest extends SpecialPageTestBase {
 	}
 
 	/** @dataProvider provideRedirectParams */
-	private function testRedirectParams( array $params, ?string $expected ) {
+	public function testRedirectParams( array $params, ?string $expected ) {
 		$request = new FauxRequest( $params, wasPosted: false );
 		[ , $response ] = $this->executeSpecialPage( 'Test', $request );
 		$this->assertEquals(
-			$expected,
+			$expected !== null ? "title=Test&$expected" : null,
 			explode( '?', $response->getHeader( 'LOCATION' ), 2 )[1] ?? null
 		);
 	}
 
-	private static function provideRedirectParams() {
+	public static function provideRedirectParams() {
 		yield 'none' => [ [], null ];
 		yield 'allowed' => [ [ 'safemode' => '1' ], 'safemode=1' ];
 		yield 'allowed array' => [ [ 'preloadparams' => [ 'a', 'b', 'c' ] ],
-			'preloadparams[]=a&preloadparams[]=b&preloadparams[]=c' ];
+			'preloadparams%5B0%5D=a&preloadparams%5B1%5D=b&preloadparams%5B2%5D=c' ];
 		yield 'not allowed' => [ [ 'idk' => 'asdf' ], null ];
 		yield 'mix' => [ [ 'safemode' => '1', 'idk' => 'asdf' ], 'safemode=1' ];
 	}
 
-	private function testRedirectParamsSafeModePref() {
+	public function testRedirectParamsSafeModePref() {
 		$request = new FauxRequest( [], wasPosted: false );
 
 		// Simulate the 'forcesafemode' preference like in ActionEntryPoint::performRequest()
