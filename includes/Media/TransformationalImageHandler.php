@@ -489,9 +489,11 @@ abstract class TransformationalImageHandler extends ImageHandler {
 	 * Retrieve the version of the installed ImageMagick
 	 * You can use PHPs version_compare() to use this value
 	 * Value is cached for one hour.
+	 * @deprecated since 1.48
 	 * @return string|false Representing the IM version; false on error
 	 */
 	protected function getMagickVersion() {
+		wfDeprecated( __METHOD__, '1.48' );
 		$cache = MediaWikiServices::getInstance()->getLocalServerObjectCache();
 		$method = __METHOD__;
 		return $cache->getWithSetCallback(
