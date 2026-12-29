@@ -385,12 +385,14 @@ class WikiPage implements Stringable, Page, PageRecord {
 	/**
 	 * Fetch a page record matching the requested ID
 	 *
+	 * @deprecated since 1.48
 	 * @param IReadableDatabase $dbr
 	 * @param int $id
 	 * @param array $options
 	 * @return stdClass|false Database result resource, or false on failure
 	 */
 	public function pageDataFromId( $dbr, $id, $options = [] ) {
+		wfDeprecated( __METHOD__, '1.48' );
 		return $this->pageData( $dbr, [ 'page_id' => $id ], $options );
 	}
 

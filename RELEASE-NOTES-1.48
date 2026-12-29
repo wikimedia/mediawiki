@@ -411,6 +411,7 @@ For notes on 1.47.x and older releases, see HISTORY.
   FileMetadataSource object rather than a File.
 * LinksTable::VIRTUAL_DOMAIN has been deprecated. Use VirtualDomains::LINKS
   instead.
+* WikiPage::pageDataFromId() is unused and has been deprecated.
 * The WatchlistEditorBeforeFormRender hook has been deprecated. It did not have
   any callers in core.
 * …
