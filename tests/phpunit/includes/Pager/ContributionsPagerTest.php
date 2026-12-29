@@ -37,7 +37,7 @@ class ContributionsPagerTest extends MediaWikiIntegrationTestCase {
 				$this->createMock( LinkRenderer::class ),
 				$this->createMock( LinkBatchFactory::class ),
 				$this->createMock( HookContainer::class ),
-				$this->createMock( RevisionStore::class ),
+				$revisionStore,
 				$this->createMock( NamespaceInfo::class ),
 				$this->createMock( CommentFormatter::class ),
 				$this->createMock( UserFactory::class ),

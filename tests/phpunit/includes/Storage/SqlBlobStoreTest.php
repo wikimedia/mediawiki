@@ -376,14 +376,14 @@ class SqlBlobStoreTest extends MediaWikiIntegrationTestCase {
 	public static function providerSplitBlobAddress() {
 		yield [ 'tt:123', 'tt', '123', [] ];
 		yield [ 'bad:foo?x=y', 'bad', 'foo', [ 'x' => 'y' ] ];
-		yield [ 'http://test.com/foo/bar?a=b', 'http', 'test.com/foo/bar', [ 'a' => 'b' ] ];
+		yield [ 'http://test.com/foo/bar?a=b', 'http', '//test.com/foo/bar', [ 'a' => 'b' ] ];
 	}
 
 	/**
 	 * @dataProvider providerSplitBlobAddress
 	 */
 	public function testSplitBlobAddress( $address, $schema, $id, $parameters ) {
-		$this->assertSame( 'tt:17', SqlBlobStore::makeAddressFromTextId( 17 ) );
+		$this->assertSame( [ $schema, $id, $parameters ], SqlBlobStore::splitBlobAddress( $address ) );
 	}
 
 	public static function provideExpandBlob() {
