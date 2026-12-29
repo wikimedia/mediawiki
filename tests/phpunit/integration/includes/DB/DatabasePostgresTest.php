@@ -108,7 +108,7 @@ class DatabasePostgresTest extends MediaWikiIntegrationTestCase {
 		$this->getDb()->rollback( __METHOD__ );
 	}
 
-	private function testInsertSelectIgnore() {
+	public function testInsertSelectIgnore() {
 		$fname = __METHOD__;
 		$reset = new ScopedCallback( function () use ( $fname ) {
 			if ( $this->getDb()->explicitTrxActive() ) {
