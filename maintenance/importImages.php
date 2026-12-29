@@ -144,7 +144,7 @@ class ImportImages extends Maintenance {
 			$this->fatalError( "Cannot specify both protect and unprotect.  Only 1 is allowed.\n" );
 		}
 
-		if ( $this->hasOption( 'protect' ) && trim( $this->getOption( 'protect' ) ) ) {
+		if ( $this->hasOption( 'protect' ) && !trim( $this->getOption( 'protect' ) ) ) {
 			$this->fatalError( "You must specify a protection option.\n" );
 		}
 
