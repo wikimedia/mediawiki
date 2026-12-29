@@ -101,7 +101,7 @@ class FullSearchResultWidget implements SearchResultWidget {
 		[ $file, $desc, $thumb ] = $this->generateFileHtml( $result );
 		$snippet = $result->getTextSnippet();
 		if ( $snippet ) {
-			$snippetWithEllipsis = $snippet . $this->specialPage->msg( 'ellipsis' );
+			$snippetWithEllipsis = $snippet . $this->specialPage->msg( 'ellipsis' )->escaped();
 			$extract = Html::rawElement( 'div', [ 'class' => 'searchresult' ], $snippetWithEllipsis );
 		} else {
 			$extract = '';
