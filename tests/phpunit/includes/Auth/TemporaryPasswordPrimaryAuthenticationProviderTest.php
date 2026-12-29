@@ -416,6 +416,7 @@ class TemporaryPasswordPrimaryAuthenticationProviderTest extends MediaWikiIntegr
 		$response = $provider->beginPrimaryAuthentication( $reqs );
 
 		$this->assertSame( AuthenticationResponse::FAIL, $response->status );
+		$this->assertSame( $expectedErrorMessage, $response->message->getKey() );
 		if ( $validationError !== null ) {
 			$this->assertSame(
 				$validationError,
