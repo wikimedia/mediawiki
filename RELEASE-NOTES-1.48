@@ -412,6 +412,7 @@ For notes on 1.47.x and older releases, see HISTORY.
 * LinksTable::VIRTUAL_DOMAIN has been deprecated. Use VirtualDomains::LINKS
   instead.
 * WikiPage::pageDataFromId() is unused and has been deprecated.
+* LogEventsList::typeAction() is unused and has been deprecated.
 * The WatchlistEditorBeforeFormRender hook has been deprecated. It did not have
   any callers in core.
 * …

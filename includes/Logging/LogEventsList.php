@@ -518,12 +518,15 @@ class LogEventsList extends ContextSource {
 	}
 
 	/**
+	 * @deprecated since 1.48
+	 *
 	 * @param stdClass $row
 	 * @param string|array $type
 	 * @param string|array $action
 	 * @return bool
 	 */
 	public static function typeAction( $row, $type, $action ) {
+		wfDeprecated( __METHOD__, '1.48' );
 		$match = is_array( $type ) ?
 			in_array( $row->log_type, $type ) : $row->log_type == $type;
 		if ( $match ) {
