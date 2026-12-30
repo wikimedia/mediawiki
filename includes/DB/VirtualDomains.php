@@ -21,7 +21,12 @@ namespace MediaWiki\DB;
 final class VirtualDomains {
 	/**
 	 * The link tables: pagelinks, templatelinks, imagelinks, categorylinks,
-	 * externallinks, iwlinks, langlinks, existencelinks, and linktarget.
+	 * externallinks, iwlinks, langlinks, existencelinks, linktarget, and
+	 * collation.
+	 *
+	 * Queries on this domain also join page and redirect, so a database it
+	 * is mapped to needs those tables too. LinkWriteDuplicator copies core's
+	 * writes to them there.
 	 */
 	public const LINKS = 'virtual-links';
 
