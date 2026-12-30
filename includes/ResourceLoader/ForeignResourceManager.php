@@ -25,6 +25,7 @@ use LogicException;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
+use Phar;
 use PharData;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -410,7 +411,11 @@ class ForeignResourceManager {
 		$p = new PharData( $tmpFile );
 		$tmpDir = "{$this->tmpParentDir}/$moduleName";
 		$p->extractTo( $tmpDir );
+		// Free up memory early, and delete the temp file.
+		// This is more of a concern when this is run multiple
+		// times (e.g. in a structure test, T330508).
 		unset( $data, $p );
+		Phar::unlinkArchive( $tmpFile );
 
 		if ( $info['dest'] === null ) {
 			// Default: Replace the entire directory
