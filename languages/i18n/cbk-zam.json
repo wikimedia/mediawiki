@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Aristorkle",
+			"Dreamyyveen",
 			"Noooote",
 			"Weekeejames",
 			"WikiEditor50"
@@ -596,7 +597,7 @@
 	"missing-revision-nolog": "Hende ta existi el revision #$1\n\nUsualmente, el causa de este amo el siguiendo con un link de historial que pasao ya na tiempo para guinda na un pagina que ya borra ya.",
 	"missing-revision-content": "No puede hace load con el contenido del revision #$1 del pagina nombrao como \"$2\".",
 	"userpage-userdoesnotexist": "Hende registrao en este wiki el usador \"$1\".\nFavor chequea si quiere tu crea/man edit con este pagina.",
-	"userpage-userdoesnotexist-view": "Hende registrao con este wiki el usador \"$1\".",
+	"userpage-userdoesnotexist-view": "Hende registrao en este wiki el usador \"$1\".",
 	"blocked-notice-logextract": "Bloqueao este maga tiempo este {{GENDER:$1|usador}}.\nTaqui el maga reciente entrada de registro del bloqueada activo, para na mas informacion:",
 	"blocked-notice-logextract-partial": "Parcialmente bloqueao este {{GENDER:$1|account}}.\nTaqui abajo el mas reciente entrada del registro de maga activo bloqueada para na mas informacion:",
 	"blocked-notice-logextract-anon": "Bloqueao este maga tiempo este IP address. \nTaqui abajo el mas reciente entrada del registro de maga activo bloqueada para na mas informacion:",
@@ -637,6 +638,8 @@
 	"unicode-support-fail": "Dol hende ta soporta Unicode el browser de tuyo. Un requirimiento este para man edit-edit pagina, por eso no hay publicao con de tu edit.",
 	"yourdiff": "Maga diferencia",
 	"copyrightwarning": "Favor acorda que considerao hace sale con todo'l contribucion na {{SITENAME}} bajo el $2 (mira na $1 por el detalles).\nSi no quiere tu que tiene quien man edit sin lastima con el cosa tu ya escribi y redistribui na libre manera, pues no somete aqui.<br/>\nTa promete tambien tu kanamon que ya escribi tu con este mismo, o ya copia con este desde na un dominio publico o iguales libre resource.\n<strong>No usa con maga texto con copyright sin permiso!</strong>",
+	"copyrightwarning2": "Favor nota na el todo contribution para {{SITENAME}} posible pwede edita, alterna, o des quita el maga otro contributors. Con no quiere tu dituyu kansansya ay bora na nohay lastima, nomas pasa aqui. <br> /> Pati ta promesa tu cun namon cay ya hace tu este mismo, o ya copya estaba na publico o semejante de libre resource (see $1 for details). <strong> Nomas pasa copiao trabaho na nohay permiso!</strong>",
+	"longpageerror": "El texto ya pasa tu ay $1 {{PLURAL:$1|kilobyte|kilobytes}} de largo, como mas mucho na maximo de $2 {{PLURAL:$2|kilobyte|kilobytes}}.",
 	"templatesused": "{{PLURAL:$1|Pagina|Maga pagina}} ta inclui na este pagina:",
 	"templatesusedpreview": "{{PLURAL:$1|El pagina|El maga pagina}} que incluido na este previsualizacion:",
 	"hiddencategories": "Este pagina miembro de {{PLURAL:$1|un categoria escondido|$1maga categoria escondido}}:",

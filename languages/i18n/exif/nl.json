@@ -312,6 +312,7 @@
 	"exif-gpslatitude-s": "Zuiderbreedte",
 	"exif-gpslongitude-e": "Oosterlengte",
 	"exif-gpslongitude-w": "Westerlengte",
+	"exif-gps-invalid-panasonic": "Ongeldig (GPS-vergrendeling mislukt)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|meter|meter}} boven de zeespiegel",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|meter|meter}} onder de zeespiegel",
 	"exif-gpsstatus-a": "Bezig met meten",

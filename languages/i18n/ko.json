@@ -2565,6 +2565,7 @@
 	"block-log-flags-angry-autoblock": "향상된 자동 차단 활성화됨",
 	"block-log-flags-hiddenname": "사용자 이름 숨겨짐",
 	"block-log-flags-hiddenblock": "차단 숨겨짐",
+	"block-log-flags-deferred": "지연됨",
 	"range_block_disabled": "IP 범위 차단 기능이 비활성화되어 있습니다.",
 	"ipb-prevent-user-talk-edit": "부분 차단을 할 때에는, 사용자 토론 이름공간에 제한을 가하지 않는 한 자신의 토론 문서 편집은 반드시 허용되어야 합니다.",
 	"ipb_expiry_invalid": "차단 기간이 잘못되었습니다.",

@@ -138,7 +138,7 @@
 	"timezonelegend": "Strefa czasowa:",
 	"timezoneuseserverdefault": "Użyj domyślnej dla tej wiki ($1)",
 	"timezoneuseoffset": "Inna (różnica czasu od UTC)",
-	"timezone-useoffset-placeholder": "Przykładowe wartości: \"-07:00\" lub \"01:00\"",
+	"timezone-useoffset-placeholder": "Przykładowe wartości: „-07:00” lub „01:00”",
 	"timezone-invalid": "Nieprawidłowa strefa czasowa lub przesunięcie czasowe.",
 	"guesstimezone": "Pobierz z przeglądarki",
 	"timezoneregion-africa": "Afryka",
