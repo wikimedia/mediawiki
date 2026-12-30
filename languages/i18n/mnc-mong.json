@@ -240,7 +240,6 @@
 	"search-section": "(ᠮᡝᠶᡝᠨ $1)",
 	"search-file-match": "(ᡩᠠᠩᠰᡝ ᠪᠠᡴᡨᠠᠮᠪᡠᠨ ᠪᡝ ᠠᠴᠠᠨᠠᠮᠪᡳ)",
 	"search-suggest": "ᠰᡳᠨᡳ ᠪᠠᡳᡵᡝᠩᡤᡝ $1 ᠨᡳᠣ?",
-	"searchrelated": "ᡩᠠᠯᠵᡳᠩᡤᡝ",
 	"searchall": "ᡤᡠᠪᠴᡳ",
 	"search-showingresults": "{{PLURAL:$4|ᡨᡠᡥᡝᠨᡝᠨ <strong>$1</strong> ᡩᡝ <strong>$3</strong>|ᡨᡠᡥᡝᠨᡝᠨ <strong>$1 – $2</strong> ᡩᡝ <strong>$3</strong>}}",
 	"search-nonefound": "ᠠᠴᠠᠪᡠᡥᠠ ᡧᠣᡧᠣᡥᠣᠨ ᠠᡴᡡ᠈",

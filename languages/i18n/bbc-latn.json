@@ -319,7 +319,6 @@
 	"search-section": "(ponggol $1)",
 	"search-file-match": "(domu tu impola ni ugasan)",
 	"search-suggest": "On do ra maksudmu: $1",
-	"searchrelated": "marpandomuan",
 	"searchall": "sude",
 	"search-showingresults": "{{PLURAL:$4|Parbue<strong>$1</strong>sian<strong>$3</strong>|Parbue<strong>$1-$2</strong>sian<strong>$3</strong>}}",
 	"search-nonefound": "Ndang adong parbue na suman tu siluluon",

@@ -231,7 +231,7 @@
 	"config-install-user": "Γίνεται η δημιουργία του χρήστη της βάσης δεδομένων",
 	"config-install-user-alreadyexists": "Ο χρήστης \"$1\" υπάρχει ήδη",
 	"config-install-user-create-failed": "Η δημιουργία του χρήστη «$1» απέτυχε: $2",
-	"config-install-user-grant-failed": "Η παροχή άδειας στο χρήστη «$1» απέτυχε: $2",
+	"config-install-user-grant-failed": "Η παροχή άδειας στον χρήστη «$1» απέτυχε: $2",
 	"config-install-user-missing": "Ο χρήστης «$1» που καθορίστηκε δεν υπάρχει.",
 	"config-install-logo-blank": "Εισαγάγετε έγκυρη διεύθυνση URL λογότυπου.",
 	"config-install-tables": "Γίνεται δημιουργία πινάκων",

@@ -264,7 +264,6 @@
 	"search-section": "(Fiyelen $1)",
 	"search-file-match": "(Bithei baktambun de acanara)",
 	"search-suggest": "Sini bairengge $1 nio?",
-	"searchrelated": "daljingge",
 	"searchall": "Gubci",
 	"search-showingresults": "{{PLURAL:$4|<strong>$1</strong> ci justan -i šošon, uheri <strong>$3</strong> justan|<strong>$1 – $2</strong> ci justan -i šošon, uheri <strong>$3</strong> justan}}",
 	"search-nonefound": "Baime suwelehengge de acabuha šošon akū.",

@@ -305,6 +305,7 @@
 	"exif-gpslatitude-s": "Loolka Koonfureed",
 	"exif-gpslongitude-e": "Dhererka bari",
 	"exif-gpslongitude-w": "Dhererka galbeed",
+	"exif-gps-invalid-panasonic": "Aan sax ahayn (GPS-ku wuu ku guuldarraystay inuu helo goobta)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|mitir|mitiro}} ka sarreeya heerka badda",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|mitir|mitiro}} ka hooseeya heerka badda",
 	"exif-gpsstatus-a": "Cabbiriddu way socotaa",

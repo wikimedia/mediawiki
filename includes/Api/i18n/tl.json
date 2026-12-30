@@ -20,7 +20,7 @@
 	"apihelp-options-example-reset": "Ibalik sa dati ang lahat ng mga kanaisan.",
 	"apihelp-patrol-example-rcid": "Bantayan ang kasalukuyang pagbabago.",
 	"apihelp-query+allimages-example-b": "Ipakita ang talaan ng mga talakasang nagsisimula sa titik <kbd>B</kbd>.",
-	"apihelp-query+alllinks-example-generator": "Kinukuha ang mga pahinang naglalaman ng mga kawing.",
+	"apihelp-query+alllinks-example-generator": "Kinukuha ang mga pahinang naglalaman ng mga link.",
 	"apihelp-query+allpages-example-b": "Ipakita ang talaan ng mga pahinang nagsisimula sa titik <kbd>B</kbd>.",
 	"apihelp-query+alltransclusions-example-generator": "Kinukuha ang mga pahinang naglalaman ng mga transklusyon.",
 	"apihelp-query+backlinks-example-simple": "Ipakita ang mga kawing sa <kbd>Main page</kbd>.",

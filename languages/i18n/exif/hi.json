@@ -11,7 +11,8 @@
 			"Shantanoo",
 			"Siddhartha Ghai",
 			"आलोक",
-			"रोहित रावत"
+			"रोहित रावत",
+			"Shubhangi Shukla"
 		]
 	},
 	"exif-imagewidth": "चौड़ाई",
@@ -314,6 +315,7 @@
 	"exif-gpslatitude-s": "दक्षिणी अक्षांश",
 	"exif-gpslongitude-e": "पूर्वी रेखांश",
 	"exif-gpslongitude-w": "पश्चिमी रेखांश",
+	"exif-gps-invalid-panasonic": "अमान्य (GPS लॉक विफल)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|meter|meters}} समुद्र स्तर से ऊपर",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|meter|meters}} समुद्र स्तर के नीचे",
 	"exif-gpsstatus-a": "मेज़रमेंट चल रहा हैं",

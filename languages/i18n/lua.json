@@ -150,7 +150,6 @@
 	"nospecialpagetext": "<strong>udi mulomba dibeji dia mushinga didi kudiyi ku nansha.</strong>\n\nDilondesha dia mabeji aa mushinga adibu bitaba adi pa [[Special:SpecialPages|{{int:specialpages}}]].",
 	"error": "Dilema",
 	"databaseerror": "Dilema dia base wa doné",
-	"databaseerror-error": "Dilema: $1",
 	"badtitle": "Tshiena-bualu tshibi",
 	"badtitletext": "Tshiena bualu tshia dibeji didi balomba kadiena ditabika nansha,kamuena tshintu, anyi kena ne mushindu mwinpa nansha tshidi tshiena bualu  inter-langue anyi inter-wiki.\nUdi nyi dileta anyi maleta adibu kabayi bua ku kuata nabi mudimu mu biena bualu.",
 	"viewsource": "Kumona fuminu",

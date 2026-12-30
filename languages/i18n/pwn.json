@@ -111,8 +111,6 @@
 	"nosuchspecialpage": "neka sapitjan a nakisumalji",
 	"nospecialpagetext": "<strong>na kiqaung anga sun tu neka nu pacugan taicu a nakisumalji a sapitjan.</strong>\n\naicu a lisadayan na pacugan a nakisumalji a sapitjan imaza i [[Special:SpecialPages|{{int:specialpages}}]].",
 	"error": "paseliw",
-	"databaseerror-error": "paseliw: $1",
-	"missingarticle-diff": "(sikamaretimaljiyan $1, $2)",
 	"badtitle": "neka nu pacugan a sinanljavaran",
 	"badtitletext": "a sinipenetj a sinanljavaran ta lisadayan na sapitj(kainguaqan na sapitj), neka nu pacugan, namalingling, kata ika namaljequlid a sipadjadjaljudjaljun nua kai kata nu Wiki a sinanljavaran.\na su sinanljavaran palemek tu izua a ika masusu tua sipaljavakan tua siseljudjan ta sisupuan ta vecik na tinnau.",
 	"viewsource": "sileqeleqan a ljemizav ta kinasizuanan",
