@@ -379,4 +379,14 @@ class PHPSessionHandler implements SessionHandlerInterface {
 		$this->store->deleteObjectsExpiringBefore( wfTimestampNow() );
 		return true;
 	}
+
+	/** @inheritDoc */
+	public function create_sid() {
+		return bin2hex( random_bytes( 16 ) );
+	}
+
+	/** @inheritDoc */
+	public function validateId( $id ) {
+		return SessionManager::validateSessionId( $id );
+	}
 }
