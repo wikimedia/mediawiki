@@ -407,5 +407,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Registraçión in dirètta de 'n evénto virtoâle bazòu in sce l'IA generatîva e/ò in sce di eleménti catuæ",
 	"exif-digitalsourcetype-composite": "Mescciûa ò conpoxiçión de ciù eleménti, un di quæ o peu êse ò mêno 'n AI generatîa",
 	"exif-digitalsourcetype-compositecapture": "Mescciûa ò conpoxiçión de ciù eleménti, tùtti catuæ inta vìtta reâ",
-	"exif-digitalsourcetype-compositesynthetic": "Mescciûa ò conpoxiçión de ciù eleménti, con a-o mànco un de sti lì ch'o l'é de IA generatîva"
+	"exif-digitalsourcetype-compositesynthetic": "Mescciûa ò conpoxiçión de ciù eleménti, con a-o mànco un de sti lì ch'o l'é de IA generatîva",
+	"exif-capturesoftware": "Software adêuviòu pe pigiuâ o panoràmma"
 }

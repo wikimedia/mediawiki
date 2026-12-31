@@ -1396,6 +1396,7 @@
 	"revertpage-nouser": "एगो लुकाएल प्रयोगकर्ता{{PLURAL:$7|के}} सम्पादन [[User:$1|$1]] के अन्तिम संशोधन पर पूर्ववत {{PLURAL:$7|कैलकै}}",
 	"rollback-success": "{{GENDER:$3|$1}} के सम्पादन पूर्ववत कैलकै;\n{{GENDER:$4|$2}} के अन्तिम संशोधन पुनर्स्थापित कैलकै ।",
 	"sessionfailure-title": "सत्र विफलता",
+	"changecontentmodel-title-label": "पन्ना शीर्षक:",
 	"protect-default": "सभ प्रयोगकर्ताके अनुमति देथिन",
 	"protect-expiry-options": "१ घण्टा:1 hour,१ दिन:1 day,१ सप्ताह:1 week,२ सप्ताह:2 weeks,१ माह:1 month,३ माह:3 months,६ मास:6 months,१ बरिस:1 year,अनन्त:infinite",
 	"restriction-type": "अनुमति:",
