@@ -7,10 +7,12 @@ use LogicException;
 use MediaWiki\Config\ServiceOptions;
 use MediaWiki\MainConfigNames;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserFactory;
 use stdClass;
 use Wikimedia\Rdbms\IExpression;
 use Wikimedia\Rdbms\IReadableDatabase;
+use Wikimedia\Rdbms\RawSQLExpression;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
@@ -35,7 +37,8 @@ class ExperienceCondition extends ChangesListConditionBase {
 	public function __construct(
 		private ServiceOptions $config,
 		private TempUserConfig $tempUserConfig,
-		private UserFactory $userFactory
+		private UserFactory $userFactory,
+		private UserEditTracker $userEditTracker,
 	) {
 		$this->namedConditionHelper = new NamedConditionHelper( $this->tempUserConfig );
 	}
@@ -159,13 +162,14 @@ class ExperienceCondition extends ChangesListConditionBase {
 		$secondsPerDay = 86400;
 		$timeCutoff = $now - $configSince * $secondsPerDay;
 
-		$editCutoff = $this->getEditThreshold( $level );
+		$editCutoff = (int)$this->getEditThreshold( $level );
+		$editCount = $this->userEditTracker->getEditCountSql( $dbr );
 
 		if ( $asNotCondition ) {
-			return $dbr->expr( 'user_editcount', '<', $editCutoff )
+			return ( new RawSQLExpression( "$editCount < $editCutoff" ) )
 				->or( 'user_registration', '>', $dbr->timestamp( $timeCutoff ) );
 		}
-		return $dbr->expr( 'user_editcount', '>=', $editCutoff )->andExpr(
+		return ( new RawSQLExpression( "$editCount >= $editCutoff" ) )->andExpr(
 			// Users who don't have user_registration set are very old, so we assume they're above any cutoff
 			$dbr->expr( 'user_registration', '=', null )
 				->or( 'user_registration', '<=', $dbr->timestamp( $timeCutoff ) )

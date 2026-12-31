@@ -3,14 +3,17 @@
 namespace MediaWiki\User;
 
 use InvalidArgumentException;
+use MediaWiki\Config\ServiceOptions;
 use MediaWiki\DAO\WikiAwareEntity;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\UserEditCountUpdate;
+use MediaWiki\MainConfigNames;
 use MediaWiki\WikiMap\WikiMap;
 use Wikimedia\ObjectCache\WANObjectCache;
 use Wikimedia\Rdbms\DBAccessObjectUtils;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IDBAccessObject;
+use Wikimedia\Rdbms\IReadableDatabase;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 use Wikimedia\Timestamp\TimestampFormat as TS;
@@ -24,6 +27,11 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  */
 class UserEditTracker {
 
+	/** @internal For use by ServiceWiring */
+	public const CONSTRUCTOR_OPTIONS = [
+		MainConfigNames::UserEditCountMigrationStage,
+	];
+
 	private const FIRST_EDIT = 1;
 	private const LATEST_EDIT = 2;
 
@@ -33,15 +41,20 @@ class UserEditTracker {
 	/** @var int[] */
 	private array $userEditCountCache = [];
 
+	private readonly int $migrationStage;
+
 	public function __construct(
+		ServiceOptions $options,
 		private readonly ActorStoreFactory $actorStoreFactory,
 		private readonly IConnectionProvider $dbProvider,
 		private readonly WANObjectCache $wanCache,
 	) {
+		$options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
+		$this->migrationStage = $options->get( MainConfigNames::UserEditCountMigrationStage );
 	}
 
 	/**
-	 * Get a user's edit count from the user_editcount field
+	 * Get a user's edit count
 	 *
 	 * @param UserIdentity $user
 	 * @return int|null Null for anonymous users
@@ -58,8 +71,9 @@ class UserEditTracker {
 
 		$wikiId = $user->getWikiId();
 		$userId = $user->getId( $wikiId );
-		$count = (int)$this->dbProvider->getReplicaDatabase( $wikiId )->newSelectQueryBuilder()
-			->select( 'user_editcount' )
+		$dbr = $this->dbProvider->getReplicaDatabase( $wikiId );
+		$count = (int)$dbr->newSelectQueryBuilder()
+			->select( $this->getEditCountSql( $dbr ) )
 			->from( 'user' )
 			->where( [ 'user_id' => $userId ] )
 			->caller( __METHOD__ )
@@ -98,7 +112,7 @@ class UserEditTracker {
 
 		foreach ( array_chunk( $userIds, 500 ) as $batch ) {
 			$rows = $dbr->newSelectQueryBuilder()
-				->select( [ 'user_id', 'user_editcount' ] )
+				->select( [ 'user_id', 'user_editcount' => $this->getEditCountSql( $dbr ) ] )
 				->from( 'user' )
 				->where( [ 'user_id' => $batch ] )
 				->caller( __METHOD__ )
@@ -109,6 +123,30 @@ class UserEditTracker {
 				$this->userEditCountCache[$key] = (int)$row->user_editcount;
 			}
 		}
+	}
+
+	/**
+	 * Get an SQL expression for the edit counts of users in a query of the user table
+	 *
+	 * @since 1.48
+	 * @param IReadableDatabase $db
+	 * @return string
+	 */
+	public function getEditCountSql( IReadableDatabase $db ): string {
+		$terms = [];
+		if ( $this->migrationStage & SCHEMA_COMPAT_READ_OLD ) {
+			$terms[] = 'user_editcount';
+		}
+		if ( $this->migrationStage & SCHEMA_COMPAT_READ_NEW ) {
+			$total = $db->newSelectQueryBuilder()
+				->select( 'SUM(uec_count)' )
+				->from( 'user_editcount' )
+				->where( 'uec_user = user_id' )
+				->caller( __METHOD__ )
+				->getSQL();
+			$terms[] = "COALESCE(($total), 0)";
+		}
+		return '(' . implode( ' + ', $terms ) . ')';
 	}
 
 	/**

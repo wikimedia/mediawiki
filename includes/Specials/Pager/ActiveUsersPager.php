@@ -19,6 +19,7 @@ use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\RecentChanges\RecentChangeLookup;
 use MediaWiki\Title\Title;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityLookup;
 use MediaWiki\User\UserIdentityValue;
@@ -67,6 +68,7 @@ class ActiveUsersPager extends UsersPager {
 		UserIdentityLookup $userIdentityLookup,
 		HideUserUtils $hideUserUtils,
 		TempUserConfig $tempUserConfig,
+		UserEditTracker $userEditTracker,
 		private readonly RecentChangeLookup $recentChangeLookup,
 		FormOptions $opts,
 	) {
@@ -79,6 +81,7 @@ class ActiveUsersPager extends UsersPager {
 			$userIdentityLookup,
 			$hideUserUtils,
 			$tempUserConfig,
+			$userEditTracker,
 			null,
 			null
 		);

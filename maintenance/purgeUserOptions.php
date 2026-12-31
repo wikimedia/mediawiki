@@ -9,6 +9,7 @@
  */
 
 use MediaWiki\Maintenance\Maintenance;
+use Wikimedia\Rdbms\RawSQLExpression;
 
 // @codeCoverageIgnoreStart
 require_once __DIR__ . '/Maintenance.php';
@@ -42,6 +43,7 @@ class PurgeUserOptions extends Maintenance {
 			->caller( __METHOD__ )
 			->fetchField();
 		$cleaned = 0;
+		$editCountSql = $this->getServiceContainer()->getUserEditTracker()->getEditCountSql( $dbr );
 		$duration = 'P' . (int)$this->getOption( 'login-age', 5 ) . 'Y';
 		$cutoff = $dbr->timestamp( ( new DateTime() )->sub( new DateInterval( $duration ) )->getTimestamp() );
 		for ( $min = 0; $min <= $maxUserId; $min += $this->getBatchSize() ) {
@@ -51,7 +53,7 @@ class PurgeUserOptions extends Maintenance {
 				->where( $dbr->expr( 'user_id', '>=', $min ) )
 				->where( $dbr->expr( 'user_id', '<', $min + $this->getBatchSize() ) )
 				->where( $dbr->expr( 'user_touched', '<', $cutoff ) )
-				->where( $dbr->expr( 'user_editcount', '<', (int)$this->getOption( 'max-editcount', 100 ) ) )
+				->where( new RawSQLExpression( $editCountSql . ' < ' . (int)$this->getOption( 'max-editcount', 100 ) ) )
 				->caller( __METHOD__ )->fetchFieldValues();
 			if ( $userIdsToClean === [] ) {
 				continue;

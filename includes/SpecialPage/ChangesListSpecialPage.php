@@ -28,7 +28,6 @@ use MediaWiki\RecentChanges\RecentChangeFactory;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\User\TempUser\TempUserConfig;
-use MediaWiki\User\UserArray;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityUtils;
 use MediaWiki\User\UserIdentityValue;
@@ -514,9 +513,14 @@ abstract class ChangesListSpecialPage extends SpecialPage {
 				}
 			}
 			$batch->execute();
-			foreach ( UserArray::newFromNames( $userNames ) as $_ ) {
-				// Trigger UserEditTracker::setCachedUserEditCount via User::loadFromRow
+			if ( $userNames ) {
+				$users = $services->getUserIdentityLookup()->newSelectQueryBuilder()
+					->whereUserNames( $userNames )
+					->registered()
+					->caller( __METHOD__ )
+					->fetchUserIdentities();
 				// Preloads edit count for User::getExperienceLevel() and Linker::userToolLinks()
+				$services->getUserEditTracker()->preloadUserEditCountCache( iterator_to_array( $users ) );
 			}
 
 			$this->setHeaders();

@@ -1284,6 +1284,12 @@ class MainConfigNames {
 	public const LogParamsMigrationStage = 'LogParamsMigrationStage';
 
 	/**
+	 * Name constant for the UserEditCountMigrationStage setting, for use with Config::get()
+	 * @see MainConfigSchema::UserEditCountMigrationStage
+	 */
+	public const UserEditCountMigrationStage = 'UserEditCountMigrationStage';
+
+	/**
 	 * Name constant for the ExternalLinksDomainGaps setting, for use with Config::get()
 	 * @see MainConfigSchema::ExternalLinksDomainGaps
 	 */

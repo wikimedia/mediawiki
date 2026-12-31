@@ -598,6 +598,33 @@ class UserTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( $expLevel, $user->getExperienceLevel() );
 	}
 
+	public function testNewFromRow_editCountReadBoth() {
+		$this->overrideConfigValue(
+			MainConfigNames::UserEditCountMigrationStage,
+			SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+		);
+		$this->getDb()->newUpdateQueryBuilder()
+			->update( 'user' )
+			->set( [ 'user_editcount' => 2 ] )
+			->where( [ 'user_id' => $this->user->getId() ] )
+			->caller( __METHOD__ )
+			->execute();
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'user_editcount' )
+			->row( [ 'uec_user' => $this->user->getId(), 'uec_shard' => 0, 'uec_count' => 3 ] )
+			->caller( __METHOD__ )
+			->execute();
+
+		$row = User::newQueryBuilder( $this->getDb() )
+			->where( [ 'user_id' => $this->user->getId() ] )
+			->caller( __METHOD__ )
+			->fetchRow();
+		$this->assertSame( '2', (string)$row->user_editcount );
+		$user = User::newFromRow( $row );
+
+		$this->assertSame( 5, $user->getEditCount() );
+	}
+
 	public function testExperienceLevelAnon() {
 		$user = User::newFromName( '10.11.12.13', false );
 

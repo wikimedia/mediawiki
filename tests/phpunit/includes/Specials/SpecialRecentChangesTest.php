@@ -10,6 +10,8 @@ use MediaWiki\Tests\SpecialPage\AbstractChangesListSpecialPageTestCase;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
+use MediaWiki\User\UserEditTracker;
+use MediaWiki\User\UserIdentity;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -182,6 +184,28 @@ class SpecialRecentChangesTest extends AbstractChangesListSpecialPageTestCase {
 		);
 		$this->assertStringContainsString( 'registered summary', $html );
 		$this->assertStringNotContainsString( 'anon summary', $html );
+	}
+
+	public function testPreloadsEditCounts() {
+		$this->disableAutoCreateTempUser();
+		$user = $this->getTestUser()->getUser();
+		$this->editPage( 'Edit count page', 'Content', '', NS_MAIN, $user );
+
+		$editTracker = $this->createMock( UserEditTracker::class );
+		$editTracker->expects( $this->once() )
+			->method( 'preloadUserEditCountCache' )
+			->with( $this->callback( static fn ( array $users ) => in_array(
+				$user->getId(),
+				array_map( static fn ( UserIdentity $u ) => $u->getId(), $users ),
+				true
+			) ) );
+		$this->setService( 'UserEditTracker', $editTracker );
+
+		( new SpecialPageExecutor() )->executeSpecialPage(
+			$this->getPage(),
+			'',
+			new FauxRequest()
+		);
 	}
 
 	public function testRegistrationFiltersDoShow() {

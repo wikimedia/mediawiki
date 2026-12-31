@@ -1945,6 +1945,7 @@ config-schema:
             - user
             - user_properties
             - user_autocreate_serial
+            - user_editcount
         type: array
         description: |-
             @see self::SharedDB
@@ -2156,6 +2157,17 @@ config-schema:
             Use the SCHEMA_COMPAT_XXX flags. Supported values:
               - SCHEMA_COMPAT_OLD: write log parameters as serialized PHP
               - SCHEMA_COMPAT_NEW: write log parameters as JSON
+            History:
+              - 1.48: Added
+            @since 1.48
+    UserEditCountMigrationStage:
+        default: 3
+        type: integer
+        description: |-
+            Migration stage for moving user edit counts to the user_editcount table
+            Use the SCHEMA_COMPAT_XXX flags. Supported values:
+              - SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_OLD (SCHEMA_COMPAT_OLD)
+              - SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
             History:
               - 1.48: Added
             @since 1.48

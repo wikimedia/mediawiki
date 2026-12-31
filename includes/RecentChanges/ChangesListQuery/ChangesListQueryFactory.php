@@ -8,6 +8,7 @@ use MediaWiki\Linker\LinkTargetLookup;
 use MediaWiki\RecentChanges\RecentChangeLookup;
 use MediaWiki\Storage\NameTableStore;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserFactory;
 use MediaWiki\Watchlist\WatchedItemStoreInterface;
 use Psr\Log\LoggerInterface;
@@ -34,6 +35,7 @@ class ChangesListQueryFactory {
 		private WatchedItemStoreInterface $watchedItemStore,
 		private TempUserConfig $tempUserConfig,
 		private UserFactory $userFactory,
+		private UserEditTracker $userEditTracker,
 		private LinkTargetLookup $linkTargetLookup,
 		private ChangeTagsStore $changeTagsStore,
 		private StatsFactory $statsFactory,
@@ -55,6 +57,7 @@ class ChangesListQueryFactory {
 			$this->watchedItemStore,
 			$this->tempUserConfig,
 			$this->userFactory,
+			$this->userEditTracker,
 			$this->linkTargetLookup,
 			$this->changeTagsStore,
 			$this->statsFactory,

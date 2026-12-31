@@ -16,6 +16,7 @@ use MediaWiki\RecentChanges\RecentChangeLookup;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Specials\Pager\ActiveUsersPager;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityLookup;
 use Wikimedia\Rdbms\IConnectionProvider;
@@ -35,6 +36,7 @@ class SpecialActiveUsers extends SpecialPage {
 		private readonly UserIdentityLookup $userIdentityLookup,
 		private readonly HideUserUtils $hideUserUtils,
 		private readonly TempUserConfig $tempUserConfig,
+		private readonly UserEditTracker $userEditTracker,
 		private readonly RecentChangeLookup $recentChangeLookup
 	) {
 		parent::__construct( 'Activeusers' );
@@ -73,6 +75,7 @@ class SpecialActiveUsers extends SpecialPage {
 			$this->userIdentityLookup,
 			$this->hideUserUtils,
 			$this->tempUserConfig,
+			$this->userEditTracker,
 			$this->recentChangeLookup,
 			$opts
 		);

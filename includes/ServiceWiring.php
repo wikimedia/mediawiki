@@ -596,6 +596,7 @@ return [
 			$services->getWatchedItemStore(),
 			$services->getTempUserConfig(),
 			$services->getUserFactory(),
+			$services->getUserEditTracker(),
 			$services->getLinkTargetLookup(),
 			$services->getChangeTagsStore(),
 			$services->getStatsFactory(),
@@ -3016,6 +3017,7 @@ return [
 
 	'UserEditTracker' => static function ( MediaWikiServices $services ): UserEditTracker {
 		return new UserEditTracker(
+			new ServiceOptions( UserEditTracker::CONSTRUCTOR_OPTIONS, $services->getMainConfig() ),
 			$services->getActorStoreFactory(),
 			$services->getConnectionProvider(),
 			$services->getMainWANObjectCache()

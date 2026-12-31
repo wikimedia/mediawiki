@@ -90,6 +90,38 @@ class ApiQueryAllUsersTest extends ApiTestCase {
 		];
 	}
 
+	public function testEditCountReadBoth() {
+		$this->overrideConfigValue(
+			MainConfigNames::UserEditCountMigrationStage,
+			SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+		);
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'user_editcount' )
+			->rows( [
+				[ 'uec_user' => self::$usersAdded[0]->getId(), 'uec_shard' => 0, 'uec_count' => 3 ],
+				[ 'uec_user' => self::$usersAdded[0]->getId(), 'uec_shard' => 1, 'uec_count' => 2 ],
+			] )
+			->caller( __METHOD__ )
+			->execute();
+
+		$result = $this->doApiRequest( [
+			'action' => 'query',
+			'list' => 'allusers',
+			'auprefix' => self::USER_PREFIX,
+			'auprop' => 'editcount',
+			'auwitheditsonly' => true,
+		] );
+
+		$this->assertSame(
+			[ [
+				'userid' => self::$usersAdded[0]->getId(),
+				'name' => self::$usersAdded[0]->getName(),
+				'editcount' => 5,
+			] ],
+			$result[0]['query']['allusers']
+		);
+	}
+
 	public function testImplicitRights() {
 		$result = $this->doApiRequest( [
 			'action' => 'query',

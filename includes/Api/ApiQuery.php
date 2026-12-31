@@ -318,6 +318,7 @@ class ApiQuery extends ApiBase {
 				'TempUserConfig',
 				'RecentChangeLookup',
 				'TempUserDetailsLookup',
+				'UserEditTracker',
 			]
 		],
 		'backlinks' => [
@@ -486,6 +487,7 @@ class ApiQuery extends ApiBase {
 				'AuthManager',
 				'TempUserConfig',
 				'TempUserDetailsLookup',
+				'UserEditTracker',
 			],
 		],
 		'watchlist' => [

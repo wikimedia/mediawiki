@@ -62,6 +62,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 * Added a new 'userrights-limited' right, required for group changes that
   $wgAddGroups, $wgRemoveGroups, $wgGroupsAddToSelf and $wgGroupsRemoveFromSelf
   allow. It is given to all users by default, but not included in grants.
+* (T402952) Added $wgUserEditCountMigrationStage, for moving user edit counts
+  from the user_editcount field of the user table to the new user_editcount
+  table.
 * …
 
 ==== Changed configuration ====
@@ -74,6 +77,8 @@ For notes on 1.47.x and older releases, see HISTORY.
   about seven times (PBKDF2) or eight times (bcrypt) as much CPU time for
   hashing, around 0.1 seconds per login for PBKDF2 on current hardware. Wikis
   that need the old values can set them in $wgPasswordConfig.
+* (T402952) The user_editcount table has been added to the default value of
+  $wgSharedTables. If you use $wgSharedDB, run update.php with --doshared.
 * …
 
 ==== Removed configuration ====
@@ -120,6 +125,9 @@ For notes on 1.47.x and older releases, see HISTORY.
 
 === New developer features in 1.48 ===
 
+* (T402952) UserEditTracker::getEditCountSql() was added. Use it in queries
+  that need the edit counts of users, instead of the user_editcount field of
+  the user table.
 * The SpecialWhatLinksHereBacklinkQuery hook was added. It allows
   extensions to filter the backlink query of Special:WhatLinksHere before
   the limit is applied.

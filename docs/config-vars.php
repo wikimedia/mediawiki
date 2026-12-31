@@ -1269,6 +1269,12 @@ $wgFileSchemaMigrationStage = null;
 $wgLogParamsMigrationStage = null;
 
 /**
+ * Config variable stub for the UserEditCountMigrationStage setting, for use by phpdoc and IDEs.
+ * @see MediaWiki\MainConfigSchema::UserEditCountMigrationStage
+ */
+$wgUserEditCountMigrationStage = null;
+
+/**
  * Config variable stub for the ExternalLinksDomainGaps setting, for use by phpdoc and IDEs.
  * @see MediaWiki\MainConfigSchema::ExternalLinksDomainGaps
  */

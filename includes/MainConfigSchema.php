@@ -3168,6 +3168,7 @@ class MainConfigSchema {
 			'user',
 			'user_properties',
 			'user_autocreate_serial',
+			'user_editcount',
 		],
 		'type' => 'list',
 	];
@@ -3475,6 +3476,24 @@ class MainConfigSchema {
 	 * @since 1.48
 	 */
 	public const LogParamsMigrationStage = [
+		'default' => SCHEMA_COMPAT_OLD,
+		'type' => 'integer',
+	];
+
+	/**
+	 * Migration stage for moving user edit counts to the user_editcount table
+	 *
+	 * Use the SCHEMA_COMPAT_XXX flags. Supported values:
+	 *
+	 *   - SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_OLD (SCHEMA_COMPAT_OLD)
+	 *   - SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+	 *
+	 * History:
+	 *   - 1.48: Added
+	 *
+	 * @since 1.48
+	 */
+	public const UserEditCountMigrationStage = [
 		'default' => SCHEMA_COMPAT_OLD,
 		'type' => 'integer',
 	];

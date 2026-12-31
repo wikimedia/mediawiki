@@ -4,6 +4,7 @@ use MediaWiki\CommentStore\CommentStoreComment;
 use MediaWiki\Content\WikitextContent;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\Deferred\UserEditCountUpdate;
+use MediaWiki\MainConfigNames;
 use MediaWiki\Revision\MutableRevisionRecord;
 use MediaWiki\Tests\User\TempUser\TempUserTestTrait;
 use MediaWiki\Title\Title;
@@ -14,6 +15,7 @@ use MediaWiki\User\UserIdentityValue;
 use MediaWiki\User\UserRigorOptions;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IDBAccessObject;
+use Wikimedia\Rdbms\RawSQLExpression;
 use Wikimedia\TestingAccessWrapper;
 
 /**
@@ -60,6 +62,20 @@ class UserEditTrackerTest extends MediaWikiIntegrationTestCase {
 			->execute();
 	}
 
+	/**
+	 * @param UserIdentity $user
+	 * @param int[] $rows Map of shard => count
+	 */
+	private function insertEditCountRows( UserIdentity $user, array $rows ): void {
+		foreach ( $rows as $shard => $count ) {
+			$this->getDb()->newInsertQueryBuilder()
+				->insertInto( 'user_editcount' )
+				->row( [ 'uec_user' => $user->getId(), 'uec_shard' => $shard, 'uec_count' => $count ] )
+				->caller( __METHOD__ )
+				->execute();
+		}
+	}
+
 	public function testGetUserEditCount() {
 		// Set user_editcount to 5
 		$user = $this->getMutableTestUser()->getUser();
@@ -91,6 +107,87 @@ class UserEditTrackerTest extends MediaWikiIntegrationTestCase {
 		( new UserEditCountUpdate( $user, 1 ) )->doUpdate();
 		$tracker->clearUserEditCache( $user );
 		$this->assertSame( 0, $tracker->getUserEditCount( $user ) );
+	}
+
+	public function testGetUserEditCount_readBoth() {
+		$this->overrideConfigValue(
+			MainConfigNames::UserEditCountMigrationStage,
+			SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+		);
+		$user = $this->getMutableTestUser()->getUserIdentity();
+		$this->setDbEditCount( $user, 7 );
+		$this->insertEditCountRows( $user, [ 0 => 3, 2 => 4 ] );
+
+		$tracker = $this->getServiceContainer()->getUserEditTracker();
+		$this->assertSame( 14, $tracker->getUserEditCount( $user ) );
+	}
+
+	public function testPreloadUserEditCountCache_readBoth() {
+		$this->overrideConfigValue(
+			MainConfigNames::UserEditCountMigrationStage,
+			SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+		);
+		$user1 = $this->getMutableTestUser()->getUserIdentity();
+		$user2 = $this->getMutableTestUser()->getUserIdentity();
+		$this->setDbEditCount( $user1, 1 );
+		$this->setDbEditCount( $user2, 2 );
+		$this->insertEditCountRows( $user1, [ 0 => 3, 1 => 2 ] );
+
+		$tracker = $this->getServiceContainer()->getUserEditTracker();
+		$tracker->preloadUserEditCountCache( [ $user1, $user2 ] );
+
+		$this->insertEditCountRows( $user1, [ 3 => 10 ] );
+		$this->insertEditCountRows( $user2, [ 0 => 10 ] );
+		$this->assertSame( 6, $tracker->getUserEditCount( $user1 ) );
+		$this->assertSame( 2, $tracker->getUserEditCount( $user2 ) );
+	}
+
+	public static function provideGetEditCountSql() {
+		return [
+			'old' => [ SCHEMA_COMPAT_OLD, 99, 5 ],
+			'read both' => [ SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH, 106, 5 ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideGetEditCountSql
+	 */
+	public function testGetEditCountSql( int $stage, int $expected, int $expectedNoRows ) {
+		$this->overrideConfigValue( MainConfigNames::UserEditCountMigrationStage, $stage );
+		$user = $this->getMutableTestUser()->getUserIdentity();
+		$this->setDbEditCount( $user, 99 );
+		$this->insertEditCountRows( $user, [ 0 => 3, 2 => 4 ] );
+		$userNoRows = $this->getMutableTestUser()->getUserIdentity();
+		$this->setDbEditCount( $userNoRows, 5 );
+		$userIds = [ $user->getId(), $userNoRows->getId() ];
+
+		$db = $this->getDb();
+		$sql = $this->getServiceContainer()->getUserEditTracker()->getEditCountSql( $db );
+		$res = $db->newSelectQueryBuilder()
+			->select( [ 'user_id', 'count' => $sql ] )
+			->from( 'user' )
+			->where( [ 'user_id' => $userIds ] )
+			->caller( __METHOD__ )
+			->fetchResultSet();
+		$counts = [];
+		foreach ( $res as $row ) {
+			$counts[(int)$row->user_id] = (int)$row->count;
+		}
+		$this->assertSame( [ $user->getId() => $expected, $userNoRows->getId() => $expectedNoRows ], $counts );
+
+		$this->newSelectQueryBuilder()
+			->select( 'user_id' )
+			->from( 'user' )
+			->where( [ 'user_id' => $userIds, new RawSQLExpression( "$sql > $expectedNoRows" ) ] )
+			->caller( __METHOD__ )
+			->assertFieldValue( $user->getId() );
+
+		$this->newSelectQueryBuilder()
+			->select( "$sql * 2" )
+			->from( 'user' )
+			->where( [ 'user_id' => $user->getId() ] )
+			->caller( __METHOD__ )
+			->assertFieldValue( 2 * $expected );
 	}
 
 	public function testGetEditTimestamp() {

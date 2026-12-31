@@ -13,6 +13,7 @@ use MediaWiki\Cache\GenderCache;
 use MediaWiki\User\TempUser\TempUserConfig;
 use MediaWiki\User\TempUser\TempUserDetailsLookup;
 use MediaWiki\User\User;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityValue;
@@ -63,6 +64,7 @@ class ApiQueryUsers extends ApiQueryBase {
 		private readonly AuthManager $authManager,
 		private readonly TempUserConfig $tempUserConfig,
 		private readonly TempUserDetailsLookup $tempUserDetailsLookup,
+		private readonly UserEditTracker $userEditTracker,
 	) {
 		parent::__construct( $query, $moduleName, 'us' );
 	}
@@ -171,6 +173,14 @@ class ApiQueryUsers extends ApiQueryBase {
 					}
 				}
 				$this->tempUserDetailsLookup->preloadExpirationStatus( $tempUsers );
+			}
+
+			if ( isset( $this->prop['editcount'] ) ) {
+				$editCountUsers = [];
+				foreach ( $res as $row ) {
+					$editCountUsers[] = UserIdentityValue::newRegistered( $row->user_id, $row->user_name );
+				}
+				$this->userEditTracker->preloadUserEditCountCache( $editCountUsers );
 			}
 
 			foreach ( $res as $row ) {

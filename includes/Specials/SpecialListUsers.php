@@ -16,6 +16,7 @@ use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\SpecialPage\IncludableSpecialPage;
 use MediaWiki\Specials\Pager\UsersPager;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityLookup;
 use Wikimedia\Rdbms\IConnectionProvider;
@@ -34,6 +35,7 @@ class SpecialListUsers extends IncludableSpecialPage {
 		private readonly UserIdentityLookup $userIdentityLookup,
 		private readonly HideUserUtils $hideUserUtils,
 		private readonly TempUserConfig $tempUserConfig,
+		private readonly UserEditTracker $userEditTracker,
 	) {
 		parent::__construct( 'Listusers' );
 	}
@@ -54,6 +56,7 @@ class SpecialListUsers extends IncludableSpecialPage {
 			$this->userIdentityLookup,
 			$this->hideUserUtils,
 			$this->tempUserConfig,
+			$this->userEditTracker,
 			$par,
 			$this->including()
 		);

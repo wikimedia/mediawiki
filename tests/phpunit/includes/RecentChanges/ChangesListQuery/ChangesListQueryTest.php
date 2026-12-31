@@ -295,6 +295,7 @@ class ChangesListQueryTest extends \MediaWikiIntegrationTestCase {
 			$services->getWatchedItemStore(),
 			$services->getTempUserConfig(),
 			$services->getUserFactory(),
+			$services->getUserEditTracker(),
 			$services->getLinkTargetLookup(),
 			$services->getChangeTagsStore(),
 			$services->getStatsFactory(),
@@ -488,7 +489,7 @@ class ChangesListQueryTest extends \MediaWikiIntegrationTestCase {
 				[ [ 'require', 'experience', 'newcomer' ] ],
 				array_merge( $defaultInfo, $leftJoinUser, [
 					'conds' => "((((actor_user IS NOT NULL AND actor_name NOT LIKE '~%' ESCAPE '`') " .
-						"AND (user_editcount < 10 OR user_registration > '20250101000000'))))",
+						"AND ((user_editcount) < 10 OR user_registration > '20250101000000'))))",
 				] ),
 				array_diff( $allIds, [ $rcIds['anon'] ] ),
 			],
@@ -1153,6 +1154,40 @@ class ChangesListQueryTest extends \MediaWikiIntegrationTestCase {
 			] ),
 			[ end( $rcIds ) ]
 		);
+	}
+
+	public function testExperienceReadBoth() {
+		$this->overrideConfigValue(
+			MainConfigNames::UserEditCountMigrationStage,
+			SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH
+		);
+		$getIds = function ( string $module, $value ) {
+			$ids = [];
+			$res = $this->getQuery()->applyAction( 'require', $module, $value )->fetchResult();
+			foreach ( $res->getRows() as $row ) {
+				$ids[] = (int)$row->rc_id;
+			}
+			return $ids;
+		};
+		$registeredIds = $getIds( 'experience', 'registered' );
+		$aliceIds = $getIds( 'user', new UserIdentityValue( self::ALICE_ID, 'Alice' ) );
+		$this->assertNotSame( [], $aliceIds );
+
+		$this->assertArrayEquals( $registeredIds, $getIds( 'experience', 'newcomer' ) );
+
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'user_editcount' )
+			->rows( [
+				[ 'uec_user' => self::ALICE_ID, 'uec_shard' => 0, 'uec_count' => 6 ],
+				[ 'uec_user' => self::ALICE_ID, 'uec_shard' => 1, 'uec_count' => 4 ],
+			] )
+			->caller( __METHOD__ )
+			->execute();
+		$this->assertArrayEquals(
+			array_values( array_diff( $registeredIds, $aliceIds ) ),
+			$getIds( 'experience', 'newcomer' )
+		);
+		$this->assertArrayEquals( $aliceIds, $getIds( 'experience', 'learner' ) );
 	}
 
 	public function testForceEmptySet() {

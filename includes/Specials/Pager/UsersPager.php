@@ -31,6 +31,7 @@ use MediaWiki\Pager\AlphabeticPager;
 use MediaWiki\Pager\IndexPager;
 use MediaWiki\Title\Title;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserGroupMembership;
 use MediaWiki\User\UserIdentity;
@@ -66,6 +67,8 @@ class UsersPager extends AlphabeticPager {
 
 	private HookRunner $hookRunner;
 
+	private bool $editCountFromTracker = false;
+
 	public function __construct(
 		IContextSource $context,
 		HookContainer $hookContainer,
@@ -75,6 +78,7 @@ class UsersPager extends AlphabeticPager {
 		private readonly UserIdentityLookup $userIdentityLookup,
 		protected readonly HideUserUtils $hideUserUtils,
 		private readonly TempUserConfig $tempUserConfig,
+		protected readonly UserEditTracker $userEditTracker,
 		?string $par,
 		?bool $including
 	) {
@@ -193,8 +197,10 @@ class UsersPager extends AlphabeticPager {
 		}
 
 		if ( $this->editsOnly ) {
-			$conds[] = $dbr->expr( 'user_editcount', '>', 0 );
+			$conds[] = new RawSQLExpression( $this->userEditTracker->getEditCountSql( $dbr ) . ' > 0' );
 		}
+		$this->editCountFromTracker = (bool)( $this->getConfig()->get( MainConfigNames::UserEditCountMigrationStage )
+			& SCHEMA_COMPAT_READ_NEW );
 
 		$query = [
 			'tables' => [
@@ -208,7 +214,6 @@ class UsersPager extends AlphabeticPager {
 			'fields' => [
 				'user_name' => $this->creationSort ? 'MAX(user_name)' : 'user_name',
 				'user_id' => $this->creationSort ? 'user_id' : 'MAX(user_id)',
-				'edits' => 'MAX(user_editcount)',
 				'creation' => 'MIN(user_registration)',
 				'deleted' => $deleted, // block/hide status
 				'sitewide' => 'MAX(bl_sitewide)'
@@ -233,6 +238,9 @@ class UsersPager extends AlphabeticPager {
 			],
 			'conds' => $conds
 		];
+		if ( !$this->editCountFromTracker ) {
+			$query['fields']['edits'] = 'MAX(user_editcount)';
+		}
 
 		$this->hookRunner->onSpecialListusersQueryInfo( $this, $query );
 
@@ -249,6 +257,11 @@ class UsersPager extends AlphabeticPager {
 		}
 
 		$userName = $row->user_name;
+		if ( $this->editCountFromTracker ) {
+			$row->edits = (int)$this->userEditTracker->getUserEditCount(
+				new UserIdentityValue( (int)$row->user_id, $userName )
+			);
+		}
 
 		$ulinks = Linker::userLink( $row->user_id, $userName );
 		$ulinks .= Linker::userToolLinksRedContribs(
@@ -310,11 +323,16 @@ class UsersPager extends AlphabeticPager {
 	protected function doBatchLookups() {
 		$batch = $this->linkBatchFactory->newLinkBatch()->setCaller( __METHOD__ );
 		$userIds = [];
+		$users = [];
 		# Give some pointers to make user links
 		foreach ( $this->mResult as $row ) {
 			$user = new UserIdentityValue( $row->user_id, $row->user_name );
 			$batch->addUser( $user );
 			$userIds[] = $user->getId();
+			$users[] = $user;
+		}
+		if ( $this->editCountFromTracker ) {
+			$this->userEditTracker->preloadUserEditCountCache( $users );
 		}
 
 		// Lookup groups for all the users

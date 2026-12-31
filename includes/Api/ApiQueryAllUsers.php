@@ -14,6 +14,7 @@ use MediaWiki\Permissions\GroupPermissionsLookup;
 use MediaWiki\RecentChanges\RecentChangeLookup;
 use MediaWiki\User\TempUser\TempUserConfig;
 use MediaWiki\User\TempUser\TempUserDetailsLookup;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserGroupManager;
 use MediaWiki\User\UserIdentityValue;
@@ -21,6 +22,7 @@ use Wikimedia\ParamValidator\ParamValidator;
 use Wikimedia\ParamValidator\TypeDef\IntegerDef;
 use Wikimedia\Rdbms\IExpression;
 use Wikimedia\Rdbms\LikeValue;
+use Wikimedia\Rdbms\RawSQLExpression;
 use Wikimedia\Timestamp\ConvertibleTimestamp;
 use Wikimedia\Timestamp\TimestampFormat as TS;
 
@@ -42,6 +44,7 @@ class ApiQueryAllUsers extends ApiQueryBase {
 		private readonly TempUserConfig $tempUserConfig,
 		private readonly RecentChangeLookup $recentChangeLookup,
 		private readonly TempUserDetailsLookup $tempUserDetailsLookup,
+		private readonly UserEditTracker $userEditTracker,
 	) {
 		parent::__construct( $query, $moduleName, 'au' );
 	}
@@ -193,7 +196,7 @@ class ApiQueryAllUsers extends ApiQueryBase {
 		}
 
 		if ( $params['witheditsonly'] ) {
-			$this->addWhere( $db->expr( 'user_editcount', '>', 0 ) );
+			$this->addWhere( new RawSQLExpression( $this->userEditTracker->getEditCountSql( $db ) . ' > 0' ) );
 		}
 
 		$this->addDeletedUserFilter();
@@ -250,7 +253,7 @@ class ApiQueryAllUsers extends ApiQueryBase {
 			'user_name',
 			'user_id'
 		] );
-		$this->addFieldsIf( 'user_editcount', $fld_editcount );
+		$this->addFieldsIf( [ 'user_editcount' => $this->userEditTracker->getEditCountSql( $db ) ], $fld_editcount );
 		$this->addFieldsIf( 'user_registration', $fld_registration );
 
 		$res = $this->select( __METHOD__ );

@@ -725,8 +725,8 @@ class ChangesListSpecialPageTest extends AbstractChangesListSpecialPageTestCase 
 			[
 				# expected
 				"((actor_user IS NOT NULL AND "
-				. "(user_editcount >= 10 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201227000000' )}')) AND "
-				. "(user_editcount < 500 OR user_registration > '{$this->getDb()->timestamp( '20201201000000' )}')"
+				. "((user_editcount) >= 10 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201227000000' )}')) AND "
+				. "((user_editcount) < 500 OR user_registration > '{$this->getDb()->timestamp( '20201201000000' )}')"
 				. "))"
 			],
 			[
@@ -747,8 +747,8 @@ class ChangesListSpecialPageTest extends AbstractChangesListSpecialPageTestCase 
 			[
 				# expected
 				"(((actor_user IS NOT NULL AND $notLikeTempUserMatchExpression) AND "
-				. "(user_editcount >= 10 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201227000000' )}')) AND "
-				. "(user_editcount < 500 OR user_registration > '{$this->getDb()->timestamp( '20201201000000' )}')"
+				. "((user_editcount) >= 10 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201227000000' )}')) AND "
+				. "((user_editcount) < 500 OR user_registration > '{$this->getDb()->timestamp( '20201201000000' )}')"
 				. "))"
 			],
 			[
@@ -765,7 +765,7 @@ class ChangesListSpecialPageTest extends AbstractChangesListSpecialPageTestCase 
 				# expected
 				"(actor_user IS NULL OR "
 				. "(actor_user IS NOT NULL AND "
-					. "(user_editcount >= 500 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201201000000' )}'))"
+					. "((user_editcount) >= 500 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201201000000' )}'))"
 				. "))"
 			],
 			[
@@ -790,7 +790,7 @@ class ChangesListSpecialPageTest extends AbstractChangesListSpecialPageTestCase 
 				# expected
 				"((actor_user IS NULL OR $likeTempUserMatchExpression) OR "
 				. "((actor_user IS NOT NULL AND $notLikeTempUserMatchExpression) AND "
-					. "(user_editcount >= 500 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201201000000' )}'))"
+					. "((user_editcount) >= 500 AND (user_registration IS NULL OR user_registration <= '{$this->getDb()->timestamp( '20201201000000' )}'))"
 				. "))"
 			],
 			[

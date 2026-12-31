@@ -65,9 +65,6 @@ class UserEditCountUpdate implements DeferrableUpdate, MergeableUpdate {
 		( new AutoCommitUpdate( $dbw, __METHOD__, function () use ( $dbw, $fname, $editTracker ) {
 			foreach ( $this->infoByUser as $userId => $info ) {
 				$user = $info->getUser();
-				// This will generally loop only over one user (the current user)
-				// for which edit count is already preloaded by User::load
-				// and UserEditTracker::setCachedUserEditCount.
 				$oldCountCached = $editTracker->getUserEditCount( $user );
 
 				$dbw->newUpdateQueryBuilder()

@@ -392,6 +392,7 @@ return [
 				'user',
 				'user_properties',
 				'user_autocreate_serial',
+				'user_editcount',
 			],
 			'SharedSchema' => false,
 			'DBservers' => false,
@@ -411,6 +412,7 @@ return [
 			],
 			'FileSchemaMigrationStage' => 3,
 			'LogParamsMigrationStage' => 3,
+			'UserEditCountMigrationStage' => 3,
 			'ExternalLinksDomainGaps' => [
 			],
 			'ContentHandlers' => [
@@ -3023,6 +3025,7 @@ return [
 			'RemoteVirtualDomainsMapping' => 'object',
 			'FileSchemaMigrationStage' => 'integer',
 			'LogParamsMigrationStage' => 'integer',
+			'UserEditCountMigrationStage' => 'integer',
 			'ExternalLinksDomainGaps' => 'object',
 			'ContentHandlers' => 'object',
 			'NamespaceContentModels' => 'object',

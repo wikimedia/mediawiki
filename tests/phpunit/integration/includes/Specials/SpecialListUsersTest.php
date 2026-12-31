@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Tests\Integration\Specials;
 
+use MediaWiki\MainConfigNames;
 use MediaWiki\Permissions\UltimateAuthority;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Tests\Specials\SpecialPageTestBase;
@@ -26,6 +27,35 @@ class SpecialListUsersTest extends SpecialPageTestBase {
 		$this->verifyListUsersForm( $html );
 		$this->assertStringContainsString( $testUser->getName(), $html );
 		$this->assertStringNotContainsString( '(listusers-noresult)', $html );
+	}
+
+	public function testEditCountsReadBoth(): void {
+		$this->overrideConfigValues( [
+			MainConfigNames::UserEditCountMigrationStage => SCHEMA_COMPAT_WRITE_OLD | SCHEMA_COMPAT_READ_BOTH,
+			MainConfigNames::Edititis => true,
+		] );
+		$withEdits = $this->getMutableTestUser()->getUserIdentity();
+		$withoutEdits = $this->getMutableTestUser()->getUserIdentity();
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'user_editcount' )
+			->rows( [
+				[ 'uec_user' => $withEdits->getId(), 'uec_shard' => 0, 'uec_count' => 3 ],
+				[ 'uec_user' => $withEdits->getId(), 'uec_shard' => 1, 'uec_count' => 2 ],
+			] )
+			->caller( __METHOD__ )
+			->execute();
+		$this->getDb()->newUpdateQueryBuilder()
+			->update( 'user' )
+			->set( [ 'user_editcount' => 4 ] )
+			->where( [ 'user_id' => $withEdits->getId() ] )
+			->caller( __METHOD__ )
+			->execute();
+
+		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [ 'editsOnly' => 1 ] ) );
+
+		$this->assertStringContainsString( $withEdits->getName(), $html );
+		$this->assertStringContainsString( '(usereditcount: 9)', $html );
+		$this->assertStringNotContainsString( $withoutEdits->getName(), $html );
 	}
 
 	private function verifyListUsersForm( string $html ): void {

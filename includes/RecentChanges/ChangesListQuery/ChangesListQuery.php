@@ -22,6 +22,7 @@ use MediaWiki\Storage\NameTableStore;
 use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\TempUser\TempUserConfig;
+use MediaWiki\User\UserEditTracker;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\Watchlist\WatchedItemStoreInterface;
@@ -173,6 +174,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 		private WatchedItemStoreInterface $watchedItemStore,
 		private TempUserConfig $tempUserConfig,
 		private UserFactory $userFactory,
+		private UserEditTracker $userEditTracker,
 		private LinkTargetLookup $linkTargetLookup,
 		private ChangeTagsStore $changeTagsStore,
 		private StatsFactory $statsFactory,
@@ -186,6 +188,7 @@ class ChangesListQuery implements QueryBackend, JoinDependencyProvider {
 				$config,
 				$this->tempUserConfig,
 				$this->userFactory,
+				$this->userEditTracker,
 			),
 			'user' => new UserCondition(),
 			'named' => new NamedCondition( $this->tempUserConfig ),

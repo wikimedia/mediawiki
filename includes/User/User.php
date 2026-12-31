@@ -1181,7 +1181,9 @@ class User implements Stringable, Authority, UserIdentity, UserEmailContact {
 			// We check the id here and not in UserEditTracker because calling
 			// User::getId() can trigger some other loading. This will result in
 			// discarding the user_editcount field for rows if the id wasn't set.
-			if ( $this->mId !== null && $this->mId !== 0 ) {
+			if ( $this->mId !== null && $this->mId !== 0 && !( MediaWikiServices::getInstance()->getMainConfig()
+				->get( MainConfigNames::UserEditCountMigrationStage ) & SCHEMA_COMPAT_READ_NEW )
+			) {
 				MediaWikiServices::getInstance()
 					->getUserEditTracker()
 					->setCachedUserEditCount( $this, (int)$row->user_editcount );

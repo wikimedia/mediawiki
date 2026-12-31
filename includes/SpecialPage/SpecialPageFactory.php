@@ -500,6 +500,7 @@ class SpecialPageFactory {
 				'UserIdentityLookup',
 				'HideUserUtils',
 				'TempUserConfig',
+				'UserEditTracker',
 				'RecentChangeLookup',
 			]
 		],
@@ -650,6 +651,7 @@ class SpecialPageFactory {
 				'UserIdentityLookup',
 				'HideUserUtils',
 				'TempUserConfig',
+				'UserEditTracker',
 			]
 		],
 		'Listadmins' => [
