@@ -44,6 +44,7 @@
 	"noindex-category": "صفحات ما فيهومش الفهرس",
 	"broken-file-category": "صفحات فيها ليانات د لفيشي مهرّسين",
 	"categoryviewer-pagedlinks": "($1) ($2)",
+	"category-header-strokes": "$1 {{PLURAL:$1|شرطة|شرطات}}",
 	"about": "معلومات على",
 	"article": "صفحة لمحتوى",
 	"newwindow": "(كتحل فــوينداو جديدة)",
