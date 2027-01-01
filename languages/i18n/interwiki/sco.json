@@ -25,7 +25,7 @@
 	"interwiki-cached": "The interwiki data is cached. Modifiein the cache isna possible.",
 	"interwiki_edit": "Edit",
 	"interwiki_reasonfield": "Raison:",
-	"interwiki_deleting": "Ye'r delytin prefix \"$1\".",
+	"interwiki_deleting": "Ye'r deletin prefix \"$1\".",
 	"interwiki_deleted": "Prefix \"$1\" wis successfulie remuived fae the interwiki buird.",
 	"interwiki_delfailed": "Prefix \"$1\" coudna be remuived fae the interwiki buird.",
 	"interwiki_addtext": "Eik aen interwiki or leid prefix",

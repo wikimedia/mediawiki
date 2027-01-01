@@ -326,6 +326,7 @@
 	"exif-gpslatitude-s": "南纬",
 	"exif-gpslongitude-e": "东经",
 	"exif-gpslongitude-w": "西经",
+	"exif-gps-invalid-panasonic": "无效（GPS定位失败）",
 	"exif-gpsaltitude-above-sealevel": "海平面以上$1{{PLURAL:$1|米}}",
 	"exif-gpsaltitude-below-sealevel": "海平面以下$1{{PLURAL:$1|米}}",
 	"exif-gpsstatus-a": "正在测量",

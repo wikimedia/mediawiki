@@ -317,6 +317,7 @@
 	"exif-gpslatitude-s": "Latitude sur",
 	"exif-gpslongitude-e": "Lonxitude leste",
 	"exif-gpslongitude-w": "Lonxitude oeste",
+	"exif-gps-invalid-panasonic": "Non válida (fallou o bloqueo GPS)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|metro|metros}} sobre o nivel do mar",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|metro|metros}} baixo o nivel do mar",
 	"exif-gpsstatus-a": "Medida en progreso",

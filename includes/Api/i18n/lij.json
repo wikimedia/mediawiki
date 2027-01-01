@@ -360,7 +360,7 @@
 	"apihelp-paraminfo-example-2": "Móstra informaçioìn pe tùtti i sotomòdoli de <kbd>[[Special:ApiHelp/query|action=query]]</kbd>.",
 	"apihelp-parse-summary": "Stùdia o contegnûo e restitoìsce l'output do parser.",
 	"apihelp-parse-extended-description": "Védde i vàrri mòdoli de prop de <kbd>[[Special:ApiHelp/query|action=query]]</kbd> pe òtegnî de informaçioìn da-a versción atoâle de 'na pàgina.\n\nGh'é vàrie manêe pe specificâ o tèsto da analizâ:\n# Specificâ 'na pàgina ò modìfica dêuviàndo <var>$1page</var>, <var>$1pageid</var> ò <var>$1oldid</var>.\n# Specificâ esplicitaménte o contegnûo, dêuviàndo <var>$1text</var>, <var>$1title</var>, <var>$1revid</var> e <var>$1contentmodel</var>.\n# Specificâ sôlo 'n somâio da analizâ. <var>$1prop</var> o doviéiva êse lasciòu vêuo.",
-	"apihelp-parse-param-title": "Tìtolo da pàgina inta quæ gh'é o tèsto. Se òmésso, <var>$1contentmodel</var> o doviéiva êse specificòu e [[API]] o saiâ dêuviòu cómme tìtolo.",
+	"apihelp-parse-param-title": "Tìtolo da pàgina dónde gh'é o tèsto. Se òmésso, <var>$1contentmodel</var> o doviéiva êse specificòu e <kbd>API</kbd> o saiâ dêuviòu cómme tìtolo.",
 	"apihelp-parse-param-text": "Tèsto da analizâ. Dêuviâ <var>$1title</var> ò <var>$1contentmodel</var> pe controlâ o modéllo de contegnûo.",
 	"apihelp-parse-param-revid": "Nùmero da modìfica, pe <code><nowiki>{{REVISIONID}}</nowiki></code> e variàbile scìmili.",
 	"apihelp-parse-param-summary": "Ògètto da analizâ.",

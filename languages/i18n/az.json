@@ -3277,7 +3277,7 @@
 	"tags-edit-logentry-legend": "{{PLURAL:$1|Bu jurnal qeydinə|bütün $1 jurnal qeydinə}} teq əlavə edib/silin",
 	"tags-edit-existing-tags": "Mövcud teqlər:",
 	"tags-edit-existing-tags-none": "<em>Yoxdur</em>",
-	"tags-edit-new-tags": "Yeni taqlar:",
+	"tags-edit-new-tags": "Yeni teqlər:",
 	"tags-edit-add": "Bu etiketləri əlavə et:",
 	"tags-edit-remove": "Bu teqləri sil:",
 	"tags-edit-remove-all-tags": "(bütün etiketləri sil)",

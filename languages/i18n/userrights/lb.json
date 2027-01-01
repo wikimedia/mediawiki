@@ -267,6 +267,7 @@
 	"action-logentryimport": "Loganträg z'importéieren",
 	"action-unblockself": "Iech selwer z'entspären",
 	"action-reupload-own": "Fichieren z'iwwerschreiwen, déi ee selwer eropgelueden huet",
+	"action-markbotedits": "zeréckgesaten Ännerungen als Botännerung ze markéieren",
 	"action-renameuser": "Benotzer ëmbenennen",
 	"action-renameuser-global": "global Benotzer ëmzebenennen",
 	"action-suppressredirect": "beim Réckele vu Säite keng Viruleedung op der Quellsäit unzeleeën",

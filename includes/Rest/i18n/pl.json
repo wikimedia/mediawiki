@@ -30,7 +30,7 @@
 	"rest-rate-limit-exceeded": "Przekroczono limit przepustowości. Spróbuj ponownie później.",
 	"rest-resource-limit-exceeded": "Podczas wykonywania żądania przekroczono limit użycia zasobów.",
 	"rest-pagehistory-incompatible-params": "Parametry „older_than” i „newer_than” nie mogą być podawane razem",
-	"rest-pagehistory-param-range-error": "Identyfikator wersji musi być większe niż 0",
+	"rest-pagehistory-param-range-error": "Identyfikator wersji musi być większy niż 0",
 	"rest-pagehistory-timestamp-error": "Nie można pozyskać czasu dla podanej wersji ($1)",
 	"rest-pagehistorycount-type-unrecognized": "Podany typ liczenia ($1) jest niepoprawny",
 	"rest-pagehistorycount-parameters-invalid": "Podana kombinacja parametrów nie jest wspierana.",

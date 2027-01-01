@@ -312,6 +312,7 @@
 	"exif-gpslatitude-s": "Zuiderbreedte",
 	"exif-gpslongitude-e": "Oosterlengte",
 	"exif-gpslongitude-w": "Westerlengte",
+	"exif-gps-invalid-panasonic": "Ongeldig (GPS-vergrendeling mislukt)",
 	"exif-gpsaltitude-above-sealevel": "$1 {{PLURAL:$1|meter|meter}} boven de zeespiegel",
 	"exif-gpsaltitude-below-sealevel": "$1 {{PLURAL:$1|meter|meter}} onder de zeespiegel",
 	"exif-gpsstatus-a": "Bezig met meten",
@@ -414,5 +415,6 @@
 	"exif-digitalsourcetype-virtualrecording": "Live-opname van een virtueel evenement op basis van generatieve AI en/of vastgelegde elementen",
 	"exif-digitalsourcetype-composite": "Mengeling of samenstelling van meerdere elementen, waarvan elk al dan niet generatieve AI is",
 	"exif-digitalsourcetype-compositecapture": "Mengeling of samenstelling van verschillende elementen die allemaal een weergave zijn van het echte leven",
-	"exif-digitalsourcetype-compositesynthetic": "Mengeling of samenstelling van meerdere elementen, waarvan er minstens één generatieve AI is"
+	"exif-digitalsourcetype-compositesynthetic": "Mengeling of samenstelling van meerdere elementen, waarvan er minstens één generatieve AI is",
+	"exif-capturesoftware": "Voor panorama-opname gebruikte software"
 }
