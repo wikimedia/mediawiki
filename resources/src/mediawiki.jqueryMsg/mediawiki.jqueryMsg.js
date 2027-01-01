@@ -1204,7 +1204,6 @@ HtmlEmitter.prototype = {
 						$el.addClass( 'external' );
 					}
 				} else {
-					mw.log( 'External link in message had illegal target ' + target );
 					return appendWithoutParsing(
 						$( '<span>' ),
 						[ '[' + target + ' ' ].concat( contents ).concat( ']' )
