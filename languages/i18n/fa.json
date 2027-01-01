@@ -3875,7 +3875,7 @@
 	"authmanager-elevatedsecurity-invalid-token": "توکن امنیتی ارتقایافته نامعتبر است. این احتمالاً به این معناست که پیش از ثبت آن بیش از حد منتظر مانده‌اید.",
 	"authmanager-elevatedsecurity-not-validated": "خطای داخلی، درخواست امنیتی ارتقایافته تأیید نشد.",
 	"authmanager-provider-password": "اصالت‌سنجی بر پايهٔ گذرواژه",
-	"authmanager-provider-password-domain": "اصالت‌سنجی بر پايهٔ رمز عبور و دامنه",
+	"authmanager-provider-password-domain": "اصالت‌سنجی بر پايهٔ گذرواژه و دامنه",
 	"authmanager-provider-temporarypassword": "گذرواژهٔ موقت",
 	"authprovider-confirmlink-message": "طبق تلاش‌های اخير شما جهت ورود، حساب‎های زير می‌توانند با حساب ويکی شما پيوند بخورند. پيوند آنها شما را قادر می‌سازد تا از طریق آنها به سامانه وارد شويد. لطفاً انتخاب کنيد که کداميک از آنها می‌بايست پيوند داده شوند.",
 	"authprovider-confirmlink-request-label": "حساب‌هایي که می‌بایست پيوند داده شوند",
