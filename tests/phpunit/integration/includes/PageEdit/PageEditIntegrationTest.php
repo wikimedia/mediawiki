@@ -11,7 +11,6 @@ use MediaWiki\MainConfigSchema;
 use MediaWiki\Page\PageIdentityValue;
 use MediaWiki\Page\ProperPageIdentity;
 use MediaWiki\PageEdit\PageEdit;
-use MediaWiki\PageEdit\PageEditContent;
 use MediaWiki\PageEdit\PageEditFactory;
 use MediaWiki\PageEdit\PageEditInputs;
 use MediaWiki\Revision\RevisionStore;
@@ -42,7 +41,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 		?int $editRevId = null,
 		string $section = '',
 		string $summary = 'Edit summary',
-		string $text = 'Test',
+		string $textbox1 = 'Test',
 		int $undidRev = 0,
 		int $undoAfter = 0,
 	) {
@@ -51,10 +50,11 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 		$context->setUser( $user->getUser() );
 		$inputs = ( new PageEditInputs(
 			authority: $user->getAuthority(),
-			content: PageEditContent::fromText( $text, $contentModel ?? $wikiPage->getTitle()->getContentModel() ),
+			contentModel: $contentModel ?? $wikiPage->getTitle()->getContentModel(),
 			context: $context,
 			page: $wikiPage,
 			summary: $summary,
+			textbox1: $textbox1,
 		) )
 			->setEdittime( $edittime )
 			->setEditRevId( $editRevId )
@@ -75,7 +75,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 		$pageEdit = $this->newPageEdit(
 			$page,
 			$this->getTestUser(),
-			text: 'Initial revision',
+			textbox1: 'Initial revision',
 			undidRev: $undoRev->getId()
 		);
 		$this->assertTrue( $pageEdit->isUndoClean( $initialRev->getMainContentRaw(), $page ) );
@@ -86,7 +86,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 		$undoRev = $this->editPage( $page, 'Undo Revision' )->getNewRevision();
 
 		$pageEdit = $this->newPageEdit( $page, $this->getTestUser(), undidRev: $undoRev->getId() );
-		$this->assertFalse( $pageEdit->isUndoClean( $pageEdit->getContent()->getValue(), $page ) );
+		$this->assertFalse( $pageEdit->isUndoClean( $pageEdit->convertTextToContent( 'New content' ), $page ) );
 	}
 
 	public function testIsUndoClean_NoUndidRev() {
@@ -265,7 +265,7 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 			$this->getNonexistingTestPage( Title::makeTitle( NS_FILE, 'FileRedirect' ) ),
 			$this->getTestUser(),
 			summary: 'Test edit',
-			text: '{{subst:ucfirst:#REDIRECT [[File:RedirectTarget.png]]}}',
+			textbox1: '{{subst:ucfirst:#REDIRECT [[File:RedirectTarget.png]]}}',
 		);
 		$this->setGroupPermissions( 'user', 'upload', false );
 
@@ -282,19 +282,19 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 			$page,
 			$this->getTestUser(),
 			summary: 'Test edit',
-			text: $contents,
+			textbox1: $contents,
 		);
 
 		$result = $pageEdit->edit();
 		$this->assertStatusGood( $result->getStatus() );
-		$this->assertEquals( strlen( $contents ), $result->getContent()->getSize() );
+		$this->assertEquals( strlen( $contents ), $result->getContentLength() );
 		$this->assertFalse( $result->isConflict() );
 		$this->assertFalse( $result->isNullEdit() );
 		$this->assertSame( 0, $result->getParentRevId() );
-		$this->assertFalse( $result->getContent()->isRedirect() );
+		$this->assertFalse( $result->isRedirect() );
 		$this->assertSame( '', $result->getSection() );
 		$this->assertSame( '', $result->getSectionanchor() );
-		$this->assertEquals( $contents, $result->getContent()->serialize() );
+		$this->assertEquals( $contents, $result->getTextbox1() );
 
 		$this->assertTrue( $page->exists() );
 		$revision = $page->getRevisionRecord();
@@ -321,7 +321,6 @@ class PageEditIntegrationTest extends MediaWikiIntegrationTestCase {
 
 		$result = $pageEdit->edit();
 		$this->assertStatusError( 'content-failed-to-parse', $result->getStatus() );
-		$this->assertNull( $result->getContent() );
 		$this->assertFalse( $result->isConflict() );
 		$this->assertNull( $result->isNullEdit() );
 	}

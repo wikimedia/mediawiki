@@ -7,8 +7,8 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Content\Content;
 use MediaWiki\Content\ContentSerializationException;
 use MediaWiki\Content\IContentHandlerFactory;
+use MediaWiki\Content\TextContent;
 use MediaWiki\Content\Transform\ContentTransformer;
-use MediaWiki\Content\UnknownContentModelException;
 use MediaWiki\EditPage\Constraint\AuthorizationConstraint;
 use MediaWiki\EditPage\Constraint\ChangeTagsConstraint;
 use MediaWiki\EditPage\Constraint\ContentModelChangeConstraint;
@@ -46,7 +46,6 @@ use MediaWiki\User\UserIdentity;
 use MediaWiki\Watchlist\WatchedItemStoreInterface;
 use MediaWiki\Watchlist\WatchlistManager;
 use Psr\Log\LoggerInterface;
-use StatusValue;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IDBAccessObject;
 
@@ -62,12 +61,14 @@ class PageEdit implements IEditObject {
 		MainConfigNames::UseRCPatrol,
 	];
 
-	private Content $content;
+	private int|false $contentLength = false;
 	private bool $isConflict = false;
 	private ?bool $nullEdit = null;
 	private int $parentRevId;
+	private ?bool $redirect = null;
 	private string $section;
 	private string $sectionanchor = '';
+	private string $textbox1;
 
 	public function __construct(
 		private readonly PageEditInputs $inputs,
@@ -91,6 +92,7 @@ class PageEdit implements IEditObject {
 		$this->options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 		$this->parentRevId = $inputs->getParentRevId();
 		$this->section = $inputs->getSection();
+		$this->textbox1 = $inputs->getTextbox1();
 	}
 
 	/**
@@ -101,13 +103,14 @@ class PageEdit implements IEditObject {
 		return new PageEditResult(
 			$status,
 
-			// @phan-suppress-next-line PhanCoalescingNeverNull $this->content may not be initialized yet
-			content: $this->content ?? null,
+			contentLength: $this->contentLength,
 			isConflict: $this->isConflict,
 			nullEdit: $this->nullEdit,
 			parentRevId: $this->parentRevId,
+			redirect: $this->redirect,
 			section: $this->section,
 			sectionanchor: $this->sectionanchor,
+			textbox1: $this->textbox1,
 		);
 	}
 
@@ -118,11 +121,20 @@ class PageEdit implements IEditObject {
 	 * its value,
 	 */
 	private function doEdit(): PageEditStatus {
-		$contentStatus = $this->getContent();
-		if ( !$contentStatus->isOK() ) {
-			return PageEditStatus::cast( $contentStatus )->setValue( self::AS_PARSE_ERROR );
+		try {
+			# Construct Content object
+			$textbox_content = $this->convertTextToContent( $this->textbox1 );
+		} catch ( ContentSerializationException $ex ) {
+			return PageEditStatus::newFatal(
+				'content-failed-to-parse',
+				$this->inputs->getContentModel(),
+				$this->inputs->getContentFormat() ?? '',
+				$ex->getMessage(),
+			)->setValue( self::AS_PARSE_ERROR );
 		}
-		$this->content = $contentStatus->getValue();
+		'@phan-var Content $textbox_content';
+
+		$this->contentLength = strlen( $this->textbox1 );
 
 		$requestUser = $this->inputs->getContext()->getUser();
 		$pstUser = $this->inputs->getUserForPreview();
@@ -130,7 +142,7 @@ class PageEdit implements IEditObject {
 		$page = $this->wikiPageFactory->newFromTitle( $this->inputs->getPage() );
 
 		$changingContentModel = false;
-		if ( !$page->getTitle()->hasContentModel( $this->content->getModel() ) ) {
+		if ( !$page->getTitle()->hasContentModel( $this->inputs->getContentModel() ) ) {
 			$changingContentModel = true;
 			$oldContentModel = $page->getTitle()->getContentModel();
 		}
@@ -161,19 +173,21 @@ class PageEdit implements IEditObject {
 		$sectiontitle = $this->inputs->getSectiontitle();
 
 		if ( $new ) {
+			$content = $textbox_content;
+
 			if ( $this->section === 'new' ) {
 				if ( $sectiontitle !== null ) {
 					// Insert the section title above the content.
-					$this->content = $this->content->addSectionHeader( $sectiontitle );
+					$content = $content->addSectionHeader( $sectiontitle );
 					$this->sectionanchor = $this->pageEditingHelper->guessSectionName( $sectiontitle );
 				}
 			}
 
 			$pageUpdater = $page->newPageUpdater( $pstUser )
-				->setContent( SlotRecord::MAIN, $this->content );
+				->setContent( SlotRecord::MAIN, $content );
 			$preparedUpdate = $pageUpdater->prepareUpdate( $flags );
 
-			$newPageChecksRunner = $this->getNewPageChecksRunner( $this->content, $pstUser, $markAsMinor );
+			$newPageChecksRunner = $this->getNewPageChecksRunner( $content, $pstUser, $markAsMinor );
 			$status = $newPageChecksRunner->checkConstraints();
 			if ( !$status->isOK() ) {
 				return $status;
@@ -187,9 +201,6 @@ class PageEdit implements IEditObject {
 			$editRevId = $this->inputs->getEditRevId();
 
 			$this->isConflict = $this->hasConflict( $page );
-
-			// We need the content for the new section for MissingCommentConstraint
-			$newSectionContent = $this->section === 'new' ? $this->content : null;
 
 			if ( $this->isConflict ) {
 				$this->editConflictLogger->debug(
@@ -205,16 +216,16 @@ class PageEdit implements IEditObject {
 				// @TODO: replaceSectionAtRev() with base ID (not prior current) for ?oldid=X case
 				// ...or disable section editing for non-latest revisions (not exposed anyway).
 				if ( $editRevId !== null ) {
-					$newContent = $page->replaceSectionAtRev(
+					$content = $page->replaceSectionAtRev(
 						$this->section,
-						$this->content,
+						$textbox_content,
 						$sectiontitle ?? '',
 						$editRevId
 					);
 				} else {
-					$newContent = $page->replaceSectionContent(
+					$content = $page->replaceSectionContent(
 						$this->section,
-						$this->content,
+						$textbox_content,
 						$sectiontitle ?? '',
 						$edittime
 					);
@@ -224,29 +235,29 @@ class PageEdit implements IEditObject {
 					'Getting section {section}',
 					[ 'section' => $this->section ]
 				);
-				$newContent = $page->replaceSectionAtRev(
+				$content = $page->replaceSectionAtRev(
 					$this->section,
-					$this->content,
+					$textbox_content,
 					$sectiontitle ?? ''
 				);
 			}
 
-			if ( $newContent === null ) {
+			if ( $content === null ) {
 				$this->editConflictLogger->debug( 'Activating conflict; section replace failed.' );
 				$this->isConflict = true;
-				$newContent = $this->content; // do not try to merge here!
+				$content = $textbox_content; // do not try to merge here!
 			} elseif ( $this->isConflict ) {
 				// Attempt merge
-				$mergedChange = $this->mergeChangesIntoContent( $newContent );
+				$mergedChange = $this->mergeChangesIntoContent( $content );
 				if ( $mergedChange !== false ) {
 					// Successful merge! Maybe we should tell the user the good news?
-					$newContent = $mergedChange[0];
+					$content = $mergedChange[0];
 					$this->parentRevId = $mergedChange[1];
 					$this->isConflict = false;
 					$this->editConflictLogger->debug( 'Suppressing edit conflict, successful merge.' );
 				} else {
 					$this->section = '';
-					$this->content = $newContent;
+					$this->textbox1 = ( $content instanceof TextContent ) ? $content->getText() : '';
 					$this->editConflictLogger->debug( 'Keeping edit conflict, failed merge.' );
 				}
 			}
@@ -255,15 +266,11 @@ class PageEdit implements IEditObject {
 				return PageEditStatus::newGood( self::AS_CONFLICT_DETECTED )->fatal( 'edit-conflict' );
 			}
 
-			$this->content = $newContent;
-
 			$pageUpdater = $page->newPageUpdater( $pstUser )
-				->setContent( SlotRecord::MAIN, $this->content );
+				->setContent( SlotRecord::MAIN, $content );
 			$preparedUpdate = $pageUpdater->prepareUpdate( $flags );
 
-			$existingPageChecksRunner = $this->getExistingPageChecksRunner(
-				$pstUser, $page, $markAsMinor, $newSectionContent
-			);
+			$existingPageChecksRunner = $this->getExistingPageChecksRunner( $content, $pstUser, $page, $markAsMinor );
 			$status = $existingPageChecksRunner->checkConstraints();
 			if ( !$status->isOK() ) {
 				return $status;
@@ -277,7 +284,7 @@ class PageEdit implements IEditObject {
 				# to edited section if header found.
 				# XXX: Might be better to integrate this into WikiPage::replaceSectionAtRev
 				# for duplicate heading checking and maybe parsing.
-				$heading = $this->pageEditingHelper->extractSectionHeading( $this->content->serialize() );
+				$heading = $this->pageEditingHelper->extractSectionHeading( $this->textbox1 );
 				# We can't deal with anchors, includes, html etc in the header for now,
 				# headline would need to be parsed to improve this.
 				if ( $heading !== null ) {
@@ -289,10 +296,17 @@ class PageEdit implements IEditObject {
 			// merged the section into full text. Clear the section field
 			// so that later submission of conflict forms won't try to
 			// replace that into a duplicated mess.
+			$this->textbox1 = $this->pageEditingHelper->toEditText(
+				$content, $this->inputs->getContentFormat(), $this->inputs->shouldEnableApiEditOverride()
+			) ?? '';
 			$this->section = '';
 		}
 
 		// Check for length errors again now that the section is merged in
+		$this->contentLength = strlen( $this->pageEditingHelper->toEditText(
+			$content, $this->inputs->getContentFormat(), $this->inputs->shouldEnableApiEditOverride()
+		) ?? '' );
+
 		$postMergeChecksRunner = $this->getPostMergeChecksRunner(
 			$preparedUpdate->getRawContent( SlotRecord::MAIN ),
 			$page
@@ -302,7 +316,7 @@ class PageEdit implements IEditObject {
 			return $status;
 		}
 
-		if ( $this->inputs->getUndidRev() && $this->isUndoClean( $this->content, $page ) ) {
+		if ( $this->inputs->getUndidRev() && $this->isUndoClean( $content, $page ) ) {
 			// As the user can change the edit's content before saving, we only mark
 			// "clean" undos as reverts. This is to avoid abuse by marking irrelevant
 			// edits as undos.
@@ -353,6 +367,7 @@ class PageEdit implements IEditObject {
 			$limitSubject = $requestUser->toRateLimitSubject();
 			$this->rateLimiter->limit( $limitSubject, 'linkpurge' );
 		}
+		$this->redirect = $content->isRedirect();
 
 		$this->updateWatchlist();
 
@@ -363,7 +378,7 @@ class PageEdit implements IEditObject {
 				// @phan-suppress-next-next-line PhanPossiblyUndeclaredVariable
 				// $oldContentModel is set when $changingContentModel is true
 				$new ? false : $oldContentModel,
-				$this->content->getModel(),
+				$this->inputs->getContentModel(),
 				$this->inputs->getSummary()
 			);
 		}
@@ -444,7 +459,7 @@ class PageEdit implements IEditObject {
 			$this->constraintFactory->newSpamRegexConstraint(
 				$this->inputs->getSummary(),
 				$this->inputs->getSectiontitle(),
-				$this->content->serialize(),
+				$this->textbox1,
 				$this->inputs->getContext()->getRequest()->getIP(),
 				$this->inputs->getPage(),
 			),
@@ -460,7 +475,7 @@ class PageEdit implements IEditObject {
 			new ContentModelChangeConstraint(
 				$this->inputs->getAuthority(),
 				$title,
-				$this->content->getModel()
+				$this->inputs->getContentModel()
 			),
 
 			$this->constraintFactory->newLinkPurgeRateLimitConstraint( $requestUser->toRateLimitSubject() ),
@@ -468,9 +483,7 @@ class PageEdit implements IEditObject {
 			// Same constraint is used to check size before and after merging the
 			// edits, which use different failure codes
 			$this->constraintFactory->newPageSizeConstraint(
-				// Use strlen() as not all implementations of Content::getSize() return the length of the text that
-				// will be saved
-				strlen( $this->content->serialize() ),
+				$this->contentLength,
 				PageSizeConstraint::BEFORE_MERGE
 			),
 
@@ -497,7 +510,7 @@ class PageEdit implements IEditObject {
 			new DefaultTextConstraint(
 				$this->shadowPageLoader,
 				$this->inputs->getPage(),
-				$this->content,
+				$this->textbox1,
 				$this->inputs->getAttemptState(),
 			),
 
@@ -512,16 +525,16 @@ class PageEdit implements IEditObject {
 	}
 
 	/**
+	 * @param Content $content
 	 * @param UserIdentity $pstUser
 	 * @param WikiPage $page
 	 * @param bool $markAsMinor
-	 * @param ?Content $newSectionContent
 	 */
 	private function getExistingPageChecksRunner(
+		Content $content,
 		UserIdentity $pstUser,
 		$page,
 		bool $markAsMinor,
-		?Content $newSectionContent = null
 	): EditConstraintRunner {
 		$revision = $this->inputs->getOldid()
 			? $this->revisionStore->getRevisionById( $this->inputs->getOldid() )
@@ -530,23 +543,24 @@ class PageEdit implements IEditObject {
 
 		$runner = new EditConstraintRunner(
 			$this->constraintFactory->newEditFilterMergedContentHookConstraint(
-				$this->content,
+				$content,
 				$this->inputs->getContext(),
 				$this->inputs->getSummary(),
 				$markAsMinor,
 				$pstUser
 			),
+			new MissingCommentConstraint( $this->section, $this->textbox1 ),
 			new ExistingSectionEditConstraint(
 				$this->section,
 				$this->inputs->getSummary(),
 				$this->inputs->getAutoSumm(),
 				$forceEditSummary,
-				$this->content,
+				$content,
 				$this->pageEditingHelper->getOriginalContent(
 					$this->inputs->getAuthority(),
 					$page,
 					$revision,
-					$this->content->getModel(),
+					$this->inputs->getContentModel(),
 					$this->section,
 				),
 				$this->inputs->getAttemptState(),
@@ -560,10 +574,6 @@ class PageEdit implements IEditObject {
 				$this->inputs->getAuthority(),
 			),
 		);
-
-		if ( $newSectionContent ) {
-			$runner->addConstraint( new MissingCommentConstraint( $this->section, $newSectionContent ) );
-		}
 
 		if ( !$this->inputs->shouldIgnoreMissingSubject() ) {
 			$runner->addConstraint(
@@ -600,7 +610,7 @@ class PageEdit implements IEditObject {
 					$this->inputs->getAttemptState(),
 					$postPstContent,
 					$this->pageEditingHelper->getCurrentContent(
-						$this->content->getModel(), $page,
+						$this->inputs->getContentModel(), $page,
 					),
 					$this->inputs->getPage(),
 					$this->inputs->getContentFormat(),
@@ -611,9 +621,7 @@ class PageEdit implements IEditObject {
 		// Same constraint is used to check size before and after merging the
 		// edits, which use different failure codes
 			$this->constraintFactory->newPageSizeConstraint(
-				// Use strlen() as not all implementations of Content::getSize() return the length of the text that
-				// will be saved
-				strlen( $this->content->serialize() ),
+				$this->contentLength,
 				PageSizeConstraint::AFTER_MERGE
 			)
 		);
@@ -621,38 +629,24 @@ class PageEdit implements IEditObject {
 	}
 
 	/**
-	 * @return StatusValue<Content|null>
-	 * @throws UnknownContentModelException|NotDirectlyEditableException
+	 * Unserialize the given text into a Content object.
+	 *
+	 * @throws NotDirectlyEditableException
+	 * @throws ContentSerializationException
 	 */
-	private function getContent(): StatusValue {
-		$contentHolder = $this->inputs->getContent();
-		if ( $contentHolder->hasContentObject() ) {
-			$content = $contentHolder->getContentObject();
-		} else {
-			try {
-				// TODO Catch UnknownContentModelException and return a bad status
-				$content = $this->contentHandlerFactory
-					->getContentHandler( $contentHolder->getContentModel() )
-					->unserializeContent( $contentHolder->getText(), $this->inputs->getContentFormat() );
-			} catch ( ContentSerializationException $ex ) {
-				return StatusValue::newFatal(
-					'content-failed-to-parse',
-					$contentHolder->getContentModel(),
-					$this->inputs->getContentFormat() ?? '',
-					$ex->getMessage(),
-				);
-			}
-		}
+	private function convertTextToContent( string $text ): ?Content {
+		$content = $this->contentHandlerFactory
+			->getContentHandler( $this->inputs->getContentModel() )
+			->unserializeContent( $text, $this->inputs->getContentFormat() );
 
 		if ( !$this->pageEditingHelper->isSupportedContentModel(
 			$content->getModel(),
 			$this->inputs->shouldEnableApiEditOverride()
 		) ) {
-			// TODO Return a bad status
 			throw new NotDirectlyEditableException( 'This content model is not supported: ' . $content->getModel() );
 		}
 
-		return StatusValue::newGood( $content );
+		return $content;
 	}
 
 	/**

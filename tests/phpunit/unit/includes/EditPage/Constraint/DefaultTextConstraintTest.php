@@ -49,7 +49,7 @@ class DefaultTextConstraintTest extends MediaWikiUnitTestCase {
 		$constraint = new DefaultTextConstraint(
 			$this->getShadowPageLoader( 'DefaultMessageTextGoesHere' ),
 			$this->getTitle(),
-			new DummyContentForTesting( 'User provided text goes here' ),
+			'User provided text goes here',
 			new PageEditAttemptState(),
 		);
 		$this->assertConstraintPassed( $constraint );
@@ -63,7 +63,7 @@ class DefaultTextConstraintTest extends MediaWikiUnitTestCase {
 		$constraint = new DefaultTextConstraint(
 			$this->getShadowPageLoader( $defaultText ),
 			$this->getTitle(),
-			new DummyContentForTesting( $userInput ),
+			$userInput,
 			$editAttemptState,
 		);
 		$status = $this->assertConstraintFailed( $constraint, EditConstraint::AS_BLANK_ARTICLE );

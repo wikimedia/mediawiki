@@ -6,7 +6,6 @@
 
 namespace MediaWiki\EditPage\Constraint;
 
-use MediaWiki\Content\Content;
 use MediaWiki\PageEdit\PageEditStatus;
 
 /**
@@ -20,12 +19,12 @@ class MissingCommentConstraint extends EditConstraint {
 
 	public function __construct(
 		private readonly string $section,
-		private readonly Content $content,
+		private readonly string $userComment,
 	) {
 	}
 
 	public function checkConstraint(): PageEditStatus {
-		if ( $this->section === 'new' && $this->content->isEmpty() ) {
+		if ( $this->section === 'new' && $this->userComment === '' ) {
 			return PageEditStatus::newFatal( 'missingcommenttext' )
 				->setValue( self::AS_TEXTBOX_EMPTY );
 		}
